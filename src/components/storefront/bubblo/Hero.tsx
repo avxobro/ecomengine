@@ -13,7 +13,7 @@ export default function Hero({ store }: HeroProps) {
       {/* Background Image */}
       <div className="absolute inset-0">
         <img
-          src="/images/hero/happy-people-drinking-bubblo-a-probiotic-soda.jpg"
+          src="/images/hero/pexels-katya-wolf-8734114.jpg"
           alt="Happy people drinking Bubblo"
           className="w-full h-full object-cover"
         />
