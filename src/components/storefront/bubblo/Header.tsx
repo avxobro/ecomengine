@@ -79,13 +79,6 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
                 </div>
               </div>
             )}
-
-            <Link 
-              href={`/${store.slug}`} 
-              className="text-white hover:text-[#FBBF24] font-semibold text-lg transition-colors"
-            >
-              Offers
-            </Link>
           </nav>
 
           {/* Right Actions */}
@@ -189,14 +182,6 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
                 ))}
               </>
             )}
-
-            <Link 
-              href={`/${store.slug}`}
-              className="px-4 py-3 text-white hover:bg-[#7C3AED] rounded-lg font-medium"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Offers
-            </Link>
 
             <div className="border-t border-purple-500 mt-4 pt-4 flex gap-2">
               <Link href={`/${store.slug}/account/login`} className="flex-1">

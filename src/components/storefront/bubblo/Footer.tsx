@@ -54,33 +54,6 @@ export default function Footer({ store }: StorefrontFooterProps) {
             </div>
           </div>
 
-          {/* Shop Links */}
-          <div>
-            <h4 className="text-lg font-bold mb-4 text-[#FBBF24]">Shop</h4>
-            <ul className="space-y-3">
-              <li>
-                <Link href={`/${store.slug}`} className="text-[#E9D5FF] hover:text-white transition-colors">
-                  All Products
-                </Link>
-              </li>
-              <li>
-                <Link href={`/${store.slug}`} className="text-[#E9D5FF] hover:text-white transition-colors">
-                  New Arrivals
-                </Link>
-              </li>
-              <li>
-                <Link href={`/${store.slug}`} className="text-[#E9D5FF] hover:text-white transition-colors">
-                  Best Sellers
-                </Link>
-              </li>
-              <li>
-                <Link href={`/${store.slug}`} className="text-[#E9D5FF] hover:text-white transition-colors">
-                  Special Offers
-                </Link>
-              </li>
-            </ul>
-          </div>
-
           {/* Customer Service */}
           <div>
             <h4 className="text-lg font-bold mb-4 text-[#FBBF24]">Help & Support</h4>

@@ -64,35 +64,6 @@ export default function Footer({ store }: StorefrontFooterProps) {
               </div>
             </div>
 
-            {/* Quick Shop */}
-            <div>
-              <h4 className="text-sm font-black mb-4 text-[#EF4444] uppercase tracking-wider">
-                Quick Shop
-              </h4>
-              <ul className="space-y-3">
-                <li>
-                  <Link href={`/${store.slug}`} className="text-gray-300 hover:text-[#EF4444] transition-colors font-medium">
-                    All Drinks
-                  </Link>
-                </li>
-                <li>
-                  <Link href={`/${store.slug}`} className="text-gray-300 hover:text-[#EF4444] transition-colors font-medium">
-                    New Releases
-                  </Link>
-                </li>
-                <li>
-                  <Link href={`/${store.slug}`} className="text-gray-300 hover:text-[#EF4444] transition-colors font-medium">
-                    Best Sellers
-                  </Link>
-                </li>
-                <li>
-                  <Link href={`/${store.slug}`} className="text-gray-300 hover:text-[#EF4444] transition-colors font-medium">
-                    Bundle Deals
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
             {/* Support */}
             <div>
               <h4 className="text-sm font-black mb-4 text-[#EF4444] uppercase tracking-wider">
