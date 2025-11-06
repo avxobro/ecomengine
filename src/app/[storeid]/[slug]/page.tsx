@@ -4,6 +4,7 @@ import pool from '@/lib/db';
 import { Product, Store } from '@/lib/types';
 import AddToCartButton from '@/components/storefront/AddToCartButton';
 import WishlistButton from '@/components/storefront/WishlistButton';
+import { FaCcVisa, FaCcMastercard, FaCcApplePay, FaGooglePay, FaCcStripe } from 'react-icons/fa';
 
 interface ProductPageProps {
   params: Promise<{
@@ -195,6 +196,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 variant="default"
                 className="w-full"
               />
+            </div>
+
+            {/* Payment Methods */}
+            <div className="mt-6 flex justify-center">
+              <div className="flex items-center gap-4">
+                <FaCcVisa className="h-10 w-auto" />
+                <FaCcMastercard className="h-10 w-auto" />
+                <FaCcApplePay className="h-10 w-auto" />
+                <FaGooglePay className="h-10 w-auto" />
+                <FaCcStripe className="h-10 w-auto" />
+              </div>
             </div>
           </div>
         </div>
