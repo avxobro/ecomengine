@@ -20,39 +20,35 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  // Customer routes protection
-  if (pathname.startsWith('/account') && !pathname.startsWith('/account/login') && !pathname.startsWith('/account/register')) {
+  // Customer routes protection (store-specific only: /{storeid}/account/*)
+  const accountDashboardMatch = pathname.match(/^\/([^/]+)\/account\/dashboard$/);
+  const accountLoginMatch = pathname.match(/^\/([^/]+)\/account\/login$/);
+  const accountRegisterMatch = pathname.match(/^\/([^/]+)\/account\/register$/);
+
+  // Protect dashboard routes
+  if (accountDashboardMatch) {
+    const storeid = accountDashboardMatch[1];
     const customerToken = request.cookies.get('customer-token')?.value;
     
-    if (!customerToken) {
-      return NextResponse.redirect(new URL('/account/login', request.url));
-    }
-    
-    const verified = await verifyToken(customerToken);
-    
-    if (!verified) {
-      return NextResponse.redirect(new URL('/account/login', request.url));
+    if (!customerToken || !(await verifyToken(customerToken))) {
+      return NextResponse.redirect(new URL(`/${storeid}/account/login`, request.url));
     }
   }
 
   // Redirect to dashboard if already logged in
   if (pathname === '/management/login') {
     const adminToken = request.cookies.get('admin-token')?.value;
-    if (adminToken) {
-      const verified = await verifyToken(adminToken);
-      if (verified) {
-        return NextResponse.redirect(new URL('/management/dashboard', request.url));
-      }
+    if (adminToken && (await verifyToken(adminToken))) {
+      return NextResponse.redirect(new URL('/management/dashboard', request.url));
     }
   }
 
-  if (pathname === '/account/login' || pathname === '/account/register') {
+  // Redirect logged-in customers away from login/register
+  if (accountLoginMatch || accountRegisterMatch) {
+    const storeid = (accountLoginMatch || accountRegisterMatch)![1];
     const customerToken = request.cookies.get('customer-token')?.value;
-    if (customerToken) {
-      const verified = await verifyToken(customerToken);
-      if (verified) {
-        return NextResponse.redirect(new URL('/account/dashboard', request.url));
-      }
+    if (customerToken && (await verifyToken(customerToken))) {
+      return NextResponse.redirect(new URL(`/${storeid}/account/dashboard`, request.url));
     }
   }
 
@@ -60,6 +56,6 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/management/:path*', '/account/:path*'],
+  matcher: ['/management/:path*', '/:storeid/account/:path*'],
 };
 

@@ -5,6 +5,7 @@ import { Store } from '@/lib/types';
 import { ShoppingCart, User, Search, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
+import { useCart } from '@/lib/cart-context';
 
 interface StorefrontHeaderProps {
   store: Store;
@@ -14,6 +15,7 @@ interface StorefrontHeaderProps {
 
 export default function Header({ store, categories, brands }: StorefrontHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { itemCount, openCart } = useCart();
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
@@ -22,10 +24,10 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
         <div className="max-w-7xl mx-auto px-4 flex justify-between items-center text-sm">
           <p>Welcome to {store.name}</p>
           <div className="flex gap-4">
-            <Link href="/account/login" className="hover:text-gray-300">
+            <Link href={`/${store.slug}/account/login`} className="hover:text-gray-300">
               Sign In
             </Link>
-            <Link href="/account/register" className="hover:text-gray-300">
+            <Link href={`/${store.slug}/account/register`} className="hover:text-gray-300">
               Register
             </Link>
           </div>
@@ -90,14 +92,14 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
             <Button variant="ghost" size="sm">
               <Search className="h-5 w-5" />
             </Button>
-            <Link href="/account/dashboard">
+            <Link href={`/${store.slug}/account/dashboard`}>
               <Button variant="ghost" size="sm">
                 <User className="h-5 w-5" />
               </Button>
             </Link>
-            <Button variant="ghost" size="sm">
+            <Button variant="ghost" size="sm" onClick={openCart}>
               <ShoppingCart className="h-5 w-5" />
-              <span className="ml-1 text-sm">0</span>
+              <span className="ml-1 text-sm">{itemCount}</span>
             </Button>
 
             {/* Mobile Menu Button */}

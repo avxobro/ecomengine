@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import pool from '@/lib/db';
 import { Product, Store } from '@/lib/types';
-import { Button } from '@/components/ui/button';
+import AddToCartButton from '@/components/storefront/AddToCartButton';
 
 interface ProductPageProps {
   params: Promise<{
@@ -109,7 +109,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <p className="text-gray-600 mb-4">by {product.brand_name}</p>
             )}
             
-            <p className="text-4xl font-bold text-gray-900 mb-4">
+            <p className="text-4xl font-bold text-gray-800 mb-4">
               £{parseFloat(product.price.toString()).toFixed(2)}
             </p>
 
@@ -133,20 +133,24 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <div className="mb-6">
               <p className="text-sm font-medium">
                 {availableQuantity > 0 ? (
-                  <span className="text-green-600">✓ In Stock ({availableQuantity} available)</span>
+                  <span className="text-green-600">✓ In Stock</span>
                 ) : (
                   <span className="text-red-600">✗ Out of Stock</span>
                 )}
               </p>
             </div>
 
-            <Button
-              disabled={availableQuantity === 0}
-              className="w-full"
-              size="lg"
-            >
-              {availableQuantity > 0 ? 'Add to Cart' : 'Out of Stock'}
-            </Button>
+            <AddToCartButton
+              product={{
+                id: product.id,
+                name: product.name,
+                slug: product.slug,
+                price: parseFloat(product.price.toString()),
+                image_url: imagesResult.rows[0]?.url,
+                brand_name: product.brand_name,
+              }}
+              availableQuantity={availableQuantity}
+            />
           </div>
         </div>
       </div>

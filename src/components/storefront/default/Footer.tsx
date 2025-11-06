@@ -40,7 +40,7 @@ export default function Footer({ store }: StorefrontFooterProps) {
             <h4 className="text-sm font-semibold mb-4">Customer Service</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="/account/dashboard" className="text-gray-400 hover:text-white text-sm">
+                <Link href={`/${store.slug}/account/dashboard`} className="text-gray-400 hover:text-white text-sm">
                   My Account
                 </Link>
               </li>

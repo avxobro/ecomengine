@@ -13,6 +13,8 @@ export interface Customer {
   password_hash: string;
   name: string;
   phone?: string;
+  default_shipping_address?: any;
+  default_billing_address?: any;
   created_at: Date;
   updated_at: Date;
 }
@@ -87,6 +89,8 @@ export interface Order {
   order_number: string;
   status: string;
   total_amount: number;
+  shipping_address?: any;
+  billing_address?: any;
   created_at: Date;
   updated_at: Date;
 }

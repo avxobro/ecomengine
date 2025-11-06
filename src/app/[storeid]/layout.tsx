@@ -81,18 +81,25 @@ export default async function StorefrontLayout({ children, params }: StorefrontL
     Footer = (await import('@/components/storefront/default/Footer')).default;
   }
 
+  // Dynamically import CartProvider and CartModal
+  const { CartProvider } = await import('@/lib/cart-context');
+  const CartModal = (await import('@/components/storefront/CartModal')).default;
+
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header 
-        store={store} 
-        categories={categories}
-        brands={brands}
-      />
-      <main className="flex-1">
-        {children}
-      </main>
-      <Footer store={store} />
-    </div>
+    <CartProvider storeSlug={store.slug}>
+      <div className="min-h-screen flex flex-col">
+        <Header 
+          store={store} 
+          categories={categories}
+          brands={brands}
+        />
+        <main className="flex-1">
+          {children}
+        </main>
+        <Footer store={store} />
+        <CartModal storeSlug={store.slug} />
+      </div>
+    </CartProvider>
   );
 }
 

@@ -38,6 +38,13 @@ export default async function StoreHomePage({ params }: StoreHomePageProps) {
 
   const products = productsResult.rows;
 
+  // Check if this is Bubblo and use custom homepage
+  if (store.slug === 'bubblo') {
+    const BubbloHome = (await import('./bubblo-home')).default;
+    return <BubbloHome store={store} products={products} />;
+  }
+
+  // Default homepage for other stores
   return (
     <div className="bg-gray-50">
       {/* Products Section */}

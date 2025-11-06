@@ -1,19 +1,22 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
-export default function CustomerLoginPage() {
+export default function CustomerRegisterPage() {
+  const params = useParams();
+  const storeid = params.storeid as string;
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [phone, setPhone] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -21,20 +24,20 @@ export default function CustomerLoginPage() {
     setLoading(true);
 
     try {
-      const response = await fetch('/api/account/auth/login', {
+      const response = await fetch('/api/account/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ name, email, password, phone }),
       });
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Login failed');
+        throw new Error(data.error || 'Registration failed');
       }
 
-      // Hard redirect to ensure middleware picks up the cookie
-      window.location.href = '/account/dashboard';
+      // Redirect to store-specific dashboard
+      window.location.href = `/${storeid}/account/dashboard`;
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
     } finally {
@@ -43,14 +46,25 @@ export default function CustomerLoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4">
+    <div className="min-h-[60vh] flex items-center justify-center bg-gray-50 py-12 px-4">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Customer Login</CardTitle>
-          <CardDescription>Sign in to your account</CardDescription>
+          <CardTitle>Create Account</CardTitle>
+          <CardDescription>Sign up to start shopping</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="name">Full Name</Label>
+              <Input
+                id="name"
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+                placeholder="John Doe"
+              />
+            </div>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -63,6 +77,16 @@ export default function CustomerLoginPage() {
               />
             </div>
             <div className="space-y-2">
+              <Label htmlFor="phone">Phone (Optional)</Label>
+              <Input
+                id="phone"
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+44 1234 567890"
+              />
+            </div>
+            <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
               <Input
                 id="password"
@@ -70,7 +94,8 @@ export default function CustomerLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                placeholder="Enter your password"
+                placeholder="Create a secure password"
+                minLength={8}
               />
             </div>
             {error && (
@@ -79,12 +104,12 @@ export default function CustomerLoginPage() {
               </div>
             )}
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Signing in...' : 'Sign In'}
+              {loading ? 'Creating account...' : 'Create Account'}
             </Button>
             <p className="text-sm text-center text-gray-600">
-              Don't have an account?{' '}
-              <Link href="/account/register" className="text-blue-600 hover:underline">
-                Create one
+              Already have an account?{' '}
+              <Link href={`/${storeid}/account/login`} className="text-blue-600 hover:underline">
+                Sign in
               </Link>
             </p>
           </form>

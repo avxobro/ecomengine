@@ -95,6 +95,18 @@ export default async function OrderDetailsPage({ params }: OrderDetailsPageProps
                   <p className="font-medium">{order.customer_phone}</p>
                 </div>
               )}
+              {order.shipping_address && (
+                <div className="mt-4 pt-4 border-t">
+                  <p className="text-sm text-gray-600 mb-2">Shipping Address</p>
+                  <div className="text-sm text-gray-900">
+                    <p className="font-medium">{order.shipping_address.full_name}</p>
+                    <p>{order.shipping_address.address_line1}</p>
+                    {order.shipping_address.address_line2 && <p>{order.shipping_address.address_line2}</p>}
+                    <p>{order.shipping_address.city}, {order.shipping_address.postcode}</p>
+                    <p className="mt-1">{order.shipping_address.phone}</p>
+                  </div>
+                </div>
+              )}
             </div>
           </CardContent>
         </Card>

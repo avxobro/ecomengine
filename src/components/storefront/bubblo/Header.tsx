@@ -5,6 +5,7 @@ import { Store } from '@/lib/types';
 import { ShoppingCart, User, Heart, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
+import { useCart } from '@/lib/cart-context';
 
 interface StorefrontHeaderProps {
   store: Store;
@@ -14,6 +15,7 @@ interface StorefrontHeaderProps {
 
 export default function Header({ store, categories, brands }: StorefrontHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { itemCount, openCart } = useCart();
 
   return (
     <header className="bg-gradient-to-r from-[#8B5CF6] via-[#EC4899] to-[#F97316] text-white sticky top-0 z-50 shadow-lg">
@@ -84,7 +86,7 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
 
           {/* Right Actions */}
           <div className="flex items-center gap-3">
-            <Link href="/account/dashboard">
+            <Link href={`/${store.slug}/account/dashboard`}>
               <Button 
                 variant="ghost" 
                 size="sm"
@@ -106,11 +108,14 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
               variant="ghost" 
               size="sm"
               className="text-white hover:bg-white/20 hover:text-white relative"
+              onClick={openCart}
             >
               <ShoppingCart className="h-5 w-5" />
-              <span className="absolute -top-1 -right-1 bg-[#FBBF24] text-[#581C87] text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">
-                0
-              </span>
+              {itemCount > 0 && (
+                <span className="absolute -top-1 -right-1 bg-[#FBBF24] text-[#581C87] text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold animate-bounce">
+                  {itemCount}
+                </span>
+              )}
             </Button>
 
             {/* Mobile Menu Button */}
@@ -183,12 +188,12 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
             </Link>
 
             <div className="border-t border-purple-500 mt-4 pt-4 flex gap-2">
-              <Link href="/account/login" className="flex-1">
+              <Link href={`/${store.slug}/account/login`} className="flex-1">
                 <Button className="w-full bg-white text-[#8B5CF6] hover:bg-[#FEF3C7]">
                   Sign In
                 </Button>
               </Link>
-              <Link href="/account/register" className="flex-1">
+              <Link href={`/${store.slug}/account/register`} className="flex-1">
                 <Button className="w-full bg-[#FBBF24] text-[#581C87] hover:bg-[#FCD34D]">
                   Register
                 </Button>

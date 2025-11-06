@@ -100,7 +100,7 @@ export default function Footer({ store }: StorefrontFooterProps) {
               </h4>
               <ul className="space-y-3">
                 <li>
-                  <Link href="/account/dashboard" className="text-gray-300 hover:text-[#EF4444] transition-colors font-medium">
+                  <Link href={`/${store.slug}/account/dashboard`} className="text-gray-300 hover:text-[#EF4444] transition-colors font-medium">
                     My Account
                   </Link>
                 </li>
