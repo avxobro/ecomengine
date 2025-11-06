@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import pool from '@/lib/db';
 import { Category, Store, Product } from '@/lib/types';
+import ProductGrid from '@/components/storefront/ProductGrid';
 
 interface CategoryPageProps {
   params: Promise<{
@@ -61,11 +62,16 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const category: Category = categoryResult.rows[0];
 
   const productsResult = await pool.query(
-    'SELECT * FROM products WHERE category_id = $1 ORDER BY created_at DESC',
+    `SELECT p.*, b.name as brand_name,
+            (SELECT url FROM product_images WHERE product_id = p.id ORDER BY display_order LIMIT 1) as image_url
+     FROM products p
+     LEFT JOIN brands b ON p.brand_id = b.id
+     WHERE p.category_id = $1 
+     ORDER BY p.created_at DESC`,
     [category.id]
   );
 
-  const products: Product[] = productsResult.rows;
+  const products = productsResult.rows;
 
   return (
     <div className="bg-gray-50">
@@ -80,31 +86,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           )}
         </div>
 
-        {products.length === 0 ? (
-          <div className="text-center py-12">
-            <p className="text-gray-600">No products found in this category</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {products.map((product) => (
-              <Link
-                key={product.id}
-                href={`/${storeid}/${product.slug}`}
-                className="bg-white rounded-lg shadow hover:shadow-lg transition-shadow"
-              >
-                <div className="p-4">
-                  <h3 className="font-semibold text-gray-900 mb-2">{product.name}</h3>
-                  <p className="text-gray-600 text-sm mb-2 line-clamp-2">
-                    {product.description}
-                  </p>
-                  <p className="text-xl font-bold text-gray-900">
-                    £{parseFloat(product.price.toString()).toFixed(2)}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        )}
+        <ProductGrid products={products} storeSlug={store.slug} />
       </div>
     </div>
   );

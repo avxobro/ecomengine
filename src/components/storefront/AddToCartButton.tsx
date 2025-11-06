@@ -15,9 +15,10 @@ interface AddToCartButtonProps {
     brand_name?: string;
   };
   availableQuantity: number;
+  className?: string;
 }
 
-export default function AddToCartButton({ product, availableQuantity }: AddToCartButtonProps) {
+export default function AddToCartButton({ product, availableQuantity, className = '' }: AddToCartButtonProps) {
   const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [adding, setAdding] = useState(false);
@@ -49,7 +50,7 @@ export default function AddToCartButton({ product, availableQuantity }: AddToCar
   }
 
   return (
-    <div className="space-y-4">
+    <div className={`space-y-4 ${className}`}>
       {/* Quantity Selector */}
       <div>
         <label className="text-sm font-medium text-gray-700 mb-2 block">Quantity</label>

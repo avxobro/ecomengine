@@ -19,7 +19,7 @@ export default function Footer({ store }: StorefrontFooterProps) {
             <input
               type="email"
               placeholder="Enter your email"
-              className="flex-1 px-4 py-3 rounded-full text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#FBBF24]"
+              className="flex-1 px-4 py-3 rounded-full bg-white text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#FBBF24]"
             />
             <button className="bg-[#581C87] hover:bg-[#7C3AED] text-white px-6 py-3 rounded-full font-semibold transition-colors">
               Subscribe

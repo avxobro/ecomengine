@@ -58,6 +58,7 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
     slug: '',
     description: '',
     price: '',
+    compare_at_price: '',
   });
 
   // Fetch categories when store is selected
@@ -91,6 +92,7 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
       slug: '',
       description: '',
       price: '',
+      compare_at_price: '',
     });
     setEditingProduct(null);
     setCategories([]);
@@ -111,6 +113,7 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
       slug: product.slug,
       description: product.description || '',
       price: product.price.toString(),
+      compare_at_price: product.compare_at_price?.toString() || '',
     });
     if (product.store_id) {
       fetchCategories(product.store_id);
@@ -316,18 +319,37 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
                 />
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="price">Price (£) *</Label>
-                <Input
-                  id="price"
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  value={formData.price}
-                  onChange={(e) => setFormData({ ...formData, price: e.target.value })}
-                  required
-                  placeholder="0.00"
-                />
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="price">Price (£) *</Label>
+                  <Input
+                    id="price"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={formData.price}
+                    onChange={(e) => setFormData({ ...formData, price: e.target.value })}
+                    required
+                    placeholder="19.99"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="compare_at_price">
+                    Compare At Price (£)
+                    <span className="text-xs text-gray-500 ml-1">(Optional)</span>
+                  </Label>
+                  <Input
+                    id="compare_at_price"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={formData.compare_at_price}
+                    onChange={(e) => setFormData({ ...formData, compare_at_price: e.target.value })}
+                    placeholder="29.99"
+                  />
+                  <p className="text-xs text-gray-500">Original price for discounts</p>
+                </div>
               </div>
 
               <div className="space-y-2">

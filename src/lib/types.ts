@@ -60,6 +60,7 @@ export interface Product {
   slug: string;
   description?: string;
   price: number;
+  compare_at_price?: number;
   created_at: Date;
   updated_at: Date;
 }

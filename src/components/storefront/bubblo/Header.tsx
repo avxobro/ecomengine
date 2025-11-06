@@ -6,6 +6,8 @@ import { ShoppingCart, User, Heart, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { useCart } from '@/lib/cart-context';
+import { useWishlist } from '@/lib/wishlist-context';
+import { useRouter } from 'next/navigation';
 
 interface StorefrontHeaderProps {
   store: Store;
@@ -16,6 +18,8 @@ interface StorefrontHeaderProps {
 export default function Header({ store, categories, brands }: StorefrontHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { itemCount, openCart } = useCart();
+  const { items: wishlistItems } = useWishlist();
+  const router = useRouter();
 
   return (
     <header className="bg-gradient-to-r from-[#8B5CF6] via-[#EC4899] to-[#F97316] text-white sticky top-0 z-50 shadow-lg">
@@ -99,9 +103,16 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
             <Button 
               variant="ghost" 
               size="sm"
-              className="text-white hover:bg-white/20 hover:text-white"
+              className="text-white hover:bg-white/20 hover:text-white relative"
+              onClick={() => router.push(`/${store.slug}/account/wishlist`)}
+              title="Wishlist"
             >
               <Heart className="h-5 w-5" />
+              {wishlistItems.length > 0 && (
+                <span className="absolute -top-1 -right-1 bg-[#FBBF24] text-[#581C87] text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">
+                  {wishlistItems.length}
+                </span>
+              )}
             </Button>
 
             <Button 

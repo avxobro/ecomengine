@@ -13,11 +13,14 @@ export default function Hero({ store }: HeroProps) {
       {/* Background Image */}
       <div className="absolute inset-0">
         <img
-          src="/images/hero/happy-people-drinking-bubblo-a-probiotic-soda.webp"
+          src="/images/hero/happy-people-drinking-bubblo-a-probiotic-soda.jpg"
           alt="Happy people drinking Bubblo"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#8B5CF6]/20 via-[#EC4899]/15 to-[#F97316]/20"></div>
+        {/* Gradient overlay for better text readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#8B5CF6]/40 via-[#EC4899]/30 to-[#F97316]/40"></div>
+        {/* Dark overlay on left for text contrast */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-transparent"></div>
       </div>
 
       {/* Content */}
@@ -32,7 +35,7 @@ export default function Hero({ store }: HeroProps) {
           {/* Heading */}
           <h1 className="text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
             Refreshment That
-            <span className="block text-[#FCD34D]">Actually Does Good</span>
+            <span className="block text-[#FFF]">Actually Does Good</span>
           </h1>
 
           {/* Description */}
@@ -43,7 +46,7 @@ export default function Hero({ store }: HeroProps) {
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4">
-            <Link href={`/${store.slug}`} className="flex-1 sm:flex-initial">
+            <Link href={`/${store.slug}/category/drinks`} className="flex-1 sm:flex-initial">
               <Button 
                 size="lg"
                 className="w-full sm:w-auto bg-white text-[#8B5CF6] hover:bg-[#FCD34D] hover:text-[#581C87] font-bold text-lg px-8 py-6 shadow-xl hover:shadow-2xl transition-all"
@@ -52,32 +55,6 @@ export default function Hero({ store }: HeroProps) {
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
-            
-            <Link href={`/${store.slug}`} className="flex-1 sm:flex-initial">
-              <Button 
-                size="lg"
-                variant="outline"
-                className="w-full sm:w-auto bg-white/10 backdrop-blur-sm text-white border-2 border-white hover:bg-white hover:text-[#8B5CF6] font-bold text-lg px-8 py-6"
-              >
-                Learn More
-              </Button>
-            </Link>
-          </div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-3 gap-6 mt-12 pt-12 border-t border-white/30">
-            <div>
-              <p className="text-3xl md:text-4xl font-black text-white mb-1">100%</p>
-              <p className="text-sm text-white/80">Natural</p>
-            </div>
-            <div>
-              <p className="text-3xl md:text-4xl font-black text-white mb-1">0g</p>
-              <p className="text-sm text-white/80">Sugar</p>
-            </div>
-            <div>
-              <p className="text-3xl md:text-4xl font-black text-white mb-1">5★</p>
-              <p className="text-sm text-white/80">Rated</p>
-            </div>
           </div>
         </div>
       </div>

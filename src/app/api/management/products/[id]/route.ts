@@ -16,7 +16,7 @@ export async function PUT(
     }
 
     const { id } = await params;
-    const { store_id, brand_id, category_id, name, slug, description, price } = await request.json();
+    const { store_id, brand_id, category_id, name, slug, description, price, compare_at_price } = await request.json();
 
     if (!store_id || !name || !slug || price === undefined) {
       return NextResponse.json(
@@ -40,10 +40,10 @@ export async function PUT(
 
     const result = await pool.query(
       `UPDATE products 
-       SET store_id = $1, brand_id = $2, category_id = $3, name = $4, slug = $5, description = $6, price = $7, updated_at = CURRENT_TIMESTAMP
-       WHERE id = $8
+       SET store_id = $1, brand_id = $2, category_id = $3, name = $4, slug = $5, description = $6, price = $7, compare_at_price = $8, updated_at = CURRENT_TIMESTAMP
+       WHERE id = $9
        RETURNING *`,
-      [store_id, brand_id, category_id, name, slug, description || null, price, id]
+      [store_id, brand_id, category_id, name, slug, description || null, price, compare_at_price || null, id]
     );
 
     if (result.rows.length === 0) {

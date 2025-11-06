@@ -2,10 +2,12 @@
 
 import Link from 'next/link';
 import { Store } from '@/lib/types';
-import { ShoppingCart, User, Search, Menu } from 'lucide-react';
+import { ShoppingCart, User, Search, Menu, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { useCart } from '@/lib/cart-context';
+import { useWishlist } from '@/lib/wishlist-context';
+import { useRouter } from 'next/navigation';
 
 interface StorefrontHeaderProps {
   store: Store;
@@ -16,6 +18,8 @@ interface StorefrontHeaderProps {
 export default function Header({ store, categories, brands }: StorefrontHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { itemCount, openCart } = useCart();
+  const { items: wishlistItems } = useWishlist();
+  const router = useRouter();
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
@@ -97,9 +101,32 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
                 <User className="h-5 w-5" />
               </Button>
             </Link>
-            <Button variant="ghost" size="sm" onClick={openCart}>
+            <Button 
+              variant="ghost" 
+              size="sm"
+              className="relative"
+              onClick={() => router.push(`/${store.slug}/account/wishlist`)}
+              title="Wishlist"
+            >
+              <Heart className="h-5 w-5" />
+              {wishlistItems.length > 0 && (
+                <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+                  {wishlistItems.length}
+                </span>
+              )}
+            </Button>
+            <Button 
+              variant="ghost" 
+              size="sm"
+              className="relative"
+              onClick={openCart}
+            >
               <ShoppingCart className="h-5 w-5" />
-              <span className="ml-1 text-sm">{itemCount}</span>
+              {itemCount > 0 && (
+                <span className="absolute -top-1 -right-1 bg-blue-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+                  {itemCount}
+                </span>
+              )}
             </Button>
 
             {/* Mobile Menu Button */}

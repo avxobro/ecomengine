@@ -3,6 +3,7 @@ import Link from 'next/link';
 import pool from '@/lib/db';
 import { Product, Store } from '@/lib/types';
 import AddToCartButton from '@/components/storefront/AddToCartButton';
+import WishlistButton from '@/components/storefront/WishlistButton';
 
 interface ProductPageProps {
   params: Promise<{
@@ -79,6 +80,24 @@ export default async function ProductPage({ params }: ProductPageProps) {
     ? inventoryResult.rows[0].quantity - inventoryResult.rows[0].reserved
     : 0;
 
+  // Fetch related products (same category or brand, excluding current product)
+  const relatedProductsResult = await pool.query(
+    `SELECT p.*, b.name as brand_name,
+            (SELECT url FROM product_images WHERE product_id = p.id ORDER BY display_order LIMIT 1) as image_url
+     FROM products p
+     LEFT JOIN brands b ON p.brand_id = b.id
+     WHERE p.store_id = $1 
+       AND p.id != $2
+       AND (p.category_id = $3 OR p.brand_id = $4)
+     ORDER BY 
+       CASE WHEN p.category_id = $3 THEN 1 ELSE 2 END,
+       p.created_at DESC
+     LIMIT 3`,
+    [store.id, product.id, product.category_id, product.brand_id]
+  );
+
+  const relatedProducts = relatedProductsResult.rows;
+
   return (
     <div className="bg-white">
       <div className="max-w-7xl mx-auto px-4 py-8">
@@ -109,9 +128,27 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <p className="text-gray-600 mb-4">by {product.brand_name}</p>
             )}
             
-            <p className="text-4xl font-bold text-gray-800 mb-4">
-              £{parseFloat(product.price.toString()).toFixed(2)}
-            </p>
+            <div className="mb-4">
+              {product.compare_at_price && parseFloat(product.compare_at_price.toString()) > parseFloat(product.price.toString()) ? (
+                <div className="flex items-center gap-3">
+                  <p className="text-4xl font-bold text-red-600">
+                    £{parseFloat(product.price.toString()).toFixed(2)}
+                  </p>
+                  <div>
+                    <p className="text-xl text-gray-500 line-through">
+                      £{parseFloat(product.compare_at_price.toString()).toFixed(2)}
+                    </p>
+                    <p className="text-sm text-green-600 font-semibold">
+                      Save £{(parseFloat(product.compare_at_price.toString()) - parseFloat(product.price.toString())).toFixed(2)}
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                <p className="text-4xl font-bold text-gray-800">
+                  £{parseFloat(product.price.toString()).toFixed(2)}
+                </p>
+              )}
+            </div>
 
             {product.category_name && (
               <p className="text-sm text-gray-600 mb-4">
@@ -151,8 +188,75 @@ export default async function ProductPage({ params }: ProductPageProps) {
               }}
               availableQuantity={availableQuantity}
             />
+            
+            <div className="mt-4">
+              <WishlistButton 
+                productId={product.id}
+                variant="default"
+                className="w-full"
+              />
+            </div>
           </div>
         </div>
+
+        {/* Related Products */}
+        {relatedProducts.length > 0 && (
+          <div className="mt-16">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">You May Also Like</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {relatedProducts.map((relatedProduct: any) => (
+                <Link
+                  key={relatedProduct.id}
+                  href={`/${store.slug}/${relatedProduct.slug}`}
+                  className="group bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden"
+                >
+                  {/* Product Image */}
+                  <div className="aspect-square bg-gray-100 overflow-hidden relative">
+                    {relatedProduct.image_url ? (
+                      <img
+                        src={relatedProduct.image_url}
+                        alt={relatedProduct.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-gray-400">
+                        No Image
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Product Info */}
+                  <div className="p-4">
+                    {relatedProduct.brand_name && (
+                      <p className="text-xs text-gray-500 mb-1">{relatedProduct.brand_name}</p>
+                    )}
+                    <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors">
+                      {relatedProduct.name}
+                    </h3>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        {relatedProduct.compare_at_price && parseFloat(relatedProduct.compare_at_price) > parseFloat(relatedProduct.price) ? (
+                          <div className="flex items-center gap-2">
+                            <p className="text-lg font-bold text-red-600">
+                              £{parseFloat(relatedProduct.price).toFixed(2)}
+                            </p>
+                            <p className="text-xs text-gray-500 line-through">
+                              £{parseFloat(relatedProduct.compare_at_price).toFixed(2)}
+                            </p>
+                          </div>
+                        ) : (
+                          <p className="text-lg font-bold text-gray-900">
+                            £{parseFloat(relatedProduct.price).toFixed(2)}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
