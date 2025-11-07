@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { Store } from '@/lib/types';
 import { Button } from '@/components/ui/button';
-import { Plus, Pencil, Trash2 } from 'lucide-react';
+import { Plus, Pencil, Trash2, ExternalLink } from 'lucide-react';
+import Link from 'next/link';
 import {
   Table,
   TableBody,
@@ -288,6 +289,15 @@ export default function StoresClient({ initialStores }: StoresClientProps) {
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-2">
+                      <Link href={`/${store.slug}`} target="_blank">
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          title="Preview Store"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                        </Button>
+                      </Link>
                       <Button
                         size="sm"
                         variant="outline"
