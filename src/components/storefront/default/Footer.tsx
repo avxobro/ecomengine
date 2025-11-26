@@ -3,9 +3,13 @@ import { Store } from '@/lib/types';
 
 interface StorefrontFooterProps {
   store: Store;
+  basePath: string;
 }
 
-export default function Footer({ store }: StorefrontFooterProps) {
+export default function Footer({ store, basePath }: StorefrontFooterProps) {
+  // Helper to create links
+  const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
+
   return (
     <footer className="bg-gray-900 text-white mt-auto">
       <div className="max-w-7xl mx-auto px-4 py-12">
@@ -23,12 +27,12 @@ export default function Footer({ store }: StorefrontFooterProps) {
             <h4 className="text-sm font-semibold mb-4">Shop</h4>
             <ul className="space-y-2">
               <li>
-                <Link href={`/${store.slug}`} className="text-gray-400 hover:text-white text-sm">
+                <Link href={link('')} className="text-gray-400 hover:text-white text-sm">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href={`/${store.slug}`} className="text-gray-400 hover:text-white text-sm">
+                <Link href={link('')} className="text-gray-400 hover:text-white text-sm">
                   All Products
                 </Link>
               </li>
@@ -40,27 +44,27 @@ export default function Footer({ store }: StorefrontFooterProps) {
             <h4 className="text-sm font-semibold mb-4">Customer Service</h4>
             <ul className="space-y-2">
               <li>
-                <Link href={`/${store.slug}/account/dashboard`} className="text-gray-400 hover:text-white text-sm">
+                <Link href={link('/account/dashboard')} className="text-gray-400 hover:text-white text-sm">
                   My Account
                 </Link>
               </li>
               <li>
-                <Link href={`/${store.slug}/shipping`} className="text-gray-400 hover:text-white text-sm">
+                <Link href={link('/shipping')} className="text-gray-400 hover:text-white text-sm">
                   Shipping Info
                 </Link>
               </li>
               <li>
-                <Link href={`/${store.slug}/refunds`} className="text-gray-400 hover:text-white text-sm">
+                <Link href={link('/refunds')} className="text-gray-400 hover:text-white text-sm">
                   Returns & Refunds
                 </Link>
               </li>
               <li>
-                <Link href={`/${store.slug}/faq`} className="text-gray-400 hover:text-white text-sm">
+                <Link href={link('/faq')} className="text-gray-400 hover:text-white text-sm">
                   FAQs
                 </Link>
               </li>
               <li>
-                <Link href={`/${store.slug}/contact`} className="text-gray-400 hover:text-white text-sm">
+                <Link href={link('/contact')} className="text-gray-400 hover:text-white text-sm">
                   Contact Us
                 </Link>
               </li>
@@ -72,22 +76,22 @@ export default function Footer({ store }: StorefrontFooterProps) {
             <h4 className="text-sm font-semibold mb-4">Information</h4>
             <ul className="space-y-2">
               <li>
-                <Link href={`/${store.slug}/privacy`} className="text-gray-400 hover:text-white text-sm">
+                <Link href={link('/privacy')} className="text-gray-400 hover:text-white text-sm">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href={`/${store.slug}/terms-of-service`} className="text-gray-400 hover:text-white text-sm">
+                <Link href={link('/terms-of-service')} className="text-gray-400 hover:text-white text-sm">
                   Terms of Service
                 </Link>
               </li>
               <li>
-                <Link href={`/${store.slug}/cookies`} className="text-gray-400 hover:text-white text-sm">
+                <Link href={link('/cookies')} className="text-gray-400 hover:text-white text-sm">
                   Cookie Policy
                 </Link>
               </li>
               <li>
-                <Link href={`/${store.slug}`} className="text-gray-400 hover:text-white text-sm">
+                <Link href={link('/contact')} className="text-gray-400 hover:text-white text-sm">
                   Contact Us
                 </Link>
               </li>

@@ -132,16 +132,19 @@ export default async function Home() {
     const { Toaster } = await import('sonner');
     const WhatsAppButton = (await import('@/components/storefront/bubblo/WhatsAppButton')).default;
 
+    // On custom domain (drinkbubblo.com), use empty basePath for clean URLs
+    const basePath = '';
+
     return (
       <WishlistProvider>
         <CartProvider storeSlug={store.slug}>
           <div className="min-h-screen flex flex-col">
-            <Header store={store} categories={categories} brands={brands} />
+            <Header store={store} categories={categories} brands={brands} basePath={basePath} />
             <main className="flex-1">
               <BubbloHome store={store} products={products} />
             </main>
-            <Footer store={store} />
-            <CartModal storeSlug={store.slug} />
+            <Footer store={store} basePath={basePath} />
+            <CartModal storeSlug={store.slug} basePath={basePath} />
             <Toaster position="top-center" richColors />
             <WhatsAppButton />
           </div>

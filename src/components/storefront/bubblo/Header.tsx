@@ -13,13 +13,17 @@ interface StorefrontHeaderProps {
   store: Store;
   categories: { id: string; name: string; slug: string }[];
   brands: { id: string; name: string; slug: string }[];
+  basePath: string; // "" for custom domains, "/bubblo" for localhost
 }
 
-export default function Header({ store, categories, brands }: StorefrontHeaderProps) {
+export default function Header({ store, categories, brands, basePath }: StorefrontHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { itemCount, openCart } = useCart();
   const { items: wishlistItems } = useWishlist();
   const router = useRouter();
+
+  // Helper to create links - uses "/" for home on custom domains
+  const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
 
   return (
     <header className="bg-[#FFEE3E] sticky top-0 z-50 shadow-lg">
@@ -29,28 +33,28 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
           {/* LEFT - Navigation Menu */}
           <nav className="hidden md:flex items-center gap-6 flex-1">
             <Link 
-              href={`/${store.slug}`} 
+              href={link('')} 
               className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
             >
               Shop
             </Link>
             
             <Link 
-              href={`/${store.slug}/why-bubblo`} 
+              href={link('/why-bubblo')} 
               className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
             >
               Why Bubblo?
             </Link>
             
             <Link 
-              href={`/${store.slug}/blog`} 
+              href={link('/blog')} 
               className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
             >
               Blog
             </Link>
             
             <Link 
-              href={`/${store.slug}/wholesale`} 
+              href={link('/wholesale')} 
               className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
             >
               Wholesale
@@ -58,7 +62,7 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
           </nav>
 
           {/* CENTER - Logo */}
-          <Link href={`/${store.slug}`} className="flex items-center justify-center flex-shrink-0">
+          <Link href={link('')} className="flex items-center justify-center flex-shrink-0">
             <div className="text-[#0F140A] font-black text-4xl tracking-tighter hover:scale-105 transition-transform bubblo-heading">
               BUBBLO
             </div>
@@ -66,7 +70,7 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
 
           {/* RIGHT - Account, Favorites, Cart */}
           <div className="flex items-center gap-1 flex-1 justify-end">
-            <Link href={`/${store.slug}/account/dashboard`}>
+            <Link href={link('/account/dashboard')}>
               <Button 
                 variant="ghost" 
                 size="lg"
@@ -81,7 +85,7 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
               variant="ghost" 
               size="lg"
               className="text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white relative rounded-full p-3"
-              onClick={() => router.push(`/${store.slug}/account/wishlist`)}
+              onClick={() => router.push(link('/account/wishlist'))}
               title="Favorites"
             >
               <Heart className="h-10 w-10" strokeWidth={2} />
@@ -125,7 +129,7 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
         <div className="md:hidden bg-[#8BD2FC] border-t border-[#0F140A]/10">
           <nav className="flex flex-col px-8 py-4">
             <Link 
-              href={`/${store.slug}`}
+              href={link('')}
               className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
               onClick={() => setMobileMenuOpen(false)}
             >
@@ -133,7 +137,7 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
             </Link>
             
             <Link 
-              href={`/${store.slug}/why-bubblo`}
+              href={link('/why-bubblo')}
               className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
               onClick={() => setMobileMenuOpen(false)}
             >
@@ -141,7 +145,7 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
             </Link>
             
             <Link 
-              href={`/${store.slug}/blog`}
+              href={link('/blog')}
               className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
               onClick={() => setMobileMenuOpen(false)}
             >
@@ -149,7 +153,7 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
             </Link>
             
             <Link 
-              href={`/${store.slug}/wholesale`}
+              href={link('/wholesale')}
               className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
               onClick={() => setMobileMenuOpen(false)}
             >
@@ -157,12 +161,12 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
             </Link>
 
             <div className="border-t border-[#0F140A]/10 mt-4 pt-4 flex gap-2">
-              <Link href={`/${store.slug}/account/login`} className="flex-1">
+              <Link href={link('/account/login')} className="flex-1">
                 <Button className="w-full bg-[#0F140A] text-white hover:bg-[#FF4A5D] font-black">
                   Sign In
                 </Button>
               </Link>
-              <Link href={`/${store.slug}/account/register`} className="flex-1">
+              <Link href={link('/account/register')} className="flex-1">
                 <Button className="w-full bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black">
                   Register
                 </Button>

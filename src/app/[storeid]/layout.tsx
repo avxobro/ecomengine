@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
+import { headers } from 'next/headers';
 import pool from '@/lib/db';
 import { Store } from '@/lib/types';
-import { lazy, Suspense } from 'react';
+import { getStoreBasePath } from '@/lib/store-utils';
 
 interface StorefrontLayoutProps {
   children: React.ReactNode;
@@ -98,6 +99,10 @@ export async function generateMetadata({ params }: StorefrontLayoutProps) {
 export default async function StorefrontLayout({ children, params }: StorefrontLayoutProps) {
   const { storeid } = await params;
 
+  // Get hostname to determine if we're on a custom domain
+  const headersList = await headers();
+  const hostname = headersList.get('host')?.split(':')[0] || '';
+  
   const storeResult = await pool.query(
     'SELECT * FROM stores WHERE slug = $1 AND is_active = true',
     [storeid]
@@ -108,6 +113,9 @@ export default async function StorefrontLayout({ children, params }: StorefrontL
   }
 
   const store: Store = storeResult.rows[0];
+  
+  // Get the base path for links (empty string on custom domains, "/bubblo" on localhost)
+  const basePath = getStoreBasePath(store.slug, hostname);
 
   // Fetch categories for this store
   const categoriesResult = await pool.query(
@@ -170,12 +178,13 @@ export default async function StorefrontLayout({ children, params }: StorefrontL
             store={store} 
             categories={categories}
             brands={brands}
+            basePath={basePath}
           />
           <main className="flex-1">
             {children}
           </main>
-          <Footer store={store} />
-          <CartModal storeSlug={store.slug} />
+          <Footer store={store} basePath={basePath} />
+          <CartModal storeSlug={store.slug} basePath={basePath} />
           <Toaster position="top-center" richColors />
           {WhatsAppButton && <WhatsAppButton />}
         </div>

@@ -13,13 +13,17 @@ interface StorefrontHeaderProps {
   store: Store;
   categories: { id: string; name: string; slug: string }[];
   brands: { id: string; name: string; slug: string }[];
+  basePath: string;
 }
 
-export default function Header({ store, categories, brands }: StorefrontHeaderProps) {
+export default function Header({ store, categories, brands, basePath }: StorefrontHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { itemCount, openCart } = useCart();
   const { items: wishlistItems } = useWishlist();
   const router = useRouter();
+
+  // Helper to create links
+  const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
@@ -28,10 +32,10 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
         <div className="max-w-7xl mx-auto px-4 flex justify-between items-center text-sm">
           <p>Welcome to {store.name}</p>
           <div className="flex gap-4">
-            <Link href={`/${store.slug}/account/login`} className="hover:text-gray-300">
+            <Link href={link('/account/login')} className="hover:text-gray-300">
               Sign In
             </Link>
-            <Link href={`/${store.slug}/account/register`} className="hover:text-gray-300">
+            <Link href={link('/account/register')} className="hover:text-gray-300">
               Register
             </Link>
           </div>
@@ -42,13 +46,13 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
       <div className="max-w-7xl mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link href={`/${store.slug}`} className="flex items-center">
+          <Link href={link('')} className="flex items-center">
             <h1 className="text-2xl font-bold text-gray-900">{store.name}</h1>
           </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-6">
-            <Link href={`/${store.slug}`} className="text-gray-700 hover:text-gray-900 font-medium">
+            <Link href={link('')} className="text-gray-700 hover:text-gray-900 font-medium">
               Home
             </Link>
             
@@ -61,7 +65,7 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
                   {categories.map((category) => (
                     <Link
                       key={category.id}
-                      href={`/${store.slug}/category/${category.slug}`}
+                      href={link(`/category/${category.slug}`)}
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                     >
                       {category.name}
@@ -80,7 +84,7 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
                   {brands.map((brand) => (
                     <Link
                       key={brand.id}
-                      href={`/${store.slug}/brand/${brand.slug}`}
+                      href={link(`/brand/${brand.slug}`)}
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                     >
                       {brand.name}
@@ -96,7 +100,7 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
             <Button variant="ghost" size="sm">
               <Search className="h-5 w-5" />
             </Button>
-            <Link href={`/${store.slug}/account/dashboard`}>
+            <Link href={link('/account/dashboard')}>
               <Button variant="ghost" size="sm">
                 <User className="h-5 w-5" />
               </Button>
@@ -105,7 +109,7 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
               variant="ghost" 
               size="sm"
               className="relative"
-              onClick={() => router.push(`/${store.slug}/account/wishlist`)}
+              onClick={() => router.push(link('/account/wishlist'))}
               title="Wishlist"
             >
               <Heart className="h-5 w-5" />
@@ -146,7 +150,7 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
           <div className="md:hidden mt-4 py-4 border-t">
             <nav className="flex flex-col gap-2">
               <Link 
-                href={`/${store.slug}`}
+                href={link('')}
                 className="px-4 py-2 text-gray-700 hover:bg-gray-100 rounded"
               >
                 Home
@@ -158,7 +162,7 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
                   {categories.map((category) => (
                     <Link
                       key={category.id}
-                      href={`/${store.slug}/category/${category.slug}`}
+                      href={link(`/category/${category.slug}`)}
                       className="px-4 py-2 text-gray-700 hover:bg-gray-100 rounded"
                     >
                       {category.name}
@@ -173,7 +177,7 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
                   {brands.map((brand) => (
                     <Link
                       key={brand.id}
-                      href={`/${store.slug}/brand/${brand.slug}`}
+                      href={link(`/brand/${brand.slug}`)}
                       className="px-4 py-2 text-gray-700 hover:bg-gray-100 rounded"
                     >
                       {brand.name}

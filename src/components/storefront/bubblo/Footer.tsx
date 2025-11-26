@@ -5,9 +5,13 @@ import Newsletter from './Newsletter';
 
 interface StorefrontFooterProps {
   store: Store;
+  basePath: string; // "" for custom domains, "/bubblo" for localhost
 }
 
-export default function Footer({ store }: StorefrontFooterProps) {
+export default function Footer({ store, basePath }: StorefrontFooterProps) {
+  // Helper to create links - uses "/" for home on custom domains
+  const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
+
   return (
     <footer className="bg-[#0F140A]">
       {/* Newsletter Section */}
@@ -19,9 +23,9 @@ export default function Footer({ store }: StorefrontFooterProps) {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {/* Brand Column */}
             <div>
-              <div className="text-white font-black text-2xl mb-4">
+              <Link href={link('')} className="text-white font-black text-2xl mb-4 block hover:text-[#FF4A5D] transition-colors">
                 BUBBLO
-              </div>
+              </Link>
               <p className="text-white text-sm leading-relaxed font-medium mb-6">
                 Your destination for refreshing prebiotic sodas. Quality, taste, and gut health in every can!
               </p>
@@ -45,27 +49,27 @@ export default function Footer({ store }: StorefrontFooterProps) {
               <h4 className="text-lg font-black mb-4 text-white">Help & Support</h4>
               <ul className="space-y-3">
                 <li>
-                  <Link href={`/${store.slug}/account/dashboard`} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
+                  <Link href={link('/account/dashboard')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
                     My Account
                   </Link>
                 </li>
                 <li>
-                  <Link href={`/${store.slug}/shipping`} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
+                  <Link href={link('/shipping')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
                     Shipping Info
                   </Link>
                 </li>
                 <li>
-                  <Link href={`/${store.slug}/refunds`} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
+                  <Link href={link('/refunds')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
                     Returns & Refunds
                   </Link>
                 </li>
                 <li>
-                  <Link href={`/${store.slug}/faq`} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
+                  <Link href={link('/faq')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
                     FAQs
                   </Link>
                 </li>
                 <li>
-                  <Link href={`/${store.slug}/contact`} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
+                  <Link href={link('/contact')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
                     Contact Us
                   </Link>
                 </li>
@@ -91,7 +95,7 @@ export default function Footer({ store }: StorefrontFooterProps) {
               </ul>
 
               <div className="mt-6">
-                <Link href={`/${store.slug}/contact`} className="inline-block bg-[#FF4A5D] text-white hover:bg-[#8BD2FC] hover:text-[#0F140A] font-bold px-6 py-3 rounded-lg transition-colors">
+                <Link href={link('/contact')} className="inline-block bg-[#FF4A5D] text-white hover:bg-[#8BD2FC] hover:text-[#0F140A] font-bold px-6 py-3 rounded-lg transition-colors">
                   Contact Us
                 </Link>
               </div>
@@ -102,22 +106,22 @@ export default function Footer({ store }: StorefrontFooterProps) {
               <h4 className="text-lg font-black mb-4 text-white bubblo-font">About Bubblo</h4>
               <ul className="space-y-3">
                 <li>
-                  <Link href={`/${store.slug}/why-bubblo`} className="text-white hover:text-[#FF4A5D] transition-colors font-bold bubblo-font">
+                  <Link href={link('/why-bubblo')} className="text-white hover:text-[#FF4A5D] transition-colors font-bold bubblo-font">
                     Why Bubblo?
                   </Link>
                 </li>
                 <li>
-                  <Link href={`/${store.slug}/our-story`} className="text-white hover:text-[#FF4A5D] transition-colors font-bold bubblo-font">
+                  <Link href={link('/our-story')} className="text-white hover:text-[#FF4A5D] transition-colors font-bold bubblo-font">
                     Our Story
                   </Link>
                 </li>
                 <li>
-                  <Link href={`/${store.slug}/wholesale`} className="text-white hover:text-[#FF4A5D] transition-colors font-bold bubblo-font">
+                  <Link href={link('/wholesale')} className="text-white hover:text-[#FF4A5D] transition-colors font-bold bubblo-font">
                     Wholesale
                   </Link>
                 </li>
                 <li>
-                  <Link href={`/${store.slug}/blog`} className="text-white hover:text-[#FF4A5D] transition-colors font-bold bubblo-font">
+                  <Link href={link('/blog')} className="text-white hover:text-[#FF4A5D] transition-colors font-bold bubblo-font">
                     Blog
                   </Link>
                 </li>
@@ -131,13 +135,13 @@ export default function Footer({ store }: StorefrontFooterProps) {
               © {new Date().getFullYear()} Bubblo. All rights reserved. Keeping you refreshed! 🫧
             </p>
             <div className="flex gap-6 text-sm">
-              <Link href={`/${store.slug}/privacy`} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
+              <Link href={link('/privacy')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
                 Privacy
               </Link>
-              <Link href={`/${store.slug}/terms-of-service`} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
+              <Link href={link('/terms-of-service')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
                 Terms
               </Link>
-              <Link href={`/${store.slug}/cookies`} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
+              <Link href={link('/cookies')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
                 Cookies
               </Link>
             </div>

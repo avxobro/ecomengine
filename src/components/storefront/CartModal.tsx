@@ -7,9 +7,12 @@ import Link from 'next/link';
 
 interface CartModalProps {
   storeSlug: string;
+  basePath: string;
 }
 
-export default function CartModal({ storeSlug }: CartModalProps) {
+export default function CartModal({ storeSlug, basePath }: CartModalProps) {
+  // Helper to create links
+  const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
   const { items, itemCount, totalAmount, isOpen, closeCart, updateQuantity, removeItem } = useCart();
 
   if (!isOpen) return null;
@@ -142,7 +145,7 @@ export default function CartModal({ storeSlug }: CartModalProps) {
             </div>
 
             {/* Checkout Button */}
-            <Link href={`/${storeSlug}/checkout`} onClick={closeCart}>
+            <Link href={link('/checkout')} onClick={closeCart}>
               <Button className="w-full bg-gradient-to-r from-gray-800 to-gray-900 hover:from-gray-900 hover:to-black text-white font-bold py-6 text-lg">
                 Proceed to Checkout
               </Button>
