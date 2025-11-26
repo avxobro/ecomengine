@@ -38,95 +38,156 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
   const store: Store = storeResult.rows[0];
 
   return (
-    <div className="bg-white">
+    <div className="bg-white font-alan">
+      {/* Hero Section */}
+      <div className="bg-[#FF4A5D] py-16 text-center text-white">
+        <div className="max-w-4xl mx-auto px-4">
+          <h1 className="text-5xl md:text-6xl font-black mb-4 uppercase font-zalando">Privacy Policy 🔒</h1>
+          <p className="text-xl md:text-2xl font-bold">
+            Your data, our promise - we keep it safe! 
+          </p>
+        </div>
+      </div>
+
       <div className="max-w-4xl mx-auto px-4 py-12">
-        <Link href={`/${store.slug}`} className="text-blue-600 hover:underline mb-4 inline-block">
-          ← Back to {store.name}
+        <Link href={`/${store.slug}`} className="inline-flex items-center gap-2 text-[#FF4A5D] hover:text-[#0F140A] font-bold transition-colors mb-8 text-lg">
+          ← Back to Shop
         </Link>
 
-        <h1 className="text-4xl font-bold text-gray-900 mb-8">Privacy Policy</h1>
+        <div className="space-y-8">
+          <div className="bg-[#FFEE3E] rounded-2xl p-6 text-center">
+            <p className="text-lg text-[#0F140A] font-bold">
+              Last updated: {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+            </p>
+          </div>
 
-        <div className="prose prose-lg max-w-none">
-          <p className="text-gray-600 mb-6">
-            Last updated: {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
-          </p>
-
-          <section className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Introduction</h2>
-            <p className="text-gray-700 leading-relaxed">
+          <section className="bg-[#8BD2FC] rounded-2xl p-8 shadow-lg">
+            <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase font-zalando">Introduction 👋</h2>
+            <p className="text-lg text-[#0F140A] leading-relaxed font-bold">
               {store.name} ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and make purchases.
             </p>
           </section>
 
-          <section className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Information We Collect</h2>
-            <p className="text-gray-700 leading-relaxed mb-4">
+          <section className="bg-white rounded-2xl p-8 border-4 border-[#FF4A5D] shadow-lg">
+            <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase font-zalando">Information We Collect 📋</h2>
+            <p className="text-lg text-[#0F140A] leading-relaxed mb-4 font-bold">
               We collect information that you provide directly to us, including:
             </p>
-            <ul className="list-disc pl-6 text-gray-700 space-y-2">
-              <li>Name and contact information (email address, phone number)</li>
-              <li>Billing and delivery addresses</li>
-              <li>Payment information (processed securely via Stripe)</li>
-              <li>Order history and preferences</li>
-              <li>Account credentials</li>
+            <ul className="space-y-3 text-lg text-[#0F140A] font-bold">
+              <li className="flex items-start gap-3">
+                <span className="text-[#FF4A5D] text-2xl font-black">→</span>
+                <span>Name and contact information (email address, phone number)</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-[#FF4A5D] text-2xl font-black">→</span>
+                <span>Billing and delivery addresses</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-[#FF4A5D] text-2xl font-black">→</span>
+                <span>Payment information (processed securely via Stripe)</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-[#FF4A5D] text-2xl font-black">→</span>
+                <span>Order history and preferences</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-[#FF4A5D] text-2xl font-black">→</span>
+                <span>Account credentials</span>
+              </li>
             </ul>
           </section>
 
-          <section className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">How We Use Your Information</h2>
-            <p className="text-gray-700 leading-relaxed mb-4">
+          <section className="bg-[#FFEE3E] rounded-2xl p-8 shadow-lg">
+            <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase font-zalando">How We Use Your Information 🎯</h2>
+            <p className="text-lg text-[#0F140A] leading-relaxed mb-4 font-bold">
               We use the information we collect to:
             </p>
-            <ul className="list-disc pl-6 text-gray-700 space-y-2">
-              <li>Process and fulfill your orders</li>
-              <li>Communicate with you about your orders and account</li>
-              <li>Send you marketing communications (with your consent)</li>
-              <li>Improve our website and customer service</li>
-              <li>Prevent fraud and ensure security</li>
+            <ul className="space-y-3 text-lg text-[#0F140A] font-bold">
+              <li className="flex items-start gap-3">
+                <span className="text-[#8BD2FC] text-2xl font-black">→</span>
+                <span>Process and fulfill your orders</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-[#8BD2FC] text-2xl font-black">→</span>
+                <span>Communicate with you about your orders and account</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-[#8BD2FC] text-2xl font-black">→</span>
+                <span>Send you marketing communications (with your consent)</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-[#8BD2FC] text-2xl font-black">→</span>
+                <span>Improve our website and customer service</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-[#8BD2FC] text-2xl font-black">→</span>
+                <span>Prevent fraud and ensure security</span>
+              </li>
             </ul>
           </section>
 
-          <section className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Data Protection</h2>
-            <p className="text-gray-700 leading-relaxed">
+          <section className="bg-[#FF4A5D] rounded-2xl p-8 shadow-lg text-white">
+            <h2 className="text-3xl font-black mb-4 uppercase font-zalando">Data Protection 🛡️</h2>
+            <p className="text-lg leading-relaxed font-bold">
               We implement appropriate technical and organizational measures to protect your personal data against unauthorized or unlawful processing, accidental loss, destruction, or damage. Your payment information is processed securely through Stripe and we do not store full card details.
             </p>
           </section>
 
-          <section className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Your Rights</h2>
-            <p className="text-gray-700 leading-relaxed mb-4">
+          <section className="bg-[#8BD2FC] rounded-2xl p-8 shadow-lg">
+            <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase font-zalando">Your Rights ✊</h2>
+            <p className="text-lg text-[#0F140A] leading-relaxed mb-4 font-bold">
               Under UK GDPR, you have the right to:
             </p>
-            <ul className="list-disc pl-6 text-gray-700 space-y-2">
-              <li>Access your personal data</li>
-              <li>Correct inaccurate data</li>
-              <li>Request deletion of your data</li>
-              <li>Object to processing of your data</li>
-              <li>Data portability</li>
-              <li>Withdraw consent at any time</li>
+            <ul className="space-y-3 text-lg text-[#0F140A] font-bold">
+              <li className="flex items-start gap-3">
+                <span className="text-[#FF4A5D] text-2xl font-black">✓</span>
+                <span>Access your personal data</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-[#FF4A5D] text-2xl font-black">✓</span>
+                <span>Correct inaccurate data</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-[#FF4A5D] text-2xl font-black">✓</span>
+                <span>Request deletion of your data</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-[#FF4A5D] text-2xl font-black">✓</span>
+                <span>Object to processing of your data</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-[#FF4A5D] text-2xl font-black">✓</span>
+                <span>Data portability</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-[#FF4A5D] text-2xl font-black">✓</span>
+                <span>Withdraw consent at any time</span>
+              </li>
             </ul>
           </section>
 
-          <section className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Cookies</h2>
-            <p className="text-gray-700 leading-relaxed">
+          <section className="bg-white rounded-2xl p-8 border-4 border-[#FFEE3E] shadow-lg">
+            <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase font-zalando">Cookies 🍪</h2>
+            <p className="text-lg text-[#0F140A] leading-relaxed font-bold">
               We use cookies to enhance your browsing experience and analyze website traffic. You can control cookie preferences through your browser settings. See our{' '}
-              <Link href={`/${store.slug}/cookies`} className="text-blue-600 hover:underline">
+              <Link href={`/${store.slug}/cookies`} className="text-[#FF4A5D] hover:text-[#8BD2FC] underline font-black transition-colors">
                 Cookie Policy
               </Link>{' '}
               for more information.
             </p>
           </section>
 
-          <section className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Contact Us</h2>
-            <p className="text-gray-700 leading-relaxed">
-              If you have any questions about this Privacy Policy, please contact us at:{' '}
-              <a href={`mailto:privacy@${store.domain || store.slug + '.com'}`} className="text-blue-600 hover:underline">
-                privacy@{store.domain || store.slug + '.com'}
-              </a>
+          <section className="bg-[#FF4A5D] rounded-2xl p-8 shadow-lg text-white text-center">
+            <h2 className="text-3xl font-black mb-4 uppercase font-zalando">Questions About Privacy? 🤔</h2>
+            <p className="text-lg leading-relaxed mb-6 font-bold">
+              If you have any questions about this Privacy Policy, reach out:
             </p>
+            <a 
+              href={`mailto:privacy@drinkbubblo.com`} 
+              className="inline-block bg-white text-[#FF4A5D] hover:bg-[#FFEE3E] hover:text-[#0F140A] font-black text-xl px-8 py-4 rounded-full transition-all shadow-xl hover:shadow-2xl uppercase"
+            >
+              privacy@drinkbubblo.com
+            </a>
           </section>
         </div>
       </div>

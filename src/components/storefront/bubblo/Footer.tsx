@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Store } from '@/lib/types';
 import { Instagram, Facebook, Twitter, Mail, Phone, MapPin } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import Newsletter from './Newsletter';
 
 interface StorefrontFooterProps {
   store: Store;
@@ -11,22 +11,7 @@ export default function Footer({ store }: StorefrontFooterProps) {
   return (
     <footer className="bg-[#0F140A]">
       {/* Newsletter Section */}
-      <div className="bg-[#FFEE3E] py-12">
-        <div className="max-w-7xl mx-auto px-4 text-center">
-          <h3 className="text-3xl font-black mb-2 text-[#0F140A] uppercase font-zalando">Stay Refreshed!</h3>
-          <p className="text-[#0F140A] mb-6 font-bold font-alan">Get exclusive deals and new product alerts</p>
-          <div className="flex gap-2 max-w-md mx-auto">
-            <input
-              type="email"
-              placeholder="Enter your email"
-              className="flex-1 px-4 py-3 rounded-full bg-white text-[#0F140A] placeholder:text-gray-500 focus:outline-none focus:ring-4 focus:ring-[#FF4A5D] font-medium shadow-md"
-            />
-            <button className="bg-[#FF4A5D] hover:bg-[#0F140A] text-white px-8 py-3 rounded-full font-black transition-all duration-300 shadow-lg hover:shadow-xl uppercase">
-              Subscribe
-            </button>
-          </div>
-        </div>
-      </div>
+      <Newsletter storeId={store.id} />
 
       {/* Main Footer */}
       <div className="bg-[#0F140A] py-12">
@@ -106,10 +91,8 @@ export default function Footer({ store }: StorefrontFooterProps) {
               </ul>
 
               <div className="mt-6">
-                <Link href={`/${store.slug}/contact`}>
-                  <Button className="bg-[#FF4A5D] text-white hover:bg-[#8BD2FC] hover:text-[#0F140A] font-bold">
-                    Contact Us
-                  </Button>
+                <Link href={`/${store.slug}/contact`} className="inline-block bg-[#FF4A5D] text-white hover:bg-[#8BD2FC] hover:text-[#0F140A] font-bold px-6 py-3 rounded-lg transition-colors">
+                  Contact Us
                 </Link>
               </div>
             </div>
