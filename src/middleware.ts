@@ -3,10 +3,13 @@ import type { NextRequest } from 'next/server';
 import { verifyToken } from './lib/auth/jwt';
 
 export async function middleware(request: NextRequest) {
-  const { pathname, hostname } = request.nextUrl;
+  const { pathname } = request.nextUrl;
+  
+  // Get hostname from multiple sources (Railway may pass it differently)
+  const hostname = request.nextUrl.hostname || request.headers.get('host') || '';
 
   // Rewrite root domain to /bubblo for drinkbubblo.com (keeps URL as drinkbubblo.com)
-  if (pathname === '/' && (hostname === 'www.drinkbubblo.com' || hostname === 'drinkbubblo.com')) {
+  if (pathname === '/' && (hostname.includes('drinkbubblo.com'))) {
     return NextResponse.rewrite(new URL('/bubblo', request.url));
   }
 
@@ -62,6 +65,10 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
+    /*
+     * Match root path explicitly
+     */
+    '/',
     /*
      * Match all request paths except for the ones starting with:
      * - api (API routes)
