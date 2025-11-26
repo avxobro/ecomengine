@@ -1,9 +1,76 @@
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
+import { Metadata } from 'next';
 import pool from '@/lib/db';
 
 // Force dynamic rendering - don't cache this page
 export const dynamic = 'force-dynamic';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const headersList = await headers();
+  const host = headersList.get('host') || '';
+
+  // Bubblo SEO metadata
+  if (host.includes('drinkbubblo.com')) {
+    return {
+      title: 'Bubblo - Prebiotic Soda | Zero Sugar, 100% Delicious',
+      description: 'Refreshment That Actually Does Good. Discover Bubblo prebiotic soda with zero sugar, real fruit flavours, and gut-healthy prebiotics. Vegan friendly & 100% recyclable.',
+      keywords: 'prebiotic soda, zero sugar drinks, gut health, vegan drinks, healthy soda, bubblo, functional beverages, prebiotic drinks UK',
+      authors: [{ name: 'Bubblo' }],
+      creator: 'Bubblo',
+      publisher: 'Bubblo',
+      metadataBase: new URL('https://www.drinkbubblo.com'),
+      alternates: {
+        canonical: '/',
+      },
+      openGraph: {
+        title: 'Bubblo - Prebiotic Soda | Refreshment That Actually Does Good',
+        description: 'Zero sugar prebiotic soda with real fruit flavours. Vegan friendly, gut-healthy, and 100% recyclable. Try Bubblo today!',
+        url: 'https://www.drinkbubblo.com',
+        siteName: 'Bubblo',
+        images: [
+          {
+            url: 'https://www.drinkbubblo.com/images/hero/bubblo-drinks-on-shelf.jpeg',
+            width: 1200,
+            height: 630,
+            alt: 'Bubblo Prebiotic Soda - Refreshing drinks on a shelf',
+          },
+        ],
+        locale: 'en_GB',
+        type: 'website',
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: 'Bubblo - Prebiotic Soda | Zero Sugar, 100% Delicious',
+        description: 'Refreshment That Actually Does Good. Zero sugar prebiotic soda with real fruit flavours.',
+        images: ['https://www.drinkbubblo.com/images/hero/bubblo-drinks-on-shelf.jpeg'],
+      },
+      icons: {
+        icon: [
+          { url: '/images/favicons/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+          { url: '/images/favicons/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+        ],
+        shortcut: '/images/favicons/favicon.ico',
+        apple: '/images/favicons/apple-touch-icon.png',
+      },
+      manifest: '/images/favicons/site.webmanifest',
+    };
+  }
+
+  // Fonzo SEO metadata (for future)
+  if (host.includes('drinkfonzo.com')) {
+    return {
+      title: 'Fonzo - Coming Soon',
+      description: 'Fonzo is coming soon.',
+    };
+  }
+
+  // Default metadata
+  return {
+    title: 'Multi-Storefront Ecommerce Platform',
+    description: 'Coming Soon - Multi-Storefront UK Ecommerce Platform',
+  };
+}
 
 export default async function Home() {
   const headersList = await headers();
