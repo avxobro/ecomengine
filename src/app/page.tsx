@@ -76,7 +76,7 @@ export default async function Home() {
   const headersList = await headers();
   const host = headersList.get('host') || '';
 
-  // If it's drinkbubblo.com, render the Bubblo store directly
+  // If it's drinkbubblo.com, render the Bubblo store with full layout
   if (host.includes('drinkbubblo.com')) {
     // Fetch store data
     const storeResult = await pool.query(
@@ -105,9 +105,49 @@ export default async function Home() {
 
     const products = productsResult.rows;
 
-    // Dynamically import and render BubbloHome
+    // Fetch categories for header
+    const categoriesResult = await pool.query(
+      'SELECT id, name, slug FROM categories WHERE store_id = $1 AND parent_id IS NULL ORDER BY name',
+      [store.id]
+    );
+    const categories = categoriesResult.rows;
+
+    // Fetch brands for header
+    const brandsResult = await pool.query(`
+      SELECT DISTINCT b.id, b.name, b.slug
+      FROM brands b
+      INNER JOIN products p ON b.id = p.brand_id
+      WHERE p.store_id = $1
+      ORDER BY b.name
+    `, [store.id]);
+    const brands = brandsResult.rows;
+
+    // Dynamically import components
     const BubbloHome = (await import('./[storeid]/bubblo-home')).default;
-    return <BubbloHome store={store} products={products} />;
+    const Header = (await import('@/components/storefront/bubblo/Header')).default;
+    const Footer = (await import('@/components/storefront/bubblo/Footer')).default;
+    const { CartProvider } = await import('@/lib/cart-context');
+    const { WishlistProvider } = await import('@/lib/wishlist-context');
+    const CartModal = (await import('@/components/storefront/CartModal')).default;
+    const { Toaster } = await import('sonner');
+    const WhatsAppButton = (await import('@/components/storefront/bubblo/WhatsAppButton')).default;
+
+    return (
+      <WishlistProvider>
+        <CartProvider storeSlug={store.slug}>
+          <div className="min-h-screen flex flex-col">
+            <Header store={store} categories={categories} brands={brands} />
+            <main className="flex-1">
+              <BubbloHome store={store} products={products} />
+            </main>
+            <Footer store={store} />
+            <CartModal storeSlug={store.slug} />
+            <Toaster position="top-center" richColors />
+            <WhatsAppButton />
+          </div>
+        </CartProvider>
+      </WishlistProvider>
+    );
   }
 
   // If it's drinkfonzo.com, render Fonzo store (for future)
