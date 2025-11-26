@@ -99,6 +99,20 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   const relatedProducts = relatedProductsResult.rows;
 
+  // Use custom Bubblo product view if this is a Bubblo store
+  if (store.slug === 'bubblo') {
+    const BubbloProductView = (await import('@/components/storefront/bubblo/ProductView')).default;
+    return (
+      <BubbloProductView
+        product={product}
+        images={imagesResult.rows}
+        availableQuantity={availableQuantity}
+        storeSlug={store.slug}
+        relatedProducts={relatedProducts}
+      />
+    );
+  }
+
   return (
     <div className="bg-white">
       <div className="max-w-7xl mx-auto px-4 py-8">
@@ -213,17 +227,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
-          <div className="mt-16">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">You May Also Like</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mt-16 bg-[#0F140A] -mx-4 md:-mx-8 px-4 md:px-8 py-16">
+            <h2 className="text-5xl font-black text-white mb-10 text-center uppercase font-zalando">You May Also Like</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {relatedProducts.map((relatedProduct: any) => (
                 <Link
                   key={relatedProduct.id}
                   href={`/${store.slug}/${relatedProduct.slug}`}
-                  className="group bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden"
+                  className="group block bg-white rounded-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 overflow-hidden"
                 >
-                  {/* Product Image */}
-                  <div className="aspect-square bg-gray-100 overflow-hidden relative">
+                  {/* Product Image - Edge to edge */}
+                  <div className="aspect-square overflow-hidden">
                     {relatedProduct.image_url ? (
                       <img
                         src={relatedProduct.image_url}
@@ -231,38 +245,20 @@ export default async function ProductPage({ params }: ProductPageProps) {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-gray-400">
-                        No Image
+                      <div className="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400 text-6xl">
+                        🫧
                       </div>
                     )}
                   </div>
 
-                  {/* Product Info */}
-                  <div className="p-4">
-                    {relatedProduct.brand_name && (
-                      <p className="text-xs text-gray-500 mb-1">{relatedProduct.brand_name}</p>
-                    )}
-                    <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors">
+                  {/* Product Info - Inside the card, centered */}
+                  <div className="p-6 text-center bg-white">
+                    <h3 className="font-black text-xl text-[#0F140A] mb-2 line-clamp-2 group-hover:text-[#FF4A5D] transition-colors uppercase font-zalando">
                       {relatedProduct.name}
                     </h3>
-                    <div className="flex items-center justify-between">
-                      <div>
-                        {relatedProduct.compare_at_price && parseFloat(relatedProduct.compare_at_price) > parseFloat(relatedProduct.price) ? (
-                          <div className="flex items-center gap-2">
-                            <p className="text-lg font-bold text-red-600">
-                              £{parseFloat(relatedProduct.price).toFixed(2)}
-                            </p>
-                            <p className="text-xs text-gray-500 line-through">
-                              £{parseFloat(relatedProduct.compare_at_price).toFixed(2)}
-                            </p>
-                          </div>
-                        ) : (
-                          <p className="text-lg font-bold text-gray-900">
-                            £{parseFloat(relatedProduct.price).toFixed(2)}
-                          </p>
-                        )}
-                      </div>
-                    </div>
+                    <p className="text-3xl font-black text-[#FF4A5D] font-zalando">
+                      £{parseFloat(relatedProduct.price).toFixed(2)}
+                    </p>
                   </div>
                 </Link>
               ))}

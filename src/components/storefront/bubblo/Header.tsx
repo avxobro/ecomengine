@@ -22,87 +22,71 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
   const router = useRouter();
 
   return (
-    <header className="bg-gradient-to-r from-[#8B5CF6] via-[#EC4899] to-[#F97316] text-white sticky top-0 z-50 shadow-lg">
-      {/* Main Header */}
-      <div className="max-w-7xl mx-auto px-4 py-4">
+    <header className="bg-[#FFEE3E] sticky top-0 z-50 shadow-lg">
+      {/* Main Header - Full Width, Edge to Edge */}
+      <div className="w-full px-8 py-5">
         <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link href={`/${store.slug}`} className="flex items-center">
-            <div className="bg-white text-[#8B5CF6] px-4 py-2 rounded-full font-black text-2xl tracking-tight shadow-md hover:shadow-xl transition-shadow">
-              BUBBLO
-            </div>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          {/* LEFT - Navigation Menu */}
+          <nav className="hidden md:flex items-center gap-6 flex-1">
             <Link 
               href={`/${store.slug}`} 
-              className="text-white hover:text-[#FBBF24] font-semibold text-lg transition-colors"
+              className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
             >
               Shop
             </Link>
             
-            {categories.length > 0 && (
-              <div className="relative group">
-                <button className="text-white hover:text-[#FBBF24] font-semibold text-lg transition-colors">
-                  Categories
-                </button>
-                <div className="absolute top-full left-0 mt-2 w-56 bg-white shadow-2xl rounded-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
-                  {categories.map((category) => (
-                    <Link
-                      key={category.id}
-                      href={`/${store.slug}/category/${category.slug}`}
-                      className="block px-4 py-3 text-sm text-gray-700 hover:bg-[#E9D5FF] hover:text-[#8B5CF6] font-medium transition-colors"
-                    >
-                      {category.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {brands.length > 0 && (
-              <div className="relative group">
-                <button className="text-white hover:text-[#FBBF24] font-semibold text-lg transition-colors">
-                  Brands
-                </button>
-                <div className="absolute top-full left-0 mt-2 w-56 bg-white shadow-2xl rounded-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
-                  {brands.map((brand) => (
-                    <Link
-                      key={brand.id}
-                      href={`/${store.slug}/brand/${brand.slug}`}
-                      className="block px-4 py-3 text-sm text-gray-700 hover:bg-[#E9D5FF] hover:text-[#8B5CF6] font-medium transition-colors"
-                    >
-                      {brand.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
+            <Link 
+              href={`/${store.slug}/why-bubblo`} 
+              className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
+            >
+              Why Bubblo?
+            </Link>
+            
+            <Link 
+              href={`/${store.slug}/blog`} 
+              className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
+            >
+              Blog
+            </Link>
+            
+            <Link 
+              href={`/${store.slug}/wholesale`} 
+              className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
+            >
+              Wholesale
+            </Link>
           </nav>
 
-          {/* Right Actions */}
-          <div className="flex items-center gap-3">
+          {/* CENTER - Logo */}
+          <Link href={`/${store.slug}`} className="flex items-center justify-center flex-shrink-0">
+            <div className="text-[#0F140A] font-black text-4xl tracking-tighter hover:scale-105 transition-transform bubblo-heading">
+              BUBBLO
+            </div>
+          </Link>
+
+          {/* RIGHT - Account, Favorites, Cart */}
+          <div className="flex items-center gap-1 flex-1 justify-end">
             <Link href={`/${store.slug}/account/dashboard`}>
               <Button 
                 variant="ghost" 
-                size="sm"
-                className="text-white hover:bg-white/20 hover:text-white"
+                size="lg"
+                className="text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-full p-3"
+                title="Account"
               >
-                <User className="h-5 w-5" />
+                <User className="h-10 w-10" strokeWidth={2} />
               </Button>
             </Link>
             
             <Button 
               variant="ghost" 
-              size="sm"
-              className="text-white hover:bg-white/20 hover:text-white relative"
+              size="lg"
+              className="text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white relative rounded-full p-3"
               onClick={() => router.push(`/${store.slug}/account/wishlist`)}
-              title="Wishlist"
+              title="Favorites"
             >
-              <Heart className="h-5 w-5" />
+              <Heart className="h-10 w-10" strokeWidth={2} />
               {wishlistItems.length > 0 && (
-                <span className="absolute -top-1 -right-1 bg-[#FBBF24] text-[#581C87] text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">
+                <span className="absolute top-0 right-0 bg-[#FF4A5D] text-white text-sm w-6 h-6 rounded-full flex items-center justify-center font-black">
                   {wishlistItems.length}
                 </span>
               )}
@@ -110,13 +94,14 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
 
             <Button 
               variant="ghost" 
-              size="sm"
-              className="text-white hover:bg-white/20 hover:text-white relative"
+              size="lg"
+              className="text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white relative rounded-full p-3"
               onClick={openCart}
+              title="Cart"
             >
-              <ShoppingCart className="h-5 w-5" />
+              <ShoppingCart className="h-10 w-10" strokeWidth={2} />
               {itemCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-[#FBBF24] text-[#581C87] text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold animate-bounce">
+                <span className="absolute top-0 right-0 bg-[#FF4A5D] text-white text-sm w-6 h-6 rounded-full flex items-center justify-center font-black animate-bounce">
                   {itemCount}
                 </span>
               )}
@@ -126,7 +111,7 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
             <Button
               variant="ghost"
               size="sm"
-              className="md:hidden text-white hover:bg-white/20"
+              className="md:hidden text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-full"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -137,60 +122,48 @@ export default function Header({ store, categories, brands }: StorefrontHeaderPr
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-purple-700 border-t border-purple-500">
-          <nav className="flex flex-col max-w-7xl mx-auto px-4 py-4">
+        <div className="md:hidden bg-[#8BD2FC] border-t border-[#0F140A]/10">
+          <nav className="flex flex-col px-8 py-4">
             <Link 
               href={`/${store.slug}`}
-              className="px-4 py-3 text-white hover:bg-[#7C3AED] rounded-lg font-medium"
+              className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
               onClick={() => setMobileMenuOpen(false)}
             >
               Shop
             </Link>
             
-            {categories.length > 0 && (
-              <>
-                <p className="px-4 pt-4 pb-2 text-sm font-bold text-purple-200 uppercase tracking-wide">
-                  Categories
-                </p>
-                {categories.map((category) => (
-                  <Link
-                    key={category.id}
-                    href={`/${store.slug}/category/${category.slug}`}
-                    className="px-4 py-3 text-white hover:bg-[#7C3AED] rounded-lg"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {category.name}
-                  </Link>
-                ))}
-              </>
-            )}
+            <Link 
+              href={`/${store.slug}/why-bubblo`}
+              className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Why Bubblo?
+            </Link>
+            
+            <Link 
+              href={`/${store.slug}/blog`}
+              className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Blog
+            </Link>
+            
+            <Link 
+              href={`/${store.slug}/wholesale`}
+              className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Wholesale
+            </Link>
 
-            {brands.length > 0 && (
-              <>
-                <p className="px-4 pt-4 pb-2 text-sm font-bold text-purple-200 uppercase tracking-wide">
-                  Brands
-                </p>
-                {brands.map((brand) => (
-                  <Link
-                    key={brand.id}
-                    href={`/${store.slug}/brand/${brand.slug}`}
-                    className="px-4 py-3 text-white hover:bg-[#7C3AED] rounded-lg"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {brand.name}
-                  </Link>
-                ))}
-              </>
-            )}
-
-            <div className="border-t border-purple-500 mt-4 pt-4 flex gap-2">
+            <div className="border-t border-[#0F140A]/10 mt-4 pt-4 flex gap-2">
               <Link href={`/${store.slug}/account/login`} className="flex-1">
-                <Button className="w-full bg-white text-[#8B5CF6] hover:bg-[#FEF3C7]">
+                <Button className="w-full bg-[#0F140A] text-white hover:bg-[#FF4A5D] font-black">
                   Sign In
                 </Button>
               </Link>
               <Link href={`/${store.slug}/account/register`} className="flex-1">
-                <Button className="w-full bg-[#FBBF24] text-[#581C87] hover:bg-[#FCD34D]">
+                <Button className="w-full bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black">
                   Register
                 </Button>
               </Link>

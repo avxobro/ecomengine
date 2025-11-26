@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import Link from 'next/link';
 
 interface ContactFormProps {
   storeSlug: string;
@@ -15,6 +15,7 @@ export default function ContactForm({ storeSlug }: ContactFormProps) {
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -35,33 +36,38 @@ export default function ContactForm({ storeSlug }: ContactFormProps) {
 
   if (submitted) {
     return (
-      <div className="bg-green-50 border border-green-200 rounded-lg p-6 text-center">
-        <h3 className="text-green-900 font-semibold text-lg mb-2">Message Sent!</h3>
-        <p className="text-green-700 mb-4">
-          Thank you for contacting us. We'll get back to you as soon as possible.
+      <div className="bg-[#8BD2FC] border-4 border-[#0F140A] rounded-2xl p-8 text-center shadow-xl">
+        <div className="text-6xl mb-4">✅</div>
+        <h3 className="text-3xl font-black text-[#0F140A] mb-3 uppercase font-zalando">Message Sent!</h3>
+        <p className="text-lg text-[#0F140A] mb-6 font-bold">
+          Thank you for contacting us. We'll get back to you as soon as possible! 💬
         </p>
-        <Button onClick={() => setSubmitted(false)} variant="outline">
+        <button 
+          onClick={() => setSubmitted(false)}
+          className="bg-[#FF4A5D] hover:bg-[#0F140A] text-white px-8 py-4 rounded-full font-black text-lg transition-all shadow-lg hover:shadow-xl uppercase"
+        >
           Send Another Message
-        </Button>
+        </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="space-y-2">
-        <Label htmlFor="name">Your Name *</Label>
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <div className="space-y-3">
+        <Label htmlFor="name" className="text-lg font-black text-[#0F140A] uppercase">Your Name *</Label>
         <Input
           id="name"
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
           placeholder="John Doe"
+          className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
         />
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="email">Email Address *</Label>
+      <div className="space-y-3">
+        <Label htmlFor="email" className="text-lg font-black text-[#0F140A] uppercase">Email Address *</Label>
         <Input
           id="email"
           type="email"
@@ -69,22 +75,24 @@ export default function ContactForm({ storeSlug }: ContactFormProps) {
           onChange={(e) => setEmail(e.target.value)}
           required
           placeholder="john@example.com"
+          className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
         />
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="subject">Subject *</Label>
+      <div className="space-y-3">
+        <Label htmlFor="subject" className="text-lg font-black text-[#0F140A] uppercase">Subject *</Label>
         <Input
           id="subject"
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
           required
           placeholder="How can we help?"
+          className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
         />
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="message">Message *</Label>
+      <div className="space-y-3">
+        <Label htmlFor="message" className="text-lg font-black text-[#0F140A] uppercase">Message *</Label>
         <Textarea
           id="message"
           value={message}
@@ -92,12 +100,39 @@ export default function ContactForm({ storeSlug }: ContactFormProps) {
           required
           placeholder="Tell us what's on your mind..."
           rows={6}
+          className="text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D] resize-none"
         />
       </div>
 
-      <Button type="submit" className="w-full" disabled={loading}>
+      <div className="flex items-start gap-3">
+        <input
+          type="checkbox"
+          id="terms"
+          checked={agreedToTerms}
+          onChange={(e) => setAgreedToTerms(e.target.checked)}
+          required
+          className="mt-1 h-5 w-5 rounded border-2 border-[#0F140A] text-[#FF4A5D] focus:ring-[#FF4A5D]"
+        />
+        <label htmlFor="terms" className="text-sm text-[#0F140A] font-medium">
+          I agree to the{' '}
+          <Link href={`/${storeSlug}/terms-of-service`} className="text-[#FF4A5D] hover:text-[#0F140A] font-black underline">
+            Terms of Service
+          </Link>
+          {' '}and{' '}
+          <Link href={`/${storeSlug}/privacy`} className="text-[#FF4A5D] hover:text-[#0F140A] font-black underline">
+            Privacy Policy
+          </Link>
+          {' '}*
+        </label>
+      </div>
+
+      <button 
+        type="submit"
+        disabled={loading || !agreedToTerms}
+        className="w-full h-16 bg-[#FF4A5D] hover:bg-[#0F140A] text-white font-black text-xl rounded-full shadow-lg hover:shadow-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed uppercase"
+      >
         {loading ? 'Sending...' : 'Send Message'}
-      </Button>
+      </button>
     </form>
   );
 }

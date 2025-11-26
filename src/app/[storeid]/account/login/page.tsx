@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function CustomerLoginPage() {
   const params = useParams();
@@ -44,53 +43,72 @@ export default function CustomerLoginPage() {
   };
 
   return (
-    <div className="min-h-[60vh] flex items-center justify-center bg-gray-50 py-12 px-4">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle>Sign In</CardTitle>
-          <CardDescription>Welcome back! Sign in to your account</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                placeholder="john@example.com"
-              />
+    <div className="min-h-[80vh] flex items-center justify-center bg-[#FF4A5D] py-16 px-4">
+      <div className="w-full max-w-xl bg-white rounded-3xl shadow-2xl p-10">
+        <div className="text-center mb-10">
+          <h1 className="text-5xl font-black text-[#0F140A] mb-3 uppercase font-zalando tracking-tight">
+            Welcome Back!
+          </h1>
+          <p className="text-xl text-gray-600 font-medium font-alan">
+            Sign in to your account and get refreshed 🫧
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="space-y-3">
+            <Label htmlFor="email" className="text-lg font-black text-[#0F140A] uppercase font-alan">
+              Email
+            </Label>
+            <Input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              placeholder="your@email.com"
+              className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#8BD2FC] focus:ring-[#8BD2FC] transition-all"
+            />
+          </div>
+
+          <div className="space-y-3">
+            <Label htmlFor="password" className="text-lg font-black text-[#0F140A] uppercase font-alan">
+              Password
+            </Label>
+            <Input
+              id="password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              placeholder="Enter your password"
+              className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#8BD2FC] focus:ring-[#8BD2FC] transition-all"
+            />
+          </div>
+
+          {error && (
+            <div className="text-base font-bold text-[#FF4A5D] bg-[#FF4A5D]/10 p-4 rounded-xl border-2 border-[#FF4A5D]">
+              {error}
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                placeholder="Enter your password"
-              />
-            </div>
-            {error && (
-              <div className="text-sm text-red-600 bg-red-50 p-3 rounded">
-                {error}
-              </div>
-            )}
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Signing in...' : 'Sign In'}
-            </Button>
-            <p className="text-sm text-center text-gray-600">
+          )}
+
+          <Button 
+            type="submit" 
+            className="w-full h-16 text-xl font-black bg-[#FF4A5D] hover:bg-[#0F140A] text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 uppercase font-alan" 
+            disabled={loading}
+          >
+            {loading ? 'Signing in...' : 'Sign In'}
+          </Button>
+
+          <div className="text-center pt-4">
+            <p className="text-base text-gray-600 font-medium">
               Don't have an account?{' '}
-              <Link href={`/${storeid}/account/register`} className="text-blue-600 hover:underline">
-                Create one
+              <Link href={`/${storeid}/account/register`} className="text-[#FF4A5D] hover:text-[#0F140A] font-black underline decoration-2 underline-offset-2 transition-colors">
+                Create one here!
               </Link>
             </p>
-          </form>
-        </CardContent>
-      </Card>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }

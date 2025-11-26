@@ -39,24 +39,31 @@ export default async function RefundsPage({ params }: RefundsPageProps) {
   const store: Store = storeResult.rows[0];
 
   return (
-    <div className="bg-white">
-      <div className="max-w-4xl mx-auto px-4 py-12">
-        <Link href={`/${store.slug}`} className="text-blue-600 hover:underline mb-4 inline-block">
-          ← Back to {store.name}
+    <div className="bg-white font-alan">
+      {/* Hero Section */}
+      <div className="bg-[#FF4A5D] py-16 text-center">
+        <div className="max-w-4xl mx-auto px-4">
+          <h1 className="text-5xl md:text-6xl font-black text-white mb-4 uppercase font-zalando">Returns & Refunds</h1>
+          <p className="text-xl text-white font-bold">Our commitment to your satisfaction 💯</p>
+        </div>
+      </div>
+
+      <div className="max-w-5xl mx-auto px-4 py-12">
+        <Link href={`/${store.slug}`} className="text-[#FF4A5D] hover:text-[#0F140A] font-black text-lg mb-8 inline-block transition-colors">
+          ← Back to Shop
         </Link>
 
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Returns & Refunds</h1>
-        <p className="text-gray-600 mb-12">Our commitment to your satisfaction</p>
-
-        <div className="space-y-8">
+        <div className="space-y-12">
           {/* 14 Day Return Policy */}
-          <section className="bg-green-50 border-l-4 border-green-600 p-6 rounded">
-            <div className="flex items-start gap-4">
-              <RotateCcw className="h-8 w-8 text-green-600 flex-shrink-0" />
+          <section className="bg-[#FFEE3E] border-4 border-[#0F140A] p-8 md:p-10 rounded-2xl shadow-xl">
+            <div className="flex items-start gap-6">
+              <div className="bg-[#8BD2FC] p-4 rounded-full flex-shrink-0">
+                <RotateCcw className="h-12 w-12 text-[#0F140A]" strokeWidth={2.5} />
+              </div>
               <div>
-                <h2 className="text-xl font-bold text-green-900 mb-2">14-Day Return Policy</h2>
-                <p className="text-green-800 leading-relaxed">
-                  Under the Consumer Contracts Regulations 2013, you have the right to return your purchase within 14 days of receipt for a full refund, no questions asked.
+                <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase font-zalando">14-Day Return Policy</h2>
+                <p className="text-lg text-[#0F140A] leading-relaxed font-bold">
+                  Under the Consumer Contracts Regulations 2013, you have the right to return your purchase within 14 days of receipt for a full refund, no questions asked. 🔄
                 </p>
               </div>
             </div>
@@ -64,52 +71,52 @@ export default async function RefundsPage({ params }: RefundsPageProps) {
 
           {/* How to Return */}
           <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">How to Return an Item</h2>
-            <div className="space-y-4">
-              <div className="flex items-start gap-4">
-                <div className="bg-blue-100 text-blue-600 font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">
+            <h2 className="text-3xl font-black text-[#0F140A] mb-8 uppercase font-zalando">How to Return an Item</h2>
+            <div className="space-y-6">
+              <div className="flex items-start gap-6 bg-white p-6 rounded-2xl shadow-lg border-2 border-[#8BD2FC]">
+                <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl font-zalando">
                   1
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">Contact Us</h3>
-                  <p className="text-gray-700">
+                  <h3 className="text-2xl font-black text-[#0F140A] mb-2 uppercase">Contact Us</h3>
+                  <p className="text-lg text-gray-700 font-medium">
                     Email us at returns@{store.domain || store.slug + '.com'} with your order number and reason for return
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-4">
-                <div className="bg-blue-100 text-blue-600 font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">
+              <div className="flex items-start gap-6 bg-white p-6 rounded-2xl shadow-lg border-2 border-[#8BD2FC]">
+                <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl font-zalando">
                   2
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">Pack Your Item</h3>
-                  <p className="text-gray-700">
+                  <h3 className="text-2xl font-black text-[#0F140A] mb-2 uppercase">Pack Your Item</h3>
+                  <p className="text-lg text-gray-700 font-medium">
                     Ensure the product is unused and in its original packaging with all tags attached
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-4">
-                <div className="bg-blue-100 text-blue-600 font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">
+              <div className="flex items-start gap-6 bg-white p-6 rounded-2xl shadow-lg border-2 border-[#8BD2FC]">
+                <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl font-zalando">
                   3
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">Send It Back</h3>
-                  <p className="text-gray-700">
+                  <h3 className="text-2xl font-black text-[#0F140A] mb-2 uppercase">Send It Back</h3>
+                  <p className="text-lg text-gray-700 font-medium">
                     Use the return label provided or send to the address in our return confirmation email
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-4">
-                <div className="bg-blue-100 text-blue-600 font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">
+              <div className="flex items-start gap-6 bg-white p-6 rounded-2xl shadow-lg border-2 border-[#8BD2FC]">
+                <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl font-zalando">
                   4
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">Receive Your Refund</h3>
-                  <p className="text-gray-700">
-                    Refunds are processed within 14 days of receiving your return
+                  <h3 className="text-2xl font-black text-[#0F140A] mb-2 uppercase">Receive Your Refund</h3>
+                  <p className="text-lg text-gray-700 font-medium">
+                    Refunds are processed within 14 days of receiving your return 💰
                   </p>
                 </div>
               </div>
@@ -118,73 +125,101 @@ export default async function RefundsPage({ params }: RefundsPageProps) {
 
           {/* Conditions */}
           <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Return Conditions</h2>
+            <h2 className="text-3xl font-black text-[#0F140A] mb-8 uppercase font-zalando">Return Conditions</h2>
             
-            <div className="space-y-4">
-              <div className="bg-white p-4 rounded-lg border-2 border-green-200">
-                <div className="flex items-start gap-3">
-                  <CheckCircle className="h-6 w-6 text-green-600 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Eligible for Return</h3>
-                    <ul className="text-sm text-gray-700 space-y-1">
-                      <li>• Unopened products in original packaging</li>
-                      <li>• Items returned within 14 days of delivery</li>
-                      <li>• Products with proof of purchase</li>
-                    </ul>
-                  </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="bg-[#8BD2FC] p-8 rounded-2xl shadow-lg">
+                <div className="flex items-start gap-4 mb-4">
+                  <CheckCircle className="h-10 w-10 text-[#0F140A] flex-shrink-0" strokeWidth={2.5} />
+                  <h3 className="text-2xl font-black text-[#0F140A] uppercase font-zalando">Eligible ✓</h3>
                 </div>
+                <ul className="space-y-3 text-lg text-[#0F140A] font-bold">
+                  <li className="flex items-start gap-2">
+                    <span>✓</span>
+                    <span>Unopened products in original packaging</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span>✓</span>
+                    <span>Items returned within 14 days of delivery</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span>✓</span>
+                    <span>Products with proof of purchase</span>
+                  </li>
+                </ul>
               </div>
 
-              <div className="bg-white p-4 rounded-lg border-2 border-red-200">
-                <div className="flex items-start gap-3">
-                  <XCircle className="h-6 w-6 text-red-600 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-1">Not Eligible for Return</h3>
-                    <ul className="text-sm text-gray-700 space-y-1">
-                      <li>• Opened food and drink products (for safety reasons)</li>
-                      <li>• Products without original packaging</li>
-                      <li>• Items damaged due to misuse</li>
-                    </ul>
-                  </div>
+              <div className="bg-[#FF4A5D] p-8 rounded-2xl shadow-lg">
+                <div className="flex items-start gap-4 mb-4">
+                  <XCircle className="h-10 w-10 text-white flex-shrink-0" strokeWidth={2.5} />
+                  <h3 className="text-2xl font-black text-white uppercase font-zalando">Not Eligible ✗</h3>
                 </div>
+                <ul className="space-y-3 text-lg text-white font-bold">
+                  <li className="flex items-start gap-2">
+                    <span>✗</span>
+                    <span>Opened food and drink products (safety reasons)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span>✗</span>
+                    <span>Products without original packaging</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span>✗</span>
+                    <span>Items damaged due to misuse</span>
+                  </li>
+                </ul>
               </div>
             </div>
           </section>
 
           {/* Refund Process */}
           <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Refund Process</h2>
-            <div className="bg-white p-6 rounded-lg border border-gray-200">
-              <p className="text-gray-700 leading-relaxed mb-4">
+            <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase font-zalando">Refund Process</h2>
+            <div className="bg-[#FFEE3E] p-8 rounded-2xl shadow-lg">
+              <p className="text-lg text-[#0F140A] leading-relaxed mb-6 font-bold">
                 Once we receive and inspect your return:
               </p>
-              <ul className="list-disc pl-6 text-gray-700 space-y-2">
-                <li>We'll send you an email confirmation</li>
-                <li>Approved refunds are processed within 5-10 business days</li>
-                <li>Refunds are issued to your original payment method</li>
-                <li>You'll receive an email notification when the refund is processed</li>
+              <ul className="space-y-4 text-lg text-[#0F140A]">
+                <li className="flex items-start gap-3">
+                  <span className="text-[#FF4A5D] font-black text-2xl">→</span>
+                  <span className="font-bold">We'll send you an email confirmation</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-[#FF4A5D] font-black text-2xl">→</span>
+                  <span className="font-bold">Approved refunds are processed within 5-10 business days</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-[#FF4A5D] font-black text-2xl">→</span>
+                  <span className="font-bold">Refunds are issued to your original payment method</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-[#FF4A5D] font-black text-2xl">→</span>
+                  <span className="font-bold">You'll receive an email notification when the refund is processed</span>
+                </li>
               </ul>
             </div>
           </section>
 
           {/* Damaged Items */}
           <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Damaged or Defective Items</h2>
-            <div className="bg-orange-50 p-6 rounded-lg border-l-4 border-orange-600">
-              <div className="flex items-start gap-3">
-                <AlertCircle className="h-6 w-6 text-orange-600 flex-shrink-0 mt-0.5" />
+            <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase font-zalando">Damaged or Defective Items</h2>
+            <div className="bg-white p-8 rounded-2xl border-4 border-[#FF4A5D] shadow-lg">
+              <div className="flex items-start gap-6">
+                <div className="bg-[#FF4A5D] p-4 rounded-full flex-shrink-0">
+                  <AlertCircle className="h-10 w-10 text-white" strokeWidth={2.5} />
+                </div>
                 <div>
-                  <p className="text-gray-700 leading-relaxed mb-3">
+                  <p className="text-lg text-gray-700 leading-relaxed mb-4 font-bold">
                     If you receive a damaged or defective product, please contact us immediately at:
                   </p>
                   <a 
                     href={`mailto:support@${store.domain || store.slug + '.com'}`}
-                    className="text-blue-600 hover:underline font-medium"
+                    className="text-[#FF4A5D] hover:text-[#0F140A] font-black text-xl underline decoration-2 underline-offset-2 transition-colors"
                   >
                     support@{store.domain || store.slug + '.com'}
                   </a>
-                  <p className="text-gray-700 leading-relaxed mt-3">
-                    We'll arrange a replacement or full refund at no cost to you, including return shipping.
+                  <p className="text-lg text-gray-700 leading-relaxed mt-4 font-bold">
+                    We'll arrange a replacement or full refund at no cost to you, including return shipping. 📦✨
                   </p>
                 </div>
               </div>
@@ -192,20 +227,18 @@ export default async function RefundsPage({ params }: RefundsPageProps) {
           </section>
 
           {/* Contact */}
-          <section className="bg-gray-50 p-6 rounded-lg">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Questions About Returns?</h2>
-            <p className="text-gray-700 leading-relaxed mb-4">
+          <section className="bg-[#8BD2FC] p-8 rounded-2xl shadow-lg text-center">
+            <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase font-zalando">Questions About Returns?</h2>
+            <p className="text-lg text-[#0F140A] leading-relaxed mb-8 font-bold">
               If you have any questions about our returns and refunds policy, please don't hesitate to contact us:
             </p>
-            <div className="flex gap-4">
-              <Link href={`/${store.slug}/contact`}>
-                <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
-                  Contact Us
-                </button>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href={`/${store.slug}/contact`} className="bg-[#FF4A5D] hover:bg-[#0F140A] text-white px-8 py-4 rounded-full font-black text-lg transition-all shadow-lg hover:shadow-xl uppercase inline-block">
+                Contact Us
               </Link>
               <a 
                 href={`mailto:returns@${store.domain || store.slug + '.com'}`}
-                className="bg-white hover:bg-gray-50 text-gray-900 px-6 py-3 rounded-lg font-semibold border-2 border-gray-200 transition-colors"
+                className="bg-white hover:bg-[#FFEE3E] text-[#0F140A] px-8 py-4 rounded-full font-black text-lg border-4 border-[#0F140A] transition-all shadow-lg hover:shadow-xl uppercase inline-block"
               >
                 Email Returns Team
               </a>

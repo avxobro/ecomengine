@@ -143,34 +143,37 @@ export default async function FAQPage({ params }: FAQPageProps) {
   ];
 
   return (
-    <div className="bg-gray-50">
-      <div className="max-w-4xl mx-auto px-4 py-12">
-        <Link href={`/${store.slug}`} className="text-blue-600 hover:underline mb-4 inline-block">
-          ← Back to {store.name}
+    <div className="bg-white font-alan">
+      {/* Hero Section */}
+      <div className="bg-[#FFEE3E] py-16 text-center">
+        <div className="max-w-4xl mx-auto px-4">
+          <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-4 uppercase font-zalando">FAQs</h1>
+          <p className="text-xl text-[#0F140A] font-bold">Find answers to common questions 🤔</p>
+        </div>
+      </div>
+
+      <div className="max-w-5xl mx-auto px-4 py-12">
+        <Link href={`/${store.slug}`} className="text-[#FF4A5D] hover:text-[#0F140A] font-black text-lg mb-8 inline-block transition-colors">
+          ← Back to Shop
         </Link>
 
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h1>
-        <p className="text-gray-600 mb-12">Find answers to common questions about shopping with us</p>
-
-        <div className="space-y-8">
+        <div className="space-y-10">
           {faqs.map((category, idx) => (
-            <section key={idx}>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">{category.category}</h2>
+            <section key={idx} className="bg-white rounded-2xl shadow-lg p-8 border-2 border-[#8BD2FC]">
+              <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase font-zalando">{category.category}</h2>
               <FAQAccordion questions={category.questions} />
             </section>
           ))}
         </div>
 
         {/* Still Have Questions */}
-        <div className="mt-12 bg-blue-50 p-8 rounded-lg border-2 border-blue-200 text-center">
-          <h2 className="text-2xl font-bold text-gray-900 mb-3">Still Have Questions?</h2>
-          <p className="text-gray-700 mb-6">
-            Can't find the answer you're looking for? Our customer service team is here to help.
+        <div className="mt-12 bg-[#FF4A5D] p-10 rounded-2xl shadow-xl text-center">
+          <h2 className="text-4xl font-black text-white mb-4 uppercase font-zalando">Still Have Questions?</h2>
+          <p className="text-xl text-white mb-8 font-bold">
+            Can't find the answer you're looking for? Our customer service team is here to help! 💬
           </p>
-          <Link href={`/${store.slug}/contact`}>
-            <button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
-              Contact Us
-            </button>
+          <Link href={`/${store.slug}/contact`} className="bg-[#FFEE3E] hover:bg-white text-[#0F140A] px-10 py-4 rounded-full font-black text-xl transition-all shadow-lg hover:shadow-xl uppercase inline-block">
+            Contact Us
           </Link>
         </div>
       </div>

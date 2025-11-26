@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function CustomerRegisterPage() {
   const params = useParams();
@@ -46,75 +45,102 @@ export default function CustomerRegisterPage() {
   };
 
   return (
-    <div className="min-h-[60vh] flex items-center justify-center bg-gray-50 py-12 px-4">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle>Create Account</CardTitle>
-          <CardDescription>Sign up to start shopping</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="name">Full Name</Label>
-              <Input
-                id="name"
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-                placeholder="John Doe"
-              />
+    <div className="min-h-[80vh] flex items-center justify-center bg-[#8BD2FC] py-16 px-4">
+      <div className="w-full max-w-xl bg-white rounded-3xl shadow-2xl p-10">
+        <div className="text-center mb-10">
+          <h1 className="text-5xl font-black text-[#0F140A] mb-3 uppercase font-zalando tracking-tight">
+            Join the Bubblo Fam!
+          </h1>
+          <p className="text-xl text-gray-600 font-medium font-alan">
+            Create your account and get refreshed 🫧✨
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="space-y-3">
+            <Label htmlFor="name" className="text-lg font-black text-[#0F140A] uppercase font-alan">
+              Full Name
+            </Label>
+            <Input
+              id="name"
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+              placeholder="Your awesome name"
+              className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D] transition-all"
+            />
+          </div>
+
+          <div className="space-y-3">
+            <Label htmlFor="email" className="text-lg font-black text-[#0F140A] uppercase font-alan">
+              Email
+            </Label>
+            <Input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              placeholder="your@email.com"
+              className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D] transition-all"
+            />
+          </div>
+
+          <div className="space-y-3">
+            <Label htmlFor="phone" className="text-lg font-black text-[#0F140A] uppercase font-alan">
+              Phone <span className="text-gray-400 text-sm normal-case">(Optional)</span>
+            </Label>
+            <Input
+              id="phone"
+              type="tel"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="+44 1234 567890"
+              className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D] transition-all"
+            />
+          </div>
+
+          <div className="space-y-3">
+            <Label htmlFor="password" className="text-lg font-black text-[#0F140A] uppercase font-alan">
+              Password
+            </Label>
+            <Input
+              id="password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              placeholder="Make it strong! (min 8 chars)"
+              minLength={8}
+              className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D] transition-all"
+            />
+          </div>
+
+          {error && (
+            <div className="text-base font-bold text-[#FF4A5D] bg-[#FF4A5D]/10 p-4 rounded-xl border-2 border-[#FF4A5D]">
+              {error}
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                placeholder="john@example.com"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="phone">Phone (Optional)</Label>
-              <Input
-                id="phone"
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+44 1234 567890"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                placeholder="Create a secure password"
-                minLength={8}
-              />
-            </div>
-            {error && (
-              <div className="text-sm text-red-600 bg-red-50 p-3 rounded">
-                {error}
-              </div>
-            )}
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Creating account...' : 'Create Account'}
-            </Button>
-            <p className="text-sm text-center text-gray-600">
+          )}
+
+          <Button 
+            type="submit" 
+            className="w-full h-16 text-xl font-black bg-[#FF4A5D] hover:bg-[#0F140A] text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 uppercase font-alan" 
+            disabled={loading}
+          >
+            {loading ? 'Creating account...' : 'Create Account'}
+          </Button>
+
+          <div className="text-center pt-4">
+            <p className="text-base text-gray-600 font-medium">
               Already have an account?{' '}
-              <Link href={`/${storeid}/account/login`} className="text-blue-600 hover:underline">
-                Sign in
+              <Link href={`/${storeid}/account/login`} className="text-[#FF4A5D] hover:text-[#0F140A] font-black underline decoration-2 underline-offset-2 transition-colors">
+                Sign in here!
               </Link>
             </p>
-          </form>
-        </CardContent>
-      </Card>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }
