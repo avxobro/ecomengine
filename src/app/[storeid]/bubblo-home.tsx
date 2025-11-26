@@ -57,7 +57,7 @@ export default function BubbloHome({ store, products, basePath = '' }: BubbloHom
             <h2 className="text-6xl md:text-7xl font-black text-white mb-4 bubblo-heading">Our Flavours</h2>
           </div>
 
-          <BubbloProductGrid products={products} storeSlug={store.slug} />
+          <BubbloProductGrid products={products} storeSlug={store.slug} basePath={basePath} limit={4} />
         </div>
       </div>
 
