@@ -14,6 +14,7 @@ interface BubbloProductViewProps {
   availableQuantity: number;
   storeSlug: string;
   relatedProducts: any[];
+  basePath: string;
 }
 
 export default function BubbloProductView({ 
@@ -21,7 +22,8 @@ export default function BubbloProductView({
   images, 
   availableQuantity, 
   storeSlug,
-  relatedProducts 
+  relatedProducts,
+  basePath
 }: BubbloProductViewProps) {
   const [quantity, setQuantity] = useState(1);
   const [selectedFlavor, setSelectedFlavor] = useState('original');
@@ -55,7 +57,7 @@ export default function BubbloProductView({
       <div className="bg-[#FFEE3E] py-4">
         <div className="max-w-7xl mx-auto px-4">
           <Link 
-            href={`/${storeSlug}`}
+            href={basePath || '/'}
             className="inline-flex items-center gap-2 text-[#0F140A] hover:text-[#FF4A5D] font-bold transition-colors"
           >
             <ArrowLeft className="h-5 w-5" />
@@ -270,7 +272,7 @@ export default function BubbloProductView({
               {relatedProducts.map((relatedProduct: any) => (
                 <Link
                   key={relatedProduct.id}
-                  href={`/${storeSlug}/${relatedProduct.slug}`}
+                  href={`${basePath}/${relatedProduct.slug}`}
                   className="group block bg-white rounded-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 overflow-hidden"
                 >
                   {/* Product Image - Edge to edge */}

@@ -1,7 +1,9 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import { headers } from 'next/headers';
 import pool from '@/lib/db';
 import { Product, Store } from '@/lib/types';
+import { getStoreBasePath } from '@/lib/store-utils';
 import AddToCartButton from '@/components/storefront/AddToCartButton';
 import WishlistButton from '@/components/storefront/WishlistButton';
 import { FaCcVisa, FaCcMastercard, FaCcApplePay, FaGooglePay, FaCcStripe } from 'react-icons/fa';
@@ -41,6 +43,10 @@ export async function generateMetadata({ params }: ProductPageProps) {
 export default async function ProductPage({ params }: ProductPageProps) {
   const { storeid, slug } = await params;
 
+  // Get hostname for basePath calculation
+  const headersList = await headers();
+  const hostname = headersList.get('x-forwarded-host')?.split(':')[0] || headersList.get('host')?.split(':')[0] || '';
+
   const storeResult = await pool.query(
     'SELECT * FROM stores WHERE slug = $1 AND is_active = true',
     [storeid]
@@ -51,6 +57,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   }
 
   const store: Store = storeResult.rows[0];
+  const basePath = getStoreBasePath(store.slug, hostname);
 
   const productResult = await pool.query(
     `SELECT p.*, b.name as brand_name, c.name as category_name
@@ -109,6 +116,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         availableQuantity={availableQuantity}
         storeSlug={store.slug}
         relatedProducts={relatedProducts}
+        basePath={basePath}
       />
     );
   }
@@ -117,7 +125,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     <div className="bg-white">
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="mb-4">
-          <Link href={`/${storeid}`} className="text-blue-600 hover:underline">
+          <Link href={basePath || '/'} className="text-blue-600 hover:underline">
             ← Back to Shop
           </Link>
         </div>
@@ -233,7 +241,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               {relatedProducts.map((relatedProduct: any) => (
                 <Link
                   key={relatedProduct.id}
-                  href={`/${store.slug}/${relatedProduct.slug}`}
+                  href={`${basePath}/${relatedProduct.slug}`}
                   className="group block bg-white rounded-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 overflow-hidden"
                 >
                   {/* Product Image - Edge to edge */}
