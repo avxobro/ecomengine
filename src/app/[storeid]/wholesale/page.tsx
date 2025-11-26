@@ -2,9 +2,7 @@ import { notFound } from 'next/navigation';
 import pool from '@/lib/db';
 import { Store } from '@/lib/types';
 import { Package, TrendingUp, Users, Truck, CheckCircle, ArrowRight, Building2, Store as StoreIcon } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
+import WholesaleForm from '@/components/storefront/bubblo/WholesaleForm';
 
 interface WholesalePageProps {
   params: Promise<{
@@ -312,120 +310,7 @@ export default async function WholesalePage({ params }: WholesalePageProps) {
             </p>
           </div>
 
-          <div className="bg-[#FFEE3E] rounded-3xl p-12 shadow-2xl">
-            <form className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label htmlFor="firstName" className="block text-[#0F140A] font-black mb-2">
-                    First Name *
-                  </label>
-                  <Input
-                    id="firstName"
-                    type="text"
-                    required
-                    className="w-full px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
-                    placeholder="John"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="lastName" className="block text-[#0F140A] font-black mb-2">
-                    Last Name *
-                  </label>
-                  <Input
-                    id="lastName"
-                    type="text"
-                    required
-                    className="w-full px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
-                    placeholder="Smith"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="businessName" className="block text-[#0F140A] font-black mb-2">
-                  Business Name *
-                </label>
-                <Input
-                  id="businessName"
-                  type="text"
-                  required
-                  className="w-full px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
-                  placeholder="Your Awesome Business"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="email" className="block text-[#0F140A] font-black mb-2">
-                  Email Address *
-                </label>
-                <Input
-                  id="email"
-                  type="email"
-                  required
-                  className="w-full px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
-                  placeholder="hello@yourbusiness.com"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="phone" className="block text-[#0F140A] font-black mb-2">
-                  Phone Number *
-                </label>
-                <Input
-                  id="phone"
-                  type="tel"
-                  required
-                  className="w-full px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
-                  placeholder="07XXX XXX XXX"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="businessType" className="block text-[#0F140A] font-black mb-2">
-                  Business Type *
-                </label>
-                <select
-                  id="businessType"
-                  required
-                  className="w-full px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
-                >
-                  <option value="">Select...</option>
-                  <option value="retail">Retail Store</option>
-                  <option value="cafe">Café / Coffee Shop</option>
-                  <option value="restaurant">Restaurant</option>
-                  <option value="gym">Gym / Fitness Studio</option>
-                  <option value="hotel">Hotel</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-[#0F140A] font-black mb-2">
-                  Additional Information
-                </label>
-                <Textarea
-                  id="message"
-                  rows={5}
-                  className="w-full px-6 py-4 rounded-3xl border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D] resize-none"
-                  placeholder="Tell us about your business and how you'd like to work with Bubblo..."
-                />
-              </div>
-
-              <Button
-                type="submit"
-                size="lg"
-                className="w-full bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black text-xl py-8 rounded-full shadow-2xl hover:shadow-3xl transition-all"
-              >
-                Submit Enquiry
-                <ArrowRight className="ml-3 h-6 w-6" />
-              </Button>
-
-              <p className="text-center text-sm text-[#0F140A] font-medium">
-                We respect your privacy. Your information will never be shared.
-              </p>
-            </form>
-          </div>
+          <WholesaleForm storeSlug={store.slug} />
         </div>
       </div>
     </div>

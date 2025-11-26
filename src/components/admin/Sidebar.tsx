@@ -15,7 +15,8 @@ import {
   LogOut,
   PercentCircle,
   PackageOpen,
-  Mail
+  Mail,
+  Briefcase
 } from 'lucide-react';
 
 const navigation = [
@@ -27,6 +28,7 @@ const navigation = [
   { name: 'Orders', href: '/management/orders', icon: ShoppingCart },
   { name: 'Customers', href: '/management/customers', icon: Users },
   { name: 'Subscribers', href: '/management/subscribers', icon: Mail },
+  { name: 'Wholesale', href: '/management/wholesale-leads', icon: Briefcase },
   { name: 'Payments', href: '/management/payments', icon: Receipt },
   { name: 'Inventory', href: '/management/inventory', icon: PackageOpen },
   { name: 'Discounts', href: '/management/discounts', icon: PercentCircle },
