@@ -5,9 +5,13 @@ import { ArrowRight } from 'lucide-react';
 
 interface HeroProps {
   store: Store;
+  basePath?: string;
 }
 
-export default function HeroV2({ store }: HeroProps) {
+export default function HeroV2({ store, basePath = '' }: HeroProps) {
+  // Helper to create links
+  const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
+
   return (
     <div className="relative bg-[#8BD2FC] overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[600px] lg:min-h-[700px]">
@@ -42,7 +46,7 @@ export default function HeroV2({ store }: HeroProps) {
             </div>
 
             {/* CTA Button */}
-            <Link href={`/${store.slug}/category/drinks`}>
+            <Link href={link('/category/drinks')}>
               <Button 
                 size="lg"
                 className="bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black text-xl sm:text-2xl px-8 sm:px-12 py-6 sm:py-8 shadow-2xl hover:shadow-3xl transition-all rounded-full w-full sm:w-auto"

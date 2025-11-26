@@ -143,7 +143,7 @@ export default async function Home() {
           <div className="min-h-screen flex flex-col">
             <Header store={store} categories={categories} brands={brands} basePath={basePath} />
             <main className="flex-1">
-              <BubbloHome store={store} products={products} />
+              <BubbloHome store={store} products={products} basePath={basePath} />
             </main>
             <Footer store={store} basePath={basePath} />
             <CartModal storeSlug={store.slug} basePath={basePath} />

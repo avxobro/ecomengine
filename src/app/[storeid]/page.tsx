@@ -1,7 +1,9 @@
 import { notFound } from 'next/navigation';
+import { headers } from 'next/headers';
 import pool from '@/lib/db';
 import { Store } from '@/lib/types';
 import ProductGrid from '@/components/storefront/ProductGrid';
+import { getStoreBasePath } from '@/lib/store-utils';
 
 interface StoreHomePageProps {
   params: Promise<{
@@ -11,6 +13,12 @@ interface StoreHomePageProps {
 
 export default async function StoreHomePage({ params }: StoreHomePageProps) {
   const { storeid } = await params;
+
+  // Get hostname for basePath
+  const headersList = await headers();
+  const forwardedHost = headersList.get('x-forwarded-host');
+  const host = forwardedHost || headersList.get('host') || '';
+  const hostname = host.split(':')[0].toLowerCase();
 
   const storeResult = await pool.query(
     'SELECT * FROM stores WHERE slug = $1 AND is_active = true',
@@ -22,6 +30,7 @@ export default async function StoreHomePage({ params }: StoreHomePageProps) {
   }
 
   const store: Store = storeResult.rows[0];
+  const basePath = getStoreBasePath(store.slug, hostname);
 
   // Fetch products for this store with first image
   const productsResult = await pool.query(`
@@ -41,7 +50,7 @@ export default async function StoreHomePage({ params }: StoreHomePageProps) {
   // Check if this is Bubblo and use custom homepage
   if (store.slug === 'bubblo') {
     const BubbloHome = (await import('./bubblo-home')).default;
-    return <BubbloHome store={store} products={products} />;
+    return <BubbloHome store={store} products={products} basePath={basePath} />;
   }
 
   // Default homepage for other stores

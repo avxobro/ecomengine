@@ -11,9 +11,19 @@ interface ProductWithImage extends Product {
 interface BubbloProductGridProps {
   products: ProductWithImage[];
   storeSlug: string;
+  basePath?: string; // Optional - if not provided, uses storeSlug
+  limit?: number; // Optional - limit number of products shown
 }
 
-export default function BubbloProductGrid({ products, storeSlug }: BubbloProductGridProps) {
+export default function BubbloProductGrid({ products, storeSlug, basePath, limit }: BubbloProductGridProps) {
+  // Helper to create links
+  const link = (path: string) => {
+    if (basePath !== undefined) {
+      return path === '' ? (basePath || '/') : `${basePath}${path}`;
+    }
+    return `/${storeSlug}${path}`;
+  };
+
   if (products.length === 0) {
     return (
       <div className="text-center py-12">
@@ -22,12 +32,14 @@ export default function BubbloProductGrid({ products, storeSlug }: BubbloProduct
     );
   }
 
+  const displayProducts = limit ? products.slice(0, limit) : products;
+
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {products.slice(0, 4).map((product) => (
+      {displayProducts.map((product) => (
         <Link
           key={product.id}
-          href={`/${storeSlug}/${product.slug}`}
+          href={link(`/${product.slug}`)}
           className="group block bg-white rounded-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 overflow-hidden"
         >
           {/* Product Image - Edge to Edge */}

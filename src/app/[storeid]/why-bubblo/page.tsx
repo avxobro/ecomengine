@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
+import { headers } from 'next/headers';
 import pool from '@/lib/db';
 import { Store } from '@/lib/types';
+import { getStoreBasePath } from '@/lib/store-utils';
 import Link from 'next/link';
 import { Sparkles, Heart, Leaf, Zap, CheckCircle, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -34,6 +36,12 @@ export async function generateMetadata({ params }: WhyBubbloPageProps) {
 export default async function WhyBubbloPage({ params }: WhyBubbloPageProps) {
   const { storeid } = await params;
 
+  // Get hostname for basePath
+  const headersList = await headers();
+  const forwardedHost = headersList.get('x-forwarded-host');
+  const host = forwardedHost || headersList.get('host') || '';
+  const hostname = host.split(':')[0].toLowerCase();
+
   const storeResult = await pool.query(
     'SELECT * FROM stores WHERE slug = $1 AND is_active = true',
     [storeid]
@@ -44,6 +52,10 @@ export default async function WhyBubbloPage({ params }: WhyBubbloPageProps) {
   }
 
   const store: Store = storeResult.rows[0];
+  const basePath = getStoreBasePath(store.slug, hostname);
+
+  // Helper to create links
+  const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
 
   return (
     <div className="bg-white">
@@ -308,7 +320,7 @@ export default async function WhyBubbloPage({ params }: WhyBubbloPageProps) {
             Join thousands who've discovered a better way to enjoy soda
           </p>
           
-          <Link href={`/${store.slug}`}>
+          <Link href={link('/category/drinks')}>
             <Button 
               size="lg"
               className="bg-[#FFEE3E] text-[#0F140A] hover:bg-white font-black text-xl px-12 py-8 shadow-2xl hover:shadow-3xl transition-all"

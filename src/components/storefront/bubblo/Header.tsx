@@ -33,7 +33,7 @@ export default function Header({ store, categories, brands, basePath }: Storefro
           {/* LEFT - Navigation Menu */}
           <nav className="hidden md:flex items-center gap-6 flex-1">
             <Link 
-              href={link('')} 
+              href={link('/category/drinks')} 
               className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
             >
               Shop
@@ -129,7 +129,7 @@ export default function Header({ store, categories, brands, basePath }: Storefro
         <div className="md:hidden bg-[#8BD2FC] border-t border-[#0F140A]/10">
           <nav className="flex flex-col px-8 py-4">
             <Link 
-              href={link('')}
+              href={link('/category/drinks')}
               className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
               onClick={() => setMobileMenuOpen(false)}
             >
