@@ -5,8 +5,10 @@ import { verifyToken } from './lib/auth/jwt';
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   
-  // Get hostname from multiple sources (Railway may pass it differently)
-  const hostname = request.nextUrl.hostname || request.headers.get('host')?.split(':')[0] || '';
+  // Get hostname from multiple sources - Railway uses x-forwarded-host
+  const forwardedHost = request.headers.get('x-forwarded-host');
+  const host = request.headers.get('host');
+  const hostname = (forwardedHost || host || request.nextUrl.hostname || '').split(':')[0].toLowerCase();
 
   // Domain to store slug mapping
   const domainToStore: Record<string, string> = {

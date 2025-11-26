@@ -8,7 +8,8 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   const headersList = await headers();
-  const host = headersList.get('host') || '';
+  const forwardedHost = headersList.get('x-forwarded-host');
+  const host = forwardedHost || headersList.get('host') || '';
 
   // Bubblo SEO metadata
   if (host.includes('drinkbubblo.com')) {
@@ -74,7 +75,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   const headersList = await headers();
-  const host = headersList.get('host') || '';
+  const forwardedHost = headersList.get('x-forwarded-host');
+  const host = forwardedHost || headersList.get('host') || '';
 
   // If it's drinkbubblo.com, render the Bubblo store with full layout
   if (host.includes('drinkbubblo.com')) {

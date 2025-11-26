@@ -100,8 +100,11 @@ export default async function StorefrontLayout({ children, params }: StorefrontL
   const { storeid } = await params;
 
   // Get hostname to determine if we're on a custom domain
+  // Railway uses x-forwarded-host for custom domains
   const headersList = await headers();
-  const hostname = headersList.get('host')?.split(':')[0] || '';
+  const forwardedHost = headersList.get('x-forwarded-host');
+  const host = forwardedHost || headersList.get('host') || '';
+  const hostname = host.split(':')[0].toLowerCase();
   
   const storeResult = await pool.query(
     'SELECT * FROM stores WHERE slug = $1 AND is_active = true',
