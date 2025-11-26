@@ -156,10 +156,10 @@ export default async function TermsOfServicePage({ params }: TermsOfServicePageP
               For questions about these Terms of Service, get in touch:
             </p>
             <a 
-              href={`mailto:hello@drinkbubblo.com`} 
+              href={`mailto:hello@bubblodrinks.com`} 
               className="inline-block bg-white text-[#FF4A5D] hover:bg-[#FFEE3E] hover:text-[#0F140A] font-black text-xl px-8 py-4 rounded-full transition-all shadow-xl hover:shadow-2xl uppercase"
             >
-              hello@drinkbubblo.com
+              hello@bubblodrinks.com
             </a>
           </section>
         </div>

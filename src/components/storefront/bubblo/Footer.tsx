@@ -78,7 +78,7 @@ export default function Footer({ store }: StorefrontFooterProps) {
               <ul className="space-y-3">
                 <li className="flex items-center gap-2 text-white">
                   <Mail className="h-4 w-4" />
-                  <span className="text-sm font-medium">hello@drinkbubblo.com</span>
+                  <span className="text-sm font-medium">hello@bubblodrinks.com</span>
                 </li>
                 <li className="flex items-center gap-2 text-white">
                   <Phone className="h-4 w-4" />

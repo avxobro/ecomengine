@@ -177,10 +177,10 @@ export default async function CookiesPage({ params }: CookiesPageProps) {
               If you have questions about our use of cookies, hit us up at:
             </p>
             <a 
-              href={`mailto:hello@drinkbubblo.com`} 
+              href={`mailto:hello@bubblodrinks.com`} 
               className="inline-block bg-white text-[#FF4A5D] hover:bg-[#FFEE3E] hover:text-[#0F140A] font-black text-xl px-8 py-4 rounded-full transition-all shadow-xl hover:shadow-2xl uppercase"
             >
-              hello@drinkbubblo.com
+              hello@bubblodrinks.com
             </a>
           </section>
         </div>
