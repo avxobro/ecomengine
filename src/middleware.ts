@@ -6,11 +6,23 @@ export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   
   // Get hostname from multiple sources (Railway may pass it differently)
-  const hostname = request.nextUrl.hostname || request.headers.get('host') || '';
+  const hostname = request.nextUrl.hostname || request.headers.get('host')?.split(':')[0] || '';
 
-  // Rewrite root domain to /bubblo for drinkbubblo.com (keeps URL as drinkbubblo.com)
-  if (pathname === '/' && (hostname.includes('drinkbubblo.com'))) {
-    return NextResponse.rewrite(new URL('/bubblo', request.url));
+  // Domain to store slug mapping
+  const domainToStore: Record<string, string> = {
+    'drinkbubblo.com': 'bubblo',
+    'www.drinkbubblo.com': 'bubblo',
+    'drinkfonzo.com': 'fonzo',
+    'www.drinkfonzo.com': 'fonzo',
+  };
+
+  const storeSlug = domainToStore[hostname];
+
+  // If we're on a custom domain, rewrite ALL paths to include the store slug
+  // e.g., drinkbubblo.com/why-bubblo -> internally routes to /bubblo/why-bubblo
+  if (storeSlug && !pathname.startsWith(`/${storeSlug}`) && !pathname.startsWith('/management') && !pathname.startsWith('/api')) {
+    const newPath = pathname === '/' ? `/${storeSlug}` : `/${storeSlug}${pathname}`;
+    return NextResponse.rewrite(new URL(newPath, request.url));
   }
 
   // Admin routes protection
