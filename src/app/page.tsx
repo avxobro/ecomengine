@@ -1,18 +1,6 @@
-import { redirect } from 'next/navigation';
-import { headers } from 'next/headers';
-
-export default async function Home() {
-  const headersList = await headers();
-  const host = headersList.get('host') || '';
-
-  // Domain-specific redirects
-  if (host.includes('drinkbubblo.com')) {
-    redirect('/bubblo');
-  } else if (host.includes('drinkfonzo.com')) {
-    redirect('/fonzo');
-  }
-
-  // Default "Coming Soon" page for unknown domains
+export default function Home() {
+  // This page is shown for unknown domains (localhost, etc.)
+  // Known domains are rewritten in middleware to their store pages
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-gray-900 to-gray-800">
       <div className="text-center">

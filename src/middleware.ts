@@ -5,9 +5,9 @@ import { verifyToken } from './lib/auth/jwt';
 export async function middleware(request: NextRequest) {
   const { pathname, hostname } = request.nextUrl;
 
-  // Redirect root domain to /bubblo for drinkbubblo.com
+  // Rewrite root domain to /bubblo for drinkbubblo.com (keeps URL as drinkbubblo.com)
   if (pathname === '/' && (hostname === 'www.drinkbubblo.com' || hostname === 'drinkbubblo.com')) {
-    return NextResponse.redirect(new URL('/bubblo', request.url));
+    return NextResponse.rewrite(new URL('/bubblo', request.url));
   }
 
   // Admin routes protection
