@@ -183,10 +183,10 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
               If you have any questions about this Privacy Policy, reach out:
             </p>
             <a 
-              href={`mailto:privacy@bubblodrinks.com`} 
+              href={`mailto:privacy@drinkbubblo.com`} 
               className="inline-block bg-white text-[#FF4A5D] hover:bg-[#FFEE3E] hover:text-[#0F140A] font-black text-xl px-8 py-4 rounded-full transition-all shadow-xl hover:shadow-2xl uppercase"
             >
-              privacy@bubblodrinks.com
+              privacy@drinkbubblo.com
             </a>
           </section>
         </div>

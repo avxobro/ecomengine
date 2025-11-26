@@ -87,6 +87,16 @@ export default async function StorefrontLayout({ children, params }: StorefrontL
   const CartModal = (await import('@/components/storefront/CartModal')).default;
   const { Toaster } = await import('sonner');
 
+  // Import WhatsApp button for Bubblo store
+  let WhatsAppButton = null;
+  if (store.slug === 'bubblo') {
+    try {
+      WhatsAppButton = (await import('@/components/storefront/bubblo/WhatsAppButton')).default;
+    } catch {
+      // If WhatsApp button doesn't exist, that's fine
+    }
+  }
+
   return (
     <WishlistProvider>
       <CartProvider storeSlug={store.slug}>
@@ -102,6 +112,7 @@ export default async function StorefrontLayout({ children, params }: StorefrontL
           <Footer store={store} />
           <CartModal storeSlug={store.slug} />
           <Toaster position="top-center" richColors />
+          {WhatsAppButton && <WhatsAppButton />}
         </div>
       </CartProvider>
     </WishlistProvider>
