@@ -1,6 +1,7 @@
 import { Store } from '@/lib/types';
 import HeroV2 from '@/components/storefront/bubblo/HeroV2';
 import BubbloProductGrid from '@/components/storefront/bubblo/ProductGrid';
+import StructuredData from '@/components/storefront/bubblo/StructuredData';
 
 interface BubbloHomeProps {
   store: Store;
@@ -10,6 +11,7 @@ interface BubbloHomeProps {
 export default function BubbloHome({ store, products }: BubbloHomeProps) {
   return (
     <div>
+      <StructuredData />
       {/* Hero Section */}
       <HeroV2 store={store} />
 

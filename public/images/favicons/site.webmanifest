@@ -1,1 +1,22 @@
-{"name":"","short_name":"","icons":[{"src":"/android-chrome-192x192.png","sizes":"192x192","type":"image/png"},{"src":"/android-chrome-512x512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#ffffff","background_color":"#ffffff","display":"standalone"}
+{
+  "name": "Bubblo - Prebiotic Soda",
+  "short_name": "Bubblo",
+  "description": "Refreshment That Actually Does Good. Zero sugar prebiotic soda with real fruit flavours.",
+  "icons": [
+    {
+      "src": "/images/favicons/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/favicons/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#FFEE3E",
+  "background_color": "#8BD2FC",
+  "display": "standalone",
+  "start_url": "/bubblo",
+  "scope": "/bubblo"
+}

@@ -1,0 +1,11 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Disallow admin routes
+Disallow: /management/
+Disallow: /api/management/
+
+# Sitemap
+Sitemap: https://www.drinkbubblo.com/sitemap.xml
+

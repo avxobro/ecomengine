@@ -24,6 +24,71 @@ export async function generateMetadata({ params }: StorefrontLayoutProps) {
 
   const store = result.rows[0];
 
+  // Enhanced metadata for Bubblo
+  if (storeid === 'bubblo') {
+    return {
+      title: 'Bubblo - Prebiotic Soda | Zero Sugar, 100% Delicious',
+      description: 'Refreshment That Actually Does Good. Discover Bubblo prebiotic soda with zero sugar, real fruit flavours, and gut-healthy prebiotics. Vegan friendly & 100% recyclable.',
+      keywords: 'prebiotic soda, zero sugar drinks, gut health, vegan drinks, healthy soda, bubblo, functional beverages, prebiotic drinks',
+      authors: [{ name: 'Bubblo' }],
+      creator: 'Bubblo',
+      publisher: 'Bubblo',
+      metadataBase: new URL('https://www.drinkbubblo.com'),
+      alternates: {
+        canonical: '/bubblo',
+      },
+      openGraph: {
+        title: 'Bubblo - Prebiotic Soda',
+        description: 'Refreshment That Actually Does Good. Zero sugar prebiotic soda with real fruit flavours.',
+        url: 'https://www.drinkbubblo.com/bubblo',
+        siteName: 'Bubblo',
+        images: [
+          {
+            url: '/images/hero/bubblo-drinks-on-shelf.jpeg',
+            width: 1200,
+            height: 630,
+            alt: 'Bubblo Prebiotic Soda Drinks',
+          },
+        ],
+        locale: 'en_GB',
+        type: 'website',
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: 'Bubblo - Prebiotic Soda',
+        description: 'Refreshment That Actually Does Good. Zero sugar prebiotic soda.',
+        images: ['/images/hero/bubblo-drinks-on-shelf.jpeg'],
+      },
+      icons: {
+        icon: [
+          { url: '/images/favicons/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+          { url: '/images/favicons/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+        ],
+        shortcut: '/images/favicons/favicon.ico',
+        apple: '/images/favicons/apple-touch-icon.png',
+      },
+      manifest: '/images/favicons/site.webmanifest',
+      appleWebApp: {
+        capable: true,
+        statusBarStyle: 'default',
+        title: 'Bubblo',
+      },
+      formatDetection: {
+        telephone: false,
+      },
+      themeColor: [
+        { media: '(prefers-color-scheme: light)', color: '#FFEE3E' },
+        { media: '(prefers-color-scheme: dark)', color: '#0F140A' },
+      ],
+      viewport: {
+        width: 'device-width',
+        initialScale: 1,
+        maximumScale: 5,
+      },
+    };
+  }
+
+  // Default metadata for other stores
   return {
     title: store.name,
     description: store.description || `Shop at ${store.name}`,
