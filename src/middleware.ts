@@ -3,7 +3,12 @@ import type { NextRequest } from 'next/server';
 import { verifyToken } from './lib/auth/jwt';
 
 export async function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, hostname } = request.nextUrl;
+
+  // Redirect root domain to /bubblo for drinkbubblo.com
+  if (pathname === '/' && (hostname === 'www.drinkbubblo.com' || hostname === 'drinkbubblo.com')) {
+    return NextResponse.redirect(new URL('/bubblo', request.url));
+  }
 
   // Admin routes protection
   if (pathname.startsWith('/management') && pathname !== '/management/login') {
@@ -56,6 +61,6 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/management/:path*', '/:storeid/account/:path*'],
+  matcher: ['/', '/management/:path*', '/:storeid/account/:path*'],
 };
 
