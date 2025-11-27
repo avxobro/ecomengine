@@ -204,13 +204,13 @@ export default async function RefundsPage({ params }: RefundsPageProps) {
                 <div className="bg-[#FF4A5D] p-4 rounded-full flex-shrink-0">
                   <AlertCircle className="h-10 w-10 text-white" strokeWidth={2.5} />
                 </div>
-                <div>
+                <div className="flex-1 min-w-0">
                   <p className="text-lg text-gray-700 leading-relaxed mb-4 font-bold">
                     If you receive a damaged or defective product, please contact us immediately at:
                   </p>
                   <a 
                     href={`mailto:support@${store.domain || store.slug + '.com'}`}
-                    className="text-[#FF4A5D] hover:text-[#0F140A] font-black text-xl underline decoration-2 underline-offset-2 transition-colors"
+                    className="text-[#FF4A5D] hover:text-[#0F140A] font-black text-xl underline decoration-2 underline-offset-2 transition-colors break-words inline-block"
                   >
                     support@{store.domain || store.slug + '.com'}
                   </a>

@@ -48,7 +48,7 @@ export default function Newsletter({ storeId }: NewsletterProps) {
       <div className="max-w-7xl mx-auto px-4 text-center">
         <h3 className="text-3xl font-black mb-2 text-[#0F140A] uppercase font-zalando">Stay Refreshed!</h3>
         <p className="text-[#0F140A] mb-6 font-bold font-alan">Get exclusive deals and new product alerts</p>
-        <form onSubmit={handleSubmit} className="flex gap-2 max-w-md mx-auto">
+        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
           <input
             type="email"
             value={email}
@@ -61,7 +61,7 @@ export default function Newsletter({ storeId }: NewsletterProps) {
           <button 
             type="submit"
             disabled={loading}
-            className="bg-[#FF4A5D] hover:bg-[#0F140A] text-white px-8 py-3 rounded-full font-black transition-all duration-300 shadow-lg hover:shadow-xl uppercase disabled:opacity-50 disabled:cursor-not-allowed"
+            className="bg-[#FF4A5D] hover:bg-[#0F140A] text-white px-8 py-3 rounded-full font-black transition-all duration-300 shadow-lg hover:shadow-xl uppercase disabled:opacity-50 disabled:cursor-not-allowed w-full sm:w-auto"
           >
             {loading ? 'Subscribing...' : 'Subscribe'}
           </button>
