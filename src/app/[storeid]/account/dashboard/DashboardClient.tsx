@@ -58,7 +58,8 @@ export default function DashboardClient({ customer, orders, storeSlug, storeName
         </div>
 
         <div className="max-w-7xl mx-auto px-4 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Top Section - Account Details and Quick Actions */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
             {/* Account Details */}
             <div className="bg-white p-6 rounded-2xl shadow-xl border-4 border-[#FFEE3E]">
               <h2 className="text-2xl font-black text-[#0F140A] mb-6 uppercase font-zalando">Account Details</h2>
@@ -90,44 +91,6 @@ export default function DashboardClient({ customer, orders, storeSlug, storeName
               </div>
             </div>
 
-            {/* Recent Orders */}
-            <div className="bg-white p-6 rounded-2xl shadow-xl border-4 border-[#8BD2FC]">
-              <h2 className="text-2xl font-black text-[#0F140A] mb-6 uppercase font-zalando">Recent Orders</h2>
-              {orders.length === 0 ? (
-                <div className="text-center py-8">
-                  <p className="text-lg font-bold text-[#0F140A] mb-4">No orders yet from {storeName}</p>
-                  <Link href={`/${storeSlug}`}>
-                    <Button className="bg-[#FF4A5D] hover:bg-[#0F140A] text-white font-black uppercase">
-                      Start Shopping
-                    </Button>
-                  </Link>
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  {orders.map((order: Order) => (
-                    <div key={order.id} className="bg-[#FFEE3E] p-4 rounded-xl border-2 border-[#0F140A]">
-                      <div className="flex items-start justify-between mb-2">
-                        <div className="flex-1">
-                          <p className="text-sm font-black text-[#0F140A] uppercase mb-1">#{order.order_number}</p>
-                          <p className="text-xs font-bold text-[#0F140A]">
-                            {new Date(order.created_at).toLocaleDateString('en-GB')} • £{parseFloat(order.total_amount.toString()).toFixed(2)}
-                          </p>
-                          <p className="text-xs font-bold text-[#FF4A5D] uppercase mt-1">{order.status}</p>
-                        </div>
-                        <Button
-                          onClick={() => handleViewOrder(order)}
-                          className="bg-[#FF4A5D] hover:bg-[#0F140A] text-white p-2 h-auto"
-                          size="sm"
-                        >
-                          <Eye className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
             {/* Quick Actions */}
             <div className="bg-white p-6 rounded-2xl shadow-xl border-4 border-[#FF4A5D]">
               <h2 className="text-2xl font-black text-[#0F140A] mb-6 uppercase font-zalando">Quick Actions</h2>
@@ -144,6 +107,49 @@ export default function DashboardClient({ customer, orders, storeSlug, storeName
                 </Link>
               </div>
             </div>
+          </div>
+
+          {/* Orders Section - Full Width */}
+          <div className="bg-white p-6 rounded-2xl shadow-xl border-4 border-[#8BD2FC]">
+            <h2 className="text-2xl font-black text-[#0F140A] mb-6 uppercase font-zalando">My Orders</h2>
+            {orders.length === 0 ? (
+              <div className="text-center py-12">
+                <p className="text-lg font-bold text-[#0F140A] mb-4">No orders yet from {storeName}</p>
+                <Link href={`/${storeSlug}`}>
+                  <Button className="bg-[#FF4A5D] hover:bg-[#0F140A] text-white font-black uppercase">
+                    Start Shopping
+                  </Button>
+                </Link>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {orders.map((order: Order) => (
+                  <div key={order.id} className="bg-[#FFEE3E] p-4 rounded-xl border-2 border-[#0F140A] hover:shadow-lg transition-shadow">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <p className="text-base font-black text-[#0F140A] uppercase mb-1">#{order.order_number}</p>
+                        <p className="text-sm font-bold text-[#0F140A]">
+                          {new Date(order.created_at).toLocaleDateString('en-GB', { 
+                            day: 'numeric', 
+                            month: 'long', 
+                            year: 'numeric' 
+                          })} • £{parseFloat(order.total_amount.toString()).toFixed(2)}
+                        </p>
+                        <p className="text-sm font-bold text-[#FF4A5D] uppercase mt-1">{order.status}</p>
+                      </div>
+                      <Button
+                        onClick={() => handleViewOrder(order)}
+                        className="bg-[#FF4A5D] hover:bg-[#0F140A] text-white p-3 h-auto ml-4"
+                        size="sm"
+                      >
+                        <Eye className="h-5 w-5 mr-2" />
+                        View Order
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

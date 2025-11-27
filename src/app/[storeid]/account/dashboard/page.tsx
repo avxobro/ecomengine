@@ -54,7 +54,7 @@ export default async function CustomerDashboard({ params }: CustomerDashboardPro
      FROM orders 
      WHERE customer_id = $1 AND store_id = $2 
      ORDER BY created_at DESC 
-     LIMIT 5`,
+     LIMIT 20`,
     [customer.id, store.id]
   );
 
