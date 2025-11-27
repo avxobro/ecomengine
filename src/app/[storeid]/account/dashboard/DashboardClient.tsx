@@ -2,9 +2,10 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import OrderDetailsModal from '@/components/storefront/bubblo/OrderDetailsModal';
-import { Eye } from 'lucide-react';
+import { Eye, LogOut } from 'lucide-react';
 
 interface Order {
   id: string;
@@ -32,6 +33,8 @@ interface DashboardClientProps {
 export default function DashboardClient({ customer, orders, storeSlug, storeName }: DashboardClientProps) {
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [logoutLoading, setLogoutLoading] = useState(false);
+  const router = useRouter();
 
   const handleViewOrder = (order: Order) => {
     setSelectedOrder(order);
@@ -44,6 +47,23 @@ export default function DashboardClient({ customer, orders, storeSlug, storeName
       throw new Error('Failed to fetch order items');
     }
     return response.json();
+  };
+
+  const handleLogout = async () => {
+    setLogoutLoading(true);
+    try {
+      const response = await fetch('/api/account/auth/logout', {
+        method: 'POST',
+      });
+
+      if (response.ok) {
+        router.push(`/${storeSlug}`);
+        router.refresh();
+      }
+    } catch (error) {
+      console.error('Logout error:', error);
+      setLogoutLoading(false);
+    }
   };
 
   return (
@@ -59,9 +79,9 @@ export default function DashboardClient({ customer, orders, storeSlug, storeName
 
         <div className="max-w-7xl mx-auto px-4 py-12">
           {/* Top Section - Account Details and Quick Actions */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
             {/* Account Details */}
-            <div className="bg-white p-6 rounded-2xl shadow-xl border-4 border-[#FFEE3E]">
+            <div className="bg-white p-10 rounded-2xl shadow-xl border-4 border-[#FFEE3E]">
               <h2 className="text-2xl font-black text-[#0F140A] mb-6 uppercase font-zalando">Account Details</h2>
               <div className="space-y-4">
                 <div>
@@ -92,25 +112,33 @@ export default function DashboardClient({ customer, orders, storeSlug, storeName
             </div>
 
             {/* Quick Actions */}
-            <div className="bg-white p-6 rounded-2xl shadow-xl border-4 border-[#FF4A5D]">
+            <div className="bg-white p-10 rounded-2xl shadow-xl border-4 border-[#FF4A5D]">
               <h2 className="text-2xl font-black text-[#0F140A] mb-6 uppercase font-zalando">Quick Actions</h2>
-              <div className="space-y-3">
-                <Link href={`/${storeSlug}`}>
+              <div className="flex flex-col gap-6">
+                <Link href={`/${storeSlug}`} className="w-full">
                   <Button className="w-full bg-[#8BD2FC] hover:bg-[#0F140A] text-[#0F140A] hover:text-white font-black uppercase py-6">
                     Continue Shopping
                   </Button>
                 </Link>
-                <Link href={`/${storeSlug}/account/wishlist`}>
+                <Link href={`/${storeSlug}/account/wishlist`} className="w-full">
                   <Button className="w-full bg-[#FFEE3E] hover:bg-[#FF4A5D] text-[#0F140A] hover:text-white font-black uppercase py-6">
                     My Wishlist
                   </Button>
                 </Link>
+                <Button
+                  onClick={handleLogout}
+                  disabled={logoutLoading}
+                  className="w-full bg-red-600 hover:bg-red-700 text-white font-black uppercase py-6"
+                >
+                  <LogOut className="h-5 w-5 mr-2" />
+                  {logoutLoading ? 'Logging out...' : 'Logout'}
+                </Button>
               </div>
             </div>
           </div>
 
           {/* Orders Section - Full Width */}
-          <div className="bg-white p-6 rounded-2xl shadow-xl border-4 border-[#8BD2FC]">
+          <div className="bg-white p-10 rounded-2xl shadow-xl border-4 border-[#8BD2FC]">
             <h2 className="text-2xl font-black text-[#0F140A] mb-6 uppercase font-zalando">My Orders</h2>
             {orders.length === 0 ? (
               <div className="text-center py-12">
@@ -125,7 +153,7 @@ export default function DashboardClient({ customer, orders, storeSlug, storeName
               <div className="space-y-3">
                 {orders.map((order: Order) => (
                   <div key={order.id} className="bg-[#FFEE3E] p-4 rounded-xl border-2 border-[#0F140A] hover:shadow-lg transition-shadow">
-                    <div className="flex items-start justify-between">
+                    <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                       <div className="flex-1">
                         <p className="text-base font-black text-[#0F140A] uppercase mb-1">#{order.order_number}</p>
                         <p className="text-sm font-bold text-[#0F140A]">
@@ -139,7 +167,7 @@ export default function DashboardClient({ customer, orders, storeSlug, storeName
                       </div>
                       <Button
                         onClick={() => handleViewOrder(order)}
-                        className="bg-[#FF4A5D] hover:bg-[#0F140A] text-white p-3 h-auto ml-4"
+                        className="bg-[#FF4A5D] hover:bg-[#0F140A] text-white p-3 h-auto w-full md:w-auto md:ml-4"
                         size="sm"
                       >
                         <Eye className="h-5 w-5 mr-2" />
