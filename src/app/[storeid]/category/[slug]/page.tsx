@@ -103,7 +103,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         </div>
 
         {/* Products */}
-        <div className="bg-[#0F140A] py-16">
+        <div className="bg-[#FF4A5D] py-16">
           <div className="max-w-7xl mx-auto px-4">
             <BubbloProductGrid products={products} storeSlug={store.slug} basePath={basePath} />
           </div>
