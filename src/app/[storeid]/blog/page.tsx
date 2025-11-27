@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
+import { headers } from 'next/headers';
 import pool from '@/lib/db';
 import { Store } from '@/lib/types';
+import { getStoreBasePath } from '@/lib/store-utils';
 import BlogClient from './BlogClient';
 
 interface BlogPageProps {
@@ -32,6 +34,12 @@ export async function generateMetadata({ params }: BlogPageProps) {
 export default async function BlogPage({ params }: BlogPageProps) {
   const { storeid } = await params;
 
+  // Get hostname for basePath
+  const headersList = await headers();
+  const forwardedHost = headersList.get('x-forwarded-host');
+  const host = forwardedHost || headersList.get('host') || '';
+  const hostname = host.split(':')[0].toLowerCase();
+
   const storeResult = await pool.query(
     'SELECT * FROM stores WHERE slug = $1 AND is_active = true',
     [storeid]
@@ -42,6 +50,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
   }
 
   const store: Store = storeResult.rows[0];
+  const basePath = getStoreBasePath(store.slug, hostname);
 
   // Fetch published blog articles for this store
   const blogsResult = await pool.query(
@@ -65,6 +74,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
   // Format blog posts for the component
   const formattedFeaturedPost = featuredPost ? {
     id: featuredPost.id,
+    slug: featuredPost.slug,
     title: featuredPost.title,
     excerpt: featuredPost.excerpt || featuredPost.content.substring(0, 150) + '...',
     image: featuredPost.image_url || '/images/blog/placeholder.jpg',
@@ -75,6 +85,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
   const formattedBlogPosts = blogPosts.map(blog => ({
     id: blog.id,
+    slug: blog.slug,
     title: blog.title,
     excerpt: blog.excerpt || blog.content.substring(0, 150) + '...',
     image: blog.image_url || '/images/blog/placeholder.jpg',
@@ -83,6 +94,6 @@ export default async function BlogPage({ params }: BlogPageProps) {
     readTime: calculateReadTime(blog.content)
   }));
 
-  return <BlogClient store={store} featuredPost={formattedFeaturedPost} blogPosts={formattedBlogPosts} />;
+  return <BlogClient store={store} basePath={basePath} featuredPost={formattedFeaturedPost} blogPosts={formattedBlogPosts} />;
 }
 

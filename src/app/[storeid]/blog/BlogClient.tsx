@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 
 interface BlogPost {
   id: string;
+  slug: string;
   title: string;
   excerpt: string;
   image: string;
@@ -19,11 +20,12 @@ interface BlogPost {
 
 interface BlogClientProps {
   store: Store;
+  basePath: string;
   featuredPost: BlogPost | null;
   blogPosts: BlogPost[];
 }
 
-export default function BlogClient({ store, featuredPost, blogPosts }: BlogClientProps) {
+export default function BlogClient({ store, basePath, featuredPost, blogPosts }: BlogClientProps) {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterLoading, setNewsletterLoading] = useState(false);
 
@@ -127,13 +129,15 @@ export default function BlogClient({ store, featuredPost, blogPosts }: BlogClien
                   <div className="text-sm">{featuredPost.readTime}</div>
                 </div>
 
-                <Button
-                  size="lg"
-                  className="bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black text-lg px-8 py-6 shadow-xl hover:shadow-2xl transition-all uppercase"
-                >
-                  Read Article
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
+                <Link href={`${basePath}/blog/${featuredPost.slug}`}>
+                  <Button
+                    size="lg"
+                    className="bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black text-lg px-8 py-6 shadow-xl hover:shadow-2xl transition-all uppercase"
+                  >
+                    Read Article
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>
@@ -146,56 +150,59 @@ export default function BlogClient({ store, featuredPost, blogPosts }: BlogClien
           <div className="max-w-7xl mx-auto px-4">
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {blogPosts.map((post) => (
-                <article
+                <Link 
                   key={post.id}
-                  className="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:scale-105"
+                  href={`${basePath}/blog/${post.slug}`}
+                  className="block bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:scale-105"
                 >
-                  {/* Article Image */}
-                  <div className="h-64 relative overflow-hidden">
-                    {post.image ? (
-                      <img 
-                        src={post.image} 
-                        alt={post.title}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="bg-gray-200 h-full flex items-center justify-center">
-                        <div className="text-center">
-                          <div className="text-6xl mb-2">✍️</div>
-                          <p className="text-sm font-bold text-gray-600">Article Image</p>
+                  <article>
+                    {/* Article Image */}
+                    <div className="h-64 relative overflow-hidden">
+                      {post.image ? (
+                        <img 
+                          src={post.image} 
+                          alt={post.title}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="bg-gray-200 h-full flex items-center justify-center">
+                          <div className="text-center">
+                            <div className="text-6xl mb-2">✍️</div>
+                            <p className="text-sm font-bold text-gray-600">Article Image</p>
+                          </div>
                         </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Article Content */}
-                  <div className="p-6">
-                    <h3 className="text-2xl font-black text-[#0F140A] mb-3 font-alan line-clamp-2 uppercase">
-                      {post.title}
-                    </h3>
-
-                    <p className="text-[#0F140A] mb-4 leading-relaxed font-medium line-clamp-3">
-                      {post.excerpt}
-                    </p>
-
-                    <div className="flex items-center gap-4 text-sm text-[#0F140A] mb-4 font-bold">
-                      <div className="flex items-center gap-1">
-                        <Calendar className="h-4 w-4" />
-                        <span>{new Date(post.date).toLocaleDateString('en-GB', { month: 'short', day: 'numeric' })}</span>
-                      </div>
-                      <span>•</span>
-                      <span>{post.readTime}</span>
+                      )}
                     </div>
 
-                    <Button
-                      variant="outline"
-                      className="w-full border-2 border-[#0F140A] text-[#0F140A] hover:bg-[#8BD2FC] font-black uppercase"
-                    >
-                      Read More
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </div>
-                </article>
+                    {/* Article Content */}
+                    <div className="p-6">
+                      <h3 className="text-2xl font-black text-[#0F140A] mb-3 font-alan line-clamp-2 uppercase">
+                        {post.title}
+                      </h3>
+
+                      <p className="text-[#0F140A] mb-4 leading-relaxed font-medium line-clamp-3">
+                        {post.excerpt}
+                      </p>
+
+                      <div className="flex items-center gap-4 text-sm text-[#0F140A] mb-4 font-bold">
+                        <div className="flex items-center gap-1">
+                          <Calendar className="h-4 w-4" />
+                          <span>{new Date(post.date).toLocaleDateString('en-GB', { month: 'short', day: 'numeric' })}</span>
+                        </div>
+                        <span>•</span>
+                        <span>{post.readTime}</span>
+                      </div>
+
+                      <Button
+                        variant="outline"
+                        className="w-full border-2 border-[#0F140A] text-[#0F140A] hover:bg-[#8BD2FC] font-black uppercase"
+                      >
+                        Read More
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                      </Button>
+                    </div>
+                  </article>
+                </Link>
               ))}
             </div>
           </div>
