@@ -19,6 +19,17 @@ export async function middleware(request: NextRequest) {
   };
 
   const storeSlug = domainToStore[hostname];
+  const isCustomDomain = !!storeSlug;
+
+  // Helper to generate redirect paths - uses clean URLs for custom domains
+  const getRedirectPath = (path: string, storeid: string) => {
+    if (isCustomDomain && domainToStore[hostname] === storeid) {
+      // On custom domain, use clean path (e.g., /account/login)
+      return path.replace(`/${storeid}`, '') || '/';
+    }
+    // On localhost or other domains, use full path (e.g., /bubblo/account/login)
+    return path;
+  };
 
   // If we're on a custom domain, rewrite ALL paths to include the store slug
   // e.g., drinkbubblo.com/why-bubblo -> internally routes to /bubblo/why-bubblo
@@ -44,6 +55,7 @@ export async function middleware(request: NextRequest) {
 
   // Customer routes protection (store-specific only: /{storeid}/account/*)
   const accountDashboardMatch = pathname.match(/^\/([^/]+)\/account\/dashboard$/);
+  const accountWishlistMatch = pathname.match(/^\/([^/]+)\/account\/wishlist$/);
   const accountLoginMatch = pathname.match(/^\/([^/]+)\/account\/login$/);
   const accountRegisterMatch = pathname.match(/^\/([^/]+)\/account\/register$/);
 
@@ -53,7 +65,19 @@ export async function middleware(request: NextRequest) {
     const customerToken = request.cookies.get('customer-token')?.value;
     
     if (!customerToken || !(await verifyToken(customerToken))) {
-      return NextResponse.redirect(new URL(`/${storeid}/account/login`, request.url));
+      const redirectPath = getRedirectPath(`/${storeid}/account/login`, storeid);
+      return NextResponse.redirect(new URL(redirectPath, request.url));
+    }
+  }
+
+  // Protect wishlist routes (requires auth)
+  if (accountWishlistMatch) {
+    const storeid = accountWishlistMatch[1];
+    const customerToken = request.cookies.get('customer-token')?.value;
+    
+    if (!customerToken || !(await verifyToken(customerToken))) {
+      const redirectPath = getRedirectPath(`/${storeid}/account/login`, storeid);
+      return NextResponse.redirect(new URL(redirectPath, request.url));
     }
   }
 
@@ -70,7 +94,8 @@ export async function middleware(request: NextRequest) {
     const storeid = (accountLoginMatch || accountRegisterMatch)![1];
     const customerToken = request.cookies.get('customer-token')?.value;
     if (customerToken && (await verifyToken(customerToken))) {
-      return NextResponse.redirect(new URL(`/${storeid}/account/dashboard`, request.url));
+      const redirectPath = getRedirectPath(`/${storeid}/account/dashboard`, storeid);
+      return NextResponse.redirect(new URL(redirectPath, request.url));
     }
   }
 
