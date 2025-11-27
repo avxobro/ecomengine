@@ -43,73 +43,46 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
   const store: Store = storeResult.rows[0];
 
-  // Mock blog posts (replace with actual database query)
-  const featuredPost = {
-    id: 1,
-    title: "The Ultimate Guide to Gut Health: What You Need to Know",
-    excerpt: "Your gut microbiome plays a crucial role in your overall health. Discover how prebiotics can transform your wellbeing and why Bubblo is the perfect daily habit.",
-    image: "/images/blog/gut-health-guide.jpg",
-    category: "Gut Health",
-    author: "Dr. Sarah Johnson",
-    date: "2024-03-15",
-    readTime: "8 min read"
+  // Fetch published blog articles for this store
+  const blogsResult = await pool.query(
+    `SELECT * FROM blog_articles 
+     WHERE store_id = $1 AND is_published = true 
+     ORDER BY is_featured DESC, published_at DESC NULLS LAST, created_at DESC`,
+    [store.id]
+  );
+
+  const allBlogs = blogsResult.rows;
+  const featuredPost = allBlogs.find(blog => blog.is_featured) || allBlogs[0] || null;
+  const blogPosts = allBlogs.filter(blog => !blog.is_featured || blog.id !== featuredPost?.id);
+
+  // Calculate read time (rough estimate: 200 words per minute)
+  const calculateReadTime = (content: string) => {
+    const words = content.split(/\s+/).length;
+    const minutes = Math.ceil(words / 200);
+    return `${minutes} min read`;
   };
 
-  const blogPosts = [
-    {
-      id: 2,
-      title: "5 Refreshing Bubblo Mocktail Recipes",
-      excerpt: "Elevate your next gathering with these delicious and gut-healthy mocktail recipes featuring Bubblo prebiotic sodas.",
-      image: "/images/blog/mocktails.jpg",
-      category: "Recipes",
-      author: "Emma Williams",
-      date: "2024-03-12",
-      readTime: "5 min read"
-    },
-    {
-      id: 3,
-      title: "Why We Ditched Sugar: The Bubblo Story",
-      excerpt: "Learn about our journey from frustrated soda lovers to prebiotic pioneers, and why we believe in zero-sugar refreshment.",
-      image: "/images/blog/bubblo-story.jpg",
-      category: "Brand",
-      author: "Bubblo Team",
-      date: "2024-03-10",
-      readTime: "6 min read"
-    },
-    {
-      id: 4,
-      title: "Understanding Prebiotics vs Probiotics",
-      excerpt: "What's the difference between prebiotics and probiotics? We break down the science in simple terms.",
-      image: "/images/blog/prebiotics-explained.jpg",
-      category: "Gut Health",
-      author: "Dr. Sarah Johnson",
-      date: "2024-03-08",
-      readTime: "7 min read"
-    },
-    {
-      id: 5,
-      title: "How to Build Better Habits in 2024",
-      excerpt: "Small changes lead to big results. Here's how swapping your daily soda can kickstart a healthier lifestyle.",
-      image: "/images/blog/habits.jpg",
-      category: "Wellness",
-      author: "Jamie Parker",
-      date: "2024-03-05",
-      readTime: "4 min read"
-    },
-    {
-      id: 6,
-      title: "The Environmental Impact of Better Packaging",
-      excerpt: "Sustainability matters. Learn about our commitment to 100% recyclable packaging and reducing our carbon footprint.",
-      image: "/images/blog/sustainability.jpg",
-      category: "Sustainability",
-      author: "Bubblo Team",
-      date: "2024-03-01",
-      readTime: "6 min read"
-    }
-  ];
+  // Format blog posts for the component
+  const formattedFeaturedPost = featuredPost ? {
+    id: featuredPost.id,
+    title: featuredPost.title,
+    excerpt: featuredPost.excerpt || featuredPost.content.substring(0, 150) + '...',
+    image: featuredPost.image_url || '/images/blog/placeholder.jpg',
+    author: featuredPost.author || 'Bubblo Team',
+    date: featuredPost.published_at || featuredPost.created_at,
+    readTime: calculateReadTime(featuredPost.content)
+  } : null;
 
-  const categories = ["All", "Gut Health", "Recipes", "Wellness", "Brand", "Sustainability"];
+  const formattedBlogPosts = blogPosts.map(blog => ({
+    id: blog.id,
+    title: blog.title,
+    excerpt: blog.excerpt || blog.content.substring(0, 150) + '...',
+    image: blog.image_url || '/images/blog/placeholder.jpg',
+    author: blog.author || 'Bubblo Team',
+    date: blog.published_at || blog.created_at,
+    readTime: calculateReadTime(blog.content)
+  }));
 
-  return <BlogClient store={store} featuredPost={featuredPost} blogPosts={blogPosts} categories={categories} />;
+  return <BlogClient store={store} featuredPost={formattedFeaturedPost} blogPosts={formattedBlogPosts} />;
 }
 

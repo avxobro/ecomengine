@@ -20,3 +20,4 @@ CREATE INDEX IF NOT EXISTS idx_newsletter_members_store_id ON newsletter_members
 -- Create index on opt_in for filtering active subscribers
 CREATE INDEX IF NOT EXISTS idx_newsletter_members_opt_in ON newsletter_members(opt_in);
 
+
