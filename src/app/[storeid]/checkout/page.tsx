@@ -65,7 +65,7 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
   }
 
   return (
-    <div className="bg-[#8BD2FC] min-h-screen">
+    <div className="bg-[#8BD2FC]">
       {/* Hero Section */}
       <div className="bg-[#FFEE3E] py-12 text-center border-b-4 border-[#0F140A]">
         <div className="max-w-7xl mx-auto px-4">

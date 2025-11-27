@@ -61,7 +61,7 @@ export default async function OrderConfirmationPage({ params, searchParams }: Or
   const order = orderResult.rows[0];
 
   return (
-    <div className="bg-[#8BD2FC] min-h-screen">
+    <div className="bg-[#8BD2FC]">
       {/* Hero Section */}
       <div className="bg-[#FFEE3E] py-16 text-center border-b-4 border-[#0F140A]">
         <div className="max-w-3xl mx-auto px-4">
