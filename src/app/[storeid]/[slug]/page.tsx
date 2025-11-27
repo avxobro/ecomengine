@@ -124,12 +124,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
   return (
     <div className="bg-white">
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <div className="mb-4">
-          <Link href={basePath || '/'} className="text-blue-600 hover:underline">
-            ← Back to Shop
-          </Link>
-        </div>
-
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
             {imagesResult.rows.length > 0 ? (

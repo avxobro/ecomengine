@@ -1,5 +1,4 @@
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import pool from '@/lib/db';
 import { Store } from '@/lib/types';
 import { Truck, Package, Clock, MapPin } from 'lucide-react';
@@ -49,10 +48,6 @@ export default async function ShippingPage({ params }: ShippingPageProps) {
       </div>
 
       <div className="max-w-5xl mx-auto px-4 py-12">
-        <Link href={`/${store.slug}`} className="text-[#FF4A5D] hover:text-[#0F140A] font-black text-lg mb-8 inline-block transition-colors">
-          ← Back to Shop
-        </Link>
-
         <div className="space-y-12">
           {/* Shipping Options */}
           <section className="bg-[#FFEE3E] rounded-2xl p-8 md:p-10 shadow-xl">

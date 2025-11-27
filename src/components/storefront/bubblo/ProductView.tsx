@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Product } from '@/lib/types';
 import { Button } from '@/components/ui/button';
-import { Minus, Plus, Leaf, Star, Droplet, ArrowLeft, Heart } from 'lucide-react';
+import { Minus, Plus, Leaf, Star, Droplet, Heart } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
 import { toast } from 'sonner';
 
@@ -53,19 +53,6 @@ export default function BubbloProductView({
 
   return (
     <div className="bg-[#8BD2FC] min-h-screen">
-      {/* Back Button */}
-      <div className="bg-[#FFEE3E] py-4">
-        <div className="max-w-7xl mx-auto px-4">
-          <Link 
-            href={basePath || '/'}
-            className="inline-flex items-center gap-2 text-[#0F140A] hover:text-[#FF4A5D] font-bold transition-colors"
-          >
-            <ArrowLeft className="h-5 w-5" />
-            Back to Shop
-          </Link>
-        </div>
-      </div>
-
       <div className="max-w-7xl mx-auto px-4 pt-12 pb-0">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Left Column - Product Image & Thumbnails */}

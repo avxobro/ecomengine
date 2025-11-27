@@ -153,10 +153,6 @@ export default async function FAQPage({ params }: FAQPageProps) {
       </div>
 
       <div className="max-w-5xl mx-auto px-4 py-12">
-        <Link href={`/${store.slug}`} className="text-[#FF4A5D] hover:text-[#0F140A] font-black text-lg mb-8 inline-block transition-colors">
-          ← Back to Shop
-        </Link>
-
         <div className="space-y-10">
           {faqs.map((category, idx) => (
             <section key={idx} className="bg-white rounded-2xl shadow-lg p-8 border-2 border-[#8BD2FC]">

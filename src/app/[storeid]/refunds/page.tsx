@@ -49,10 +49,6 @@ export default async function RefundsPage({ params }: RefundsPageProps) {
       </div>
 
       <div className="max-w-5xl mx-auto px-4 py-12">
-        <Link href={`/${store.slug}`} className="text-[#FF4A5D] hover:text-[#0F140A] font-black text-lg mb-8 inline-block transition-colors">
-          ← Back to Shop
-        </Link>
-
         <div className="space-y-12">
           {/* 14 Day Return Policy */}
           <section className="bg-[#FFEE3E] border-4 border-[#0F140A] p-8 md:p-10 rounded-2xl shadow-xl">

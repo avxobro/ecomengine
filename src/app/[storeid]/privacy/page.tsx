@@ -50,10 +50,6 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-12">
-        <Link href={`/${store.slug}`} className="inline-flex items-center gap-2 text-[#FF4A5D] hover:text-[#0F140A] font-bold transition-colors mb-8 text-lg">
-          ← Back to Shop
-        </Link>
-
         <div className="space-y-8">
           <div className="bg-[#FFEE3E] rounded-2xl p-6 text-center">
             <p className="text-lg text-[#0F140A] font-bold">

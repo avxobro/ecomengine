@@ -1,5 +1,4 @@
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import pool from '@/lib/db';
 import { Store } from '@/lib/types';
 import ContactForm from './ContactForm';
@@ -50,10 +49,6 @@ export default async function ContactPage({ params }: ContactPageProps) {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 py-12">
-        <Link href={`/${store.slug}`} className="text-[#FF4A5D] hover:text-[#0F140A] font-black text-lg mb-8 inline-block transition-colors">
-          ← Back to Shop
-        </Link>
-
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Contact Information */}
           <div>

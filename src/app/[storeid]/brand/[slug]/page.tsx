@@ -74,9 +74,6 @@ export default async function BrandPage({ params }: BrandPageProps) {
     <div className="bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="mb-8">
-          <Link href={`/${storeid}`} className="text-blue-600 hover:underline mb-4 inline-block">
-            ← Back to Shop
-          </Link>
           <div className="flex items-center gap-4 mb-4">
             {brand.logo_url && (
               <img

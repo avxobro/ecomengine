@@ -5,7 +5,6 @@ import pool from '@/lib/db';
 import { Category, Store, Product } from '@/lib/types';
 import ProductGrid from '@/components/storefront/ProductGrid';
 import { getStoreBasePath } from '@/lib/store-utils';
-import { ArrowLeft } from 'lucide-react';
 
 interface CategoryPageProps {
   params: Promise<{
@@ -89,19 +88,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     
     return (
       <div className="bg-white">
-        {/* Header */}
-        <div className="bg-[#FFEE3E] py-6">
-          <div className="max-w-7xl mx-auto px-4">
-            <Link 
-              href={basePath || '/'} 
-              className="inline-flex items-center gap-2 text-[#0F140A] hover:text-[#FF4A5D] font-bold transition-colors"
-            >
-              <ArrowLeft className="h-5 w-5" />
-              ← Back to Shop
-            </Link>
-          </div>
-        </div>
-
         {/* Hero */}
         <div className="bg-[#8BD2FC] py-16">
           <div className="max-w-7xl mx-auto px-4 text-center">
@@ -131,9 +117,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     <div className="bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="mb-8">
-          <Link href={basePath || '/'} className="text-blue-600 hover:underline mb-4 inline-block">
-            ← Back to Shop
-          </Link>
           <h1 className="text-4xl font-bold text-gray-900">{category.name}</h1>
           {category.description && (
             <p className="text-gray-600 mt-2">{category.description}</p>
