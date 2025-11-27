@@ -103,14 +103,14 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
         {/* Left Column - Forms */}
         <div className="lg:col-span-2 space-y-6">
           {/* Shipping Address */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Truck className="h-5 w-5" />
+          <Card className="border-4 border-[#FFEE3E] bg-white">
+            <CardHeader className="bg-[#8BD2FC] border-b-4 border-[#0F140A]">
+              <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase font-zalando">
+                <Truck className="h-6 w-6" />
                 Delivery Address
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 p-6">
               <div className="space-y-2">
                 <Label htmlFor="full_name">Full Name *</Label>
                 <Input
@@ -180,19 +180,19 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
           </Card>
 
           {/* Payment Information */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <CreditCard className="h-5 w-5" />
+          <Card className="border-4 border-[#FF4A5D] bg-white">
+            <CardHeader className="bg-[#FF4A5D] border-b-4 border-[#0F140A]">
+              <CardTitle className="flex items-center gap-2 text-white font-black uppercase font-zalando">
+                <CreditCard className="h-6 w-6" />
                 Payment Details
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="bg-blue-50 border border-blue-200 p-4 rounded-lg flex items-start gap-3">
-                <Lock className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+            <CardContent className="space-y-4 p-6">
+              <div className="bg-[#FFEE3E] border-4 border-[#0F140A] p-4 rounded-xl flex items-start gap-3">
+                <Lock className="h-6 w-6 text-[#0F140A] flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-sm font-medium text-blue-900">Secure Payment</p>
-                  <p className="text-xs text-blue-700">Your payment information is encrypted and secure</p>
+                  <p className="text-sm font-black text-[#0F140A] uppercase">Secure Payment</p>
+                  <p className="text-xs font-bold text-[#0F140A]">Your payment information is encrypted and secure</p>
                 </div>
               </div>
 
@@ -282,11 +282,11 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
 
         {/* Right Column - Order Summary */}
         <div className="lg:col-span-1">
-          <Card className="sticky top-24">
-            <CardHeader>
-              <CardTitle>Order Summary</CardTitle>
+          <Card className="sticky top-24 border-4 border-[#0F140A] bg-white">
+            <CardHeader className="bg-[#0F140A] border-b-4 border-[#FFEE3E]">
+              <CardTitle className="text-white font-black uppercase font-zalando text-xl">Order Summary</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 p-6">
               {/* Items */}
               <div className="space-y-3 max-h-64 overflow-y-auto">
                 {items.map((item) => (
@@ -344,14 +344,14 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
               {/* Place Order Button */}
               <Button
                 type="submit"
-                className="w-full bg-gradient-to-r from-gray-800 to-gray-900 hover:from-gray-900 hover:to-black text-white font-bold py-6 text-lg"
+                className="w-full bg-[#FF4A5D] hover:bg-[#0F140A] text-white font-black uppercase py-6 text-lg transition-colors"
                 disabled={loading}
               >
                 {loading ? 'Processing...' : `Place Order - £${finalTotal.toFixed(2)}`}
               </Button>
 
-              <div className="flex items-center justify-center gap-2 text-xs text-gray-500">
-                <Lock className="h-3 w-3" />
+              <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#0F140A]">
+                <Lock className="h-4 w-4" />
                 <span>Secure checkout powered by Stripe</span>
               </div>
             </CardContent>
