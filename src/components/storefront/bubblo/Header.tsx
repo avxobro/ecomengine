@@ -4,10 +4,11 @@ import Link from 'next/link';
 import { Store } from '@/lib/types';
 import { ShoppingCart, User, Heart, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useCart } from '@/lib/cart-context';
 import { useWishlist } from '@/lib/wishlist-context';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
+import LogoutButton from '@/app/[storeid]/account/dashboard/LogoutButton';
 
 interface StorefrontHeaderProps {
   store: Store;
@@ -18,9 +19,29 @@ interface StorefrontHeaderProps {
 
 export default function Header({ store, categories, brands, basePath }: StorefrontHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const { itemCount, openCart } = useCart();
   const { items: wishlistItems } = useWishlist();
   const router = useRouter();
+  const pathname = usePathname();
+
+  // Check if user is authenticated
+  useEffect(() => {
+    const checkAuth = () => {
+      // Check for customer-token cookie
+      const cookies = document.cookie.split(';');
+      const customerToken = cookies.find(cookie => cookie.trim().startsWith('customer-token='));
+      setIsAuthenticated(!!customerToken);
+    };
+    
+    checkAuth();
+    // Check periodically in case cookie changes
+    const interval = setInterval(checkAuth, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Check if we're on an account page
+  const isAccountPage = pathname?.includes('/account/');
 
   // Helper to create links - uses "/" for home on custom domains
   const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
@@ -80,6 +101,13 @@ export default function Header({ store, categories, brands, basePath }: Storefro
                 <User className="h-7 w-7 md:h-10 md:w-10" strokeWidth={2} />
               </Button>
             </Link>
+
+            {/* Logout icon on mobile for account pages */}
+            {isAccountPage && isAuthenticated && (
+              <div className="md:hidden">
+                <LogoutButton storeSlug={store.slug} iconOnly={true} />
+              </div>
+            )}
             
             <Button 
               variant="ghost" 
@@ -160,18 +188,21 @@ export default function Header({ store, categories, brands, basePath }: Storefro
               Wholesale
             </Link>
 
-            <div className="border-t border-[#0F140A]/10 mt-4 pt-4 flex gap-2">
-              <Link href={link('/account/login')} className="flex-1">
-                <Button className="w-full bg-[#0F140A] text-white hover:bg-[#FF4A5D] font-black">
-                  Sign In
-                </Button>
-              </Link>
-              <Link href={link('/account/register')} className="flex-1">
-                <Button className="w-full bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black">
-                  Register
-                </Button>
-              </Link>
-            </div>
+            {/* Sign In/Register - Only show when not authenticated */}
+            {!isAuthenticated && (
+              <div className="border-t border-[#0F140A]/10 mt-4 pt-4 flex gap-2">
+                <Link href={link('/account/login')} className="flex-1">
+                  <Button className="w-full bg-[#0F140A] text-white hover:bg-[#FF4A5D] font-black">
+                    Sign In
+                  </Button>
+                </Link>
+                <Link href={link('/account/register')} className="flex-1">
+                  <Button className="w-full bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black">
+                    Register
+                  </Button>
+                </Link>
+              </div>
+            )}
           </nav>
         </div>
       )}

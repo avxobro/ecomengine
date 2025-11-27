@@ -6,9 +6,10 @@ import { useState } from 'react';
 
 interface LogoutButtonProps {
   storeSlug: string;
+  iconOnly?: boolean;
 }
 
-export default function LogoutButton({ storeSlug }: LogoutButtonProps) {
+export default function LogoutButton({ storeSlug, iconOnly = false }: LogoutButtonProps) {
   const [loading, setLoading] = useState(false);
 
   const handleLogout = async () => {
@@ -26,6 +27,21 @@ export default function LogoutButton({ storeSlug }: LogoutButtonProps) {
       setLoading(false);
     }
   };
+
+  if (iconOnly) {
+    return (
+      <Button
+        onClick={handleLogout}
+        disabled={loading}
+        variant="ghost"
+        size="lg"
+        className="text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-full p-1.5 md:p-3"
+        title="Logout"
+      >
+        <LogOut className="h-7 w-7 md:h-10 md:w-10" strokeWidth={2} />
+      </Button>
+    );
+  }
 
   return (
     <Button
