@@ -28,17 +28,17 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
       {/* Cart Drawer */}
       <div className="fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl z-50 flex flex-col animate-in slide-in-from-right duration-300">
         {/* Header */}
-        <div className="bg-gradient-to-r from-gray-800 to-gray-900 text-white p-6 flex items-center justify-between">
+        <div className="bg-[#8BD2FC] text-[#0F140A] p-6 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <ShoppingBag className="h-6 w-6" />
             <div>
-              <h2 className="text-xl font-bold">Your Cart</h2>
-              <p className="text-sm text-gray-300">{itemCount} {itemCount === 1 ? 'item' : 'items'}</p>
+              <h2 className="text-xl font-black">Your Cart</h2>
+              <p className="text-sm font-bold">{itemCount} {itemCount === 1 ? 'item' : 'items'}</p>
             </div>
           </div>
           <button
             onClick={closeCart}
-            className="hover:bg-white/20 p-2 rounded-full transition-colors"
+            className="hover:bg-[#0F140A]/10 p-2 rounded-full transition-colors"
           >
             <X className="h-6 w-6" />
           </button>
@@ -146,7 +146,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
 
             {/* Checkout Button */}
             <Link href={link('/checkout')} onClick={closeCart}>
-              <Button className="w-full bg-gradient-to-r from-gray-800 to-gray-900 hover:from-gray-900 hover:to-black text-white font-bold py-6 text-lg">
+              <Button className="w-full bg-[#FF4A5D] hover:bg-[#0F140A] text-white font-black py-6 text-lg transition-colors">
                 Proceed to Checkout
               </Button>
             </Link>

@@ -28,8 +28,8 @@ export default function Header({ store, categories, brands, basePath }: Storefro
   return (
     <header className="bg-[#FFEE3E] sticky top-0 z-50 shadow-lg">
       {/* Main Header - Full Width, Edge to Edge */}
-      <div className="w-full px-8 py-5">
-        <div className="flex items-center justify-between">
+      <div className="w-full pl-4 pr-2 md:px-8 py-5">
+        <div className="flex items-center justify-between gap-2 md:gap-4">
           {/* LEFT - Navigation Menu */}
           <nav className="hidden md:flex items-center gap-6 flex-1">
             <Link 
@@ -62,29 +62,29 @@ export default function Header({ store, categories, brands, basePath }: Storefro
           </nav>
 
           {/* CENTER - Logo */}
-          <Link href={link('')} className="flex items-center justify-center flex-shrink-0">
-            <div className="text-[#0F140A] font-black text-4xl tracking-tighter hover:scale-105 transition-transform bubblo-heading">
+          <Link href={link('')} className="flex items-center justify-center flex-shrink-0 md:absolute md:left-1/2 md:-translate-x-1/2">
+            <div className="text-[#0F140A] font-black text-3xl md:text-4xl tracking-tighter hover:scale-105 transition-transform bubblo-heading">
               BUBBLO
             </div>
           </Link>
 
           {/* RIGHT - Account, Favorites, Cart */}
-          <div className="flex items-center gap-1 flex-1 justify-end">
+          <div className="flex items-center gap-0.5 md:gap-1 justify-end">
             <Link href={link('/account/dashboard')}>
               <Button 
                 variant="ghost" 
                 size="lg"
-                className="text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-full p-3"
+                className="text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-full p-1.5 md:p-3"
                 title="Account"
               >
-                <User className="h-10 w-10" strokeWidth={2} />
+                <User className="h-7 w-7 md:h-10 md:w-10" strokeWidth={2} />
               </Button>
             </Link>
             
             <Button 
               variant="ghost" 
               size="lg"
-              className="text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white relative rounded-full p-3"
+              className="hidden md:flex text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white relative rounded-full p-3"
               onClick={() => router.push(link('/account/wishlist'))}
               title="Favorites"
             >
@@ -99,13 +99,13 @@ export default function Header({ store, categories, brands, basePath }: Storefro
             <Button 
               variant="ghost" 
               size="lg"
-              className="text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white relative rounded-full p-3"
+              className="text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white relative rounded-full p-1.5 md:p-3"
               onClick={openCart}
               title="Cart"
             >
-              <ShoppingCart className="h-10 w-10" strokeWidth={2} />
+              <ShoppingCart className="h-7 w-7 md:h-10 md:w-10" strokeWidth={2} />
               {itemCount > 0 && (
-                <span className="absolute top-0 right-0 bg-[#FF4A5D] text-white text-sm w-6 h-6 rounded-full flex items-center justify-center font-black animate-bounce">
+                <span className="absolute top-0 right-0 bg-[#FF4A5D] text-white text-xs md:text-sm w-5 h-5 md:w-6 md:h-6 rounded-full flex items-center justify-center font-black animate-bounce">
                   {itemCount}
                 </span>
               )}
@@ -114,8 +114,8 @@ export default function Header({ store, categories, brands, basePath }: Storefro
             {/* Mobile Menu Button */}
             <Button
               variant="ghost"
-              size="sm"
-              className="md:hidden text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-full"
+              size="lg"
+              className="md:hidden text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-full p-1.5"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
