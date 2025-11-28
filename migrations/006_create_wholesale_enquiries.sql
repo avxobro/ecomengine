@@ -24,3 +24,5 @@ CREATE INDEX IF NOT EXISTS idx_wholesale_enquiries_created_at ON wholesale_enqui
 COMMENT ON TABLE wholesale_enquiries IS 'Stores wholesale enquiry form submissions from store wholesale pages';
 
 
+
+

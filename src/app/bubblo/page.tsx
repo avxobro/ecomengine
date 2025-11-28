@@ -1,0 +1,44 @@
+import { notFound } from 'next/navigation';
+import { headers } from 'next/headers';
+import pool from '@/lib/db';
+import { Store } from '@/lib/types';
+import { getStoreBasePath } from '@/lib/store-utils';
+import BubbloHome from './bubblo-home';
+
+export default async function BubbloHomePage() {
+  // Get hostname for basePath
+  const headersList = await headers();
+  const forwardedHost = headersList.get('x-forwarded-host');
+  const host = forwardedHost || headersList.get('host') || '';
+  const hostname = host.split(':')[0].toLowerCase();
+
+  const storeResult = await pool.query(
+    'SELECT * FROM stores WHERE slug = $1 AND is_active = true',
+    ['bubblo']
+  );
+
+  if (storeResult.rows.length === 0) {
+    notFound();
+  }
+
+  const store: Store = storeResult.rows[0];
+  const basePath = getStoreBasePath('bubblo', hostname);
+
+  // Fetch products for this store with first image
+  const productsResult = await pool.query(`
+    SELECT DISTINCT ON (p.id)
+      p.*,
+      b.name as brand_name,
+      pi.url as image_url
+    FROM products p
+    LEFT JOIN brands b ON p.brand_id = b.id
+    LEFT JOIN product_images pi ON p.id = pi.product_id
+    WHERE p.store_id = $1
+    ORDER BY p.id, pi.display_order, pi.created_at
+  `, [store.id]);
+
+  const products = productsResult.rows;
+
+  return <BubbloHome store={store} products={products} basePath={basePath} />;
+}
+

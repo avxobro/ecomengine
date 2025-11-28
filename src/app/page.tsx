@@ -125,12 +125,12 @@ export default async function Home() {
     const brands = brandsResult.rows;
 
     // Dynamically import components
-    const BubbloHome = (await import('./[storeid]/bubblo-home')).default;
+    const BubbloHome = (await import('./bubblo/bubblo-home')).default;
     const Header = (await import('@/components/storefront/bubblo/Header')).default;
     const Footer = (await import('@/components/storefront/bubblo/Footer')).default;
     const { CartProvider } = await import('@/lib/cart-context');
     const { WishlistProvider } = await import('@/lib/wishlist-context');
-    const CartModal = (await import('@/components/storefront/CartModal')).default;
+    const CartModal = (await import('@/components/storefront/default/CartModal')).default;
     const { Toaster } = await import('sonner');
     const WhatsAppButton = (await import('@/components/storefront/bubblo/WhatsAppButton')).default;
 

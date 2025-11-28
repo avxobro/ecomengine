@@ -379,3 +379,5 @@ export default function BlogsClient({ initialBlogs, stores }: BlogsClientProps) 
   );
 }
 
+
+

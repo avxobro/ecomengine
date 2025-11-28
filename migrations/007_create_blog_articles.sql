@@ -63,3 +63,5 @@ FROM stores s
 WHERE s.slug = 'bubblo'
 LIMIT 1;
 
+
+
