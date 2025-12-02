@@ -1,0 +1,216 @@
+import nodemailer from 'nodemailer';
+import fs from 'fs';
+import path from 'path';
+
+type StoreBrand = 'bubblo' | 'fonzo';
+
+interface EmailOptions {
+  to: string;
+  subject: string;
+  brand: StoreBrand;
+  template?: string; // Template name (without .html extension)
+  data: {
+    customer_name?: string;
+    customer_email?: string;
+    customer_phone?: string;
+    subject?: string;
+    content?: string;
+    show_customer_info?: boolean;
+    [key: string]: any; // Allow additional dynamic data
+  };
+}
+
+interface MailjetConfig {
+  apiKey: string;
+  apiSecret: string;
+  fromEmail: string;
+}
+
+class EmailClient {
+  private transporter: nodemailer.Transporter | null = null;
+  private mailjetConfig: {
+    bubblo: MailjetConfig;
+    fonzo: MailjetConfig;
+  };
+
+  constructor() {
+    // Get Mailjet credentials from environment
+    const bubbloApiKey = process.env.MAILJET_SMTP_API_KEY;
+    const bubbloApiSecret = process.env.MAILJET_SMTP_API_SECRET;
+    const bubbloFrom = process.env.MAILJET_FROM_BUBBLO;
+    
+    const fonzoApiKey = process.env.MAILJET_SMTP_API_KEY; // Can be same or different
+    const fonzoApiSecret = process.env.MAILJET_SMTP_API_SECRET; // Can be same or different
+    const fonzoFrom = process.env.MAILJET_FROM_FONZO;
+
+    if (!bubbloApiKey || !bubbloApiSecret || !bubbloFrom) {
+      console.warn('Mailjet credentials not configured. Email sending will be disabled.');
+    }
+
+    this.mailjetConfig = {
+      bubblo: {
+        apiKey: bubbloApiKey || '',
+        apiSecret: bubbloApiSecret || '',
+        fromEmail: bubbloFrom || 'info@drinkbubblo.com',
+      },
+      fonzo: {
+        apiKey: fonzoApiKey || bubbloApiKey || '',
+        apiSecret: fonzoApiSecret || bubbloApiSecret || '',
+        fromEmail: fonzoFrom || 'info@drinkfonzo.com',
+      },
+    };
+
+    // Initialize transporter if credentials are available
+    if (bubbloApiKey && bubbloApiSecret) {
+      this.transporter = nodemailer.createTransport({
+        host: 'in-v3.mailjet.com',
+        port: 587,
+        secure: false, // true for 465, false for other ports
+        auth: {
+          user: bubbloApiKey,
+          pass: bubbloApiSecret,
+        },
+      });
+    }
+  }
+
+  /**
+   * Load and render HTML template
+   */
+  private async loadTemplate(brand: StoreBrand, templateName: string = 'base'): Promise<string> {
+    const templatePath = path.join(process.cwd(), 'src', 'lib', 'emails', brand, `${templateName}.html`);
+    
+    if (!fs.existsSync(templatePath)) {
+      throw new Error(`Template not found: ${templatePath}`);
+    }
+
+    return fs.readFileSync(templatePath, 'utf-8');
+  }
+
+  /**
+   * Simple template replacement (replace {{variable}} with values)
+   */
+  private replaceTemplateVariables(template: string, data: Record<string, any>): string {
+    let html = template;
+
+    // Handle customer info section
+    if (data.show_customer_info) {
+      const customerInfoHtml = `
+        <div class="customer-info">
+          <strong>Your Information:</strong><br>
+          Name: ${data.customer_name || 'N/A'}<br>
+          Email: ${data.customer_email || 'N/A'}<br>
+          ${data.customer_phone ? `Phone: ${data.customer_phone}<br>` : ''}
+        </div>
+      `;
+      html = html.replace(/\{\{CUSTOMER_INFO_SECTION\}\}/g, customerInfoHtml);
+    } else {
+      html = html.replace(/\{\{CUSTOMER_INFO_SECTION\}\}/g, '');
+    }
+
+    // Replace all {{variable}} with values
+    html = html.replace(/\{\{(\w+)\}\}/g, (match, key) => {
+      if (data[key] !== undefined) {
+        return String(data[key]);
+      }
+      // Handle special cases
+      if (key === 'current_year') {
+        return new Date().getFullYear().toString();
+      }
+      return match;
+    });
+
+    return html;
+  }
+
+  /**
+   * Get from email address for brand
+   */
+  private getFromEmail(brand: StoreBrand): string {
+    return this.mailjetConfig[brand].fromEmail;
+  }
+
+  /**
+   * Send email
+   */
+  async sendEmail(options: EmailOptions): Promise<void> {
+    if (!this.transporter) {
+      console.error('Email transporter not initialized. Check Mailjet credentials.');
+      throw new Error('Email service not configured');
+    }
+
+    try {
+      // Load template
+      const template = await this.loadTemplate(options.brand, options.template);
+
+      // Prepare template data
+      const templateData = {
+        subject: options.subject,
+        customer_name: options.data.customer_name || 'Customer',
+        customer_email: options.data.customer_email || options.to,
+        customer_phone: options.data.customer_phone || '',
+        show_customer_info: options.data.show_customer_info || false,
+        content: options.data.content || '',
+        unsubscribe_url: `${this.getBrandUrl(options.brand)}/account/preferences`,
+        preferences_url: `${this.getBrandUrl(options.brand)}/account/preferences`,
+        ...options.data, // Merge all additional data
+      };
+
+      // Render template
+      const html = this.replaceTemplateVariables(template, templateData);
+
+      // Send email
+      await this.transporter.sendMail({
+        from: `${this.getBrandName(options.brand)} <${this.getFromEmail(options.brand)}>`,
+        to: options.to,
+        subject: options.subject,
+        html: html,
+      });
+
+      console.log(`Email sent to ${options.to} using ${options.brand} template`);
+    } catch (error) {
+      console.error('Error sending email:', error);
+      throw error;
+    }
+  }
+
+  /**
+   * Get brand name
+   */
+  private getBrandName(brand: StoreBrand): string {
+    return brand === 'bubblo' ? 'Bubblo' : 'Fonzo';
+  }
+
+  /**
+   * Get brand URL
+   */
+  private getBrandUrl(brand: StoreBrand): string {
+    return brand === 'bubblo' ? 'https://www.drinkbubblo.com' : 'https://www.drinkfonzo.com';
+  }
+
+  /**
+   * Verify email configuration
+   */
+  async verifyConnection(): Promise<boolean> {
+    if (!this.transporter) {
+      return false;
+    }
+
+    try {
+      await this.transporter.verify();
+      return true;
+    } catch (error) {
+      console.error('Email connection verification failed:', error);
+      return false;
+    }
+  }
+}
+
+// Export singleton instance
+export const emailClient = new EmailClient();
+
+// Export convenience functions
+export async function sendEmail(options: EmailOptions): Promise<void> {
+  return emailClient.sendEmail(options);
+}
+

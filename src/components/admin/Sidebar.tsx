@@ -17,7 +17,8 @@ import {
   PackageOpen,
   Mail,
   Briefcase,
-  FileText
+  FileText,
+  Repeat
 } from 'lucide-react';
 
 const navigation = [
@@ -34,6 +35,7 @@ const navigation = [
   { name: 'Payments', href: '/management/payments', icon: Receipt },
   { name: 'Inventory', href: '/management/inventory', icon: PackageOpen },
   { name: 'Discounts', href: '/management/discounts', icon: PercentCircle },
+  { name: 'Subscriptions', href: '/management/subscription-plans', icon: Repeat },
   { name: 'Settings', href: '/management/settings', icon: Settings },
 ];
 

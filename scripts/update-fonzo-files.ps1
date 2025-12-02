@@ -12,3 +12,5 @@ Get-ChildItem -Path 'src/app/fonzo' -Recurse -Filter '*.tsx' | ForEach-Object {
 
 Write-Host "All fonzo files updated!"
 
+
+

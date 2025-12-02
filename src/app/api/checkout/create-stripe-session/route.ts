@@ -1,0 +1,139 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { stripe, formatAmountForStripe } from '@/lib/stripe';
+import pool from '@/lib/db';
+import { getCustomerCookie } from '@/lib/auth/cookies';
+import { verifyToken } from '@/lib/auth/jwt';
+
+export async function POST(request: NextRequest) {
+  try {
+    const token = await getCustomerCookie();
+    
+    if (!token) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const customer = await verifyToken(token);
+    
+    if (!customer) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const { store_id, items, shipping_address, success_url, cancel_url } = await request.json();
+
+    if (!store_id || !items || items.length === 0 || !success_url || !cancel_url) {
+      return NextResponse.json(
+        { error: 'Missing required fields' },
+        { status: 400 }
+      );
+    }
+
+    // Verify customer matches authenticated user
+    if (shipping_address?.customer_id && shipping_address.customer_id !== customer.id) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    // Fetch store details
+    const storeResult = await pool.query(
+      'SELECT name, slug, domain FROM stores WHERE id = $1 AND is_active = true',
+      [store_id]
+    );
+
+    if (storeResult.rows.length === 0) {
+      return NextResponse.json({ error: 'Store not found' }, { status: 404 });
+    }
+
+    const store = storeResult.rows[0];
+
+    // Get the original domain from request headers (for custom domain detection)
+    const forwardedHost = request.headers.get('x-forwarded-host');
+    const host = request.headers.get('host');
+    const originalHostname = (forwardedHost || host || '').split(':')[0].toLowerCase();
+    
+    // Determine if this is a custom domain request
+    const domainToStore: Record<string, string> = {
+      'drinkbubblo.com': 'bubblo',
+      'www.drinkbubblo.com': 'bubblo',
+      'drinkfonzo.com': 'fonzo',
+      'www.drinkfonzo.com': 'fonzo',
+    };
+    
+    const isCustomDomain = domainToStore[originalHostname] === store.slug;
+    const originalDomain = isCustomDomain ? originalHostname : null;
+
+    // Use Railway domain for callbacks (webhook will handle routing)
+    const railwayDomain = process.env.RAILWAY_PUBLIC_DOMAIN || 'ecomengine-production.up.railway.app';
+    const baseUrl = `https://${railwayDomain}`;
+
+    // Fetch product details for line items
+    const productIds = items.map((item: any) => item.product_id);
+    const productsResult = await pool.query(
+      `SELECT id, name, price, slug FROM products WHERE id = ANY($1::uuid[])`,
+      [productIds]
+    );
+
+    const productsMap = new Map(
+      productsResult.rows.map((p: any) => [p.id, p])
+    );
+
+    // Build Stripe line items
+    const lineItems = items.map((item: any) => {
+      const product = productsMap.get(item.product_id);
+      if (!product) {
+        throw new Error(`Product ${item.product_id} not found`);
+      }
+
+      return {
+        price_data: {
+          currency: 'gbp',
+          product_data: {
+            name: product.name,
+            metadata: {
+              product_id: product.id,
+              store_id: store_id,
+            },
+          },
+          unit_amount: formatAmountForStripe(item.price),
+        },
+        quantity: item.quantity,
+      };
+    });
+
+    // Override success/cancel URLs to use Railway domain with redirect handler
+    // This ensures webhooks work correctly and we can route back to the correct custom domain
+    const redirectSuccessUrl = `${baseUrl}/api/checkout/redirect?session_id={CHECKOUT_SESSION_ID}&type=success`;
+    const redirectCancelUrl = `${baseUrl}/api/checkout/redirect?session_id={CHECKOUT_SESSION_ID}&type=cancel`;
+
+    // Create Stripe Checkout Session
+    const session = await stripe.checkout.sessions.create({
+      payment_method_types: ['card'],
+      line_items: lineItems,
+      mode: 'payment',
+      success_url: redirectSuccessUrl,
+      cancel_url: redirectCancelUrl,
+      customer_email: customer.email,
+      metadata: {
+        store_id: store_id,
+        customer_id: customer.id,
+        shipping_address: JSON.stringify(shipping_address),
+        original_domain: originalDomain || '', // Store original domain for redirect
+        store_slug: store.slug, // Store slug for fallback routing
+      },
+      shipping_address_collection: {
+        allowed_countries: ['GB'], // UK only for now
+      },
+    });
+
+    return NextResponse.json({
+      sessionId: session.id,
+      url: session.url,
+    }, { status: 200 });
+
+  } catch (error: any) {
+    console.error('Create Stripe session error:', error);
+    return NextResponse.json(
+      { error: error.message || 'Failed to create checkout session' },
+      { status: 500 }
+    );
+  }
+}
+

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { Product } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -8,10 +8,26 @@ import { Minus, Plus, Leaf, Star, Droplet, Heart } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
 import { toast } from 'sonner';
 
+interface ProductVariant {
+  id: string;
+  sku: string;
+  price: number;
+  compare_at_price?: number;
+  is_default: boolean;
+  quantity?: number;
+  reserved?: number;
+  options: Array<{
+    option_name: string;
+    option_display_name: string;
+    value: string;
+    display_value: string;
+  }>;
+}
+
 interface BubbloProductViewProps {
   product: Product & { brand_name?: string; category_name?: string };
   images: Array<{ url: string; alt_text?: string }>;
-  availableQuantity: number;
+  variants: ProductVariant[];
   storeSlug: string;
   relatedProducts: any[];
   basePath: string;
@@ -20,17 +36,68 @@ interface BubbloProductViewProps {
 export default function BubbloProductView({ 
   product, 
   images, 
-  availableQuantity, 
+  variants,
   storeSlug,
   relatedProducts,
   basePath
 }: BubbloProductViewProps) {
   const [quantity, setQuantity] = useState(1);
-  const [selectedFlavor, setSelectedFlavor] = useState('original');
-  const [selectedPack, setSelectedPack] = useState('4-pack');
+  const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
   const { addItem } = useCart();
 
-  const basePrice = parseFloat(product.price.toString());
+  // Extract unique option types and their values from variants
+  const variantOptions = useMemo(() => {
+    const optionsMap = new Map<string, Set<string>>();
+    
+    variants.forEach(variant => {
+      variant.options.forEach(opt => {
+        if (!optionsMap.has(opt.option_name)) {
+          optionsMap.set(opt.option_name, new Set());
+        }
+        optionsMap.get(opt.option_name)!.add(JSON.stringify({
+          value: opt.value,
+          display_value: opt.display_value,
+          display_name: opt.option_display_name
+        }));
+      });
+    });
+
+    const result: Record<string, Array<{ value: string; display_value: string; display_name: string }>> = {};
+    optionsMap.forEach((values, key) => {
+      result[key] = Array.from(values).map(v => JSON.parse(v));
+    });
+
+    return result;
+  }, [variants]);
+
+  // Initialize selected options with defaults
+  useMemo(() => {
+    const defaults: Record<string, string> = {};
+    const defaultVariant = variants.find(v => v.is_default) || variants[0];
+    
+    if (defaultVariant) {
+      defaultVariant.options.forEach(opt => {
+        defaults[opt.option_name] = opt.value;
+      });
+    }
+    
+    setSelectedOptions(defaults);
+  }, [variants]);
+
+  // Find the currently selected variant based on selected options
+  const selectedVariant = useMemo(() => {
+    return variants.find(variant => {
+      return variant.options.every(opt => 
+        selectedOptions[opt.option_name] === opt.value
+      );
+    }) || variants[0];
+  }, [variants, selectedOptions]);
+
+  const availableQuantity = selectedVariant 
+    ? (selectedVariant.quantity || 0) - (selectedVariant.reserved || 0)
+    : 0;
+
+  const basePrice = selectedVariant ? parseFloat(selectedVariant.price.toString()) : parseFloat(product.price.toString());
   const subscribePrice = basePrice * 0.85; // 15% discount for subscription
   
   const handleQuantityChange = (delta: number) => {
@@ -39,16 +106,31 @@ export default function BubbloProductView({
   };
 
   const handleAddToCart = (isSubscription: boolean = false) => {
+    if (!selectedVariant) {
+      toast.error('Please select a variant');
+      return;
+    }
+
     addItem({
       product_id: product.id,
+      product_variant_id: selectedVariant.id,
       name: product.name,
       slug: product.slug,
       price: isSubscription ? subscribePrice : basePrice,
       image_url: images[0]?.url,
       brand_name: product.brand_name,
+      variant_sku: selectedVariant.sku,
+      variant_options: selectedVariant.options.map(o => o.display_value).join(', '),
     }, quantity);
     
     toast.success(isSubscription ? '✅ Subscription added to cart!' : '✅ Added to cart!');
+  };
+
+  const handleOptionChange = (optionName: string, value: string) => {
+    setSelectedOptions(prev => ({
+      ...prev,
+      [optionName]: value
+    }));
   };
 
   return (
@@ -135,54 +217,61 @@ export default function BubbloProductView({
               </div>
             )}
 
-            {/* Flavor Selector */}
-            <div className="mb-6">
-              <label htmlFor="flavor" className="block text-[#0F140A] font-black mb-3 text-lg">
-                Flavour
-              </label>
-              <select
-                id="flavor"
-                value={selectedFlavor}
-                onChange={(e) => setSelectedFlavor(e.target.value)}
-                className="w-full px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold text-lg focus:outline-none focus:ring-2 focus:ring-[#FF4A5D] bg-white"
-              >
-                <option value="original">Original</option>
-                <option value="strawberry">Strawberry</option>
-                <option value="mango">Mango</option>
-                <option value="blue-raspberry">Blue Raspberry</option>
-                <option value="passion-fruit">Passion Fruit</option>
-              </select>
-            </div>
-
-            {/* Pack Size Selector */}
-            <div className="mb-6">
-              <div className="flex items-center justify-between border-2 border-[#0F140A] rounded-full p-2">
-                <button
-                  onClick={() => setSelectedPack('4-pack')}
-                  className={`flex-1 py-3 rounded-full font-black text-lg transition-all ${
-                    selectedPack === '4-pack'
-                      ? 'bg-[#0F140A] text-white'
-                      : 'text-[#0F140A] hover:bg-gray-100'
-                  }`}
-                >
-                  4 Pack
-                </button>
-                <button
-                  onClick={() => setSelectedPack('12-pack')}
-                  className={`flex-1 py-3 rounded-full font-black text-lg transition-all ${
-                    selectedPack === '12-pack'
-                      ? 'bg-[#0F140A] text-white'
-                      : 'text-[#0F140A] hover:bg-gray-100'
-                  }`}
-                >
-                  12 Pack
-                </button>
-              </div>
-            </div>
+            {/* Variant Options */}
+            {Object.entries(variantOptions).map(([optionName, values]) => {
+              const displayName = values[0]?.display_name || optionName;
+              
+              // If pack_size, use button style
+              if (optionName === 'pack_size' && values.length > 1) {
+                return (
+                  <div key={optionName} className="mb-6">
+                    <label className="block text-[#0F140A] font-black mb-3 text-lg">
+                      {displayName}
+                    </label>
+                    <div className="flex items-center justify-between border-2 border-[#0F140A] rounded-full p-2">
+                      {values.map((option) => (
+                        <button
+                          key={option.value}
+                          onClick={() => handleOptionChange(optionName, option.value)}
+                          className={`flex-1 py-3 rounded-full font-black text-lg transition-all ${
+                            selectedOptions[optionName] === option.value
+                              ? 'bg-[#0F140A] text-white'
+                              : 'text-[#0F140A] hover:bg-gray-100'
+                          }`}
+                        >
+                          {option.display_value}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                );
+              }
+              
+              // For other options, use dropdown
+              return (
+                <div key={optionName} className="mb-6">
+                  <label htmlFor={optionName} className="block text-[#0F140A] font-black mb-3 text-lg">
+                    {displayName}
+                  </label>
+                  <select
+                    id={optionName}
+                    value={selectedOptions[optionName] || ''}
+                    onChange={(e) => handleOptionChange(optionName, e.target.value)}
+                    className="w-full px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold text-lg focus:outline-none focus:ring-2 focus:ring-[#FF4A5D] bg-white"
+                  >
+                    {values.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.display_value}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              );
+            })}
 
             {/* Quantity Selector */}
             <div className="mb-8">
-              <div className="flex items-center justify-center gap-6 bg-gray-50 rounded-full py-4 px-8 max-w-sm">
+              <div className="flex items-center justify-center gap-6 bg-gray-50 rounded-full py-4 px-8 w-full">
                 <button
                   onClick={() => handleQuantityChange(-1)}
                   disabled={quantity <= 1}
@@ -203,22 +292,43 @@ export default function BubbloProductView({
               </div>
             </div>
 
+            {/* Price Display */}
+            {selectedVariant && (
+              <div className="mb-6 text-center">
+                <div className="flex items-center justify-center gap-3">
+                  <p className="text-4xl font-black text-[#0F140A]">
+                    £{basePrice.toFixed(2)}
+                  </p>
+                  {selectedVariant.compare_at_price && selectedVariant.compare_at_price > basePrice && (
+                    <div>
+                      <p className="text-xl text-gray-500 line-through">
+                        £{parseFloat(selectedVariant.compare_at_price.toString()).toFixed(2)}
+                      </p>
+                      <p className="text-sm text-green-600 font-semibold">
+                        Save £{(parseFloat(selectedVariant.compare_at_price.toString()) - basePrice).toFixed(2)}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
             {/* CTA Buttons */}
             <div className="space-y-4 mb-6">
               <button
                 onClick={() => handleAddToCart(true)}
-                disabled={availableQuantity === 0}
+                disabled={availableQuantity === 0 || !selectedVariant}
                 className="w-full bg-[#FF4A5D] hover:bg-[#0F140A] disabled:bg-gray-300 text-white py-6 rounded-full font-black text-xl shadow-xl hover:shadow-2xl transition-all"
               >
                 <div className="flex flex-col items-center">
-                  <span>Subscribe & Save</span>
+                  <span>Subscribe & Save 15%</span>
                   <span className="text-2xl">£{(subscribePrice * quantity).toFixed(2)}</span>
                 </div>
               </button>
 
               <button
                 onClick={() => handleAddToCart(false)}
-                disabled={availableQuantity === 0}
+                disabled={availableQuantity === 0 || !selectedVariant}
                 className="w-full bg-[#0F140A] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-white py-6 rounded-full font-black text-xl shadow-xl hover:shadow-2xl transition-all"
               >
                 <div className="flex flex-col items-center">

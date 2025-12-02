@@ -61,6 +61,9 @@ export interface Product {
   description?: string;
   price: number;
   compare_at_price?: number;
+  is_subscription_eligible?: boolean;
+  subscription_6pack_price?: number;
+  subscription_12pack_price?: number;
   created_at: Date;
   updated_at: Date;
 }
@@ -74,9 +77,43 @@ export interface ProductImage {
   created_at: Date;
 }
 
-export interface Inventory {
+export interface VariantOption {
+  id: string;
+  name: string;
+  display_name: string;
+  created_at: Date;
+}
+
+export interface VariantOptionValue {
+  id: string;
+  variant_option_id: string;
+  value: string;
+  display_value: string;
+  created_at: Date;
+}
+
+export interface ProductVariant {
   id: string;
   product_id: string;
+  sku: string;
+  price: number;
+  compare_at_price?: number;
+  is_default: boolean;
+  is_active: boolean;
+  created_at: Date;
+  updated_at: Date;
+}
+
+export interface ProductVariantOption {
+  id: string;
+  product_variant_id: string;
+  variant_option_value_id: string;
+  created_at: Date;
+}
+
+export interface Inventory {
+  id: string;
+  product_variant_id: string;
   quantity: number;
   reserved: number;
   created_at: Date;
@@ -100,6 +137,7 @@ export interface OrderItem {
   id: string;
   order_id: string;
   product_id: string;
+  product_variant_id?: string;
   quantity: number;
   price_at_purchase: number;
   created_at: Date;
@@ -123,6 +161,65 @@ export interface Refund {
   status: string;
   created_at: Date;
   updated_at: Date;
+}
+
+// Subscription Types
+export interface SubscriptionPlan {
+  id: string;
+  store_id: string;
+  product_id: string;
+  name: string;
+  description?: string;
+  pack_size: number; // 6 or 12
+  interval_days: number; // 15 or 30
+  price: number;
+  stripe_price_id?: string;
+  is_active: boolean;
+  created_at: Date;
+  updated_at: Date;
+}
+
+export interface Subscription {
+  id: string;
+  store_id: string;
+  customer_id: string;
+  subscription_plan_id: string;
+  stripe_subscription_id: string;
+  stripe_customer_id?: string;
+  status: 'active' | 'paused' | 'cancelled' | 'past_due' | 'unpaid' | 'trialing';
+  quantity: number;
+  current_period_start: Date;
+  current_period_end: Date;
+  cancel_at_period_end: boolean;
+  cancelled_at?: Date;
+  shipping_address?: any;
+  created_at: Date;
+  updated_at: Date;
+}
+
+export interface SubscriptionItem {
+  id: string;
+  subscription_id: string;
+  product_id: string;
+  quantity: number;
+  price_at_subscription: number;
+  created_at: Date;
+}
+
+export interface SubscriptionHistory {
+  id: string;
+  subscription_id: string;
+  event_type: string;
+  event_data?: any;
+  created_at: Date;
+}
+
+export interface SubscriptionOrder {
+  id: string;
+  subscription_id: string;
+  order_id: string;
+  delivery_date: Date;
+  created_at: Date;
 }
 
 export interface Wishlist {

@@ -4,12 +4,15 @@ import { createContext, useContext, useState, useEffect, ReactNode } from 'react
 
 export interface CartItem {
   product_id: string;
+  product_variant_id?: string;
   name: string;
   slug: string;
   price: number;
   quantity: number;
   image_url?: string;
   brand_name?: string;
+  variant_sku?: string;
+  variant_options?: string;
 }
 
 interface CartContextType {
@@ -50,7 +53,11 @@ export function CartProvider({ children, storeSlug }: { children: ReactNode; sto
 
   const addItem = (item: Omit<CartItem, 'quantity'>, quantity: number = 1) => {
     setItems(current => {
-      const existingIndex = current.findIndex(i => i.product_id === item.product_id);
+      // Match by product_id AND variant_id (if present)
+      const existingIndex = current.findIndex(i => 
+        i.product_id === item.product_id && 
+        i.product_variant_id === item.product_variant_id
+      );
       
       if (existingIndex > -1) {
         // Update quantity if item already exists

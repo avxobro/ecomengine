@@ -37,15 +37,6 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
     phone: customer.default_shipping_address?.phone || customer.phone || '',
   });
 
-  // Payment information (mock)
-  const [paymentInfo, setPaymentInfo] = useState({
-    card_number: '',
-    card_name: '',
-    expiry_month: '',
-    expiry_year: '',
-    cvv: '',
-  });
-
   // Redirect if cart is empty
   useEffect(() => {
     if (items.length === 0) {
@@ -58,32 +49,44 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
     setLoading(true);
 
     try {
-      const response = await fetch('/api/checkout/create-order', {
+      // Validate shipping address
+      if (!shippingAddress.full_name || !shippingAddress.address_line1 || 
+          !shippingAddress.city || !shippingAddress.postcode || !shippingAddress.phone) {
+        throw new Error('Please fill in all required shipping address fields');
+      }
+
+      // Create Stripe Checkout Session
+      // Note: success_url and cancel_url are now handled server-side to use Railway domain
+      // The API will automatically route back to the correct custom domain after payment
+      const response = await fetch('/api/checkout/create-stripe-session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           store_id: store.id,
-          customer_id: customer.id,
           items: items.map(item => ({
             product_id: item.product_id,
             quantity: item.quantity,
             price: item.price,
           })),
-          shipping_address: shippingAddress,
-          total_amount: totalAmount,
+          shipping_address: {
+            ...shippingAddress,
+            customer_id: customer.id,
+          },
+          // URLs are now handled server-side - these are kept for backward compatibility but ignored
+          success_url: `${window.location.origin}/${store.slug}/order-confirmation?session_id={CHECKOUT_SESSION_ID}`,
+          cancel_url: `${window.location.origin}/${store.slug}/checkout`,
         }),
       });
 
       if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.error || 'Failed to place order');
+        throw new Error(error.error || 'Failed to create checkout session');
       }
 
-      const { order_number } = await response.json();
+      const { url } = await response.json();
 
-      // Clear cart and redirect to success page (hard redirect to prevent cart empty redirect)
-      clearCart();
-      window.location.href = `/${store.slug}/order-confirmation?order=${order_number}`;
+      // Redirect to Stripe Checkout
+      window.location.href = url;
     } catch (error) {
       alert(error instanceof Error ? error.message : 'An error occurred');
       setLoading(false);
@@ -184,96 +187,28 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
             <CardHeader className="bg-[#FF4A5D] border-b-4 border-[#0F140A]">
               <CardTitle className="flex items-center gap-2 text-white font-black uppercase font-zalando">
                 <CreditCard className="h-6 w-6" />
-                Payment Details
+                Secure Payment
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 p-6">
               <div className="bg-[#FFEE3E] border-4 border-[#0F140A] p-4 rounded-xl flex items-start gap-3">
                 <Lock className="h-6 w-6 text-[#0F140A] flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-sm font-black text-[#0F140A] uppercase">Secure Payment</p>
-                  <p className="text-xs font-bold text-[#0F140A]">Your payment information is encrypted and secure</p>
+                  <p className="text-sm font-black text-[#0F140A] uppercase">Powered by Stripe</p>
+                  <p className="text-xs font-bold text-[#0F140A]">
+                    Your payment will be securely processed by Stripe. You'll be redirected to Stripe's secure checkout page to complete your payment.
+                  </p>
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="card_number">Card Number *</Label>
-                <Input
-                  id="card_number"
-                  value={paymentInfo.card_number}
-                  onChange={(e) => {
-                    const value = e.target.value.replace(/\s/g, '');
-                    if (value.length <= 16 && /^\d*$/.test(value)) {
-                      setPaymentInfo({ ...paymentInfo, card_number: value });
-                    }
-                  }}
-                  required
-                  placeholder="1234 5678 9012 3456"
-                  maxLength={16}
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="card_name">Cardholder Name *</Label>
-                <Input
-                  id="card_name"
-                  value={paymentInfo.card_name}
-                  onChange={(e) => setPaymentInfo({ ...paymentInfo, card_name: e.target.value })}
-                  required
-                  placeholder="Name on card"
-                />
-              </div>
-
-              <div className="grid grid-cols-3 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="expiry_month">Month *</Label>
-                  <Input
-                    id="expiry_month"
-                    value={paymentInfo.expiry_month}
-                    onChange={(e) => {
-                      const value = e.target.value;
-                      if (value.length <= 2 && /^\d*$/.test(value)) {
-                        setPaymentInfo({ ...paymentInfo, expiry_month: value });
-                      }
-                    }}
-                    required
-                    placeholder="MM"
-                    maxLength={2}
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="expiry_year">Year *</Label>
-                  <Input
-                    id="expiry_year"
-                    value={paymentInfo.expiry_year}
-                    onChange={(e) => {
-                      const value = e.target.value;
-                      if (value.length <= 2 && /^\d*$/.test(value)) {
-                        setPaymentInfo({ ...paymentInfo, expiry_year: value });
-                      }
-                    }}
-                    required
-                    placeholder="YY"
-                    maxLength={2}
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="cvv">CVV *</Label>
-                  <Input
-                    id="cvv"
-                    value={paymentInfo.cvv}
-                    onChange={(e) => {
-                      const value = e.target.value;
-                      if (value.length <= 3 && /^\d*$/.test(value)) {
-                        setPaymentInfo({ ...paymentInfo, cvv: value });
-                      }
-                    }}
-                    required
-                    placeholder="123"
-                    maxLength={3}
-                  />
+              <div className="bg-white border-2 border-[#0F140A] p-4 rounded-xl">
+                <p className="text-sm font-bold text-[#0F140A] mb-2">Accepted Payment Methods:</p>
+                <div className="flex items-center gap-2 text-xs text-gray-600">
+                  <span>💳 Visa</span>
+                  <span>💳 Mastercard</span>
+                  <span>💳 American Express</span>
+                  <span>💳 Apple Pay</span>
+                  <span>💳 Google Pay</span>
                 </div>
               </div>
             </CardContent>

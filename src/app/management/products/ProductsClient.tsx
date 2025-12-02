@@ -321,7 +321,7 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="price">Price (£) *</Label>
+                  <Label htmlFor="price">Base Price (£) *</Label>
                   <Input
                     id="price"
                     type="number"
@@ -332,6 +332,7 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
                     required
                     placeholder="19.99"
                   />
+                  <p className="text-xs text-gray-500">Default price (variants can override)</p>
                 </div>
                 
                 <div className="space-y-2">
@@ -350,6 +351,12 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
                   />
                   <p className="text-xs text-gray-500">Original price for discounts</p>
                 </div>
+              </div>
+
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                <p className="text-sm text-blue-900">
+                  💡 <strong>Tip:</strong> After creating the product, click the image icon to add variants (e.g., 4-pack, 12-pack) with different prices and inventory.
+                </p>
               </div>
 
               <div className="space-y-2">

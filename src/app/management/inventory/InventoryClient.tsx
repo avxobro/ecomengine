@@ -36,6 +36,8 @@ interface InventoryWithDetails extends Inventory {
   store_name: string;
   store_id: string;
   price: number;
+  variant_sku?: string;
+  variant_options?: string;
 }
 
 interface InventoryClientProps {
@@ -248,7 +250,15 @@ export default function InventoryClient({ initialInventory }: InventoryClientPro
 
                 return (
                   <TableRow key={item.id}>
-                    <TableCell className="font-medium">{item.product_name}</TableCell>
+                    <TableCell>
+                      <div className="font-medium">{item.product_name}</div>
+                      {item.variant_sku && (
+                        <div className="text-xs text-gray-500 mt-1">
+                          SKU: {item.variant_sku}
+                          {item.variant_options && ` • ${item.variant_options}`}
+                        </div>
+                      )}
+                    </TableCell>
                     <TableCell className="text-sm">{item.store_name}</TableCell>
                     <TableCell className="font-semibold">{item.quantity}</TableCell>
                     <TableCell className="text-gray-600">{item.reserved}</TableCell>

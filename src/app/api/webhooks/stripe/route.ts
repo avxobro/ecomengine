@@ -1,0 +1,531 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { stripe } from '@/lib/stripe';
+import pool from '@/lib/db';
+import Stripe from 'stripe';
+
+// Disable body parsing, we need the raw body for webhook signature verification
+export const runtime = 'nodejs';
+
+// Get the raw body as a buffer
+async function getRawBody(request: NextRequest): Promise<Buffer> {
+  const chunks: Uint8Array[] = [];
+  const reader = request.body?.getReader();
+  
+  if (!reader) {
+    throw new Error('Request body is not available');
+  }
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (value) chunks.push(value);
+  }
+
+  // Combine all chunks into a single buffer
+  const totalLength = chunks.reduce((acc, chunk) => acc + chunk.length, 0);
+  const result = new Uint8Array(totalLength);
+  let offset = 0;
+  for (const chunk of chunks) {
+    result.set(chunk, offset);
+    offset += chunk.length;
+  }
+
+  return Buffer.from(result);
+}
+
+export async function POST(request: NextRequest) {
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+
+  if (!webhookSecret) {
+    console.error('STRIPE_WEBHOOK_SECRET is not set');
+    return NextResponse.json(
+      { error: 'Webhook secret not configured' },
+      { status: 500 }
+    );
+  }
+
+  try {
+    const rawBody = await getRawBody(request);
+    const signature = request.headers.get('stripe-signature');
+
+    if (!signature) {
+      return NextResponse.json(
+        { error: 'No signature provided' },
+        { status: 400 }
+      );
+    }
+
+    // Verify webhook signature
+    let event: Stripe.Event;
+    try {
+      event = stripe.webhooks.constructEvent(
+        rawBody,
+        signature,
+        webhookSecret
+      ) as Stripe.Event;
+    } catch (err: any) {
+      console.error('Webhook signature verification failed:', err.message);
+      return NextResponse.json(
+        { error: `Webhook signature verification failed: ${err.message}` },
+        { status: 400 }
+      );
+    }
+
+    // Handle different event types
+    switch (event.type) {
+      case 'checkout.session.completed': {
+        const session = event.data.object as Stripe.Checkout.Session;
+        
+        // Create order in database
+        const client = await pool.connect();
+        try {
+          await client.query('BEGIN');
+
+          const metadata = session.metadata;
+          if (!metadata) {
+            throw new Error('Session metadata is missing');
+          }
+
+          const store_id = metadata.store_id;
+          const customer_id = metadata.customer_id;
+          const shipping_address = metadata.shipping_address 
+            ? JSON.parse(metadata.shipping_address)
+            : null;
+
+          // Generate order number
+          const timestamp = Date.now();
+          const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+          const order_number = `${timestamp}-${random}`;
+
+          // Create order
+          const orderResult = await client.query(
+            `INSERT INTO orders (store_id, customer_id, order_number, status, total_amount, shipping_address, billing_address)
+             VALUES ($1, $2, $3, $4, $5, $6, $7)
+             RETURNING id, order_number`,
+            [
+              store_id,
+              customer_id,
+              order_number,
+              'confirmed',
+              (session.amount_total || 0) / 100, // Convert from pence to pounds
+              shipping_address ? JSON.stringify(shipping_address) : null,
+              shipping_address ? JSON.stringify(shipping_address) : null,
+            ]
+          );
+
+          const order = orderResult.rows[0];
+
+          // Retrieve line items from Stripe
+          const lineItems = await stripe.checkout.sessions.listLineItems(session.id, {
+            expand: ['data.price.product'],
+          });
+
+          // Create order items and update inventory
+          for (const item of lineItems.data) {
+            const product = item.price?.product as any;
+            const productId = product?.metadata?.product_id;
+            if (!productId) continue;
+
+            const quantity = item.quantity || 1;
+            const price = (item.price?.unit_amount || 0) / 100;
+
+            // Insert order item
+            await client.query(
+              `INSERT INTO order_items (order_id, product_id, quantity, price_at_purchase)
+               VALUES ($1, $2, $3, $4)`,
+              [order.id, productId, quantity, price]
+            );
+
+            // Update inventory - decrease available quantity
+            await client.query(
+              `UPDATE inventory 
+               SET quantity = quantity - $1, reserved = GREATEST(0, reserved - $1)
+               WHERE product_id = $2`,
+              [quantity, productId]
+            );
+          }
+
+          // Create payment record
+          const paymentIntentId = typeof session.payment_intent === 'string' 
+            ? session.payment_intent 
+            : session.payment_intent?.id || null;
+          
+          await client.query(
+            `INSERT INTO payments (order_id, stripe_payment_id, amount, status)
+             VALUES ($1, $2, $3, $4)`,
+            [
+              order.id,
+              paymentIntentId || session.id, // Use payment_intent if available, otherwise session.id
+              (session.amount_total || 0) / 100,
+              'completed',
+            ]
+          );
+
+          await client.query('COMMIT');
+          console.log(`Order ${order.order_number} created from Stripe session ${session.id}`);
+
+        } catch (error) {
+          await client.query('ROLLBACK');
+          console.error('Error processing checkout.session.completed:', error);
+          throw error;
+        } finally {
+          client.release();
+        }
+        break;
+      }
+
+      case 'payment_intent.succeeded': {
+        const paymentIntent = event.data.object as Stripe.PaymentIntent;
+        
+        // Update payment status if order exists
+        await pool.query(
+          `UPDATE payments 
+           SET status = 'completed', updated_at = CURRENT_TIMESTAMP
+           WHERE stripe_payment_id = $1`,
+          [paymentIntent.id]
+        );
+        break;
+      }
+
+      case 'payment_intent.payment_failed': {
+        const paymentIntent = event.data.object as Stripe.PaymentIntent;
+        
+        // Update payment status
+        await pool.query(
+          `UPDATE payments 
+           SET status = 'failed', updated_at = CURRENT_TIMESTAMP
+           WHERE stripe_payment_id = $1`,
+          [paymentIntent.id]
+        );
+        break;
+      }
+
+      case 'charge.refunded': {
+        const charge = event.data.object as Stripe.Charge;
+        
+        // Find payment and create refund record
+        const paymentResult = await pool.query(
+          'SELECT id, order_id FROM payments WHERE stripe_payment_id = $1',
+          [charge.payment_intent as string]
+        );
+
+        if (paymentResult.rows.length > 0) {
+          const payment = paymentResult.rows[0];
+          
+          await pool.query(
+            `INSERT INTO refunds (payment_id, amount, reason, status)
+             VALUES ($1, $2, $3, $4)
+             ON CONFLICT DO NOTHING`,
+            [
+              payment.id,
+              (charge.amount_refunded || 0) / 100,
+              'Refunded via Stripe',
+              'completed',
+            ]
+          );
+        }
+        break;
+      }
+
+      // Subscription Events
+      case 'customer.subscription.created': {
+        const subscription = event.data.object as Stripe.Subscription;
+        
+        // Update subscription status in database
+        const stripeSubscription = subscription as any;
+        await pool.query(
+          `UPDATE subscriptions 
+           SET status = $1, 
+               current_period_start = $2,
+               current_period_end = $3,
+               updated_at = CURRENT_TIMESTAMP
+           WHERE stripe_subscription_id = $4`,
+          [
+            subscription.status === 'active' ? 'active' : 'trialing',
+            new Date(stripeSubscription.current_period_start * 1000),
+            new Date(stripeSubscription.current_period_end * 1000),
+            subscription.id,
+          ]
+        );
+
+        // Add to subscription history
+        const subResult = await pool.query(
+          'SELECT id FROM subscriptions WHERE stripe_subscription_id = $1',
+          [subscription.id]
+        );
+
+        if (subResult.rows.length > 0) {
+          await pool.query(
+            `INSERT INTO subscription_history (subscription_id, event_type, event_data)
+             VALUES ($1, $2, $3)`,
+            [
+              subResult.rows[0].id,
+              'created',
+              JSON.stringify({ stripe_subscription_id: subscription.id, status: subscription.status }),
+            ]
+          );
+        }
+        break;
+      }
+
+      case 'customer.subscription.updated': {
+        const subscription = event.data.object as Stripe.Subscription;
+        
+        const { mapStripeStatusToInternal } = await import('@/lib/stripe-subscriptions');
+        const status = mapStripeStatusToInternal(subscription.status);
+
+        // Update subscription in database
+        await pool.query(
+          `UPDATE subscriptions 
+           SET status = $1,
+               current_period_start = $2,
+               current_period_end = $3,
+               cancel_at_period_end = $4,
+               cancelled_at = $5,
+               updated_at = CURRENT_TIMESTAMP
+           WHERE stripe_subscription_id = $6`,
+          [
+            status,
+            new Date((subscription as any).current_period_start * 1000),
+            new Date((subscription as any).current_period_end * 1000),
+            (subscription as any).cancel_at_period_end || false,
+            (subscription as any).canceled_at ? new Date((subscription as any).canceled_at * 1000) : null,
+            subscription.id,
+          ]
+        );
+
+        // Add to subscription history
+        const subResult = await pool.query(
+          'SELECT id FROM subscriptions WHERE stripe_subscription_id = $1',
+          [subscription.id]
+        );
+
+        if (subResult.rows.length > 0) {
+          await pool.query(
+            `INSERT INTO subscription_history (subscription_id, event_type, event_data)
+             VALUES ($1, $2, $3)`,
+            [
+              subResult.rows[0].id,
+              'updated',
+              JSON.stringify({ 
+                status: subscription.status,
+                cancel_at_period_end: subscription.cancel_at_period_end,
+              }),
+            ]
+          );
+        }
+        break;
+      }
+
+      case 'customer.subscription.deleted': {
+        const subscription = event.data.object as Stripe.Subscription;
+        
+        // Mark subscription as cancelled
+        await pool.query(
+          `UPDATE subscriptions 
+           SET status = 'cancelled',
+               cancelled_at = CURRENT_TIMESTAMP,
+               updated_at = CURRENT_TIMESTAMP
+           WHERE stripe_subscription_id = $1`,
+          [subscription.id]
+        );
+
+        // Add to subscription history
+        const subResult = await pool.query(
+          'SELECT id FROM subscriptions WHERE stripe_subscription_id = $1',
+          [subscription.id]
+        );
+
+        if (subResult.rows.length > 0) {
+          await pool.query(
+            `INSERT INTO subscription_history (subscription_id, event_type, event_data)
+             VALUES ($1, $2, $3)`,
+            [
+              subResult.rows[0].id,
+              'cancelled',
+              JSON.stringify({ stripe_subscription_id: subscription.id }),
+            ]
+          );
+        }
+        break;
+      }
+
+      case 'invoice.payment_succeeded': {
+        const invoice = event.data.object as any;
+        
+        // Check if this is a subscription invoice
+        if (invoice.subscription) {
+          const subscriptionId = typeof invoice.subscription === 'string' 
+            ? invoice.subscription 
+            : invoice.subscription.id;
+
+          // Find subscription in database
+          const subResult = await pool.query(
+            `SELECT s.*, sp.product_id, sp.pack_size
+             FROM subscriptions s
+             JOIN subscription_plans sp ON s.subscription_plan_id = sp.id
+             WHERE s.stripe_subscription_id = $1`,
+            [subscriptionId]
+          );
+
+          if (subResult.rows.length > 0) {
+            const subscription = subResult.rows[0];
+            const client = await pool.connect();
+            
+            try {
+              await client.query('BEGIN');
+
+              // Generate order number
+              const timestamp = Date.now();
+              const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+              const order_number = `${timestamp}-${random}`;
+
+              // Create order for subscription delivery
+              const orderResult = await client.query(
+                `INSERT INTO orders (store_id, customer_id, order_number, status, total_amount, shipping_address, billing_address)
+                 VALUES ($1, $2, $3, $4, $5, $6, $7)
+                 RETURNING id, order_number`,
+                [
+                  subscription.store_id,
+                  subscription.customer_id,
+                  order_number,
+                  'confirmed',
+                  (invoice.amount_paid || 0) / 100,
+                  subscription.shipping_address,
+                  subscription.shipping_address,
+                ]
+              );
+
+              const order = orderResult.rows[0];
+
+              // Create order item
+              const quantity = subscription.pack_size * subscription.quantity;
+              await client.query(
+                `INSERT INTO order_items (order_id, product_id, quantity, price_at_purchase)
+                 VALUES ($1, $2, $3, $4)`,
+                [
+                  order.id,
+                  subscription.product_id,
+                  quantity,
+                  (invoice.amount_paid || 0) / 100 / subscription.quantity,
+                ]
+              );
+
+              // Link order to subscription
+              await client.query(
+                `INSERT INTO subscription_orders (subscription_id, order_id, delivery_date)
+                 VALUES ($1, $2, $3)`,
+                [
+                  subscription.id,
+                  order.id,
+                  new Date((subscription as any).current_period_end),
+                ]
+              );
+
+              // Create payment record
+              const paymentIntentId = typeof invoice.payment_intent === 'string' 
+                ? invoice.payment_intent 
+                : invoice.payment_intent?.id || invoice.id;
+
+              await client.query(
+                `INSERT INTO payments (order_id, stripe_payment_id, amount, status)
+                 VALUES ($1, $2, $3, $4)`,
+                [
+                  order.id,
+                  paymentIntentId,
+                  (invoice.amount_paid || 0) / 100,
+                  'completed',
+                ]
+              );
+
+              // Update inventory
+              await client.query(
+                `UPDATE inventory 
+                 SET quantity = quantity - $1
+                 WHERE product_id = $2`,
+                [quantity, subscription.product_id]
+              );
+
+              // Add to subscription history
+              await client.query(
+                `INSERT INTO subscription_history (subscription_id, event_type, event_data)
+                 VALUES ($1, $2, $3)`,
+                [
+                  subscription.id,
+                  'renewed',
+                  JSON.stringify({ 
+                    order_id: order.id,
+                    order_number: order.order_number,
+                    invoice_id: invoice.id,
+                  }),
+                ]
+              );
+
+              await client.query('COMMIT');
+              console.log(`Subscription order ${order.order_number} created for subscription ${subscription.id}`);
+
+            } catch (error) {
+              await client.query('ROLLBACK');
+              console.error('Error processing subscription invoice:', error);
+              throw error;
+            } finally {
+              client.release();
+            }
+          }
+        }
+        break;
+      }
+
+      case 'invoice.payment_failed': {
+        const invoice = event.data.object as any;
+        
+        // Update subscription status to past_due if it's a subscription invoice
+        if (invoice.subscription) {
+          const subscriptionId = typeof invoice.subscription === 'string' 
+            ? invoice.subscription 
+            : invoice.subscription.id;
+
+          await pool.query(
+            `UPDATE subscriptions 
+             SET status = 'past_due',
+                 updated_at = CURRENT_TIMESTAMP
+             WHERE stripe_subscription_id = $1`,
+            [subscriptionId]
+          );
+
+          // Add to subscription history
+          const subResult = await pool.query(
+            'SELECT id FROM subscriptions WHERE stripe_subscription_id = $1',
+            [subscriptionId]
+          );
+
+          if (subResult.rows.length > 0) {
+            await pool.query(
+              `INSERT INTO subscription_history (subscription_id, event_type, event_data)
+               VALUES ($1, $2, $3)`,
+              [
+                subResult.rows[0].id,
+                'payment_failed',
+                JSON.stringify({ invoice_id: invoice.id }),
+              ]
+            );
+          }
+        }
+        break;
+      }
+
+      default:
+        console.log(`Unhandled event type: ${event.type}`);
+    }
+
+    return NextResponse.json({ received: true }, { status: 200 });
+
+  } catch (error: any) {
+    console.error('Webhook error:', error);
+    return NextResponse.json(
+      { error: error.message || 'Webhook processing failed' },
+      { status: 500 }
+    );
+  }
+}
+

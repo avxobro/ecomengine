@@ -73,16 +73,19 @@ export async function generateMetadata() {
       formatDetection: {
         telephone: false,
       },
-      themeColor: [
-        { media: '(prefers-color-scheme: light)', color: '#FFEE3E' },
-        { media: '(prefers-color-scheme: dark)', color: '#0F140A' },
-      ],
-      viewport: {
-        width: 'device-width',
-        initialScale: 1,
-        maximumScale: 5,
-      },
     };
+}
+
+export function generateViewport() {
+  return {
+    width: 'device-width',
+    initialScale: 1,
+    maximumScale: 5,
+    themeColor: [
+      { media: '(prefers-color-scheme: light)', color: '#FFEE3E' },
+      { media: '(prefers-color-scheme: dark)', color: '#0F140A' },
+    ],
+  };
 }
 
 export default async function BubbloLayout({ children }: BubbloLayoutProps) {

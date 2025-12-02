@@ -4,9 +4,10 @@ import pool from '@/lib/db';
 import { Store } from '@/lib/types';
 import { CheckCircle, Package, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { stripe } from '@/lib/stripe';
 
 interface OrderConfirmationPageProps {
-  searchParams: Promise<{ order?: string }>;
+  searchParams: Promise<{ order?: string; session_id?: string }>;
 }
 
 export async function generateMetadata() {
@@ -24,7 +25,7 @@ export async function generateMetadata() {
 }
 
 export default async function OrderConfirmationPage({ searchParams }: OrderConfirmationPageProps) {
-  const { order: orderNumber } = await searchParams;
+  const { order: orderNumber, session_id } = await searchParams;
 
   const storeResult = await pool.query(
     'SELECT * FROM stores WHERE slug = $1 AND is_active = true',
@@ -37,24 +38,78 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
 
   const store: Store = storeResult.rows[0];
 
-  if (!orderNumber) {
+  let order: any;
+
+  // If session_id is provided (from Stripe), retrieve session and find order
+  if (session_id) {
+    try {
+      // Retrieve the Stripe checkout session to get payment_intent
+      const session = await stripe.checkout.sessions.retrieve(session_id);
+      
+      // Get the payment intent ID from the session
+      const paymentIntentId = typeof session.payment_intent === 'string' 
+        ? session.payment_intent 
+        : session.payment_intent?.id || session.id;
+
+      // Find order by payment intent ID (or session ID as fallback)
+      const orderResult = await pool.query(
+        `SELECT o.*, c.email, c.name
+         FROM orders o
+         JOIN customers c ON o.customer_id = c.id
+         JOIN payments p ON p.order_id = o.id
+         WHERE p.stripe_payment_id = $1 AND o.store_id = $2
+         ORDER BY o.created_at DESC
+         LIMIT 1`,
+        [paymentIntentId, store.id]
+      );
+
+      if (orderResult.rows.length > 0) {
+        order = orderResult.rows[0];
+      } else {
+        // Order might not be created yet by webhook, show pending message
+        return (
+          <div className="bg-[#8BD2FC] min-h-screen flex items-center justify-center p-4">
+            <div className="bg-white rounded-2xl shadow-2xl p-8 border-4 border-[#0F140A] max-w-md text-center">
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-[#FFEE3E] rounded-full mb-4 border-4 border-[#0F140A]">
+                <Package className="h-8 w-8 text-[#0F140A]" />
+              </div>
+              <h1 className="text-2xl font-black text-[#0F140A] mb-4 uppercase font-zalando">
+                Processing Your Order
+              </h1>
+              <p className="text-sm font-bold text-[#0F140A] mb-6">
+                Your payment was successful! We're processing your order. You'll receive a confirmation email shortly.
+              </p>
+              <Link href="/bubblo/account/dashboard">
+                <Button className="w-full bg-[#FF4A5D] hover:bg-[#0F140A] text-white font-black uppercase">
+                  View My Orders
+                </Button>
+              </Link>
+            </div>
+          </div>
+        );
+      }
+    } catch (error) {
+      console.error('Error retrieving Stripe session:', error);
+      // Fall through to show error or not found
+    }
+  } else if (orderNumber) {
+    // Legacy support: find by order number
+    const orderResult = await pool.query(
+      `SELECT o.*, c.email, c.name
+       FROM orders o
+       JOIN customers c ON o.customer_id = c.id
+       WHERE o.order_number = $1 AND o.store_id = $2`,
+      [orderNumber, store.id]
+    );
+
+    if (orderResult.rows.length === 0) {
+      notFound();
+    }
+
+    order = orderResult.rows[0];
+  } else {
     notFound();
   }
-
-  // Fetch order details
-  const orderResult = await pool.query(
-    `SELECT o.*, c.email, c.name
-     FROM orders o
-     JOIN customers c ON o.customer_id = c.id
-     WHERE o.order_number = $1 AND o.store_id = $2`,
-    [orderNumber, store.id]
-  );
-
-  if (orderResult.rows.length === 0) {
-    notFound();
-  }
-
-  const order = orderResult.rows[0];
 
   return (
     <div className="bg-[#8BD2FC]">
