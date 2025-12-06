@@ -39,6 +39,14 @@ export async function generateMetadata({ params }: ProductPageProps) {
   };
 }
 
+export function generateViewport() {
+  return {
+    themeColor: '#FF4A5D',
+    width: 'device-width',
+    initialScale: 1,
+  };
+}
+
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
 

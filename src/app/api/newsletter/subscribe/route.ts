@@ -1,37 +1,68 @@
 import { NextRequest, NextResponse } from 'next/server';
 import pool from '@/lib/db';
+import { subscribeToList } from '@/lib/klaviyo';
 
 export async function POST(request: NextRequest) {
   try {
     const { email, storeId } = await request.json();
+    
+    console.log('[Newsletter Subscribe] Request received:', { email, storeId });
 
     if (!email || !email.includes('@')) {
+      console.log('[Newsletter Subscribe] Invalid email format:', email);
       return NextResponse.json(
         { error: 'Valid email is required' },
         { status: 400 }
       );
     }
 
+    const normalizedEmail = email.toLowerCase();
+    console.log('[Newsletter Subscribe] Normalized email:', normalizedEmail);
+
     // Check if email already exists
     const existingMember = await pool.query(
       'SELECT id, opt_in FROM newsletter_members WHERE email = $1 AND (store_id = $2 OR store_id IS NULL)',
-      [email.toLowerCase(), storeId || null]
+      [normalizedEmail, storeId || null]
     );
+
+    console.log('[Newsletter Subscribe] Existing member check:', { 
+      found: existingMember.rows.length > 0,
+      opt_in: existingMember.rows[0]?.opt_in 
+    });
 
     if (existingMember.rows.length > 0) {
       const member = existingMember.rows[0];
       
       if (member.opt_in) {
+        console.log('[Newsletter Subscribe] Already subscribed, attempting Klaviyo sync anyway');
+        // Still try to sync with Klaviyo in case they're not in the list
+        try {
+          const klaviyoResult = await subscribeToList(normalizedEmail);
+          console.log('[Newsletter Subscribe] Klaviyo sync result (already subscribed):', klaviyoResult);
+        } catch (error) {
+          console.error('[Newsletter Subscribe] Klaviyo sync error (already subscribed):', error);
+        }
+        
         return NextResponse.json(
           { message: 'You are already subscribed!' },
           { status: 200 }
         );
       } else {
+        console.log('[Newsletter Subscribe] Re-subscribing previously unsubscribed user');
         // Re-enable opt_in if they previously unsubscribed
         await pool.query(
           'UPDATE newsletter_members SET opt_in = true, updated_at = CURRENT_TIMESTAMP WHERE email = $1',
-          [email.toLowerCase()]
+          [normalizedEmail]
         );
+
+        // Re-subscribe to Klaviyo list
+        try {
+          console.log('[Newsletter Subscribe] Attempting Klaviyo re-subscription for:', normalizedEmail);
+          const klaviyoResult = await subscribeToList(normalizedEmail);
+          console.log('[Newsletter Subscribe] Klaviyo re-subscription result:', klaviyoResult);
+        } catch (error) {
+          console.error('[Newsletter Subscribe] Failed to re-subscribe to Klaviyo:', error);
+        }
         
         return NextResponse.json(
           { message: 'Welcome back! You have been re-subscribed.' },
@@ -40,13 +71,32 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    console.log('[Newsletter Subscribe] New subscriber, inserting into database');
     // Insert new subscriber
     await pool.query(
       `INSERT INTO newsletter_members (email, opt_in, store_id, created_at, updated_at)
        VALUES ($1, true, $2, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)`,
-      [email.toLowerCase(), storeId || null]
+      [normalizedEmail, storeId || null]
     );
+    console.log('[Newsletter Subscribe] Database insert successful');
 
+    // Subscribe to Klaviyo list
+    console.log('[Newsletter Subscribe] Attempting Klaviyo subscription for:', normalizedEmail);
+    try {
+      const klaviyoResult = await subscribeToList(normalizedEmail);
+      console.log('[Newsletter Subscribe] Klaviyo subscription result:', klaviyoResult);
+      if (!klaviyoResult) {
+        console.warn('[Newsletter Subscribe] Klaviyo subscription returned false - check API keys and list ID');
+      }
+    } catch (error) {
+      // Log error but don't fail the subscription if Klaviyo fails
+      console.error('[Newsletter Subscribe] Failed to subscribe to Klaviyo:', error);
+      if (error instanceof Error) {
+        console.error('[Newsletter Subscribe] Error details:', error.message, error.stack);
+      }
+    }
+
+    console.log('[Newsletter Subscribe] Successfully completed for:', normalizedEmail);
     return NextResponse.json(
       { message: 'Successfully subscribed to newsletter!' },
       { status: 201 }
@@ -60,6 +110,7 @@ export async function POST(request: NextRequest) {
     );
   }
 }
+
 
 
 

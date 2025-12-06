@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
 import {
@@ -30,6 +30,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
+import { getStorePackSizes } from '@/lib/subscription-utils';
 
 interface SubscriptionPlan {
   id: string;
@@ -70,20 +71,56 @@ export default function SubscriptionPlansClient({
     product_id: '',
     name: '',
     description: '',
-    pack_size: 6 as 6 | 12,
+    pack_size: 0,
     interval_days: 15 as 15 | 30,
     price: '',
     stripe_price_id: '',
   });
 
+  // Get available pack sizes for the selected store (memoized to prevent recreation)
+  const selectedStore = useMemo(
+    () => stores.find(s => s.id === formData.store_id),
+    [stores, formData.store_id]
+  );
+  
+  const availablePackSizes = useMemo(
+    () => selectedStore ? getStorePackSizes(selectedStore.slug) : [],
+    [selectedStore]
+  );
+
+  // Reset pack_size when store changes
+  useEffect(() => {
+    if (formData.store_id && availablePackSizes.length > 0) {
+      // Only update if current pack_size is not in the available sizes
+      setFormData(prev => {
+        if (!availablePackSizes.includes(prev.pack_size)) {
+          return { ...prev, pack_size: availablePackSizes[0] };
+        }
+        return prev;
+      });
+    } else if (!formData.store_id) {
+      setFormData(prev => {
+        if (prev.pack_size !== 0) {
+          return { ...prev, pack_size: 0 };
+        }
+        return prev;
+      });
+    }
+  }, [formData.store_id, availablePackSizes]);
+
   // Filter products when store changes
   useEffect(() => {
     if (formData.store_id) {
-      setFilteredProducts(products.filter(p => p.store_id === formData.store_id));
+      const filtered = products.filter(p => p.store_id === formData.store_id);
+      setFilteredProducts(filtered);
+      // Clear product_id if it's no longer valid for the selected store
+      if (formData.product_id && !filtered.find(p => p.id === formData.product_id)) {
+        setFormData(prev => ({ ...prev, product_id: '' }));
+      }
     } else {
       setFilteredProducts(products);
     }
-  }, [formData.store_id, products]);
+  }, [formData.store_id, formData.product_id, products]);
 
   const handleOpenDialog = (plan?: SubscriptionPlan) => {
     if (plan) {
@@ -93,7 +130,7 @@ export default function SubscriptionPlansClient({
         product_id: plan.product_id,
         name: plan.name,
         description: plan.description || '',
-        pack_size: plan.pack_size as 6 | 12,
+        pack_size: plan.pack_size,
         interval_days: plan.interval_days as 15 | 30,
         price: plan.price.toString(),
         stripe_price_id: plan.stripe_price_id || '',
@@ -105,7 +142,7 @@ export default function SubscriptionPlansClient({
         product_id: '',
         name: '',
         description: '',
-        pack_size: 6,
+        pack_size: 0,
         interval_days: 15,
         price: '',
         stripe_price_id: '',
@@ -178,7 +215,7 @@ export default function SubscriptionPlansClient({
 
   // Auto-generate name when product, pack size, or interval changes
   useEffect(() => {
-    if (formData.product_id && formData.pack_size && formData.interval_days) {
+    if (formData.product_id && formData.pack_size > 0 && formData.interval_days) {
       const product = products.find(p => p.id === formData.product_id);
       if (product) {
         const name = `${formData.pack_size}-Pack ${product.name} - Every ${formData.interval_days} Days`;
@@ -186,6 +223,7 @@ export default function SubscriptionPlansClient({
       }
     }
   }, [formData.product_id, formData.pack_size, formData.interval_days, products]);
+
 
   return (
     <div>
@@ -235,22 +273,48 @@ export default function SubscriptionPlansClient({
                 <div className="space-y-2">
                   <Label htmlFor="product_id">Product *</Label>
                   <Select
+                    key={`product-select-${formData.store_id}`}
                     value={formData.product_id}
                     onValueChange={(value) => setFormData({ ...formData, product_id: value })}
                     required
                     disabled={!formData.store_id || !!editingPlan}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder={formData.store_id ? "Select product" : "Select store first"} />
+                      <SelectValue 
+                        placeholder={
+                          !formData.store_id 
+                            ? "Select store first" 
+                            : filteredProducts.length === 0 
+                              ? "No products available" 
+                              : "Select product"
+                        } 
+                      />
                     </SelectTrigger>
-                    <SelectContent>
-                      {filteredProducts.map((product) => (
-                        <SelectItem key={product.id} value={product.id}>
-                          {product.name}
-                        </SelectItem>
-                      ))}
+                    <SelectContent className="max-h-[300px]">
+                      {filteredProducts.length === 0 ? (
+                        <div className="px-2 py-1.5 text-sm text-muted-foreground">
+                          No subscription-eligible products found for this store
+                        </div>
+                      ) : (
+                        filteredProducts.map((product) => (
+                          <SelectItem key={product.id} value={product.id}>
+                            {product.name}
+                          </SelectItem>
+                        ))
+                      )}
                     </SelectContent>
                   </Select>
+                  {formData.store_id && filteredProducts.length === 0 && (
+                    <p className="text-sm text-amber-600 mt-1">
+                      No subscription-eligible products found for this store. 
+                      Make sure products have <code className="text-xs bg-gray-100 px-1 py-0.5 rounded">is_subscription_eligible = true</code>
+                    </p>
+                  )}
+                  {formData.store_id && filteredProducts.length > 0 && (
+                    <p className="text-xs text-gray-500 mt-1">
+                      {filteredProducts.length} product{filteredProducts.length !== 1 ? 's' : ''} available
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -258,19 +322,41 @@ export default function SubscriptionPlansClient({
                 <div className="space-y-2">
                   <Label htmlFor="pack_size">Pack Size *</Label>
                   <Select
-                    value={formData.pack_size.toString()}
-                    onValueChange={(value) => setFormData({ ...formData, pack_size: parseInt(value) as 6 | 12 })}
+                    value={formData.pack_size > 0 ? formData.pack_size.toString() : ''}
+                    onValueChange={(value) => setFormData({ ...formData, pack_size: parseInt(value) })}
                     required
-                    disabled={!!editingPlan}
+                    disabled={!!editingPlan || !formData.store_id || availablePackSizes.length === 0}
                   >
                     <SelectTrigger>
-                      <SelectValue />
+                      <SelectValue 
+                        placeholder={
+                          !formData.store_id 
+                            ? "Select store first" 
+                            : availablePackSizes.length === 0 
+                              ? "No pack sizes available" 
+                              : "Select pack size"
+                        } 
+                      />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="6">6-Pack</SelectItem>
-                      <SelectItem value="12">12-Pack</SelectItem>
+                      {availablePackSizes.length === 0 ? (
+                        <div className="px-2 py-1.5 text-sm text-muted-foreground">
+                          Select a store first
+                        </div>
+                      ) : (
+                        availablePackSizes.map((size) => (
+                          <SelectItem key={size} value={size.toString()}>
+                            {size}-Pack
+                          </SelectItem>
+                        ))
+                      )}
                     </SelectContent>
                   </Select>
+                  {formData.store_id && availablePackSizes.length > 0 && (
+                    <p className="text-xs text-gray-500 mt-1">
+                      Available sizes for {selectedStore?.name}: {availablePackSizes.map(s => `${s}-pack`).join(', ')}
+                    </p>
+                  )}
                 </div>
 
                 <div className="space-y-2">
@@ -419,4 +505,5 @@ export default function SubscriptionPlansClient({
     </div>
   );
 }
+
 

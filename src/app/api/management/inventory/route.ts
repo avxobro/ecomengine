@@ -12,33 +12,33 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { product_id, quantity } = await request.json();
+    const { product_variant_id, quantity } = await request.json();
 
-    if (!product_id || quantity === undefined) {
+    if (!product_variant_id || quantity === undefined) {
       return NextResponse.json(
-        { error: 'Product ID and quantity are required' },
+        { error: 'Product variant ID and quantity are required' },
         { status: 400 }
       );
     }
 
-    // Check if inventory already exists for this product
+    // Check if inventory already exists for this variant
     const existing = await pool.query(
-      'SELECT id FROM inventory WHERE product_id = $1',
-      [product_id]
+      'SELECT id FROM inventory WHERE product_variant_id = $1',
+      [product_variant_id]
     );
 
     if (existing.rows.length > 0) {
       return NextResponse.json(
-        { error: 'Inventory record already exists for this product' },
+        { error: 'Inventory record already exists for this product variant' },
         { status: 409 }
       );
     }
 
     const result = await pool.query(
-      `INSERT INTO inventory (product_id, quantity, reserved) 
+      `INSERT INTO inventory (product_variant_id, quantity, reserved) 
        VALUES ($1, $2, 0) 
        RETURNING *`,
-      [product_id, quantity]
+      [product_variant_id, quantity]
     );
 
     return NextResponse.json(result.rows[0], { status: 201 });

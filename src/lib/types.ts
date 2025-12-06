@@ -170,7 +170,7 @@ export interface SubscriptionPlan {
   product_id: string;
   name: string;
   description?: string;
-  pack_size: number; // 6 or 12
+  pack_size: number; // Store-specific: Bubblo (4, 12), Fonzo (6, 18, 24)
   interval_days: number; // 15 or 30
   price: number;
   stripe_price_id?: string;

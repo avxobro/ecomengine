@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Renewal - {{order_number}}</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333333;
+            background-color: #f5f5f5;
+        }
+        .email-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 0;
+        }
+        .email-body {
+            padding: 50px 30px 40px 30px;
+        }
+        .email-content {
+            color: #333333;
+        }
+        .email-footer {
+            border-top: 1px solid #e0e0e0;
+            padding: 20px 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #666666;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #FF4A5D;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            margin: 20px 0;
+        }
+        .divider {
+            border-top: 1px solid #e0e0e0;
+            margin: 30px 0;
+        }
+        .info-box {
+            background-color: #f9f9f9;
+            border-left: 3px solid #e0e0e0;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .subscription-badge {
+            background-color: #FF4A5D;
+            color: #ffffff;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #0F140A;
+            margin: 0 0 20px 0;
+        }
+        h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0F140A;
+            margin: 20px 0 10px 0;
+        }
+        p {
+            margin: 0 0 15px 0;
+        }
+        a {
+            color: #FF4A5D;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .order-summary {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .order-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        .order-item-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        .order-total {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #333333;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        .subscription-details {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+        .subscription-details strong {
+            color: #0F140A;
+        }
+        .shipping-info {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+        .shipping-info strong {
+            color: #0F140A;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="email-body">
+            <div class="email-content">
+                <p>Hello {{customer_name}},</p>
+
+                <div class="subscription-badge">SUBSCRIPTION RENEWAL</div>
+                <h1>Your subscription has been renewed!</h1>
+                
+                <p>Great news! Your subscription has been automatically renewed and your next order <strong>{{order_number}}</strong> is being prepared for shipment.</p>
+
+                <div class="info-box">
+                    <strong>Order Number:</strong> {{order_number}}<br>
+                    <strong>Renewal Date:</strong> {{renewal_date}}<br>
+                    <strong>Payment Status:</strong> {{payment_status}}
+                </div>
+
+                <h2>Subscription Details</h2>
+                <div class="subscription-details">
+                    <strong>Subscription Plan:</strong> {{subscription_plan}}<br>
+                    <strong>Package Size:</strong> {{package_size}}<br>
+                    <strong>Delivery Frequency:</strong> Every {{delivery_interval}} days<br>
+                    <strong>Next Delivery:</strong> {{next_delivery_date}}
+                </div>
+
+                <h2>Order Summary</h2>
+                <div class="order-summary">
+                    {{ORDER_ITEMS}}
+                    <div class="order-item-row order-total">
+                        <span>Total</span>
+                        <span>{{order_total}}</span>
+                    </div>
+                </div>
+
+                <h2>Shipping Address</h2>
+                <div class="shipping-info">
+                    {{shipping_address}}
+                </div>
+
+                <div class="divider"></div>
+
+                <p>Your subscription will continue to auto-renew. You can manage your subscription, update your delivery address, or cancel anytime from your account dashboard.</p>
+
+                <p style="text-align: center; margin-top: 30px;">
+                    <a href="{{subscription_url}}" class="button">Manage Subscription</a>
+                </p>
+
+                <p>If you have any questions about your subscription, please don't hesitate to contact us.</p>
+
+                <p>Best regards,<br>The Bubblo Team</p>
+            </div>
+        </div>
+
+        <div class="email-footer">
+            <p>
+                <a href="https://www.drinkbubblo.com">drinkbubblo.com</a>
+            </p>
+            <p>
+                You're receiving this email because you have an active subscription with Bubblo.<br>
+                <a href="{{unsubscribe_url}}">Unsubscribe</a> | 
+                <a href="{{preferences_url}}">Email Preferences</a>
+            </p>
+            <p style="color: #999999; margin-top: 20px;">
+                &copy; {{current_year}} Bubblo. All rights reserved.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+

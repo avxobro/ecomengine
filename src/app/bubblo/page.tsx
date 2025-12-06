@@ -24,6 +24,13 @@ export default async function BubbloHomePage() {
   const store: Store = storeResult.rows[0];
   const basePath = getStoreBasePath('bubblo', hostname);
 
+  // Fetch first category for dynamic links
+  const categoriesResult = await pool.query(
+    'SELECT slug FROM categories WHERE store_id = $1 AND parent_id IS NULL ORDER BY name LIMIT 1',
+    [store.id]
+  );
+  const firstCategorySlug = categoriesResult.rows[0]?.slug || 'drinks';
+
   // Fetch products for this store with first image
   const productsResult = await pool.query(`
     SELECT DISTINCT ON (p.id)
@@ -39,6 +46,6 @@ export default async function BubbloHomePage() {
 
   const products = productsResult.rows;
 
-  return <BubbloHome store={store} products={products} basePath={basePath} />;
+  return <BubbloHome store={store} products={products} basePath={basePath} firstCategorySlug={firstCategorySlug} />;
 }
 

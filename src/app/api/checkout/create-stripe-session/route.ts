@@ -89,6 +89,7 @@ export async function POST(request: NextRequest) {
             name: product.name,
             metadata: {
               product_id: product.id,
+              product_variant_id: item.product_variant_id || '', // Include variant_id if present
               store_id: store_id,
             },
           },

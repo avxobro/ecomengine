@@ -69,9 +69,24 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   const category: Category = categoryResult.rows[0];
 
+  // Fetch products with variants for filtering
   const productsResult = await pool.query(
-    `SELECT p.*, b.name as brand_name,
-            (SELECT url FROM product_images WHERE product_id = p.id ORDER BY display_order LIMIT 1) as image_url
+    `SELECT DISTINCT 
+      p.*, 
+      b.name as brand_name,
+      (SELECT url FROM product_images WHERE product_id = p.id ORDER BY display_order LIMIT 1) as image_url,
+      COALESCE(
+        (SELECT json_agg(DISTINCT vov.display_value ORDER BY vov.display_value) 
+         FROM product_variants pv
+         INNER JOIN product_variant_options pvo ON pvo.product_variant_id = pv.id
+         INNER JOIN variant_option_values vov ON vov.id = pvo.variant_option_value_id
+         INNER JOIN variant_options vo ON vo.id = vov.variant_option_id
+         WHERE pv.product_id = p.id 
+           AND pv.is_active = true
+           AND vo.display_name ILIKE '%pack%'
+        ),
+        '[]'::json
+      ) as pack_sizes
      FROM products p
      LEFT JOIN brands b ON p.brand_id = b.id
      WHERE p.category_id = $1 
@@ -79,10 +94,26 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     [category.id]
   );
 
-  const products = productsResult.rows;
+  const products = productsResult.rows.map((product: any) => ({
+    ...product,
+    pack_sizes: product.pack_sizes || [],
+  }));
+
+  // Fetch brands for this category
+  const brandsResult = await pool.query(
+    `SELECT DISTINCT b.id, b.name
+     FROM brands b
+     INNER JOIN products p ON b.id = p.brand_id
+     WHERE p.category_id = $1 AND p.brand_id IS NOT NULL
+     ORDER BY b.name`,
+    [category.id]
+  );
+
+  const brands = brandsResult.rows;
 
   // Use Bubblo-specific design
   const BubbloProductGrid = (await import('@/components/storefront/bubblo/ProductGrid')).default;
+  const CategoryFilters = (await import('@/components/storefront/bubblo/CategoryFilters')).default;
   
   return (
     <div className="bg-white">
@@ -100,10 +131,26 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         </div>
       </div>
 
-      {/* Products */}
+      {/* Cards Image */}
+      <div className="bg-white py-12">
+        <div className="max-w-7xl mx-auto px-4">
+          <img
+            src="/images/content/cards.png"
+            alt="Product Cards"
+            className="w-full h-auto rounded-2xl shadow-2xl"
+          />
+        </div>
+      </div>
+
+      {/* Products with Filters */}
       <div className="bg-[#FF4A5D] py-16">
         <div className="max-w-7xl mx-auto px-4">
-          <BubbloProductGrid products={products} storeSlug="bubblo" basePath={basePath} />
+          <CategoryFilters 
+            products={products} 
+            brands={brands}
+            storeSlug="bubblo" 
+            basePath={basePath}
+          />
         </div>
       </div>
     </div>

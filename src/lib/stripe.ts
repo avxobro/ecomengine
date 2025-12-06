@@ -44,3 +44,4 @@ export function formatAmountFromStripe(amount: number, currency: string = 'gbp')
   return zeroDecimalCurrency ? amount : amount / 100;
 }
 
+

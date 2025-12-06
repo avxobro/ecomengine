@@ -108,6 +108,104 @@ class EmailClient {
       html = html.replace(/\{\{CUSTOMER_INFO_SECTION\}\}/g, '');
     }
 
+    // Handle ORDER_ITEMS section
+    if (data.order_items && Array.isArray(data.order_items)) {
+      const orderItemsHtml = data.order_items.map((item: any) => `
+        <div class="order-item">
+          <div class="order-item-row">
+            <span><strong>${item.name || 'Product'}</strong> × ${item.quantity || 1}</span>
+            <span>${item.price || '0.00'}</span>
+          </div>
+          ${item.variant ? `<div style="font-size: 12px; color: #666; margin-top: 5px;">${item.variant}</div>` : ''}
+        </div>
+      `).join('');
+      html = html.replace(/\{\{ORDER_ITEMS\}\}/g, orderItemsHtml);
+    } else {
+      html = html.replace(/\{\{ORDER_ITEMS\}\}/g, '');
+    }
+
+    // Handle STATUS_BADGE section
+    if (data.order_status) {
+      const status = data.order_status.toLowerCase();
+      let badgeClass = '';
+      let badgeText = '';
+      
+      if (status === 'shipped') {
+        badgeClass = 'status-shipped';
+        badgeText = 'SHIPPED';
+      } else if (status === 'cancelled') {
+        badgeClass = 'status-cancelled';
+        badgeText = 'CANCELLED';
+      } else if (status === 'refunded') {
+        badgeClass = 'status-refunded';
+        badgeText = 'REFUNDED';
+      }
+      
+      if (badgeClass && badgeText) {
+        const badgeHtml = `<div class="status-badge ${badgeClass}">${badgeText}</div>`;
+        html = html.replace(/\{\{STATUS_BADGE\}\}/g, badgeHtml);
+      } else {
+        html = html.replace(/\{\{STATUS_BADGE\}\}/g, '');
+      }
+    } else {
+      html = html.replace(/\{\{STATUS_BADGE\}\}/g, '');
+    }
+
+    // Handle ORDER_UPDATE_CONTENT section
+    if (data.order_status) {
+      const status = data.order_status.toLowerCase();
+      let contentHtml = '';
+      
+      if (status === 'shipped') {
+        contentHtml = `<p>Great news! Your order has been shipped and is on its way to you.</p>`;
+      } else if (status === 'cancelled') {
+        contentHtml = `<p>We've cancelled your order as requested. If you've already been charged, a refund will be processed within 5-10 business days.</p>`;
+      } else if (status === 'refunded') {
+        contentHtml = `<p>Your refund has been processed. The amount will be credited back to your original payment method within 5-10 business days.</p>`;
+      }
+      
+      html = html.replace(/\{\{ORDER_UPDATE_CONTENT\}\}/g, contentHtml);
+    } else {
+      html = html.replace(/\{\{ORDER_UPDATE_CONTENT\}\}/g, '');
+    }
+
+    // Handle TRACKING_SECTION
+    if (data.tracking_number && data.tracking_url) {
+      const trackingHtml = `
+        <h2>Tracking Information</h2>
+        <div class="tracking-info">
+          <strong>Tracking Number:</strong> ${data.tracking_number}<br>
+          <strong>Track Your Order:</strong> <a href="${data.tracking_url}">${data.tracking_url}</a>
+        </div>
+      `;
+      html = html.replace(/\{\{TRACKING_SECTION\}\}/g, trackingHtml);
+    } else {
+      html = html.replace(/\{\{TRACKING_SECTION\}\}/g, '');
+    }
+
+    // Handle REFUND_SECTION
+    if (data.refund_amount && data.order_status === 'refunded') {
+      const refundHtml = `
+        <div class="info-box">
+          <strong>Refund Amount:</strong> ${data.refund_amount}<br>
+          <strong>Refund Reason:</strong> ${data.refund_reason || 'Customer request'}<br>
+          <strong>Processing Time:</strong> 5-10 business days
+        </div>
+      `;
+      html = html.replace(/\{\{REFUND_SECTION\}\}/g, refundHtml);
+    } else {
+      html = html.replace(/\{\{REFUND_SECTION\}\}/g, '');
+    }
+
+    // Handle {{#if}} conditionals (simple implementation)
+    // Replace {{#if variable}}...{{/if}} with content if variable is truthy
+    html = html.replace(/\{\{#if\s+(\w+)\}\}([\s\S]*?)\{\{\/if\}\}/g, (match, variable, content) => {
+      if (data[variable]) {
+        return content;
+      }
+      return '';
+    });
+
     // Replace all {{variable}} with values
     html = html.replace(/\{\{(\w+)\}\}/g, (match, key) => {
       if (data[key] !== undefined) {

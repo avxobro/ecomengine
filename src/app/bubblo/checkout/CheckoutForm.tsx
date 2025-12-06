@@ -65,6 +65,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
           store_id: store.id,
           items: items.map(item => ({
             product_id: item.product_id,
+            product_variant_id: item.product_variant_id,
             quantity: item.quantity,
             price: item.price,
           })),

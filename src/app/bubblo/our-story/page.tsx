@@ -44,6 +44,13 @@ export default async function OurStoryPage() {
   const store: Store = storeResult.rows[0];
   const basePath = getStoreBasePath('bubblo', hostname);
 
+  // Fetch first category for dynamic links
+  const categoriesResult = await pool.query(
+    'SELECT slug FROM categories WHERE store_id = $1 AND parent_id IS NULL ORDER BY name LIMIT 1',
+    [store.id]
+  );
+  const firstCategorySlug = categoriesResult.rows[0]?.slug || 'drinks';
+
   // Helper to create links
   const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
 
@@ -223,7 +230,7 @@ export default async function OurStoryPage() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href={link('/category/drinks')}>
+            <Link href={link(`/category/${firstCategorySlug}`)}>
               <Button 
                 size="lg"
                 className="bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black text-xl px-12 py-8 shadow-2xl hover:shadow-3xl transition-all"

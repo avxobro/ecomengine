@@ -288,3 +288,4 @@ export default function SubscriptionCheckoutForm({ plan, customer }: Subscriptio
   );
 }
 
+

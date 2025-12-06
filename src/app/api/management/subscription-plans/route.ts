@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import pool from '@/lib/db';
 import { getAdminCookie } from '@/lib/auth/cookies';
 import { verifyToken } from '@/lib/auth/jwt';
+import { isValidPackSize } from '@/lib/subscription-utils';
 
 // GET all subscription plans
 export async function GET() {
@@ -53,10 +54,26 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Validate pack_size and interval_days
-    if (pack_size !== 6 && pack_size !== 12) {
+    // Get store slug to validate pack size
+    const storeResult = await pool.query('SELECT slug FROM stores WHERE id = $1', [store_id]);
+    if (storeResult.rows.length === 0) {
       return NextResponse.json(
-        { error: 'Pack size must be 6 or 12' },
+        { error: 'Store not found' },
+        { status: 404 }
+      );
+    }
+
+    const storeSlug = storeResult.rows[0].slug;
+
+    // Validate pack_size is valid for this store
+    if (!isValidPackSize(storeSlug, pack_size)) {
+      const packSizes = [4, 12].includes(pack_size) && storeSlug === 'bubblo' 
+        ? '4 or 12' 
+        : [6, 18, 24].includes(pack_size) && storeSlug === 'fonzo'
+        ? '6, 18, or 24'
+        : 'valid for this store';
+      return NextResponse.json(
+        { error: `Pack size ${pack_size} is not valid. For ${storeSlug}, allowed sizes are: ${storeSlug === 'bubblo' ? '4, 12' : storeSlug === 'fonzo' ? '6, 18, 24' : '6, 12'}` },
         { status: 400 }
       );
     }
@@ -94,4 +111,5 @@ export async function POST(request: NextRequest) {
     );
   }
 }
+
 

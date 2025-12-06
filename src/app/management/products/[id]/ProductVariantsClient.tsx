@@ -280,7 +280,10 @@ export default function ProductVariantsClient({
                 />
               </div>
 
-              <div className="space-y-3">
+              {/* Variant Options - Currently disabled, only pack size is needed for now
+                  To re-enable: Uncomment this section and comment out the pack size filter below
+                  NOTE: This will show all variant options (Colour, Flavour, Size, Pack Size, etc.) */}
+              {/* <div className="space-y-3">
                 <Label>Variant Options</Label>
                 {variantOptions.map((option) => (
                   <div key={option.id} className="space-y-2">
@@ -308,6 +311,43 @@ export default function ProductVariantsClient({
                     </Select>
                   </div>
                 ))}
+              </div> */}
+
+              {/* Pack Size Only - Filter to show only pack size variant options
+                  NOTE: This filters out Colour, Flavour, and generic "Size" options
+                  Only shows options with "pack" in the name (e.g., "Pack Size") */}
+              <div className="space-y-3">
+                <Label>Pack Size</Label>
+                {variantOptions
+                  .filter((option) => 
+                    option.display_name.toLowerCase().includes('pack')
+                  )
+                  .map((option) => (
+                    <div key={option.id} className="space-y-2">
+                      <Label className="text-sm font-normal">{option.display_name}</Label>
+                      <Select
+                        value={formData.selectedOptions[option.id] || ''}
+                        onValueChange={(value) => setFormData({
+                          ...formData,
+                          selectedOptions: {
+                            ...formData.selectedOptions,
+                            [option.id]: value,
+                          },
+                        })}
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder={`Select ${option.display_name.toLowerCase()}`} />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {option.values.map((val) => (
+                            <SelectItem key={val.id} value={val.id}>
+                              {val.display_value}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  ))}
               </div>
 
               <div className="flex items-center space-x-2">

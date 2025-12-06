@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import pool from '@/lib/db';
 import { getCustomerCookie } from '@/lib/auth/cookies';
 import { verifyToken } from '@/lib/auth/jwt';
+import { generateOrderNumber } from '@/lib/order-utils';
 
 export async function POST(request: NextRequest) {
   try {
@@ -45,10 +46,8 @@ export async function POST(request: NextRequest) {
         [JSON.stringify(shipping_address), JSON.stringify(shipping_address), customer_id]
       );
 
-      // Generate order number
-      const timestamp = Date.now();
-      const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
-      const order_number = `${timestamp}-${random}`;
+      // Generate sequential order number (e.g., ORD: 1)
+      const order_number = await generateOrderNumber();
 
       // Create order with shipping address (snapshot for this order)
       const orderResult = await client.query(
@@ -62,20 +61,23 @@ export async function POST(request: NextRequest) {
 
       // Create order items and update inventory
       for (const item of items) {
-        // Insert order item
+        // Insert order item (include variant_id if available)
         await client.query(
-          `INSERT INTO order_items (order_id, product_id, quantity, price_at_purchase)
-           VALUES ($1, $2, $3, $4)`,
-          [order.id, item.product_id, item.quantity, item.price]
+          `INSERT INTO order_items (order_id, product_id, product_variant_id, quantity, price_at_purchase)
+           VALUES ($1, $2, $3, $4, $5)`,
+          [order.id, item.product_id, item.product_variant_id || null, item.quantity, item.price]
         );
 
         // Update inventory - increase reserved quantity
-        await client.query(
-          `UPDATE inventory 
-           SET reserved = reserved + $1
-           WHERE product_id = $2`,
-          [item.quantity, item.product_id]
-        );
+        // Only update if product_variant_id is present (variant-based inventory)
+        if (item.product_variant_id) {
+          await client.query(
+            `UPDATE inventory 
+             SET reserved = reserved + $1
+             WHERE product_variant_id = $2`,
+            [item.quantity, item.product_variant_id]
+          );
+        }
       }
 
       // Create payment record (mock - not actually processed)

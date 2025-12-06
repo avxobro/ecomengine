@@ -48,16 +48,18 @@ export default function InventoryClient({ initialInventory }: InventoryClientPro
   const [inventory, setInventory] = useState<InventoryWithDetails[]>(initialInventory);
   const [filteredInventory, setFilteredInventory] = useState<InventoryWithDetails[]>(initialInventory);
   const [productsWithoutInventory, setProductsWithoutInventory] = useState<any[]>([]);
+  const [allVariants, setAllVariants] = useState<any[]>([]);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<InventoryWithDetails | null>(null);
   const [loading, setLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [quantity, setQuantity] = useState('');
-  const [selectedProduct, setSelectedProduct] = useState('');
+  const [selectedVariant, setSelectedVariant] = useState('');
 
   useEffect(() => {
     fetchProductsWithoutInventory();
+    fetchAllVariants();
   }, []);
 
   const fetchProductsWithoutInventory = async () => {
@@ -69,6 +71,18 @@ export default function InventoryClient({ initialInventory }: InventoryClientPro
       }
     } catch (error) {
       console.error('Failed to fetch products without inventory:', error);
+    }
+  };
+
+  const fetchAllVariants = async () => {
+    try {
+      const response = await fetch('/api/management/inventory/variants');
+      if (response.ok) {
+        const variants = await response.json();
+        setAllVariants(variants);
+      }
+    } catch (error) {
+      console.error('Failed to fetch all variants:', error);
     }
   };
 
@@ -96,7 +110,7 @@ export default function InventoryClient({ initialInventory }: InventoryClientPro
   };
 
   const openAddDialog = () => {
-    setSelectedProduct('');
+    setSelectedVariant('');
     setQuantity('0');
     setIsAddDialogOpen(true);
   };
@@ -142,7 +156,7 @@ export default function InventoryClient({ initialInventory }: InventoryClientPro
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
-          product_id: selectedProduct,
+          product_variant_id: selectedVariant,
           quantity: parseInt(quantity) 
         }),
       });
@@ -152,9 +166,17 @@ export default function InventoryClient({ initialInventory }: InventoryClientPro
         throw new Error(error.error || 'Failed to add inventory');
       }
 
+      const newInventory = await response.json();
+      
+      // Refresh data
       window.location.reload();
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'An error occurred');
+      const errorMessage = error instanceof Error ? error.message : 'An error occurred';
+      if (errorMessage.includes('already exists')) {
+        alert('Inventory already exists for this variant. Please use the edit button on an existing inventory record to update it.');
+      } else {
+        alert(errorMessage);
+      }
       setLoading(false);
     }
   };
@@ -167,25 +189,22 @@ export default function InventoryClient({ initialInventory }: InventoryClientPro
 
   return (
     <div>
-      {/* Add Inventory Button */}
-      {productsWithoutInventory.length > 0 && (
-        <div className="mb-4 p-4 bg-orange-50 border border-orange-200 rounded-lg">
-          <div className="flex items-center justify-between">
-            <div>
+      {/* Add Inventory Button - Always Visible */}
+      <div className="mb-4 flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          {productsWithoutInventory.length > 0 && (
+            <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
               <p className="font-medium text-orange-900">
                 {productsWithoutInventory.length} product(s) without inventory
               </p>
-              <p className="text-sm text-orange-700">
-                Add inventory records to track stock levels
-              </p>
             </div>
-            <Button onClick={openAddDialog} variant="outline">
-              <Plus className="h-4 w-4 mr-2" />
-              Add Inventory
-            </Button>
-          </div>
+          )}
         </div>
-      )}
+        <Button onClick={openAddDialog}>
+          <Plus className="h-4 w-4 mr-2" />
+          Add Inventory
+        </Button>
+      </div>
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
@@ -301,32 +320,57 @@ export default function InventoryClient({ initialInventory }: InventoryClientPro
 
       {/* Add Inventory Dialog */}
       <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-        <DialogContent>
+        <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Add Inventory</DialogTitle>
             <DialogDescription>
-              Create an inventory record for a product
+              Create an inventory record for a product variant. Variants with existing inventory are marked.
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleAdd} className="space-y-4 mt-4">
             <div className="space-y-2">
-              <Label htmlFor="product">Product *</Label>
+              <Label htmlFor="product">Product Variant *</Label>
               <Select
-                value={selectedProduct}
-                onValueChange={setSelectedProduct}
+                value={selectedVariant}
+                onValueChange={setSelectedVariant}
                 required
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Select product" />
+                  <SelectValue placeholder="Select product variant" />
                 </SelectTrigger>
                 <SelectContent>
-                  {productsWithoutInventory.map((product) => (
-                    <SelectItem key={product.id} value={product.id}>
-                      {product.name} ({product.store_name})
-                    </SelectItem>
-                  ))}
+                  {allVariants.length === 0 ? (
+                    <SelectItem value="" disabled>Loading variants...</SelectItem>
+                  ) : (
+                    allVariants.map((variant) => (
+                      <SelectItem 
+                        key={variant.variant_id} 
+                        value={variant.variant_id}
+                        disabled={variant.has_inventory}
+                      >
+                        <div className="flex items-center gap-2">
+                          <span>
+                            {variant.product_name}
+                            {variant.variant_options ? ` - ${variant.variant_options}` : ''}
+                            {variant.variant_sku ? ` (SKU: ${variant.variant_sku})` : ''}
+                            {` [${variant.store_name}]`}
+                          </span>
+                          {variant.has_inventory && (
+                            <Badge variant="secondary" className="ml-2 text-xs">
+                              Has Inventory
+                            </Badge>
+                          )}
+                        </div>
+                      </SelectItem>
+                    ))
+                  )}
                 </SelectContent>
               </Select>
+              {allVariants.length > 0 && (
+                <p className="text-xs text-gray-500">
+                  {allVariants.filter(v => !v.has_inventory).length} variant(s) available to add inventory
+                </p>
+              )}
             </div>
 
             <div className="space-y-2">
@@ -343,7 +387,7 @@ export default function InventoryClient({ initialInventory }: InventoryClientPro
             </div>
 
             <div className="flex gap-2 pt-4">
-              <Button type="submit" disabled={loading || !selectedProduct}>
+              <Button type="submit" disabled={loading || !selectedVariant}>
                 {loading ? 'Adding...' : 'Add Inventory'}
               </Button>
               <Button
@@ -351,7 +395,7 @@ export default function InventoryClient({ initialInventory }: InventoryClientPro
                 variant="outline"
                 onClick={() => {
                   setIsAddDialogOpen(false);
-                  setSelectedProduct('');
+                  setSelectedVariant('');
                   setQuantity('0');
                 }}
               >

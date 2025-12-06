@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Product } from '@/lib/types';
 import { Button } from '@/components/ui/button';
-import { Plus, Pencil, Trash2, Image } from 'lucide-react';
+import { Plus, Pencil, Trash2, Image, CheckCircle } from 'lucide-react';
 import Link from 'next/link';
 import {
   Table,
@@ -30,6 +30,7 @@ import {
 } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Checkbox } from '@/components/ui/checkbox';
 import TiptapEditor from '@/components/ui/tiptap-editor';
 
 interface ProductWithRelations extends Product {
@@ -46,6 +47,8 @@ interface ProductsClientProps {
 
 export default function ProductsClient({ initialProducts, stores, brands }: ProductsClientProps) {
   const [products, setProducts] = useState<ProductWithRelations[]>(initialProducts);
+  const [filteredProducts, setFilteredProducts] = useState<ProductWithRelations[]>(initialProducts);
+  const [selectedStoreFilter, setSelectedStoreFilter] = useState<string>('all');
   const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<ProductWithRelations | null>(null);
@@ -59,7 +62,17 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
     description: '',
     price: '',
     compare_at_price: '',
+    is_subscription_eligible: false,
   });
+
+  // Filter products by store
+  useEffect(() => {
+    if (selectedStoreFilter === 'all') {
+      setFilteredProducts(products);
+    } else {
+      setFilteredProducts(products.filter(p => p.store_id === selectedStoreFilter));
+    }
+  }, [selectedStoreFilter, products]);
 
   // Fetch categories when store is selected
   useEffect(() => {
@@ -93,6 +106,7 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
       description: '',
       price: '',
       compare_at_price: '',
+      is_subscription_eligible: false,
     });
     setEditingProduct(null);
     setCategories([]);
@@ -114,6 +128,7 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
       description: product.description || '',
       price: product.price.toString(),
       compare_at_price: product.compare_at_price?.toString() || '',
+      is_subscription_eligible: product.is_subscription_eligible || false,
     });
     if (product.store_id) {
       fetchCategories(product.store_id);
@@ -137,6 +152,7 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
         brand_id: formData.brand_id || null,
         category_id: formData.category_id || null,
         price: parseFloat(formData.price),
+        is_subscription_eligible: formData.is_subscription_eligible || false,
       };
 
       const response = await fetch(url, {
@@ -173,7 +189,15 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
         throw new Error(error.error || 'Failed to delete product');
       }
 
-      setProducts(products.filter(p => p.id !== id));
+      const updatedProducts = products.filter(p => p.id !== id);
+      setProducts(updatedProducts);
+      
+      // Update filtered products if needed
+      if (selectedStoreFilter === 'all') {
+        setFilteredProducts(updatedProducts);
+      } else {
+        setFilteredProducts(updatedProducts.filter(p => p.store_id === selectedStoreFilter));
+      }
     } catch (error) {
       alert(error instanceof Error ? error.message : 'An error occurred');
     }
@@ -188,7 +212,30 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
 
   return (
     <div>
-      <div className="mb-4">
+      <div className="mb-4 flex items-center justify-between gap-4">
+        {/* Store Filter */}
+        <div className="flex items-center gap-2">
+          <Label htmlFor="store-filter" className="text-sm font-medium">
+            Filter by Store:
+          </Label>
+          <Select
+            value={selectedStoreFilter}
+            onValueChange={setSelectedStoreFilter}
+          >
+            <SelectTrigger className="w-[200px]">
+              <SelectValue placeholder="All Stores" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Stores</SelectItem>
+              {stores.map((store) => (
+                <SelectItem key={store.id} value={store.id}>
+                  {store.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button onClick={openAddDialog}>
@@ -353,6 +400,27 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
                 </div>
               </div>
 
+              <div className="space-y-3">
+                <div className="flex items-center space-x-2">
+                  <Checkbox
+                    id="is_subscription_eligible"
+                    checked={formData.is_subscription_eligible}
+                    onCheckedChange={(checked) => 
+                      setFormData({ ...formData, is_subscription_eligible: checked === true })
+                    }
+                  />
+                  <Label 
+                    htmlFor="is_subscription_eligible"
+                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+                  >
+                    Subscription Eligible
+                  </Label>
+                </div>
+                <p className="text-xs text-gray-500 ml-6">
+                  Enable this product to be available for subscription plans (6-pack, 12-pack, etc.)
+                </p>
+              </div>
+
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
                 <p className="text-sm text-blue-900">
                   💡 <strong>Tip:</strong> After creating the product, click the image icon to add variants (e.g., 4-pack, 12-pack) with different prices and inventory.
@@ -397,19 +465,23 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
               <TableHead>Brand</TableHead>
               <TableHead>Category</TableHead>
               <TableHead>Price</TableHead>
+              <TableHead>Subscription Eligible</TableHead>
               <TableHead>Created</TableHead>
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {products.length === 0 ? (
+            {filteredProducts.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={7} className="text-center py-8 text-gray-500">
-                  No products yet. Create your first product to get started.
+                <TableCell colSpan={8} className="text-center py-8 text-gray-500">
+                  {selectedStoreFilter === 'all' 
+                    ? 'No products yet. Create your first product to get started.'
+                    : 'No products found for the selected store.'
+                  }
                 </TableCell>
               </TableRow>
             ) : (
-              products.map((product) => (
+              filteredProducts.map((product) => (
                 <TableRow key={product.id}>
                   <TableCell className="font-medium">{product.name}</TableCell>
                   <TableCell>
@@ -427,6 +499,13 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
                   </TableCell>
                   <TableCell className="font-semibold">
                     £{parseFloat(product.price.toString()).toFixed(2)}
+                  </TableCell>
+                  <TableCell className="text-center">
+                    {product.is_subscription_eligible ? (
+                      <CheckCircle className="h-5 w-5 text-green-600 mx-auto" />
+                    ) : (
+                      <span className="text-gray-400">-</span>
+                    )}
                   </TableCell>
                   <TableCell className="text-sm text-gray-500">
                     {new Date(product.created_at).toLocaleDateString('en-GB')}

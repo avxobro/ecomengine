@@ -7,16 +7,17 @@ interface BubbloHomeProps {
   store: Store;
   products: any[];
   basePath?: string;
+  firstCategorySlug?: string;
 }
 
-export default function BubbloHome({ store, products, basePath = '' }: BubbloHomeProps) {
+export default function BubbloHome({ store, products, basePath = '', firstCategorySlug = 'drinks' }: BubbloHomeProps) {
   // Helper to create links
   const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
   return (
     <div>
       <StructuredData />
       {/* Hero Section */}
-      <HeroV2 store={store} basePath={basePath} />
+      <HeroV2 store={store} basePath={basePath} firstCategorySlug={firstCategorySlug} />
 
       {/* Trust Badges */}
       <div className="bg-[#FFEE3E] py-12">
@@ -116,7 +117,7 @@ export default function BubbloHome({ store, products, basePath = '' }: BubbloHom
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a 
-              href={link('/category/drinks')}
+              href={link(`/category/${firstCategorySlug}`)}
               className="bg-[#FFEE3E] text-[#0F140A] hover:bg-white px-10 py-5 rounded-full font-black text-lg shadow-2xl hover:shadow-3xl transition-all inline-flex items-center justify-center gap-2"
             >
               Shop Now

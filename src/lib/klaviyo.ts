@@ -1,0 +1,332 @@
+/**
+ * Klaviyo API Client
+ * Handles subscribing users to lists and managing profiles
+ */
+
+const KLAVIYO_PRIVATE_API_KEY = process.env.KLAVIYO_PRIVATE_API_KEY;
+const KLAVIYO_PUBLIC_API_KEY = process.env.KLAVIYO_PUBLIC_API_KEY;
+const KLAVIYO_LIST_ID = process.env.KLAVIYO_LIST_ID;
+
+const KLAVIYO_API_BASE = 'https://a.klaviyo.com/api';
+const KLAVIYO_API_REVISION = '2024-06-15'; // Latest stable revision as of Dec 2024
+
+interface KlaviyoProfile {
+  email?: string;
+  phone_number?: string;
+  first_name?: string;
+  last_name?: string;
+  properties?: Record<string, any>;
+}
+
+/**
+ * Check if a profile exists in Klaviyo by email
+ */
+export async function checkProfileExists(email: string): Promise<boolean> {
+  if (!KLAVIYO_PRIVATE_API_KEY) {
+    console.warn('[Klaviyo] Private API key not configured');
+    return false;
+  }
+
+  console.log('[Klaviyo] Checking if profile exists:', email);
+
+  try {
+    const response = await fetch(
+      `${KLAVIYO_API_BASE}/profiles/?filter=equals(email,"${encodeURIComponent(email)}")`,
+      {
+        method: 'GET',
+        headers: {
+          'Authorization': `Klaviyo-API-Key ${KLAVIYO_PRIVATE_API_KEY}`,
+          'revision': KLAVIYO_API_REVISION,
+          'Content-Type': 'application/json',
+        },
+      }
+    );
+
+    console.log('[Klaviyo] Profile check response:', {
+      status: response.status,
+      ok: response.ok,
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('[Klaviyo] Profile check API error:', {
+        status: response.status,
+        error: errorText,
+      });
+      return false;
+    }
+
+    const data = await response.json();
+    const exists = data.data && data.data.length > 0;
+    console.log('[Klaviyo] Profile exists:', exists);
+    return exists;
+  } catch (error) {
+    console.error('[Klaviyo] Error checking profile:', error);
+    if (error instanceof Error) {
+      console.error('[Klaviyo] Error details:', error.message);
+    }
+    return false;
+  }
+}
+
+/**
+ * Create or update a profile in Klaviyo
+ */
+export async function createOrUpdateProfile(profile: KlaviyoProfile): Promise<boolean> {
+  if (!KLAVIYO_PRIVATE_API_KEY) {
+    console.warn('Klaviyo private API key not configured');
+    return false;
+  }
+
+  try {
+    const response = await fetch(`${KLAVIYO_API_BASE}/profiles/`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Klaviyo-API-Key ${KLAVIYO_PRIVATE_API_KEY}`,
+        'revision': KLAVIYO_API_REVISION,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        data: {
+          type: 'profile',
+          attributes: {
+            email: profile.email,
+            phone_number: profile.phone_number,
+            first_name: profile.first_name,
+            last_name: profile.last_name,
+            properties: profile.properties || {},
+          },
+        },
+      }),
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('Klaviyo create/update profile error:', errorText);
+      return false;
+    }
+
+    return true;
+  } catch (error) {
+    console.error('Error creating/updating Klaviyo profile:', error);
+    return false;
+  }
+}
+
+/**
+ * Subscribe a profile to a Klaviyo list
+ * This will create the profile if it doesn't exist, or update it if it does
+ * Uses stable API endpoints
+ */
+export async function subscribeToList(
+  email: string,
+  profile?: {
+    first_name?: string;
+    last_name?: string;
+    phone_number?: string;
+    properties?: Record<string, any>;
+  }
+): Promise<boolean> {
+  console.log('[Klaviyo] subscribeToList called:', { 
+    email, 
+    hasApiKey: !!KLAVIYO_PRIVATE_API_KEY,
+    hasListId: !!KLAVIYO_LIST_ID,
+    listId: KLAVIYO_LIST_ID 
+  });
+
+  if (!KLAVIYO_PRIVATE_API_KEY || !KLAVIYO_LIST_ID) {
+    console.warn('[Klaviyo] Missing configuration:', {
+      hasPrivateKey: !!KLAVIYO_PRIVATE_API_KEY,
+      hasListId: !!KLAVIYO_LIST_ID,
+    });
+    return false;
+  }
+
+  try {
+    console.log('[Klaviyo] Step 1: Creating/updating profile');
+    // Step 1: Create or update the profile first (without subscriptions field)
+    const profileResponse = await fetch(`${KLAVIYO_API_BASE}/profiles/`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Klaviyo-API-Key ${KLAVIYO_PRIVATE_API_KEY}`,
+        'revision': KLAVIYO_API_REVISION,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        data: {
+          type: 'profile',
+          attributes: {
+            email,
+            first_name: profile?.first_name,
+            last_name: profile?.last_name,
+            phone_number: profile?.phone_number,
+            properties: profile?.properties || {},
+          },
+        },
+      }),
+    });
+
+    console.log('[Klaviyo] Profile API response:', {
+      status: profileResponse.status,
+      statusText: profileResponse.statusText,
+      ok: profileResponse.ok,
+    });
+
+    let profileId: string | null = null;
+    
+    if (profileResponse.ok) {
+      const profileData = await profileResponse.json();
+      profileId = profileData.data?.id || null;
+      console.log('[Klaviyo] Profile created/updated, ID:', profileId);
+    } else {
+      // Profile might already exist (409 or 400), try to fetch it by email
+      console.log('[Klaviyo] Profile creation returned status:', profileResponse.status, '- attempting to fetch by email');
+      const checkResponse = await fetch(
+        `${KLAVIYO_API_BASE}/profiles/?filter=equals(email,"${encodeURIComponent(email)}")`,
+        {
+          method: 'GET',
+          headers: {
+            'Authorization': `Klaviyo-API-Key ${KLAVIYO_PRIVATE_API_KEY}`,
+            'revision': KLAVIYO_API_REVISION,
+            'Content-Type': 'application/json',
+          },
+        }
+      );
+      
+      console.log('[Klaviyo] Profile lookup response:', {
+        status: checkResponse.status,
+        ok: checkResponse.ok,
+      });
+      
+      if (checkResponse.ok) {
+        const checkData = await checkResponse.json();
+        profileId = checkData.data?.[0]?.id || null;
+        if (profileId) {
+          console.log('[Klaviyo] Found existing profile ID:', profileId);
+        } else {
+          console.warn('[Klaviyo] Profile lookup returned no results');
+          // Log the original error for debugging
+          const errorText = await profileResponse.text();
+          console.error('[Klaviyo] Original profile creation error:', {
+            status: profileResponse.status,
+            error: errorText,
+          });
+        }
+      } else {
+        const errorText = await checkResponse.text();
+        console.error('[Klaviyo] Failed to lookup existing profile:', errorText);
+        // Also log the original error
+        const originalErrorText = await profileResponse.text();
+        console.error('[Klaviyo] Original profile creation error:', {
+          status: profileResponse.status,
+          error: originalErrorText,
+        });
+      }
+    }
+
+    if (!profileId) {
+      console.error('[Klaviyo] Failed to create or retrieve profile - no profile ID');
+      return false;
+    }
+
+    console.log('[Klaviyo] Step 2: Adding profile to list:', {
+      profileId,
+      listId: KLAVIYO_LIST_ID,
+    });
+
+    // Step 2: Add profile to list using list relationships endpoint
+    const listResponse = await fetch(`${KLAVIYO_API_BASE}/lists/${KLAVIYO_LIST_ID}/relationships/profiles/`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Klaviyo-API-Key ${KLAVIYO_PRIVATE_API_KEY}`,
+        'revision': KLAVIYO_API_REVISION,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        data: [
+          {
+            type: 'profile',
+            id: profileId,
+          },
+        ],
+      }),
+    });
+
+    console.log('[Klaviyo] List add response:', {
+      status: listResponse.status,
+      statusText: listResponse.statusText,
+      ok: listResponse.ok,
+    });
+
+    if (!listResponse.ok) {
+      const errorText = await listResponse.text();
+      // 409 means already in list, which is fine
+      if (listResponse.status === 409) {
+        console.log('[Klaviyo] Profile already in list (409) - this is OK');
+        return true;
+      } else {
+        console.error('[Klaviyo] Add to list error:', {
+          status: listResponse.status,
+          error: errorText,
+        });
+        return false;
+      }
+    }
+
+    // 204 No Content means success - don't try to parse JSON from empty response
+    if (listResponse.status === 204) {
+      console.log('[Klaviyo] Successfully added profile to list (204 No Content - success!)');
+      return true;
+    }
+
+    // Only parse JSON if there's content
+    const contentType = listResponse.headers.get('content-type');
+    if (contentType && contentType.includes('application/json')) {
+      try {
+        const listData = await listResponse.json();
+        console.log('[Klaviyo] Successfully added profile to list:', listData);
+      } catch (error) {
+        // If parsing fails but status is OK, still consider it successful
+        console.log('[Klaviyo] Successfully added profile to list (response OK, no JSON body)');
+      }
+    } else {
+      console.log('[Klaviyo] Successfully added profile to list (non-JSON response)');
+    }
+    
+    return true;
+  } catch (error) {
+    console.error('[Klaviyo] Error subscribing to list:', error);
+    if (error instanceof Error) {
+      console.error('[Klaviyo] Error details:', error.message, error.stack);
+    }
+    return false;
+  }
+}
+
+/**
+ * Check if an email is subscribed to the list and add if not
+ * Quick API check - subscribes directly (Klaviyo handles duplicates gracefully)
+ */
+export async function ensureSubscribedToList(
+  email: string,
+  profile?: {
+    first_name?: string;
+    last_name?: string;
+    phone_number?: string;
+    properties?: Record<string, any>;
+  }
+): Promise<boolean> {
+  if (!KLAVIYO_PRIVATE_API_KEY || !KLAVIYO_LIST_ID) {
+    console.warn('Klaviyo API keys or list ID not configured');
+    return false;
+  }
+
+  try {
+    // Quick subscribe - Klaviyo will handle if already subscribed
+    return await subscribeToList(email, profile);
+  } catch (error) {
+    console.error('Error ensuring subscription to Klaviyo list:', error);
+    return false;
+  }
+}
+

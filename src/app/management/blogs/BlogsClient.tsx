@@ -22,6 +22,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import TiptapEditor from '@/components/ui/tiptap-editor';
 import {
   Select,
   SelectContent,
@@ -183,7 +184,7 @@ export default function BlogsClient({ initialBlogs, stores }: BlogsClientProps) 
               Add Blog Article
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[800px] max-h-[90vh] overflow-y-auto">
+          <DialogContent className="sm:max-w-[900px] max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>{editingBlog ? 'Edit Blog Article' : 'Add New Blog Article'}</DialogTitle>
               <DialogDescription>
@@ -245,12 +246,10 @@ export default function BlogsClient({ initialBlogs, stores }: BlogsClientProps) 
 
               <div>
                 <Label htmlFor="content">Content *</Label>
-                <Textarea
-                  id="content"
-                  value={formData.content}
-                  onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                  rows={10}
-                  required
+                <TiptapEditor
+                  content={formData.content}
+                  onChange={(html) => setFormData({ ...formData, content: html })}
+                  placeholder="Write your blog article content here..."
                 />
               </div>
 
@@ -378,6 +377,7 @@ export default function BlogsClient({ initialBlogs, stores }: BlogsClientProps) 
     </div>
   );
 }
+
 
 
 

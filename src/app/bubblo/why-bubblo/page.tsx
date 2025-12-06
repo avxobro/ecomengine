@@ -44,6 +44,13 @@ export default async function WhyBubbloPage() {
   const store: Store = storeResult.rows[0];
   const basePath = getStoreBasePath('bubblo', hostname);
 
+  // Fetch first category for dynamic links
+  const categoriesResult = await pool.query(
+    'SELECT slug FROM categories WHERE store_id = $1 AND parent_id IS NULL ORDER BY name LIMIT 1',
+    [store.id]
+  );
+  const firstCategorySlug = categoriesResult.rows[0]?.slug || 'drinks';
+
   // Helper to create links
   const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
 
@@ -310,7 +317,7 @@ export default async function WhyBubbloPage() {
             Join thousands who've discovered a better way to enjoy soda
           </p>
           
-          <Link href={link('/category/drinks')}>
+          <Link href={link(`/category/${firstCategorySlug}`)}>
             <Button 
               size="lg"
               className="bg-[#FFEE3E] text-[#0F140A] hover:bg-white font-black text-xl px-12 py-8 shadow-2xl hover:shadow-3xl transition-all"

@@ -1,3 +1,6 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Store } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -6,22 +9,44 @@ import { ArrowRight } from 'lucide-react';
 interface HeroProps {
   store: Store;
   basePath?: string;
+  firstCategorySlug?: string;
 }
 
-export default function HeroV2({ store, basePath = '' }: HeroProps) {
+export default function HeroV2({ store, basePath = '', firstCategorySlug = 'drinks' }: HeroProps) {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  
+  const images = [
+    '/images/hero/bubblo-drinks-on-shelf.jpeg',
+    '/images/hero/bubblo-drink-in-water.jpeg',
+  ];
+
+  // Auto-rotate images every 3 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [images.length]);
+
   // Helper to create links
   const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
 
   return (
     <div className="relative bg-[#8BD2FC] overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[600px] lg:min-h-[700px]">
-        {/* LEFT - Image */}
-        <div className="relative h-[400px] lg:h-auto">
-          <img
-            src="/images/hero/bubblo-drinks-on-shelf.jpeg"
-            alt="Bubblo Prebiotic Sodas"
-            className="w-full h-full object-cover"
-          />
+        {/* LEFT - Image Carousel */}
+        <div className="relative h-[400px] lg:h-auto overflow-hidden">
+          {images.map((src, index) => (
+            <img
+              key={src}
+              src={src}
+              alt="Bubblo Prebiotic Sodas"
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
+                index === currentImageIndex ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          ))}
         </div>
 
         {/* RIGHT - Content */}
@@ -46,7 +71,7 @@ export default function HeroV2({ store, basePath = '' }: HeroProps) {
             </div>
 
             {/* CTA Button */}
-            <Link href={link('/category/drinks')}>
+            <Link href={link(`/category/${firstCategorySlug}`)}>
               <Button 
                 size="lg"
                 className="bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black text-xl sm:text-2xl px-8 sm:px-12 py-6 sm:py-8 shadow-2xl hover:shadow-3xl transition-all rounded-full w-full sm:w-auto"

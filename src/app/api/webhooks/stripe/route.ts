@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { stripe } from '@/lib/stripe';
 import pool from '@/lib/db';
 import Stripe from 'stripe';
+import { generateOrderNumber } from '@/lib/order-utils';
+import { ensureSubscribedToList } from '@/lib/klaviyo';
 
 // Disable body parsing, we need the raw body for webhook signature verification
 export const runtime = 'nodejs';
@@ -92,10 +94,8 @@ export async function POST(request: NextRequest) {
             ? JSON.parse(metadata.shipping_address)
             : null;
 
-          // Generate order number
-          const timestamp = Date.now();
-          const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
-          const order_number = `${timestamp}-${random}`;
+          // Generate sequential order number (e.g., ORD: 1)
+          const order_number = await generateOrderNumber();
 
           // Create order
           const orderResult = await client.query(
@@ -124,25 +124,30 @@ export async function POST(request: NextRequest) {
           for (const item of lineItems.data) {
             const product = item.price?.product as any;
             const productId = product?.metadata?.product_id;
+            const productVariantId = product?.metadata?.product_variant_id;
             if (!productId) continue;
 
             const quantity = item.quantity || 1;
             const price = (item.price?.unit_amount || 0) / 100;
 
-            // Insert order item
+            // Insert order item (include variant_id if available)
             await client.query(
-              `INSERT INTO order_items (order_id, product_id, quantity, price_at_purchase)
-               VALUES ($1, $2, $3, $4)`,
-              [order.id, productId, quantity, price]
+              `INSERT INTO order_items (order_id, product_id, product_variant_id, quantity, price_at_purchase)
+               VALUES ($1, $2, $3, $4, $5)`,
+              [order.id, productId, productVariantId || null, quantity, price]
             );
 
             // Update inventory - decrease available quantity
-            await client.query(
-              `UPDATE inventory 
-               SET quantity = quantity - $1, reserved = GREATEST(0, reserved - $1)
-               WHERE product_id = $2`,
-              [quantity, productId]
-            );
+            // Use product_variant_id if available, otherwise skip inventory update
+            // (products without variants shouldn't use the variant-based inventory system)
+            if (productVariantId) {
+              await client.query(
+                `UPDATE inventory 
+                 SET quantity = quantity - $1, reserved = GREATEST(0, reserved - $1)
+                 WHERE product_variant_id = $2`,
+                [quantity, productVariantId]
+              );
+            }
           }
 
           // Create payment record
@@ -163,6 +168,34 @@ export async function POST(request: NextRequest) {
 
           await client.query('COMMIT');
           console.log(`Order ${order.order_number} created from Stripe session ${session.id}`);
+
+          // Get customer email and add to Klaviyo list if not already subscribed
+          // This happens after commit so it doesn't affect the transaction
+          const customerResult = await pool.query(
+            'SELECT email, name FROM customers WHERE id = $1',
+            [customer_id]
+          );
+          
+          if (customerResult.rows.length > 0) {
+            const customer = customerResult.rows[0];
+            const nameParts = customer.name ? customer.name.split(' ') : [];
+            const firstName = nameParts[0] || '';
+            const lastName = nameParts.slice(1).join(' ') || '';
+            
+            try {
+              await ensureSubscribedToList(customer.email, {
+                first_name: firstName,
+                last_name: lastName,
+                properties: {
+                  store_id: store_id,
+                  first_order_date: new Date().toISOString(),
+                },
+              });
+            } catch (error) {
+              // Log error but don't fail order creation if Klaviyo fails
+              console.error('Failed to add customer to Klaviyo:', error);
+            }
+          }
 
         } catch (error) {
           await client.query('ROLLBACK');
@@ -375,10 +408,8 @@ export async function POST(request: NextRequest) {
             try {
               await client.query('BEGIN');
 
-              // Generate order number
-              const timestamp = Date.now();
-              const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
-              const order_number = `${timestamp}-${random}`;
+              // Generate sequential order number (e.g., ORD: 1)
+              const order_number = await generateOrderNumber();
 
               // Create order for subscription delivery
               const orderResult = await client.query(
@@ -463,6 +494,32 @@ export async function POST(request: NextRequest) {
 
               await client.query('COMMIT');
               console.log(`Subscription order ${order.order_number} created for subscription ${subscription.id}`);
+
+              // Add customer to Klaviyo list if not already subscribed (after commit)
+              const customerResult = await pool.query(
+                'SELECT email, name FROM customers WHERE id = $1',
+                [subscription.customer_id]
+              );
+              
+              if (customerResult.rows.length > 0) {
+                const customer = customerResult.rows[0];
+                const nameParts = customer.name ? customer.name.split(' ') : [];
+                const firstName = nameParts[0] || '';
+                const lastName = nameParts.slice(1).join(' ') || '';
+                
+                try {
+                  await ensureSubscribedToList(customer.email, {
+                    first_name: firstName,
+                    last_name: lastName,
+                    properties: {
+                      store_id: subscription.store_id,
+                      subscription_id: subscription.id,
+                    },
+                  });
+                } catch (error) {
+                  console.error('Failed to add customer to Klaviyo:', error);
+                }
+              }
 
             } catch (error) {
               await client.query('ROLLBACK');

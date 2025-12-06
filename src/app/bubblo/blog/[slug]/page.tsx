@@ -130,7 +130,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
       )}
 
       {/* Article Content */}
-      <article className="max-w-4xl mx-auto px-4 py-12">
+      <article className="max-w-5xl mx-auto px-4 py-12">
         {/* Article Meta */}
         <div className="mb-8">
           {article.is_featured && (
@@ -164,15 +164,10 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 
         {/* Article Body */}
         <div className="max-w-none">
-          <div className="text-[#0F140A] leading-relaxed font-medium text-lg">
-            {article.content.split('\n\n').map((paragraph: string, index: number) => 
-              paragraph.trim() ? (
-                <p key={index} className="mb-6">
-                  {paragraph}
-                </p>
-              ) : null
-            )}
-          </div>
+          <div 
+            className="prose prose-lg max-w-none text-[#0F140A] prose-headings:text-[#0F140A] prose-p:text-[#0F140A] prose-a:text-[#FF4A5D] prose-a:no-underline hover:prose-a:underline prose-strong:text-[#0F140A] prose-ul:text-[#0F140A] prose-ol:text-[#0F140A] prose-li:text-[#0F140A] prose-blockquote:text-[#0F140A] prose-blockquote:border-[#8BD2FC]"
+            dangerouslySetInnerHTML={{ __html: article.content }}
+          />
         </div>
 
         {/* Back to Blog CTA */}
