@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
 
 export interface CartItem {
   product_id: string;
@@ -13,6 +13,7 @@ export interface CartItem {
   brand_name?: string;
   variant_sku?: string;
   variant_options?: string;
+  isSubscription?: boolean; // Track if this is a subscription item
 }
 
 interface CartContextType {
@@ -20,7 +21,7 @@ interface CartContextType {
   itemCount: number;
   totalAmount: number;
   isOpen: boolean;
-  addItem: (item: Omit<CartItem, 'quantity'>, quantity?: number) => void;
+  addItem: (item: Omit<CartItem, 'quantity'>, quantity?: number) => boolean; // Returns true if successful, false if validation failed
   removeItem: (product_id: string) => void;
   updateQuantity: (product_id: string, quantity: number) => void;
   clearCart: () => void;
@@ -33,13 +34,23 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export function CartProvider({ children, storeSlug }: { children: ReactNode; storeSlug: string }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
+  
+  // Use a ref to access current items synchronously
+  const itemsRef = useRef<CartItem[]>([]);
+  
+  // Keep ref in sync with state
+  useEffect(() => {
+    itemsRef.current = items;
+  }, [items]);
 
   // Load cart from localStorage on mount
   useEffect(() => {
     const stored = localStorage.getItem(`cart-${storeSlug}`);
     if (stored) {
       try {
-        setItems(JSON.parse(stored));
+        const parsedItems = JSON.parse(stored);
+        setItems(parsedItems);
+        itemsRef.current = parsedItems;
       } catch (e) {
         console.error('Failed to parse cart:', e);
       }
@@ -51,7 +62,19 @@ export function CartProvider({ children, storeSlug }: { children: ReactNode; sto
     localStorage.setItem(`cart-${storeSlug}`, JSON.stringify(items));
   }, [items, storeSlug]);
 
-  const addItem = (item: Omit<CartItem, 'quantity'>, quantity: number = 1) => {
+  const addItem = (item: Omit<CartItem, 'quantity'>, quantity: number = 1): boolean => {
+    const newItemIsSubscription = item.isSubscription ?? false;
+    const currentItems = itemsRef.current;
+
+    // Check if cart already has items of different type
+    if (currentItems.length > 0) {
+      const existingItemIsSubscription = currentItems[0].isSubscription ?? false;
+      if (existingItemIsSubscription !== newItemIsSubscription) {
+        // Cannot mix subscription and one-time items
+        return false;
+      }
+    }
+
     setItems(current => {
       // Match by product_id AND variant_id (if present)
       const existingIndex = current.findIndex(i => 
@@ -70,6 +93,7 @@ export function CartProvider({ children, storeSlug }: { children: ReactNode; sto
       return [...current, { ...item, quantity }];
     });
     setIsOpen(true); // Auto-open cart when item added
+    return true;
   };
 
   const removeItem = (product_id: string) => {

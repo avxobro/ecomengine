@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Trash2, ShoppingCart, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/lib/cart-context';
+import { toast } from 'sonner';
 
 interface WishlistClientProps {
   storeSlug: string;
@@ -15,14 +16,22 @@ export default function WishlistClient({ storeSlug }: WishlistClientProps) {
   const { addItem } = useCart();
 
   const handleMoveToCart = async (item: any) => {
-    addItem({
+    const success = addItem({
       product_id: item.product_id,
       name: item.name,
       slug: item.slug,
       price: parseFloat(item.price),
       image_url: item.image_url,
+      isSubscription: false, // Wishlist items are always one-time purchase
     }, 1);
+    
+    if (!success) {
+      toast.error('❌ Cannot add item. Please remove subscription items from your cart first.');
+      return;
+    }
+    
     await removeFromWishlist(item.product_id);
+    toast.success('✅ Added to cart!');
   };
 
   if (items.length === 0) {

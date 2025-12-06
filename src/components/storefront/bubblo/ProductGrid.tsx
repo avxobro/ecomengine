@@ -27,7 +27,7 @@ export default function BubbloProductGrid({ products, storeSlug, basePath, limit
   if (products.length === 0) {
     return (
       <div className="text-center py-12">
-        <p className="text-white">No products available at the moment</p>
+        <p className="text-[#0F140A]">No products available at the moment</p>
       </div>
     );
   }

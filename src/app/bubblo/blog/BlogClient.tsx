@@ -1,11 +1,9 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
 import { Calendar, User, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Store } from '@/lib/types';
-import { toast } from 'sonner';
 
 interface BlogPost {
   id: string;
@@ -26,40 +24,6 @@ interface BlogClientProps {
 }
 
 export default function BlogClient({ store, basePath, featuredPost, blogPosts }: BlogClientProps) {
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterLoading, setNewsletterLoading] = useState(false);
-
-  const handleNewsletterSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!newsletterEmail || !newsletterEmail.includes('@')) {
-      toast.error('Please enter a valid email address');
-      return;
-    }
-
-    setNewsletterLoading(true);
-
-    try {
-      const response = await fetch('/api/newsletter/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: newsletterEmail, storeId: store.id }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        toast.success(data.message || 'Successfully subscribed! 🎉');
-        setNewsletterEmail('');
-      } else {
-        toast.error(data.error || 'Failed to subscribe');
-      }
-    } catch (error) {
-      toast.error('Something went wrong. Please try again.');
-    } finally {
-      setNewsletterLoading(false);
-    }
-  };
 
   return (
     <div className="bg-white">
@@ -217,43 +181,6 @@ export default function BlogClient({ store, basePath, featuredPost, blogPosts }:
           </div>
         </div>
       )}
-
-      {/* Newsletter CTA */}
-      <div className="py-20 bg-[#FFEE3E]">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <div className="text-6xl mb-6">📬</div>
-          <h2 className="text-5xl font-black text-[#0F140A] mb-6 font-zalando uppercase">
-            Never Miss a Post
-          </h2>
-          <p className="text-xl text-[#0F140A] mb-8 font-bold font-alan">
-            Get the latest gut health tips, recipes, and Bubblo news delivered to your inbox
-          </p>
-
-          <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-4 max-w-2xl mx-auto">
-            <input
-              type="email"
-              value={newsletterEmail}
-              onChange={(e) => setNewsletterEmail(e.target.value)}
-              placeholder="Enter your email"
-              disabled={newsletterLoading}
-              required
-              className="flex-1 px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:outline-none focus:ring-2 focus:ring-[#FF4A5D] disabled:opacity-50"
-            />
-            <button
-              type="submit"
-              disabled={newsletterLoading}
-              className="bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black px-8 py-6 rounded-full shadow-xl hover:shadow-2xl transition-all uppercase disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center"
-            >
-              {newsletterLoading ? 'Subscribing...' : 'Subscribe'}
-              {!newsletterLoading && <ArrowRight className="ml-2 h-5 w-5" />}
-            </button>
-          </form>
-
-          <p className="text-sm text-[#0F140A] mt-4 font-medium">
-            Join 10,000+ Bubblo lovers getting weekly gut health tips
-          </p>
-        </div>
-      </div>
 
     </div>
   );

@@ -20,7 +20,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
       {/* Main Footer */}
       <div className="bg-[#0F140A] py-12">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 xl:grid-cols-4 gap-8">
             {/* Brand Column */}
             <div>
               <Link href={link('')} className="text-white font-black text-2xl mb-4 block hover:text-[#FF4A5D] transition-colors">
@@ -130,7 +130,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
           </div>
 
           {/* Bottom Bar */}
-          <div className="border-t-2 border-white/10 mt-10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="border-t-2 border-white/10 mt-10 pt-8 flex flex-col xl:flex-row justify-between items-center gap-4">
             <p className="text-white text-sm font-medium">
               © {new Date().getFullYear()} Bubblo. All rights reserved. Keeping you refreshed! 🫧
             </p>

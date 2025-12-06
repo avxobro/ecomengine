@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useCart } from '@/lib/cart-context';
 import { Button } from '@/components/ui/button';
 import { Plus, Minus, ShoppingCart } from 'lucide-react';
+import { toast } from 'sonner';
 
 interface AddToCartButtonProps {
   product: {
@@ -25,14 +26,23 @@ export default function AddToCartButton({ product, availableQuantity, className 
 
   const handleAddToCart = () => {
     setAdding(true);
-    addItem({
+    const success = addItem({
       product_id: product.id,
       name: product.name,
       slug: product.slug,
       price: product.price,
       image_url: product.image_url,
       brand_name: product.brand_name,
+      isSubscription: false, // Regular add to cart is always one-time purchase
     }, quantity);
+    
+    if (!success) {
+      toast.error('❌ Cannot add item. Please remove subscription items from your cart first.');
+      setAdding(false);
+      return;
+    }
+    
+    toast.success('✅ Added to cart!');
     
     // Reset and show feedback
     setTimeout(() => {

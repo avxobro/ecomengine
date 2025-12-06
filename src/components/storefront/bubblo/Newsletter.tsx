@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface NewsletterProps {
@@ -44,11 +45,17 @@ export default function Newsletter({ storeId }: NewsletterProps) {
   };
 
   return (
-    <div className="bg-[#FFEE3E] py-12">
-      <div className="max-w-7xl mx-auto px-4 text-center">
-        <h3 className="text-3xl font-black mb-2 text-[#0F140A] uppercase font-zalando">Stay Refreshed!</h3>
-        <p className="text-[#0F140A] mb-6 font-bold font-alan">Get exclusive deals and new product alerts</p>
-        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
+    <div className="bg-[#FFEE3E] py-20">
+      <div className="max-w-4xl mx-auto px-4 text-center">
+        <div className="text-6xl mb-6">📬</div>
+        <h2 className="text-5xl font-black text-[#0F140A] mb-6 font-zalando uppercase">
+          GET A DISCOUNT CODE
+        </h2>
+        <p className="text-xl text-[#0F140A] mb-8 font-bold font-alan">
+          Get the latest gut health tips, recipes, and Bubblo news delivered to your inbox
+        </p>
+
+        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 max-w-2xl mx-auto">
           <input
             type="email"
             value={email}
@@ -56,16 +63,21 @@ export default function Newsletter({ storeId }: NewsletterProps) {
             placeholder="Enter your email"
             disabled={loading}
             required
-            className="flex-1 px-4 py-3 rounded-full bg-white text-[#0F140A] placeholder:text-gray-500 focus:outline-none focus:ring-4 focus:ring-[#FF4A5D] font-medium shadow-md disabled:opacity-50"
+            className="flex-1 px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:outline-none focus:ring-2 focus:ring-[#FF4A5D] disabled:opacity-50"
           />
-          <button 
+          <button
             type="submit"
             disabled={loading}
-            className="bg-[#FF4A5D] hover:bg-[#0F140A] text-white px-8 py-3 rounded-full font-black transition-all duration-300 shadow-lg hover:shadow-xl uppercase disabled:opacity-50 disabled:cursor-not-allowed w-full sm:w-auto"
+            className="bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black px-8 py-6 rounded-full shadow-xl hover:shadow-2xl transition-all uppercase disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center"
           >
             {loading ? 'Subscribing...' : 'Subscribe'}
+            {!loading && <ArrowRight className="ml-2 h-5 w-5" />}
           </button>
         </form>
+
+        <p className="text-sm text-[#0F140A] mt-4 font-medium">
+          Join other Bubblo lovers getting weekly gut health tips
+        </p>
       </div>
     </div>
   );

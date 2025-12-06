@@ -43,6 +43,7 @@ export default function BubbloProductView({
 }: BubbloProductViewProps) {
   const [quantity, setQuantity] = useState(1);
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const { addItem } = useCart();
 
   // Extract unique option types and their values from variants
@@ -111,7 +112,7 @@ export default function BubbloProductView({
       return;
     }
 
-    addItem({
+    const success = addItem({
       product_id: product.id,
       product_variant_id: selectedVariant.id,
       name: product.name,
@@ -121,7 +122,17 @@ export default function BubbloProductView({
       brand_name: product.brand_name,
       variant_sku: selectedVariant.sku,
       variant_options: selectedVariant.options.map(o => o.display_value).join(', '),
+      isSubscription: isSubscription,
     }, quantity);
+    
+    if (!success) {
+      toast.error(
+        isSubscription 
+          ? '❌ Cannot add subscription items. Please remove one-time purchase items from your cart first.'
+          : '❌ Cannot add one-time purchase items. Please remove subscription items from your cart first.'
+      );
+      return;
+    }
     
     toast.success(isSubscription ? '✅ Subscription added to cart!' : '✅ Added to cart!');
   };
@@ -134,23 +145,18 @@ export default function BubbloProductView({
   };
 
   return (
-    <div className="bg-[#8BD2FC] min-h-screen">
+    <div className="bg-white min-h-screen">
       <div className="max-w-7xl mx-auto px-4 pt-12 pb-0">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           {/* Left Column - Product Image & Thumbnails */}
-          <div>
-            {/* Brand Header */}
-            <div className="mb-6">
-              <h3 className="text-[#0F140A] font-black text-3xl">BUBBLO</h3>
-            </div>
-
+          <div className="flex flex-col">
             {/* Main Product Image */}
             <div className="bg-white rounded-3xl overflow-hidden mb-6 aspect-square">
               {images.length > 0 ? (
                 <img
-                  src={images[0].url}
-                  alt={images[0].alt_text || product.name}
-                  className="w-full h-full object-cover"
+                  src={images[selectedImageIndex].url}
+                  alt={images[selectedImageIndex].alt_text || product.name}
+                  className="w-full h-full object-cover transition-opacity duration-300"
                 />
               ) : (
                 <div className="text-gray-400 text-center flex items-center justify-center h-full">
@@ -164,9 +170,17 @@ export default function BubbloProductView({
 
             {/* Thumbnail Images */}
             {images.length > 1 && (
-              <div className="grid grid-cols-3 gap-4">
-                {images.slice(0, 3).map((image, idx) => (
-                  <div key={idx} className="bg-gray-50 rounded-2xl aspect-square overflow-hidden cursor-pointer hover:ring-4 hover:ring-[#FF4A5D] transition-all">
+              <div className="grid grid-cols-3 gap-4 mb-6">
+                {images.map((image, idx) => (
+                  <div
+                    key={idx}
+                    onClick={() => setSelectedImageIndex(idx)}
+                    className={`bg-gray-50 rounded-2xl aspect-square overflow-hidden cursor-pointer transition-all ${
+                      selectedImageIndex === idx
+                        ? 'ring-4 ring-[#FF4A5D] bg-white'
+                        : 'hover:ring-4 hover:ring-[#FF4A5D] hover:bg-white'
+                    }`}
+                  >
                     <img
                       src={image.url}
                       alt={image.alt_text || `${product.name} ${idx + 1}`}
@@ -176,35 +190,70 @@ export default function BubbloProductView({
                 ))}
               </div>
             )}
+
+            {/* Benefits Badges */}
+            <div className="grid grid-cols-3 gap-3">
+              <div className="bg-[#0F140A] rounded-xl p-4 text-center border-2 border-[#0F140A]">
+                <Leaf className="h-6 w-6 text-white mx-auto mb-2" />
+                <span className="text-sm font-black text-white uppercase">Vegan</span>
+              </div>
+              <div className="bg-[#FFEE3E] rounded-xl p-4 text-center border-2 border-[#0F140A]">
+                <Star className="h-6 w-6 text-[#FF4A5D] mx-auto mb-2" />
+                <span className="text-sm font-black text-[#0F140A] uppercase">Zero Sugar</span>
+              </div>
+              <div className="bg-[#FF4A5D] rounded-xl p-4 text-center border-2 border-[#0F140A]">
+                <Droplet className="h-6 w-6 text-white mx-auto mb-2" />
+                <span className="text-sm font-black text-white uppercase">Prebiotic</span>
+              </div>
+            </div>
           </div>
 
           {/* Right Column - Product Details */}
           <div>
+            {/* Brand */}
+            <div className="mb-2">
+              <p className="text-sm text-[#0F140A] font-medium uppercase">
+                {product.brand_name || 'BUBBLO'}
+              </p>
+            </div>
+
             {/* Product Title */}
             <h1 className="text-5xl font-black text-[#0F140A] mb-6 leading-tight uppercase">
               {product.name}
             </h1>
 
-            {/* Benefits Icons */}
-            <div className="flex gap-4 mb-8">
-              <div className="flex flex-col items-center">
-                <div className="bg-[#0F140A] w-16 h-16 rounded-full flex items-center justify-center mb-2">
-                  <Leaf className="h-8 w-8 text-white" />
+            {/* Price Display */}
+            {selectedVariant && (
+              <div className="mb-4">
+                <div className="flex items-center gap-3">
+                  <p className="text-4xl font-black text-[#0F140A]">
+                    £{basePrice.toFixed(2)}
+                  </p>
+                  {selectedVariant.compare_at_price && selectedVariant.compare_at_price > basePrice && (
+                    <div>
+                      <p className="text-xl text-gray-500 line-through">
+                        £{parseFloat(selectedVariant.compare_at_price.toString()).toFixed(2)}
+                      </p>
+                      <p className="text-sm text-green-600 font-semibold">
+                        Save £{(parseFloat(selectedVariant.compare_at_price.toString()) - basePrice).toFixed(2)}
+                      </p>
+                    </div>
+                  )}
                 </div>
-                <span className="text-xs font-bold text-[#0F140A]">Vegan</span>
               </div>
-              <div className="flex flex-col items-center">
-                <div className="bg-[#FFEE3E] w-16 h-16 rounded-full flex items-center justify-center mb-2">
-                  <Star className="h-8 w-8 text-[#FF4A5D]" />
-                </div>
-                <span className="text-xs font-bold text-[#0F140A]">Zero Sugar</span>
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="bg-[#FF4A5D] w-16 h-16 rounded-full flex items-center justify-center mb-2">
-                  <Droplet className="h-8 w-8 text-white" />
-                </div>
-                <span className="text-xs font-bold text-[#0F140A]">Prebiotic</span>
-              </div>
+            )}
+
+            {/* Stock Status */}
+            <div className="mb-6">
+              {availableQuantity > 0 ? (
+                <p className="text-[#0F140A] font-bold">
+                  ✓ In Stock ({availableQuantity} available)
+                </p>
+              ) : (
+                <p className="text-[#FF4A5D] font-bold">
+                  ✗ Out of Stock
+                </p>
+              )}
             </div>
 
             {/* Description */}
@@ -292,33 +341,12 @@ export default function BubbloProductView({
               </div>
             </div>
 
-            {/* Price Display */}
-            {selectedVariant && (
-              <div className="mb-6 text-center">
-                <div className="flex items-center justify-center gap-3">
-                  <p className="text-4xl font-black text-[#0F140A]">
-                    £{basePrice.toFixed(2)}
-                  </p>
-                  {selectedVariant.compare_at_price && selectedVariant.compare_at_price > basePrice && (
-                    <div>
-                      <p className="text-xl text-gray-500 line-through">
-                        £{parseFloat(selectedVariant.compare_at_price.toString()).toFixed(2)}
-                      </p>
-                      <p className="text-sm text-green-600 font-semibold">
-                        Save £{(parseFloat(selectedVariant.compare_at_price.toString()) - basePrice).toFixed(2)}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-
             {/* CTA Buttons */}
             <div className="space-y-4 mb-6">
               <button
                 onClick={() => handleAddToCart(true)}
                 disabled={availableQuantity === 0 || !selectedVariant}
-                className="w-full bg-[#FF4A5D] hover:bg-[#0F140A] disabled:bg-gray-300 text-white py-6 rounded-full font-black text-xl shadow-xl hover:shadow-2xl transition-all"
+                className="w-full bg-[#FFEE3E] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-[#0F140A] hover:text-white py-6 rounded-full font-black text-xl shadow-xl hover:shadow-2xl transition-all"
               >
                 <div className="flex flex-col items-center">
                   <span>Subscribe & Save 15%</span>
@@ -338,17 +366,13 @@ export default function BubbloProductView({
               </button>
             </div>
 
-            {/* Stock Status */}
-            <div className="mb-6 text-center">
-              {availableQuantity > 0 ? (
-                <p className="text-[#0F140A] font-bold">
-                  ✓ In Stock ({availableQuantity} available)
-                </p>
-              ) : (
-                <p className="text-[#FF4A5D] font-bold">
-                  ✗ Out of Stock
-                </p>
-              )}
+            {/* Payment Icons */}
+            <div className="mb-6 flex justify-center">
+              <img
+                src="/images/content/cards.png"
+                alt="Accepted Payment Methods"
+                className="h-8 w-auto opacity-80"
+              />
             </div>
 
             {/* Disclaimer */}
@@ -362,9 +386,9 @@ export default function BubbloProductView({
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
-          <div className="bg-[#0F140A] w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] pt-20 pb-16">
+          <div className="bg-[#8BD2FC] w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] pt-20 pb-16">
             <div className="max-w-7xl mx-auto px-4 md:px-8">
-              <h2 className="text-5xl font-black text-white mb-10 text-center uppercase font-zalando">You May Also Like</h2>
+              <h2 className="text-5xl font-black text-[#0F140A] mb-10 text-center uppercase font-zalando">You May Also Like</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {relatedProducts.map((relatedProduct: any) => (
                 <Link

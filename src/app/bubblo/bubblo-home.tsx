@@ -2,6 +2,7 @@ import { Store } from '@/lib/types';
 import HeroV2 from '@/components/storefront/bubblo/HeroV2';
 import BubbloProductGrid from '@/components/storefront/bubblo/ProductGrid';
 import StructuredData from '@/components/storefront/bubblo/StructuredData';
+import { Leaf, Star, Droplet, Recycle } from 'lucide-react';
 
 interface BubbloHomeProps {
   store: Store;
@@ -20,54 +21,46 @@ export default function BubbloHome({ store, products, basePath = '', firstCatego
       <HeroV2 store={store} basePath={basePath} firstCategorySlug={firstCategorySlug} />
 
       {/* Trust Badges */}
-      <div className="bg-[#FFEE3E] py-12">
+      <div className="bg-[#FF4A5D] py-12">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-            <div className="flex flex-col items-center text-center">
-              <div className="bg-[#8BD2FC] w-20 h-20 rounded-full flex items-center justify-center mb-4 shadow-lg">
-                <span className="text-4xl">🌱</span>
-              </div>
-              <span className="text-[#0F140A] font-black text-lg bubblo-font">Vegan Friendly</span>
+          <div className="flex flex-wrap justify-center gap-4">
+            <div className="bg-white rounded-xl px-6 py-4 flex items-center gap-3 shadow-lg">
+              <Leaf className="h-6 w-6 text-[#0F140A]" />
+              <span className="text-[#0F140A] font-black text-sm md:text-base uppercase tracking-wide">Vegan Friendly</span>
             </div>
-            <div className="flex flex-col items-center text-center">
-              <div className="bg-[#FF4A5D] w-20 h-20 rounded-full flex items-center justify-center mb-4 shadow-lg">
-                <span className="text-4xl">⭐</span>
-              </div>
-              <span className="text-[#0F140A] font-black text-lg bubblo-font">Zero Sugar</span>
+            <div className="bg-white rounded-xl px-6 py-4 flex items-center gap-3 shadow-lg">
+              <Star className="h-6 w-6 text-[#0F140A]" />
+              <span className="text-[#0F140A] font-black text-sm md:text-base uppercase tracking-wide">Zero Sugar</span>
             </div>
-            <div className="flex flex-col items-center text-center">
-              <div className="bg-white w-20 h-20 rounded-full flex items-center justify-center mb-4 shadow-lg">
-                <span className="text-4xl">🫧</span>
-              </div>
-              <span className="text-[#0F140A] font-black text-lg bubblo-font">Prebiotic Power</span>
+            <div className="bg-white rounded-xl px-6 py-4 flex items-center gap-3 shadow-lg">
+              <Droplet className="h-6 w-6 text-[#0F140A]" />
+              <span className="text-[#0F140A] font-black text-sm md:text-base uppercase tracking-wide">Prebiotic Power</span>
             </div>
-            <div className="flex flex-col items-center text-center">
-              <div className="bg-[#8BD2FC] w-20 h-20 rounded-full flex items-center justify-center mb-4 shadow-lg">
-                <span className="text-4xl">♻️</span>
-              </div>
-              <span className="text-[#0F140A] font-black text-lg bubblo-font">100% Recyclable</span>
+            <div className="bg-white rounded-xl px-6 py-4 flex items-center gap-3 shadow-lg">
+              <Recycle className="h-6 w-6 text-[#0F140A]" />
+              <span className="text-[#0F140A] font-black text-sm md:text-base uppercase tracking-wide">100% Recyclable</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Products Section */}
-      <div className="bg-[#0F140A] py-20">
+      <div className="bg-white py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="mb-16 text-center">
-            <h2 className="text-6xl md:text-7xl font-black text-white mb-4 bubblo-heading">Our Flavours</h2>
+            <h2 className="text-6xl md:text-7xl font-black text-[#0F140A] mb-4 bubblo-heading">Our Flavours</h2>
           </div>
 
           <BubbloProductGrid products={products} storeSlug={store.slug} basePath={basePath} limit={4} />
         </div>
       </div>
 
-      {/* Features Section with alternating backgrounds */}
-      <div className="bg-[#8BD2FC] py-20">
+      {/* Features Section */}
+      <div className="bg-[#0F140A] py-20">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-5xl font-black text-[#0F140A] mb-4">Why Bubblo?</h2>
-            <p className="text-[#0F140A] text-xl font-medium">
+            <h2 className="text-5xl font-black text-white mb-4">Why Bubblo?</h2>
+            <p className="text-white text-xl font-medium">
               More than just a drink - it's a gut-healthy lifestyle
             </p>
           </div>
@@ -107,12 +100,12 @@ export default function BubbloHome({ store, products, basePath = '', firstCatego
       </div>
 
       {/* CTA Section */}
-      <div className="bg-[#FF4A5D] py-20">
+      <div className="bg-[#8BD2FC] py-20">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-5xl md:text-6xl font-black text-white mb-6">
+          <h2 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-6">
             Join the Bubblo Revolution
           </h2>
-          <p className="text-xl md:text-2xl text-white mb-8 font-medium">
+          <p className="text-xl md:text-2xl text-[#0F140A] mb-8 font-medium">
             Thousands are already loving their daily dose of gut-healthy refreshment
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -125,7 +118,7 @@ export default function BubbloHome({ store, products, basePath = '', firstCatego
             </a>
             <a 
               href={link('/why-bubblo')}
-              className="bg-[#0F140A] text-white hover:bg-white hover:text-[#0F140A] px-10 py-5 rounded-full font-black text-lg shadow-2xl hover:shadow-3xl transition-all inline-flex items-center justify-center"
+              className="bg-[#0F140A] text-white hover:bg-[#FF4A5D] px-10 py-5 rounded-full font-black text-lg shadow-2xl hover:shadow-3xl transition-all inline-flex items-center justify-center"
             >
               Learn More
             </a>

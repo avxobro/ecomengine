@@ -71,7 +71,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   // Fetch products with variants for filtering
   const productsResult = await pool.query(
-    `SELECT DISTINCT 
+    `SELECT 
       p.*, 
       b.name as brand_name,
       (SELECT url FROM product_images WHERE product_id = p.id ORDER BY display_order LIMIT 1) as image_url,
@@ -128,17 +128,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               {category.description}
             </p>
           )}
-        </div>
-      </div>
-
-      {/* Cards Image */}
-      <div className="bg-white py-12">
-        <div className="max-w-7xl mx-auto px-4">
-          <img
-            src="/images/content/cards.png"
-            alt="Product Cards"
-            className="w-full h-auto rounded-2xl shadow-2xl"
-          />
         </div>
       </div>
 
