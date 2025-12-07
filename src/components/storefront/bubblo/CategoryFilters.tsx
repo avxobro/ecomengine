@@ -227,3 +227,4 @@ export default function CategoryFilters({ products, brands, storeSlug, basePath 
   );
 }
 
+

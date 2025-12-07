@@ -9,3 +9,4 @@ export async function generateOrderNumber(): Promise<string> {
   return result.rows[0].order_number;
 }
 
+
