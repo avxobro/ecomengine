@@ -97,6 +97,15 @@ export default function CustomerLoginPage() {
             {loading ? 'Signing in...' : 'Sign In'}
           </Button>
 
+          <div className="text-center pt-2">
+            <Link 
+              href={`/${storeid}/account/forgot-password`}
+              className="text-sm text-[#FF4A5D] hover:text-[#0F140A] font-bold underline decoration-2 underline-offset-2 transition-colors"
+            >
+              Forgot Password?
+            </Link>
+          </div>
+
           <div className="text-center pt-4">
             <p className="text-base text-gray-600 font-medium">
               Don't have an account?{' '}

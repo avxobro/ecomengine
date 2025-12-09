@@ -61,20 +61,12 @@ export async function GET(request: NextRequest) {
     
     if (type === 'success') {
       // Redirect to order confirmation
-      if (originalDomain) {
-        // Use original custom domain (middleware will handle routing)
-        redirectUrl = `https://${originalDomain}/order-confirmation?session_id=${sessionId}`;
-      } else {
-        // Fallback to Railway domain with store slug
-        redirectUrl = `https://${railwayDomain}/${store.slug}/order-confirmation?session_id=${sessionId}`;
-      }
+      // Always include store slug in path - middleware will handle clean URLs on custom domains if needed
+      // But using full path ensures the route is found regardless of middleware behavior
+      redirectUrl = `https://${originalDomain || railwayDomain}/${store.slug}/order-confirmation?session_id=${sessionId}`;
     } else {
       // Cancel - redirect back to checkout
-      if (originalDomain) {
-        redirectUrl = `https://${originalDomain}/checkout`;
-      } else {
-        redirectUrl = `https://${railwayDomain}/${store.slug}/checkout`;
-      }
+      redirectUrl = `https://${originalDomain || railwayDomain}/${store.slug}/checkout`;
     }
 
     return NextResponse.redirect(redirectUrl);

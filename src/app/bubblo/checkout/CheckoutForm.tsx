@@ -108,7 +108,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
         <div className="lg:col-span-2 space-y-6">
           {/* Shipping Address */}
           <Card className="border-4 border-[#FFEE3E] bg-white">
-            <CardHeader className="bg-[#8BD2FC] border-b-4 border-[#0F140A]">
+            <CardHeader className="border-b-4 border-[#0F140A]">
               <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase font-zalando">
                 <Truck className="h-6 w-6" />
                 Delivery Address
@@ -185,8 +185,8 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
 
           {/* Payment Information */}
           <Card className="border-4 border-[#FF4A5D] bg-white">
-            <CardHeader className="bg-[#FF4A5D] border-b-4 border-[#0F140A]">
-              <CardTitle className="flex items-center gap-2 text-white font-black uppercase font-zalando">
+            <CardHeader className="border-b-4 border-[#0F140A]">
+              <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase font-zalando">
                 <CreditCard className="h-6 w-6" />
                 Secure Payment
               </CardTitle>
@@ -219,8 +219,8 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
         {/* Right Column - Order Summary */}
         <div className="lg:col-span-1">
           <Card className="sticky top-24 border-4 border-[#0F140A] bg-white">
-            <CardHeader className="bg-[#0F140A] border-b-4 border-[#FFEE3E]">
-              <CardTitle className="text-white font-black uppercase font-zalando text-xl">Order Summary</CardTitle>
+            <CardHeader className="border-b-4 border-[#0F140A]">
+              <CardTitle className="text-[#0F140A] font-black uppercase font-zalando text-xl">Order Summary</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 p-6">
               {/* Items */}
