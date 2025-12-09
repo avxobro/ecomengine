@@ -102,7 +102,7 @@ export async function POST(request: NextRequest) {
           const orderResult = await client.query(
             `INSERT INTO orders (store_id, customer_id, order_number, status, total_amount, shipping_address, billing_address)
              VALUES ($1, $2, $3, $4, $5, $6, $7)
-             RETURNING id, order_number`,
+             RETURNING id, order_number, total_amount`,
             [
               store_id,
               customer_id,
@@ -227,14 +227,15 @@ export async function POST(request: NextRequest) {
 
             // Format shipping address
             let shippingAddressHtml = '';
+            let shippingAddressObj: any = null;
             if (shipping_address) {
-              const addr = typeof shipping_address === 'string' ? JSON.parse(shipping_address) : shipping_address;
+              shippingAddressObj = typeof shipping_address === 'string' ? JSON.parse(shipping_address) : shipping_address;
               shippingAddressHtml = `
-                <strong>${addr.full_name || ''}</strong><br>
-                ${addr.address_line1 || ''}<br>
-                ${addr.address_line2 ? `${addr.address_line2}<br>` : ''}
-                ${addr.city || ''}, ${addr.postcode || ''}<br>
-                ${addr.phone ? `Phone: ${addr.phone}` : ''}
+                <strong>${shippingAddressObj.full_name || ''}</strong><br>
+                ${shippingAddressObj.address_line1 || ''}<br>
+                ${shippingAddressObj.address_line2 ? `${shippingAddressObj.address_line2}<br>` : ''}
+                ${shippingAddressObj.city || ''}, ${shippingAddressObj.postcode || ''}<br>
+                ${shippingAddressObj.phone ? `Phone: ${shippingAddressObj.phone}` : ''}
               `;
             }
 
@@ -256,7 +257,7 @@ export async function POST(request: NextRequest) {
                     year: 'numeric' 
                   }),
                   payment_status: 'Paid',
-                  order_total: `£${parseFloat(order.total_amount.toString()).toFixed(2)}`,
+                  order_total: `£${order.total_amount ? parseFloat(order.total_amount.toString()).toFixed(2) : parseFloat(((session.amount_total || 0) / 100).toString()).toFixed(2)}`,
                   shipping_address: shippingAddressHtml,
                   order_items: orderItems,
                   order_url: `${baseUrl}/${storeInfo.slug}/order-confirmation?order=${order.order_number}`,
@@ -266,6 +267,49 @@ export async function POST(request: NextRequest) {
             } catch (emailError) {
               // Log error but don't fail order creation if email fails
               console.error('Failed to send order confirmation email:', emailError);
+            }
+
+            // Send admin order alert emails
+            const adminEmails = [
+              process.env.ADMIN_ORDER_ALERTS_EMAIL_1,
+              process.env.ADMIN_ORDER_ALERTS_EMAIL_2,
+            ].filter(Boolean); // Remove any undefined/null values
+
+            if (adminEmails.length > 0) {
+              const managementBaseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.drinkbubblo.com';
+              const orderTotal = `£${order.total_amount ? parseFloat(order.total_amount.toString()).toFixed(2) : parseFloat(((session.amount_total || 0) / 100).toString()).toFixed(2)}`;
+              
+              // Send to all admin emails
+              await Promise.all(adminEmails.map(async (adminEmail) => {
+                try {
+                  await sendEmail({
+                    to: adminEmail!,
+                    subject: `🚨 New Order Alert - ${order.order_number}`,
+                    brand: brand,
+                    template: 'admin-order-alert',
+                    data: {
+                      customer_name: customer.name || firstName,
+                      customer_email: customer.email,
+                      customer_phone: shippingAddressObj?.phone || customer.phone || '',
+                      order_number: order.order_number,
+                      order_date: new Date().toLocaleDateString('en-GB', { 
+                        day: 'numeric', 
+                        month: 'long', 
+                        year: 'numeric' 
+                      }),
+                      payment_status: 'Paid',
+                      order_total: orderTotal,
+                      shipping_address: shippingAddressHtml,
+                      order_items: orderItems,
+                      order_url: `${managementBaseUrl}/management/orders/${order.id}`,
+                    },
+                  });
+                  console.log(`Admin order alert email sent to ${adminEmail} for order ${order.order_number}`);
+                } catch (adminEmailError) {
+                  // Log error but don't fail order creation if admin email fails
+                  console.error(`Failed to send admin order alert email to ${adminEmail}:`, adminEmailError);
+                }
+              }));
             }
 
             // Add to Klaviyo list (use store slug from storeInfo)
@@ -502,7 +546,7 @@ export async function POST(request: NextRequest) {
               const orderResult = await client.query(
                 `INSERT INTO orders (store_id, customer_id, order_number, status, total_amount, shipping_address, billing_address)
                  VALUES ($1, $2, $3, $4, $5, $6, $7)
-                 RETURNING id, order_number`,
+                 RETURNING id, order_number, total_amount`,
                 [
                   subscription.store_id,
                   subscription.customer_id,
