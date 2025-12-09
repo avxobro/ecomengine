@@ -183,11 +183,22 @@ export async function POST(request: NextRequest) {
           );
 
           const orderItemsResult = await pool.query(
-            `SELECT oi.quantity, oi.price_at_purchase, p.name as product_name, pv.options as variant_options
+            `SELECT 
+              oi.quantity, 
+              oi.price_at_purchase, 
+              p.name as product_name,
+              COALESCE(
+                string_agg(vov.display_value, ', ' ORDER BY vo.display_name) FILTER (WHERE vov.display_value IS NOT NULL),
+                ''
+              ) as variant_options
              FROM order_items oi
              JOIN products p ON oi.product_id = p.id
              LEFT JOIN product_variants pv ON oi.product_variant_id = pv.id
-             WHERE oi.order_id = $1`,
+             LEFT JOIN product_variant_options pvo ON pvo.product_variant_id = pv.id
+             LEFT JOIN variant_option_values vov ON vov.id = pvo.variant_option_value_id
+             LEFT JOIN variant_options vo ON vo.id = vov.variant_option_id
+             WHERE oi.order_id = $1
+             GROUP BY oi.id, oi.quantity, oi.price_at_purchase, p.name`,
             [order.id]
           );
 

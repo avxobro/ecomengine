@@ -86,7 +86,10 @@ export async function POST(request: NextRequest) {
       const variantsResult = await pool.query(
         `SELECT 
           pv.id,
-          string_agg(vov.display_value, ', ' ORDER BY vo.display_name) as variant_options
+          COALESCE(
+            string_agg(vov.display_value, ', ' ORDER BY vo.display_name) FILTER (WHERE vov.display_value IS NOT NULL),
+            ''
+          ) as variant_options
         FROM product_variants pv
         LEFT JOIN product_variant_options pvo ON pvo.product_variant_id = pv.id
         LEFT JOIN variant_option_values vov ON vov.id = pvo.variant_option_value_id
@@ -116,7 +119,7 @@ export async function POST(request: NextRequest) {
 
       // Build product name with variant options
       let productName = product.name;
-      if (variantOptions) {
+      if (variantOptions && variantOptions.trim() !== '') {
         productName = `${product.name} (${variantOptions})`;
       }
 
