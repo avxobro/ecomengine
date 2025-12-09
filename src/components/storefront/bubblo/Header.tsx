@@ -96,11 +96,18 @@ export default function Header({ store, categories, brands, basePath }: Storefro
       {/* Marquee Ribbon */}
       <MarqueeRibbon />
       
-      {/* Main Header - Full Width, Edge to Edge */}
-      <div className="w-full pl-4 pr-2 xl:px-8 py-5">
-        <div className="flex items-center justify-between gap-2 xl:gap-4">
-          {/* LEFT - Navigation Menu */}
-          <nav className="hidden xl:flex items-center gap-6 flex-1">
+      {/* Main Header - Contained */}
+      <div className="max-w-7xl mx-auto px-4 xl:px-8 py-5">
+        <div className="flex items-center justify-between gap-4 xl:gap-6">
+          {/* LEFT - Logo */}
+          <Link href={link('')} className="flex items-center flex-shrink-0">
+            <div className="text-[#0F140A] font-black text-2xl xl:text-4xl tracking-tighter hover:scale-105 transition-transform bubblo-heading">
+              BUBBLO
+            </div>
+          </Link>
+
+          {/* MIDDLE - Navigation Menu */}
+          <nav className="hidden xl:flex items-center gap-6 flex-1 justify-center">
             <Link 
               href={link(`/category/${firstCategorySlug}`)} 
               className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
@@ -130,15 +137,8 @@ export default function Header({ store, categories, brands, basePath }: Storefro
             </Link>
           </nav>
 
-          {/* CENTER - Logo */}
-          <Link href={link('')} className="flex items-center justify-center flex-shrink-0 xl:absolute xl:left-1/2 xl:-translate-x-1/2">
-            <div className="text-[#0F140A] font-black text-3xl xl:text-4xl tracking-tighter hover:scale-105 transition-transform bubblo-heading">
-              BUBBLO
-            </div>
-          </Link>
-
           {/* RIGHT - Account, Favorites, Cart */}
-          <div className="flex items-center gap-0.5 xl:gap-1 justify-end">
+          <div className="flex items-center gap-1 xl:gap-2 justify-end">
             <Link href={link('/account/dashboard')}>
               <Button 
                 variant="ghost" 
