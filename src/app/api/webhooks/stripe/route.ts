@@ -259,9 +259,9 @@ export async function POST(request: NextRequest) {
               console.error('Failed to send order confirmation email:', emailError);
             }
 
-            // Add to Klaviyo list
+            // Add to Klaviyo list (use store slug from storeInfo)
             try {
-              await ensureSubscribedToList(customer.email, {
+              await ensureSubscribedToList(customer.email, storeInfo.slug as 'bubblo' | 'fonzo', {
                 first_name: firstName,
                 last_name: lastName,
                 properties: {
@@ -271,7 +271,7 @@ export async function POST(request: NextRequest) {
               });
             } catch (error) {
               // Log error but don't fail order creation if Klaviyo fails
-              console.error('Failed to add customer to Klaviyo:', error);
+              console.error(`Failed to add customer to Klaviyo (${storeInfo.slug}):`, error);
             }
           }
 
@@ -579,23 +579,34 @@ export async function POST(request: NextRequest) {
                 [subscription.customer_id]
               );
               
-              if (customerResult.rows.length > 0) {
+              // Get store slug for Klaviyo
+              const storeInfoResult = await pool.query(
+                'SELECT slug FROM stores WHERE id = $1',
+                [subscription.store_id]
+              );
+              
+              if (customerResult.rows.length > 0 && storeInfoResult.rows.length > 0) {
                 const customer = customerResult.rows[0];
+                const storeInfo = storeInfoResult.rows[0];
                 const nameParts = customer.name ? customer.name.split(' ') : [];
                 const firstName = nameParts[0] || '';
                 const lastName = nameParts.slice(1).join(' ') || '';
                 
                 try {
-                  await ensureSubscribedToList(customer.email, {
-                    first_name: firstName,
-                    last_name: lastName,
-                    properties: {
-                      store_id: subscription.store_id,
-                      subscription_id: subscription.id,
-                    },
-                  });
+                  await ensureSubscribedToList(
+                    customer.email, 
+                    storeInfo.slug as 'bubblo' | 'fonzo',
+                    {
+                      first_name: firstName,
+                      last_name: lastName,
+                      properties: {
+                        store_id: subscription.store_id,
+                        subscription_id: subscription.id,
+                      },
+                    }
+                  );
                 } catch (error) {
-                  console.error('Failed to add customer to Klaviyo:', error);
+                  console.error(`Failed to add customer to Klaviyo (${storeInfo.slug}):`, error);
                 }
               }
 
