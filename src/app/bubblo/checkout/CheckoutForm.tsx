@@ -68,6 +68,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
             product_variant_id: item.product_variant_id,
             quantity: item.quantity,
             price: item.price,
+            variant_options: item.variant_options, // Include variant options for Stripe display
           })),
           shipping_address: {
             ...shippingAddress,
