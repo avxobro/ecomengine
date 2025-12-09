@@ -82,14 +82,21 @@ export async function POST(request: NextRequest) {
         throw new Error(`Product ${item.product_id} not found`);
       }
 
+      // Build product name with variant options
+      let productName = product.name;
+      if (item.variant_options) {
+        productName = `${product.name} (${item.variant_options})`;
+      }
+
       return {
         price_data: {
           currency: 'gbp',
           product_data: {
-            name: product.name,
+            name: productName,
             metadata: {
               product_id: product.id,
               product_variant_id: item.product_variant_id || '', // Include variant_id if present
+              variant_options: item.variant_options || '', // Include variant options
               store_id: store_id,
             },
           },
@@ -103,6 +110,53 @@ export async function POST(request: NextRequest) {
     // This ensures webhooks work correctly and we can route back to the correct custom domain
     const redirectSuccessUrl = `${baseUrl}/api/checkout/redirect?session_id={CHECKOUT_SESSION_ID}&type=success`;
     const redirectCancelUrl = `${baseUrl}/api/checkout/redirect?session_id={CHECKOUT_SESSION_ID}&type=cancel`;
+
+    // Calculate shipping cost
+    const subtotal = items.reduce((sum: number, item: any) => sum + (item.price * item.quantity), 0);
+    const shippingCost = subtotal >= 30 ? 0 : 4.99;
+
+    // Prepare shipping options
+    const shippingOptions = [
+      {
+        shipping_rate_data: {
+          type: 'fixed_amount',
+          fixed_amount: {
+            amount: shippingCost === 0 ? 0 : Math.round(shippingCost * 100), // Convert to pence
+            currency: 'gbp',
+          },
+          display_name: shippingCost === 0 ? 'Free Delivery' : 'Standard Delivery',
+          delivery_estimate: {
+            minimum: {
+              unit: 'business_day',
+              value: 3,
+            },
+            maximum: {
+              unit: 'business_day',
+              value: 5,
+            },
+          },
+        },
+      },
+    ];
+
+    // Prepare shipping address collection with prefill if available
+    const shippingAddressCollection: any = {
+      allowed_countries: ['GB'], // UK only for now
+    };
+
+    // Pre-fill shipping address if provided
+    if (shipping_address && shipping_address.address_line1) {
+      shippingAddressCollection.prefill = {
+        name: shipping_address.full_name || customer.email.split('@')[0],
+        address: {
+          line1: shipping_address.address_line1,
+          line2: shipping_address.address_line2 || undefined,
+          city: shipping_address.city,
+          postal_code: shipping_address.postcode,
+          country: 'GB',
+        },
+      };
+    }
 
     // Create Stripe Checkout Session
     const session = await stripe.checkout.sessions.create({
@@ -119,8 +173,10 @@ export async function POST(request: NextRequest) {
         original_domain: originalDomain || '', // Store original domain for redirect
         store_slug: store.slug, // Store slug for fallback routing
       },
-      shipping_address_collection: {
-        allowed_countries: ['GB'], // UK only for now
+      shipping_address_collection: shippingAddressCollection,
+      shipping_options: shippingOptions,
+      phone_number_collection: {
+        enabled: true, // Collect phone number for delivery
       },
     });
 

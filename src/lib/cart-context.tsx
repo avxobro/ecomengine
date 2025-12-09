@@ -22,8 +22,8 @@ interface CartContextType {
   totalAmount: number;
   isOpen: boolean;
   addItem: (item: Omit<CartItem, 'quantity'>, quantity?: number) => boolean; // Returns true if successful, false if validation failed
-  removeItem: (product_id: string) => void;
-  updateQuantity: (product_id: string, quantity: number) => void;
+  removeItem: (product_id: string, product_variant_id?: string) => void;
+  updateQuantity: (product_id: string, quantity: number, product_variant_id?: string) => void;
   clearCart: () => void;
   openCart: () => void;
   closeCart: () => void;
@@ -96,19 +96,25 @@ export function CartProvider({ children, storeSlug }: { children: ReactNode; sto
     return true;
   };
 
-  const removeItem = (product_id: string) => {
-    setItems(current => current.filter(i => i.product_id !== product_id));
+  const removeItem = (product_id: string, product_variant_id?: string) => {
+    setItems(current => current.filter(i => 
+      i.product_id !== product_id || 
+      (product_variant_id && i.product_variant_id !== product_variant_id)
+    ));
   };
 
-  const updateQuantity = (product_id: string, quantity: number) => {
+  const updateQuantity = (product_id: string, quantity: number, product_variant_id?: string) => {
     if (quantity <= 0) {
-      removeItem(product_id);
+      removeItem(product_id, product_variant_id);
       return;
     }
     
     setItems(current => 
       current.map(i => 
-        i.product_id === product_id ? { ...i, quantity } : i
+        i.product_id === product_id && 
+        (product_variant_id ? i.product_variant_id === product_variant_id : !i.product_variant_id)
+          ? { ...i, quantity } 
+          : i
       )
     );
   };

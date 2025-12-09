@@ -3,9 +3,16 @@
  * Handles subscribing users to lists and managing profiles
  */
 
-const KLAVIYO_PRIVATE_API_KEY = process.env.KLAVIYO_PRIVATE_API_KEY;
-const KLAVIYO_PUBLIC_API_KEY = process.env.KLAVIYO_PUBLIC_API_KEY;
-const KLAVIYO_LIST_ID = process.env.KLAVIYO_LIST_ID;
+// Support store-specific keys (BUBBLO_KLAVIYO_PRIVATE_API_KEY) with fallback to generic keys
+const KLAVIYO_PRIVATE_API_KEY = process.env.BUBBLO_KLAVIYO_PRIVATE_API_KEY || 
+                                 process.env.FONZO_KLAVIYO_PRIVATE_API_KEY || 
+                                 process.env.KLAVIYO_PRIVATE_API_KEY;
+const KLAVIYO_PUBLIC_API_KEY = process.env.BUBBLO_KLAVIYO_PUBLIC_API_KEY || 
+                               process.env.FONZO_KLAVIYO_PUBLIC_API_KEY || 
+                               process.env.KLAVIYO_PUBLIC_API_KEY;
+const KLAVIYO_LIST_ID = process.env.BUBBLO_KLAVIYO_LIST_ID || 
+                       process.env.FONZO_KLAVIYO_LIST_ID || 
+                       process.env.KLAVIYO_LIST_ID;
 
 const KLAVIYO_API_BASE = 'https://a.klaviyo.com/api';
 const KLAVIYO_API_REVISION = '2024-06-15'; // Latest stable revision as of Dec 2024

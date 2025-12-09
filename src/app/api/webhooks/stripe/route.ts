@@ -4,6 +4,7 @@ import pool from '@/lib/db';
 import Stripe from 'stripe';
 import { generateOrderNumber } from '@/lib/order-utils';
 import { ensureSubscribedToList } from '@/lib/klaviyo';
+import { sendEmail } from '@/lib/emails/email-client';
 
 // Disable body parsing, we need the raw body for webhook signature verification
 export const runtime = 'nodejs';
@@ -169,19 +170,96 @@ export async function POST(request: NextRequest) {
           await client.query('COMMIT');
           console.log(`Order ${order.order_number} created from Stripe session ${session.id}`);
 
-          // Get customer email and add to Klaviyo list if not already subscribed
+          // Get customer email, store info, and order items for email
           // This happens after commit so it doesn't affect the transaction
           const customerResult = await pool.query(
             'SELECT email, name FROM customers WHERE id = $1',
             [customer_id]
           );
           
-          if (customerResult.rows.length > 0) {
+          const storeInfoResult = await pool.query(
+            'SELECT slug, name FROM stores WHERE id = $1',
+            [store_id]
+          );
+
+          const orderItemsResult = await pool.query(
+            `SELECT oi.quantity, oi.price_at_purchase, p.name as product_name, pv.options as variant_options
+             FROM order_items oi
+             JOIN products p ON oi.product_id = p.id
+             LEFT JOIN product_variants pv ON oi.product_variant_id = pv.id
+             WHERE oi.order_id = $1`,
+            [order.id]
+          );
+
+          if (customerResult.rows.length > 0 && storeInfoResult.rows.length > 0) {
             const customer = customerResult.rows[0];
+            const storeInfo = storeInfoResult.rows[0];
+            const brand = storeInfo.slug === 'bubblo' ? 'bubblo' : 'fonzo';
             const nameParts = customer.name ? customer.name.split(' ') : [];
             const firstName = nameParts[0] || '';
             const lastName = nameParts.slice(1).join(' ') || '';
             
+            // Format order items for email
+            const orderItems = orderItemsResult.rows.map((item: any) => {
+              let itemName = item.product_name;
+              if (item.variant_options && item.variant_options.length > 0) {
+                const variantText = item.variant_options
+                  .map((opt: any) => opt.display_value)
+                  .join(', ');
+                itemName = `${item.product_name} (${variantText})`;
+              }
+              return {
+                name: itemName,
+                quantity: item.quantity,
+                price: `£${parseFloat(item.price_at_purchase.toString()).toFixed(2)}`,
+                variant: item.variant_options ? item.variant_options.map((opt: any) => opt.display_value).join(', ') : undefined,
+              };
+            });
+
+            // Format shipping address
+            let shippingAddressHtml = '';
+            if (shipping_address) {
+              const addr = typeof shipping_address === 'string' ? JSON.parse(shipping_address) : shipping_address;
+              shippingAddressHtml = `
+                <strong>${addr.full_name || ''}</strong><br>
+                ${addr.address_line1 || ''}<br>
+                ${addr.address_line2 ? `${addr.address_line2}<br>` : ''}
+                ${addr.city || ''}, ${addr.postcode || ''}<br>
+                ${addr.phone ? `Phone: ${addr.phone}` : ''}
+              `;
+            }
+
+            // Send order confirmation email
+            try {
+              const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.drinkbubblo.com';
+              await sendEmail({
+                to: customer.email,
+                subject: `Order Confirmation - ${order.order_number}`,
+                brand: brand,
+                template: 'order-confirmation',
+                data: {
+                  customer_name: customer.name || firstName,
+                  customer_email: customer.email,
+                  order_number: order.order_number,
+                  order_date: new Date().toLocaleDateString('en-GB', { 
+                    day: 'numeric', 
+                    month: 'long', 
+                    year: 'numeric' 
+                  }),
+                  payment_status: 'Paid',
+                  order_total: `£${parseFloat(order.total_amount.toString()).toFixed(2)}`,
+                  shipping_address: shippingAddressHtml,
+                  order_items: orderItems,
+                  order_url: `${baseUrl}/${storeInfo.slug}/order-confirmation?order=${order.order_number}`,
+                },
+              });
+              console.log(`Order confirmation email sent to ${customer.email} for order ${order.order_number}`);
+            } catch (emailError) {
+              // Log error but don't fail order creation if email fails
+              console.error('Failed to send order confirmation email:', emailError);
+            }
+
+            // Add to Klaviyo list
             try {
               await ensureSubscribedToList(customer.email, {
                 first_name: firstName,

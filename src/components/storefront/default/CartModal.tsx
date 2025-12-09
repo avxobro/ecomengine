@@ -57,8 +57,8 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
             </div>
           ) : (
             <div className="space-y-4">
-              {items.map((item) => (
-                <div key={item.product_id} className="flex gap-4 bg-gray-50 p-4 rounded-lg">
+              {items.map((item, index) => (
+                <div key={`${item.product_id}-${item.product_variant_id || index}`} className="flex gap-4 bg-gray-50 p-4 rounded-lg">
                   {/* Product Image */}
                   <div className="w-20 h-20 bg-gray-200 rounded flex-shrink-0 overflow-hidden">
                     {item.image_url ? (
@@ -78,7 +78,10 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                   <div className="flex-1 min-w-0">
                     <h3 className="font-semibold text-gray-800 mb-1 truncate">{item.name}</h3>
                     {item.brand_name && (
-                      <p className="text-xs text-gray-500 mb-2">{item.brand_name}</p>
+                      <p className="text-xs text-gray-500 mb-1">{item.brand_name}</p>
+                    )}
+                    {item.variant_options && (
+                      <p className="text-xs text-gray-600 mb-2 font-medium">{item.variant_options}</p>
                     )}
                     <p className="text-lg font-bold text-gray-800">
                       £{item.price.toFixed(2)}
@@ -87,28 +90,28 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                     {/* Quantity Controls */}
                     <div className="flex items-center gap-3 mt-3">
                       <div className="flex items-center border border-gray-300 rounded-lg">
-                        <button
-                          onClick={() => updateQuantity(item.product_id, item.quantity - 1)}
-                          className="p-2 hover:bg-gray-100 transition-colors"
-                        >
-                          <Minus className="h-4 w-4" />
-                        </button>
-                        <span className="px-4 font-medium">{item.quantity}</span>
-                        <button
-                          onClick={() => updateQuantity(item.product_id, item.quantity + 1)}
-                          className="p-2 hover:bg-gray-100 transition-colors"
-                        >
-                          <Plus className="h-4 w-4" />
-                        </button>
-                      </div>
-
                       <button
-                        onClick={() => removeItem(item.product_id)}
-                        className="text-red-600 hover:text-red-700 p-2"
-                        title="Remove item"
+                        onClick={() => updateQuantity(item.product_id, item.quantity - 1, item.product_variant_id)}
+                        className="p-2 hover:bg-gray-100 transition-colors"
                       >
-                        <Trash2 className="h-5 w-5" />
+                        <Minus className="h-4 w-4" />
                       </button>
+                      <span className="px-4 font-medium">{item.quantity}</span>
+                      <button
+                        onClick={() => updateQuantity(item.product_id, item.quantity + 1, item.product_variant_id)}
+                        className="p-2 hover:bg-gray-100 transition-colors"
+                      >
+                        <Plus className="h-4 w-4" />
+                      </button>
+                    </div>
+
+                    <button
+                      onClick={() => removeItem(item.product_id, item.product_variant_id)}
+                      className="text-red-600 hover:text-red-700 p-2"
+                      title="Remove item"
+                    >
+                      <Trash2 className="h-5 w-5" />
+                    </button>
                     </div>
                   </div>
 

@@ -242,6 +242,9 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                     </div>
                     <div className="flex-1 min-w-0">
                       <h4 className="text-sm font-medium text-gray-900 truncate">{item.name}</h4>
+                      {item.variant_options && (
+                        <p className="text-xs text-gray-600 font-medium">{item.variant_options}</p>
+                      )}
                       <p className="text-xs text-gray-500">Qty: {item.quantity}</p>
                       <p className="text-sm font-semibold text-gray-800">
                         £{(item.price * item.quantity).toFixed(2)}

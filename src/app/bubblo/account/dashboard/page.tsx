@@ -52,12 +52,40 @@ export default async function CustomerDashboard() {
 
   const orders = ordersResult.rows;
 
+  // Get customer's subscriptions with plan details
+  const subscriptionsResult = await pool.query(
+    `SELECT 
+       s.id,
+       s.status,
+       s.quantity,
+       s.current_period_start,
+       s.current_period_end,
+       s.cancel_at_period_end,
+       s.cancelled_at,
+       s.created_at,
+       sp.name as plan_name,
+       sp.pack_size,
+       sp.interval_days,
+       sp.price,
+       p.name as product_name,
+       p.slug as product_slug
+     FROM subscriptions s
+     JOIN subscription_plans sp ON s.subscription_plan_id = sp.id
+     JOIN products p ON sp.product_id = p.id
+     WHERE s.customer_id = $1 AND s.store_id = $2
+     ORDER BY s.created_at DESC`,
+    [customer.id, store.id]
+  );
+
+  const subscriptions = subscriptionsResult.rows;
+
   const DashboardClient = (await import('./DashboardClient')).default;
 
   return (
     <DashboardClient 
       customer={customer}
       orders={orders}
+      subscriptions={subscriptions}
       storeSlug="bubblo"
       storeName={store.name}
     />

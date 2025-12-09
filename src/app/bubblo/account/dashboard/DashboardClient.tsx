@@ -5,7 +5,17 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import OrderDetailsModal from '@/components/storefront/bubblo/OrderDetailsModal';
-import { Eye, LogOut } from 'lucide-react';
+import { Eye, LogOut, Pause, Play, X, Package } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 
 interface Order {
   id: string;
@@ -17,6 +27,23 @@ interface Order {
   items?: any[];
 }
 
+interface Subscription {
+  id: string;
+  status: string;
+  quantity: number;
+  current_period_start: string;
+  current_period_end: string;
+  cancel_at_period_end: boolean;
+  cancelled_at?: string;
+  created_at: string;
+  plan_name: string;
+  pack_size: number;
+  interval_days: number;
+  price: number;
+  product_name: string;
+  product_slug: string;
+}
+
 interface DashboardClientProps {
   customer: {
     id: string;
@@ -26,14 +53,18 @@ interface DashboardClientProps {
     created_at: string;
   };
   orders: Order[];
+  subscriptions: Subscription[];
   storeSlug: string;
   storeName: string;
 }
 
-export default function DashboardClient({ customer, orders, storeSlug, storeName }: DashboardClientProps) {
+export default function DashboardClient({ customer, orders, subscriptions, storeSlug, storeName }: DashboardClientProps) {
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [logoutLoading, setLogoutLoading] = useState(false);
+  const [subscriptionAction, setSubscriptionAction] = useState<{ id: string; action: string } | null>(null);
+  const [isActionDialogOpen, setIsActionDialogOpen] = useState(false);
+  const [actionLoading, setActionLoading] = useState(false);
   const router = useRouter();
 
   const handleViewOrder = (order: Order) => {
@@ -63,6 +94,59 @@ export default function DashboardClient({ customer, orders, storeSlug, storeName
     } catch (error) {
       console.error('Logout error:', error);
       setLogoutLoading(false);
+    }
+  };
+
+  const handleSubscriptionAction = (subscriptionId: string, action: string) => {
+    setSubscriptionAction({ id: subscriptionId, action });
+    setIsActionDialogOpen(true);
+  };
+
+  const confirmSubscriptionAction = async () => {
+    if (!subscriptionAction) return;
+
+    setActionLoading(true);
+    try {
+      const endpoint = `/api/subscriptions/${subscriptionAction.id}/${subscriptionAction.action}`;
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: subscriptionAction.action === 'cancel' 
+          ? JSON.stringify({ cancelImmediately: false })
+          : undefined,
+      });
+
+      if (response.ok) {
+        router.refresh();
+        setIsActionDialogOpen(false);
+        setSubscriptionAction(null);
+      } else {
+        const error = await response.json();
+        alert(error.error || 'Failed to perform action');
+      }
+    } catch (error) {
+      console.error('Subscription action error:', error);
+      alert('An error occurred');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const getStatusBadge = (status: string, cancelAtPeriodEnd: boolean) => {
+    if (cancelAtPeriodEnd) {
+      return <span className="text-sm font-bold text-orange-600 uppercase">Cancelling</span>;
+    }
+    switch (status) {
+      case 'active':
+        return <span className="text-sm font-bold text-green-600 uppercase">Active</span>;
+      case 'paused':
+        return <span className="text-sm font-bold text-yellow-600 uppercase">Paused</span>;
+      case 'cancelled':
+        return <span className="text-sm font-bold text-red-600 uppercase">Cancelled</span>;
+      case 'past_due':
+        return <span className="text-sm font-bold text-red-600 uppercase">Past Due</span>;
+      default:
+        return <span className="text-sm font-bold text-gray-600 uppercase">{status}</span>;
     }
   };
 
@@ -137,6 +221,80 @@ export default function DashboardClient({ customer, orders, storeSlug, storeName
             </div>
           </div>
 
+          {/* Subscriptions Section - Full Width */}
+          {subscriptions.length > 0 && (
+            <div className="bg-white p-10 rounded-2xl shadow-xl border-4 border-[#FF4A5D] mb-12">
+              <h2 className="text-2xl font-black text-[#0F140A] mb-6 uppercase font-zalando flex items-center gap-2">
+                <Package className="h-6 w-6" />
+                My Subscriptions
+              </h2>
+              <div className="space-y-4">
+                {subscriptions.map((subscription: Subscription) => (
+                  <div key={subscription.id} className="bg-[#FFEE3E] p-6 rounded-xl border-2 border-[#0F140A]">
+                    <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                      <div className="flex-1">
+                        <h3 className="text-lg font-black text-[#0F140A] uppercase mb-2">
+                          {subscription.plan_name}
+                        </h3>
+                        <div className="space-y-1 text-sm font-bold text-[#0F140A]">
+                          <p>Quantity: {subscription.quantity} × {subscription.pack_size}-pack</p>
+                          <p>Price: £{parseFloat(subscription.price.toString()).toFixed(2)} per delivery</p>
+                          <p>
+                            Next delivery: {new Date(subscription.current_period_end).toLocaleDateString('en-GB', { 
+                              day: 'numeric', 
+                              month: 'long', 
+                              year: 'numeric' 
+                            })}
+                          </p>
+                          <p>
+                            Status: {getStatusBadge(subscription.status, subscription.cancel_at_period_end)}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {subscription.status === 'active' && !subscription.cancel_at_period_end && (
+                          <>
+                            <Button
+                              onClick={() => handleSubscriptionAction(subscription.id, 'pause')}
+                              className="bg-yellow-600 hover:bg-yellow-700 text-white"
+                              size="sm"
+                            >
+                              <Pause className="h-4 w-4 mr-1" />
+                              Pause
+                            </Button>
+                            <Button
+                              onClick={() => handleSubscriptionAction(subscription.id, 'cancel')}
+                              className="bg-red-600 hover:bg-red-700 text-white"
+                              size="sm"
+                            >
+                              <X className="h-4 w-4 mr-1" />
+                              Cancel
+                            </Button>
+                          </>
+                        )}
+                        {subscription.status === 'paused' && (
+                          <Button
+                            onClick={() => handleSubscriptionAction(subscription.id, 'resume')}
+                            className="bg-green-600 hover:bg-green-700 text-white"
+                            size="sm"
+                          >
+                            <Play className="h-4 w-4 mr-1" />
+                            Resume
+                          </Button>
+                        )}
+                        {subscription.cancel_at_period_end && (
+                          <p className="text-sm font-bold text-orange-600">
+                            Will cancel on {new Date(subscription.current_period_end).toLocaleDateString('en-GB')}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Orders Section - Full Width */}
           <div className="bg-white p-10 rounded-2xl shadow-xl border-4 border-[#8BD2FC]">
             <h2 className="text-2xl font-black text-[#0F140A] mb-6 uppercase font-zalando">My Orders</h2>
@@ -194,6 +352,37 @@ export default function DashboardClient({ customer, orders, storeSlug, storeName
           onFetchItems={fetchOrderItems}
         />
       )}
+
+      {/* Subscription Action Confirmation Dialog */}
+      <AlertDialog open={isActionDialogOpen} onOpenChange={setIsActionDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {subscriptionAction?.action === 'cancel' && 'Cancel Subscription?'}
+              {subscriptionAction?.action === 'pause' && 'Pause Subscription?'}
+              {subscriptionAction?.action === 'resume' && 'Resume Subscription?'}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {subscriptionAction?.action === 'cancel' && 
+                'Your subscription will remain active until the end of the current billing period, then it will be cancelled. You can resume it anytime before then.'}
+              {subscriptionAction?.action === 'pause' && 
+                'Your subscription will be paused. You can resume it anytime.'}
+              {subscriptionAction?.action === 'resume' && 
+                'Your subscription will be resumed and billing will continue.'}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={actionLoading}>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={confirmSubscriptionAction}
+              disabled={actionLoading}
+              className={subscriptionAction?.action === 'cancel' ? 'bg-red-600 hover:bg-red-700' : ''}
+            >
+              {actionLoading ? 'Processing...' : 'Confirm'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }
