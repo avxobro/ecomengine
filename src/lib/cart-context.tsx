@@ -77,10 +77,22 @@ export function CartProvider({ children, storeSlug }: { children: ReactNode; sto
 
     setItems(current => {
       // Match by product_id AND variant_id (if present)
-      const existingIndex = current.findIndex(i => 
-        i.product_id === item.product_id && 
-        i.product_variant_id === item.product_variant_id
-      );
+      // Items match if:
+      // - Same product_id AND
+      // - Both have variant_id and they match, OR both don't have variant_id
+      const existingIndex = current.findIndex(i => {
+        if (i.product_id !== item.product_id) return false;
+        // Both have variant_id - must match exactly
+        if (i.product_variant_id && item.product_variant_id) {
+          return i.product_variant_id === item.product_variant_id;
+        }
+        // Both don't have variant_id - they match
+        if (!i.product_variant_id && !item.product_variant_id) {
+          return true;
+        }
+        // One has variant_id, one doesn't - they're different items
+        return false;
+      });
       
       if (existingIndex > -1) {
         // Update quantity if item already exists
@@ -97,10 +109,18 @@ export function CartProvider({ children, storeSlug }: { children: ReactNode; sto
   };
 
   const removeItem = (product_id: string, product_variant_id?: string) => {
-    setItems(current => current.filter(i => 
-      i.product_id !== product_id || 
-      (product_variant_id && i.product_variant_id !== product_variant_id)
-    ));
+    setItems(current => current.filter(i => {
+      // Keep items that don't match the product_id
+      if (i.product_id !== product_id) return true;
+      
+      // If variant_id is provided, only remove items with matching variant_id
+      if (product_variant_id) {
+        return i.product_variant_id !== product_variant_id;
+      }
+      
+      // If no variant_id provided, only remove items without variant_id
+      return !!i.product_variant_id;
+    }));
   };
 
   const updateQuantity = (product_id: string, quantity: number, product_variant_id?: string) => {
@@ -110,12 +130,18 @@ export function CartProvider({ children, storeSlug }: { children: ReactNode; sto
     }
     
     setItems(current => 
-      current.map(i => 
-        i.product_id === product_id && 
-        (product_variant_id ? i.product_variant_id === product_variant_id : !i.product_variant_id)
-          ? { ...i, quantity } 
-          : i
-      )
+      current.map(i => {
+        // Must match product_id
+        if (i.product_id !== product_id) return i;
+        
+        // If variant_id is provided, match by variant_id
+        if (product_variant_id) {
+          return i.product_variant_id === product_variant_id ? { ...i, quantity } : i;
+        }
+        
+        // If no variant_id provided, only update items without variant_id
+        return !i.product_variant_id ? { ...i, quantity } : i;
+      })
     );
   };
 
