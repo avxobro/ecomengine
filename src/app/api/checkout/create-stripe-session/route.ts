@@ -76,6 +76,31 @@ export async function POST(request: NextRequest) {
       productsResult.rows.map((p: any) => [p.id, p])
     );
 
+    // Fetch variant options for items that have product_variant_id
+    const variantIds = items
+      .filter((item: any) => item.product_variant_id)
+      .map((item: any) => item.product_variant_id);
+    
+    let variantsMap = new Map();
+    if (variantIds.length > 0) {
+      const variantsResult = await pool.query(
+        `SELECT 
+          pv.id,
+          string_agg(vov.display_value, ', ' ORDER BY vo.display_name) as variant_options
+        FROM product_variants pv
+        LEFT JOIN product_variant_options pvo ON pvo.product_variant_id = pv.id
+        LEFT JOIN variant_option_values vov ON vov.id = pvo.variant_option_value_id
+        LEFT JOIN variant_options vo ON vo.id = vov.variant_option_id
+        WHERE pv.id = ANY($1::uuid[])
+        GROUP BY pv.id`,
+        [variantIds]
+      );
+      
+      variantsMap = new Map(
+        variantsResult.rows.map((v: any) => [v.id, v.variant_options || ''])
+      );
+    }
+
     // Build Stripe line items
     const lineItems = items.map((item: any) => {
       const product = productsMap.get(item.product_id);
@@ -83,10 +108,16 @@ export async function POST(request: NextRequest) {
         throw new Error(`Product ${item.product_id} not found`);
       }
 
+      // Get variant options from item or fetch from database
+      let variantOptions = item.variant_options;
+      if (!variantOptions && item.product_variant_id) {
+        variantOptions = variantsMap.get(item.product_variant_id) || '';
+      }
+
       // Build product name with variant options
       let productName = product.name;
-      if (item.variant_options) {
-        productName = `${product.name} (${item.variant_options})`;
+      if (variantOptions) {
+        productName = `${product.name} (${variantOptions})`;
       }
 
       return {
@@ -97,7 +128,7 @@ export async function POST(request: NextRequest) {
             metadata: {
               product_id: product.id,
               product_variant_id: item.product_variant_id || '', // Include variant_id if present
-              variant_options: item.variant_options || '', // Include variant options
+              variant_options: variantOptions || '', // Include variant options
               store_id: store_id,
             },
           },
