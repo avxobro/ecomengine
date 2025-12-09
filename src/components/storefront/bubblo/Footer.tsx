@@ -86,7 +86,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
                 </li>
                 <li className="flex items-center gap-2 text-white">
                   <Phone className="h-4 w-4" />
-                  <span className="text-sm font-medium">0800 BUBBLO</span>
+                  <span className="text-sm font-medium">020712345678</span>
                 </li>
                 <li className="flex items-start gap-2 text-white">
                   <MapPin className="h-4 w-4 mt-0.5" />

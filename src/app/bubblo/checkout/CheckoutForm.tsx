@@ -225,8 +225,8 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
             <CardContent className="space-y-4 p-6">
               {/* Items */}
               <div className="space-y-3 max-h-64 overflow-y-auto">
-                {items.map((item) => (
-                  <div key={item.product_id} className="flex gap-3">
+                {items.map((item, index) => (
+                  <div key={item.product_variant_id ? `${item.product_id}-${item.product_variant_id}` : `${item.product_id}-${index}`} className="flex gap-3">
                     <div className="w-16 h-16 bg-gray-100 rounded flex-shrink-0 overflow-hidden">
                       {item.image_url ? (
                         <img 

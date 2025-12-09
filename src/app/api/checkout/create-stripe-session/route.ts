@@ -140,24 +140,12 @@ export async function POST(request: NextRequest) {
       },
     ];
 
-    // Prepare shipping address collection with prefill if available
-    const shippingAddressCollection: any = {
-      allowed_countries: ['GB'], // UK only for now
+    // Prepare shipping address collection
+    // Note: Stripe doesn't support prefill in shipping_address_collection
+    // The address will be collected by Stripe and available in the session
+    const shippingAddressCollection: Stripe.Checkout.SessionCreateParams.ShippingAddressCollection = {
+      allowed_countries: ['GB' as const], // UK only for now
     };
-
-    // Pre-fill shipping address if provided
-    if (shipping_address && shipping_address.address_line1) {
-      shippingAddressCollection.prefill = {
-        name: shipping_address.full_name || customer.email.split('@')[0],
-        address: {
-          line1: shipping_address.address_line1,
-          line2: shipping_address.address_line2 || undefined,
-          city: shipping_address.city,
-          postal_code: shipping_address.postcode,
-          country: 'GB',
-        },
-      };
-    }
 
     // Create Stripe Checkout Session
     const session = await stripe.checkout.sessions.create({

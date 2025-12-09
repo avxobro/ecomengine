@@ -69,7 +69,7 @@ export default async function ContactPage() {
                   </div>
                   <div>
                     <h3 className="text-xl font-black text-[#0F140A] mb-2 uppercase">Phone</h3>
-                    <p className="text-lg text-gray-700 font-bold">0800 {store.name.toUpperCase()}</p>
+                    <p className="text-lg text-gray-700 font-bold">020712345678</p>
                     <p className="text-base text-gray-600 font-medium">Mon-Fri: 9am-5pm GMT</p>
                   </div>
                 </div>
