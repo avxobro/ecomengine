@@ -211,19 +211,17 @@ export async function POST(request: NextRequest) {
             const lastName = nameParts.slice(1).join(' ') || '';
             
             // Format order items for email
+            // Note: variant_options is a string from string_agg, not an array
             const orderItems = orderItemsResult.rows.map((item: any) => {
               let itemName = item.product_name;
-              if (item.variant_options && item.variant_options.length > 0) {
-                const variantText = item.variant_options
-                  .map((opt: any) => opt.display_value)
-                  .join(', ');
-                itemName = `${item.product_name} (${variantText})`;
+              if (item.variant_options && item.variant_options.trim() !== '') {
+                itemName = `${item.product_name} (${item.variant_options})`;
               }
               return {
                 name: itemName,
                 quantity: item.quantity,
                 price: `£${parseFloat(item.price_at_purchase.toString()).toFixed(2)}`,
-                variant: item.variant_options ? item.variant_options.map((opt: any) => opt.display_value).join(', ') : undefined,
+                variant: item.variant_options && item.variant_options.trim() !== '' ? item.variant_options : undefined,
               };
             });
 

@@ -130,20 +130,26 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
           </div>
 
           {/* Bottom Bar */}
-          <div className="border-t-2 border-white/10 mt-10 pt-8 flex flex-col xl:flex-row justify-between items-center gap-4">
-            <p className="text-white text-sm font-medium">
-              © {new Date().getFullYear()} Bubblo. All rights reserved. Keeping you refreshed! 🫧
-            </p>
-            <div className="flex gap-6 text-sm">
-              <Link href={link('/privacy')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
-                Privacy
-              </Link>
-              <Link href={link('/terms-of-service')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
-                Terms
-              </Link>
-              <Link href={link('/cookies')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
-                Cookies
-              </Link>
+          <div className="border-t-2 border-white/10 mt-10 pt-8">
+            <div className="flex flex-col xl:flex-row justify-between items-center gap-4 mb-4">
+              <p className="text-white text-sm font-medium">
+                © {new Date().getFullYear()} Bubblo. All rights reserved. Keeping you refreshed! 🫧
+              </p>
+              <div className="flex gap-6 text-sm">
+                <Link href={link('/privacy')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
+                  Privacy
+                </Link>
+                <Link href={link('/terms-of-service')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
+                  Terms
+                </Link>
+                <Link href={link('/cookies')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
+                  Cookies
+                </Link>
+              </div>
+            </div>
+            <div className="text-white text-xs font-medium text-center xl:text-left opacity-75">
+              <p>Fairway Distribution Ltd | Company number: 12957989</p>
+              <p>Registered Address: 26 Chorley New Road, Bolton, United Kingdom, BL1 4AP</p>
             </div>
           </div>
         </div>

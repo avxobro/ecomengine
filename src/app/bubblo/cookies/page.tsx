@@ -158,6 +158,15 @@ export default async function CookiesPage() {
             </p>
           </section>
 
+          <section className="bg-white rounded-2xl p-8 border-4 border-[#FF4A5D] shadow-lg">
+            <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase font-zalando">Company Information 🏢</h2>
+            <div className="text-lg text-[#0F140A] leading-relaxed font-bold space-y-2">
+              <p><strong>Fairway Distribution Ltd</strong></p>
+              <p>Company number: 12957989</p>
+              <p>Registered Address: 26 Chorley New Road, Bolton, United Kingdom, BL1 4AP</p>
+            </div>
+          </section>
+
           <section className="bg-[#FF4A5D] rounded-2xl p-8 shadow-lg text-white text-center">
             <h2 className="text-3xl font-black mb-4 uppercase font-zalando">Got Questions?</h2>
             <p className="text-lg leading-relaxed mb-6 font-bold">
