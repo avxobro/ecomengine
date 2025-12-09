@@ -3,6 +3,7 @@ import { stripe, formatAmountForStripe } from '@/lib/stripe';
 import pool from '@/lib/db';
 import { getCustomerCookie } from '@/lib/auth/cookies';
 import { verifyToken } from '@/lib/auth/jwt';
+import Stripe from 'stripe';
 
 export async function POST(request: NextRequest) {
   try {
@@ -116,7 +117,7 @@ export async function POST(request: NextRequest) {
     const shippingCost = subtotal >= 30 ? 0 : 4.99;
 
     // Prepare shipping options
-    const shippingOptions = [
+    const shippingOptions: Stripe.Checkout.SessionCreateParams.ShippingOption[] = [
       {
         shipping_rate_data: {
           type: 'fixed_amount',
@@ -127,11 +128,11 @@ export async function POST(request: NextRequest) {
           display_name: shippingCost === 0 ? 'Free Delivery' : 'Standard Delivery',
           delivery_estimate: {
             minimum: {
-              unit: 'business_day',
+              unit: 'business_day' as const,
               value: 3,
             },
             maximum: {
-              unit: 'business_day',
+              unit: 'business_day' as const,
               value: 5,
             },
           },
