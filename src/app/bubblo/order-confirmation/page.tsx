@@ -5,6 +5,7 @@ import { Store } from '@/lib/types';
 import { CheckCircle, Package, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { stripe } from '@/lib/stripe';
+import ClearCartOnMount from './ClearCartOnMount';
 
 interface OrderConfirmationPageProps {
   searchParams: Promise<{ order?: string; session_id?: string }>;
@@ -113,6 +114,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
 
   return (
     <div className="bg-[#8BD2FC]">
+      <ClearCartOnMount />
       {/* Hero Section */}
       <div className="bg-[#FFEE3E] py-16 text-center border-b-4 border-[#0F140A]">
         <div className="max-w-3xl mx-auto px-4">

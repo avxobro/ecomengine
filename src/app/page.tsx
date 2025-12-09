@@ -61,15 +61,15 @@ export async function generateMetadata(): Promise<Metadata> {
   // Fonzo SEO metadata (for future)
   if (host.includes('drinkfonzo.com')) {
     return {
-      title: 'Fonzo - Coming Soon',
-      description: 'Fonzo is coming soon.',
+      title: 'Fonzo - Fairway Distribution Ltd',
+      description: 'Fonzo is Fairway Distribution Ltd.',
     };
   }
 
   // Default metadata
   return {
     title: 'Multi-Storefront Ecommerce Platform',
-    description: 'Coming Soon - Multi-Storefront UK Ecommerce Platform',
+    description: 'Fairway Distribution Ltd - Multi-Storefront UK Ecommerce Platform',
   };
 }
 
@@ -160,11 +160,11 @@ export default async function Home() {
     // TODO: Implement Fonzo store
   }
 
-  // Default "Coming Soon" page for unknown domains
+  // Default "Fairway Distribution Ltd" page for unknown domains
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-gray-900 to-gray-800">
       <div className="text-center">
-        <h1 className="text-6xl font-bold text-white mb-4">Coming Soon</h1>
+        <h1 className="text-6xl font-bold text-white mb-4">Fairway Distribution Ltd</h1>
         <p className="text-xl text-gray-300">
           Multi-Storefront UK Ecommerce Platform
         </p>
