@@ -46,6 +46,14 @@ export default async function BubbloHomePage() {
 
   const products = productsResult.rows;
 
-  return <BubbloHome store={store} products={products} basePath={basePath} firstCategorySlug={firstCategorySlug} />;
+  // Fetch active discount
+  const discountResult = await pool.query(
+    'SELECT id, code, type, value FROM discounts WHERE id = $1 AND store_id = $2 AND (expires_at IS NULL OR expires_at > NOW())',
+    ['60726beb-4133-4a08-a78b-766c18283705', store.id]
+  );
+
+  const activeDiscount = discountResult.rows.length > 0 ? discountResult.rows[0] : null;
+
+  return <BubbloHome store={store} products={products} basePath={basePath} firstCategorySlug={firstCategorySlug} activeDiscount={activeDiscount} />;
 }
 

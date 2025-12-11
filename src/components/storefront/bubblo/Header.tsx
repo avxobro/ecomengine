@@ -101,9 +101,11 @@ export default function Header({ store, categories, brands, basePath }: Storefro
         <div className="flex items-center justify-between gap-4 xl:gap-6">
           {/* LEFT - Logo */}
           <Link href={link('')} className="flex items-center flex-shrink-0">
-            <div className="text-[#0F140A] font-black text-2xl xl:text-4xl tracking-tighter hover:scale-105 transition-transform bubblo-heading">
-              BUBBLO
-            </div>
+            <img 
+              src="/images/content/bubblo-black-logo.png" 
+              alt="Bubblo" 
+              className="h-8 xl:h-12 w-auto hover:scale-105 transition-transform"
+            />
           </Link>
 
           {/* MIDDLE - Navigation Menu */}

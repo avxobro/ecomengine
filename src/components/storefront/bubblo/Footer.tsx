@@ -23,8 +23,12 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
           <div className="grid grid-cols-1 xl:grid-cols-4 gap-8">
             {/* Brand Column */}
             <div>
-              <Link href={link('')} className="text-white font-black text-2xl mb-4 block hover:text-[#FF4A5D] transition-colors">
-                BUBBLO
+              <Link href={link('')} className="mb-4 block hover:opacity-80 transition-opacity">
+                <img 
+                  src="/images/content/bubblo-white-logo.png" 
+                  alt="Bubblo" 
+                  className="h-12 w-auto"
+                />
               </Link>
               <p className="text-white text-sm leading-relaxed font-medium mb-6">
                 Your destination for refreshing prebiotic sodas. Quality, taste, and gut health in every can!

@@ -10,9 +10,15 @@ interface HeroProps {
   store: Store;
   basePath?: string;
   firstCategorySlug?: string;
+  activeDiscount?: {
+    id: string;
+    code: string;
+    type: string;
+    value: number;
+  } | null;
 }
 
-export default function HeroV2({ store, basePath = '', firstCategorySlug = 'drinks' }: HeroProps) {
+export default function HeroV2({ store, basePath = '', firstCategorySlug = 'drinks', activeDiscount }: HeroProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   
   const images = [
@@ -53,22 +59,23 @@ export default function HeroV2({ store, basePath = '', firstCategorySlug = 'drin
         <div className="flex items-center justify-center px-6 sm:px-8 md:px-12 lg:px-16 py-12 sm:py-16 lg:py-24">
           <div className="max-w-xl w-full">
             {/* Giant Headline */}
-            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-[#0F140A] mb-6 sm:mb-8 leading-[0.95] tracking-tight bubblo-heading">
-              Refreshment That
-              <span className="block">Actually Does Good</span>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-8xl font-black text-[#0F140A] mb-6 sm:mb-8 leading-[0.95] tracking-tight bubblo-heading">
+              <span className="block sm:inline">Refreshment</span>{' '}
+              <span className="block sm:inline">That</span>{' '}
+              <span className="block lg:inline">Actually Does Good</span>
             </h1>
 
             {/* Promo Code */}
-            <div className="mb-8 sm:mb-10">
-              <p className="text-xl sm:text-2xl md:text-3xl font-black text-[#0F140A] mb-2 bubblo-font">
-                USE CODE
-              </p>
-              <div className="inline-block bg-[#FFEE3E] px-6 sm:px-8 py-3 sm:py-4 rounded-2xl shadow-xl">
-                <p className="text-3xl sm:text-4xl md:text-5xl font-black text-[#FF4A5D] tracking-wider bubblo-heading">
-                  'GIMME'
+            {activeDiscount && (
+              <div className="mb-8 sm:mb-10">
+                <p className="text-lg sm:text-xl md:text-2xl font-black text-[#0F140A] mb-2 bubblo-font">
+                  USE CODE <span className="bg-[#FFEE3E] px-3 py-1 rounded-lg text-[#FF4A5D]">'{activeDiscount.code}'</span> for{' '}
+                  <span className="text-[#FF4A5D]">
+                    {activeDiscount.type === 'percentage' ? `${activeDiscount.value}%` : `£${activeDiscount.value}`}
+                  </span> off
                 </p>
               </div>
-            </div>
+            )}
 
             {/* CTA Button */}
             <Link href={link(`/category/${firstCategorySlug}`)}>

@@ -9,16 +9,22 @@ interface BubbloHomeProps {
   products: any[];
   basePath?: string;
   firstCategorySlug?: string;
+  activeDiscount?: {
+    id: string;
+    code: string;
+    type: string;
+    value: number;
+  } | null;
 }
 
-export default function BubbloHome({ store, products, basePath = '', firstCategorySlug = 'drinks' }: BubbloHomeProps) {
+export default function BubbloHome({ store, products, basePath = '', firstCategorySlug = 'drinks', activeDiscount }: BubbloHomeProps) {
   // Helper to create links
   const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
   return (
     <div>
       <StructuredData />
       {/* Hero Section */}
-      <HeroV2 store={store} basePath={basePath} firstCategorySlug={firstCategorySlug} />
+      <HeroV2 store={store} basePath={basePath} firstCategorySlug={firstCategorySlug} activeDiscount={activeDiscount} />
 
       {/* Trust Badges */}
       <div className="bg-[#FF4A5D] py-12">
