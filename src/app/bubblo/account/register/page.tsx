@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { FcGoogle } from 'react-icons/fc';
 
 export default function CustomerRegisterPage() {
   const storeid = 'bubblo';
@@ -55,6 +56,19 @@ export default function CustomerRegisterPage() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="space-y-4">
+            <Button
+              type="button"
+              onClick={() => {
+                window.location.href = `/api/account/auth/google/start?store=${storeid}&returnTo=/${storeid}/account/dashboard`;
+              }}
+              className="w-full h-16 text-lg font-semibold bg-white text-[#0F140A] border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 transition-colors flex items-center justify-center gap-3"
+            >
+              <FcGoogle size={24} />
+              Sign up with Google
+            </Button>
+            <div className="text-center text-sm font-semibold text-gray-500">Or</div>
+          </div>
           <div className="space-y-3">
             <Label htmlFor="name" className="text-lg font-black text-[#0F140A] uppercase font-alan">
               Full Name
@@ -129,6 +143,8 @@ export default function CustomerRegisterPage() {
             {loading ? 'Creating account...' : 'Create Account'}
           </Button>
 
+          
+
           <div className="text-center pt-4">
             <p className="text-base text-gray-600 font-medium">
               Already have an account?{' '}
@@ -142,4 +158,3 @@ export default function CustomerRegisterPage() {
     </div>
   );
 }
-

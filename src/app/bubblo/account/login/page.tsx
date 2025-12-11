@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { FcGoogle } from 'react-icons/fc';
 
 export default function CustomerLoginPage() {
   const storeid = 'bubblo';
@@ -53,6 +54,19 @@ export default function CustomerLoginPage() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="space-y-4">
+            <Button
+              type="button"
+              onClick={() => {
+                window.location.href = `/api/account/auth/google/start?store=${storeid}&returnTo=/${storeid}/account/dashboard`;
+              }}
+              className="w-full h-16 text-lg font-semibold bg-white text-[#0F140A] border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 transition-colors flex items-center justify-center gap-3"
+            >
+              <FcGoogle size={24} />
+              Sign in with Google
+            </Button>
+            <div className="text-center text-sm font-semibold text-gray-500">Or</div>
+          </div>
           <div className="space-y-3">
             <Label htmlFor="email" className="text-lg font-black text-[#0F140A] uppercase font-alan">
               Email
@@ -97,6 +111,8 @@ export default function CustomerLoginPage() {
             {loading ? 'Signing in...' : 'Sign In'}
           </Button>
 
+          
+
           <div className="text-center pt-2">
             <Link 
               href={`/${storeid}/account/forgot-password`}
@@ -119,4 +135,3 @@ export default function CustomerLoginPage() {
     </div>
   );
 }
-

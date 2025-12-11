@@ -3,6 +3,7 @@ import { headers } from 'next/headers';
 import pool from '@/lib/db';
 import { Store } from '@/lib/types';
 import { getStoreBasePath } from '@/lib/store-utils';
+import Script from 'next/script';
 
 interface BubbloLayoutProps {
   children: React.ReactNode;
@@ -159,9 +160,17 @@ export default async function BubbloLayout({ children }: BubbloLayoutProps) {
           <Toaster position="top-center" richColors />
           <WhatsAppButton />
           <CookieBanner basePath={basePath} />
+          <Script src="https://www.googletagmanager.com/gtag/js?id=G-4HDPRX9H05" strategy="afterInteractive" />
+          <Script id="gtag-init" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-4HDPRX9H05');
+            `}
+          </Script>
         </div>
       </CartProvider>
     </WishlistProvider>
   );
 }
-
