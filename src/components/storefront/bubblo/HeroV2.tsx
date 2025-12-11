@@ -56,8 +56,8 @@ export default function HeroV2({ store, basePath = '', firstCategorySlug = 'drin
         </div>
 
         {/* RIGHT - Content */}
-        <div className="flex items-start justify-center order-2 lg:order-2 pt-2 pb-8 sm:py-12 lg:items-center lg:py-16">
-          <div className="w-full px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 text-center">
+        <div className="flex items-center justify-center lg:justify-start order-2 lg:order-2 py-8 sm:py-12 lg:py-16">
+          <div className="w-full px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 text-center lg:text-left">
             {/* Giant Headline - Responsive Text */}
             <h1 className="font-black text-[#0F140A] leading-[0.85] tracking-tight bubblo-heading mb-6 sm:mb-8 lg:mb-10">
               {/* Mobile: Stack all words */}
