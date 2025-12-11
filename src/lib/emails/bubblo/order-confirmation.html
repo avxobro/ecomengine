@@ -131,8 +131,26 @@
                 <h2>Order Summary</h2>
                 <div class="order-summary">
                     {{ORDER_ITEMS}}
+                    {{#if subtotal_amount}}
+                    <div class="order-item-row">
+                        <span>Subtotal</span>
+                        <span>{{subtotal_amount}}</span>
+                    </div>
+                    {{/if}}
+                    {{#if shipping_amount}}
+                    <div class="order-item-row">
+                        <span>Shipping</span>
+                        <span>{{shipping_amount}}</span>
+                    </div>
+                    {{/if}}
+                    {{#if vat_amount}}
+                    <div class="order-item-row">
+                        <span>VAT ({{vat_rate}})</span>
+                        <span>{{vat_amount}}</span>
+                    </div>
+                    {{/if}}
                     <div class="order-item-row order-total">
-                        <span>Total</span>
+                        <span>Total{{#if vat_amount}} (inc. VAT){{/if}}</span>
                         <span>{{order_total}}</span>
                     </div>
                 </div>

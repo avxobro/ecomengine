@@ -157,8 +157,20 @@ export default async function OrderDetailsPage({ params }: OrderDetailsPageProps
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
+              {order.subtotal_amount && order.subtotal_amount !== order.total_amount && (
+                <div>
+                  <p className="text-sm text-gray-600">Subtotal</p>
+                  <p className="font-medium">£{parseFloat(order.subtotal_amount).toFixed(2)}</p>
+                </div>
+              )}
+              {order.vat_amount && parseFloat(order.vat_amount) > 0 && (
+                <div>
+                  <p className="text-sm text-gray-600">VAT ({(parseFloat(order.vat_rate || 0) * 100).toFixed(1)}%)</p>
+                  <p className="font-medium">£{parseFloat(order.vat_amount).toFixed(2)}</p>
+                </div>
+              )}
               <div>
-                <p className="text-sm text-gray-600">Total Amount</p>
+                <p className="text-sm text-gray-600">Total Amount{order.vat_amount && parseFloat(order.vat_amount) > 0 ? ' (inc. VAT)' : ''}</p>
                 <p className="text-2xl font-bold text-gray-900">
                   £{parseFloat(order.total_amount).toFixed(2)}
                 </p>
@@ -203,17 +215,50 @@ export default async function OrderDetailsPage({ params }: OrderDetailsPageProps
             <TableBody>
               {items.map((item: any) => (
                 <TableRow key={item.id}>
-                  <TableCell className="font-medium">{item.product_name}</TableCell>
+                  <TableCell className="font-medium">
+                    {item.product_name}
+                    {item.vat_amount && parseFloat(item.vat_amount) > 0 && (
+                      <div className="text-xs text-gray-500">
+                        Subtotal: £{parseFloat(item.subtotal_amount || item.price_at_purchase * item.quantity).toFixed(2)} + 
+                        VAT: £{parseFloat(item.vat_amount).toFixed(2)}
+                      </div>
+                    )}
+                  </TableCell>
                   <TableCell>{item.quantity}</TableCell>
-                  <TableCell>£{parseFloat(item.price_at_purchase).toFixed(2)}</TableCell>
+                  <TableCell>
+                    £{parseFloat(item.price_at_purchase).toFixed(2)}
+                    {item.vat_amount && parseFloat(item.vat_amount) > 0 && (
+                      <div className="text-xs text-gray-500">inc. VAT</div>
+                    )}
+                  </TableCell>
                   <TableCell className="text-right font-semibold">
                     £{(item.quantity * parseFloat(item.price_at_purchase)).toFixed(2)}
                   </TableCell>
                 </TableRow>
               ))}
+              {order.subtotal_amount && order.subtotal_amount !== order.total_amount && (
+                <TableRow>
+                  <TableCell colSpan={3} className="text-right">
+                    Subtotal
+                  </TableCell>
+                  <TableCell className="text-right">
+                    £{parseFloat(order.subtotal_amount).toFixed(2)}
+                  </TableCell>
+                </TableRow>
+              )}
+              {order.vat_amount && parseFloat(order.vat_amount) > 0 && (
+                <TableRow>
+                  <TableCell colSpan={3} className="text-right">
+                    VAT ({(parseFloat(order.vat_rate || 0) * 100).toFixed(1)}%)
+                  </TableCell>
+                  <TableCell className="text-right">
+                    £{parseFloat(order.vat_amount).toFixed(2)}
+                  </TableCell>
+                </TableRow>
+              )}
               <TableRow>
                 <TableCell colSpan={3} className="text-right font-semibold">
-                  Order Total
+                  Order Total{order.vat_amount && parseFloat(order.vat_amount) > 0 ? ' (inc. VAT)' : ''}
                 </TableCell>
                 <TableCell className="text-right text-xl font-bold">
                   £{parseFloat(order.total_amount).toFixed(2)}

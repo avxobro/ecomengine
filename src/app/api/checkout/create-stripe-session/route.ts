@@ -3,6 +3,7 @@ import { stripe, formatAmountForStripe } from '@/lib/stripe';
 import pool from '@/lib/db';
 import { getCustomerCookie } from '@/lib/auth/cookies';
 import { verifyToken } from '@/lib/auth/jwt';
+import { calculateOrderVAT } from '@/lib/vat';
 import Stripe from 'stripe';
 
 export async function POST(request: NextRequest) {
@@ -33,9 +34,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    // Fetch store details
+    // Fetch store details including VAT settings
     const storeResult = await pool.query(
-      'SELECT name, slug, domain FROM stores WHERE id = $1 AND is_active = true',
+      'SELECT name, slug, domain, vat_rate, vat_registered FROM stores WHERE id = $1 AND is_active = true',
       [store_id]
     );
 
@@ -135,7 +136,7 @@ export async function POST(request: NextRequest) {
               store_id: store_id,
             },
           },
-          unit_amount: formatAmountForStripe(item.price),
+          unit_amount: formatAmountForStripe(item.price * (1 + (store.vat_rate || 0))), // VAT-inclusive price
         },
         quantity: item.quantity,
       };
@@ -150,13 +151,20 @@ export async function POST(request: NextRequest) {
     const subtotal = items.reduce((sum: number, item: any) => sum + (item.price * item.quantity), 0);
     const shippingCost = subtotal >= 30 ? 0 : 4.99;
 
-    // Prepare shipping options
+    // Calculate VAT breakdown
+    const vatBreakdown = calculateOrderVAT(
+      items.map((item: any) => ({ price: item.price, quantity: item.quantity })),
+      shippingCost,
+      store.vat_rate || 0
+    );
+
+    // Prepare shipping options (VAT-inclusive pricing)
     const shippingOptions: Stripe.Checkout.SessionCreateParams.ShippingOption[] = [
       {
         shipping_rate_data: {
           type: 'fixed_amount',
           fixed_amount: {
-            amount: shippingCost === 0 ? 0 : Math.round(shippingCost * 100), // Convert to pence
+            amount: Math.round((shippingCost + vatBreakdown.shippingVat) * 100), // VAT-inclusive amount in pence
             currency: 'gbp',
           },
           display_name: shippingCost === 0 ? 'Free Delivery' : 'Standard Delivery',
@@ -195,6 +203,8 @@ export async function POST(request: NextRequest) {
         shipping_address: JSON.stringify(shipping_address),
         original_domain: originalDomain || '', // Store original domain for redirect
         store_slug: store.slug, // Store slug for fallback routing
+        vat_rate: store.vat_rate || 0, // Store VAT rate for order processing
+        vat_registered: store.vat_registered || false, // Store VAT registration status
       },
       shipping_address_collection: shippingAddressCollection,
       shipping_options: shippingOptions,

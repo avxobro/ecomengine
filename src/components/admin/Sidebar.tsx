@@ -36,6 +36,7 @@ const navigation = [
   { name: 'Inventory', href: '/management/inventory', icon: PackageOpen },
   { name: 'Discounts', href: '/management/discounts', icon: PercentCircle },
   { name: 'Subscriptions', href: '/management/subscription-plans', icon: Repeat },
+  { name: 'VAT Management', href: '/management/vat', icon: Receipt },
   { name: 'Settings', href: '/management/settings', icon: Settings },
 ];
 

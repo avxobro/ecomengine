@@ -5,6 +5,7 @@ import Stripe from 'stripe';
 import { generateOrderNumber } from '@/lib/order-utils';
 import { ensureSubscribedToList } from '@/lib/klaviyo';
 import { sendEmail } from '@/lib/emails/email-client';
+import { calculateReverseVAT } from '@/lib/vat';
 
 // Disable body parsing, we need the raw body for webhook signature verification
 export const runtime = 'nodejs';
@@ -91,6 +92,8 @@ export async function POST(request: NextRequest) {
 
           const store_id = metadata.store_id;
           const customer_id = metadata.customer_id;
+          const vat_rate = parseFloat(metadata.vat_rate || '0');
+          const vat_registered = metadata.vat_registered === 'true';
           const shipping_address = metadata.shipping_address 
             ? JSON.parse(metadata.shipping_address)
             : null;
@@ -98,17 +101,40 @@ export async function POST(request: NextRequest) {
           // Generate sequential order number (e.g., ORD: 1)
           const order_number = await generateOrderNumber();
 
-          // Create order
+          // Calculate VAT breakdown from total amount
+          const totalAmount = (session.amount_total || 0) / 100;
+          let subtotalAmount = totalAmount;
+          let vatAmount = 0;
+          let shippingAmount = 0;
+          let shippingVatAmount = 0;
+
+          if (vat_registered && vat_rate > 0) {
+            // Reverse calculate from VAT-inclusive total
+            subtotalAmount = Math.round((totalAmount / (1 + vat_rate)) * 100) / 100;
+            vatAmount = Math.round((totalAmount - subtotalAmount) * 100) / 100;
+          }
+
+          // Create order with VAT information
           const orderResult = await client.query(
-            `INSERT INTO orders (store_id, customer_id, order_number, status, total_amount, shipping_address, billing_address)
-             VALUES ($1, $2, $3, $4, $5, $6, $7)
+            `INSERT INTO orders (
+              store_id, customer_id, order_number, status, 
+              total_amount, subtotal_amount, vat_amount, vat_rate,
+              shipping_amount, shipping_vat_amount,
+              shipping_address, billing_address
+            )
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
              RETURNING id, order_number, total_amount`,
             [
               store_id,
               customer_id,
               order_number,
               'confirmed',
-              (session.amount_total || 0) / 100, // Convert from pence to pounds
+              totalAmount,
+              subtotalAmount,
+              vatAmount,
+              vat_rate,
+              shippingAmount,
+              shippingVatAmount,
               shipping_address ? JSON.stringify(shipping_address) : null,
               shipping_address ? JSON.stringify(shipping_address) : null,
             ]
@@ -129,13 +155,34 @@ export async function POST(request: NextRequest) {
             if (!productId) continue;
 
             const quantity = item.quantity || 1;
-            const price = (item.price?.unit_amount || 0) / 100;
+            const priceIncVat = (item.price?.unit_amount || 0) / 100;
+            
+            // Calculate item-level VAT
+            let itemSubtotal = priceIncVat;
+            let itemVatAmount = 0;
+            
+            if (vat_registered && vat_rate > 0) {
+              itemSubtotal = Math.round((priceIncVat / (1 + vat_rate)) * 100) / 100;
+              itemVatAmount = Math.round((priceIncVat - itemSubtotal) * 100) / 100;
+            }
 
-            // Insert order item (include variant_id if available)
+            // Insert order item with VAT information (include variant_id if available)
             await client.query(
-              `INSERT INTO order_items (order_id, product_id, product_variant_id, quantity, price_at_purchase)
-               VALUES ($1, $2, $3, $4, $5)`,
-              [order.id, productId, productVariantId || null, quantity, price]
+              `INSERT INTO order_items (
+                order_id, product_id, product_variant_id, quantity, 
+                price_at_purchase, subtotal_amount, vat_amount, vat_rate
+              )
+               VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+              [
+                order.id, 
+                productId, 
+                productVariantId || null, 
+                quantity, 
+                priceIncVat,
+                itemSubtotal * quantity,
+                itemVatAmount * quantity,
+                vat_rate
+              ]
             );
 
             // Update inventory - decrease available quantity
@@ -151,18 +198,19 @@ export async function POST(request: NextRequest) {
             }
           }
 
-          // Create payment record
+          // Create payment record with VAT information
           const paymentIntentId = typeof session.payment_intent === 'string' 
             ? session.payment_intent 
             : session.payment_intent?.id || null;
           
           await client.query(
-            `INSERT INTO payments (order_id, stripe_payment_id, amount, status)
-             VALUES ($1, $2, $3, $4)`,
+            `INSERT INTO payments (order_id, stripe_payment_id, amount, vat_amount, status)
+             VALUES ($1, $2, $3, $4, $5)`,
             [
               order.id,
               paymentIntentId || session.id, // Use payment_intent if available, otherwise session.id
-              (session.amount_total || 0) / 100,
+              totalAmount,
+              vatAmount,
               'completed',
             ]
           );
@@ -257,7 +305,11 @@ export async function POST(request: NextRequest) {
                     year: 'numeric' 
                   }),
                   payment_status: 'Paid',
-                  order_total: `£${order.total_amount ? parseFloat(order.total_amount.toString()).toFixed(2) : parseFloat(((session.amount_total || 0) / 100).toString()).toFixed(2)}`,
+                  order_total: `£${totalAmount.toFixed(2)}`,
+                  subtotal_amount: subtotalAmount !== totalAmount ? `£${subtotalAmount.toFixed(2)}` : null,
+                  vat_amount: vatAmount > 0 ? `£${vatAmount.toFixed(2)}` : null,
+                  vat_rate: vat_rate > 0 ? `${(vat_rate * 100).toFixed(1)}%` : null,
+                  shipping_amount: shippingAmount > 0 ? `£${shippingAmount.toFixed(2)}` : null,
                   shipping_address: shippingAddressHtml,
                   order_items: orderItems,
                   order_url: `${baseUrl}/${storeInfo.slug}/order-confirmation?order=${order.order_number}`,

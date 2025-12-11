@@ -17,6 +17,7 @@ import {
   faApplePay, 
   faGooglePay 
 } from '@fortawesome/free-brands-svg-icons';
+import { calculateOrderVAT, formatVATRate } from '@/lib/vat';
 
 interface CheckoutFormProps {
   store: Store;
@@ -114,7 +115,15 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
   }
 
   const shippingCost = totalAmount >= 30 ? 0 : 4.99;
-  const finalTotal = totalAmount + shippingCost;
+  
+  // Calculate VAT breakdown
+  const vatBreakdown = calculateOrderVAT(
+    items.map(item => ({ price: item.price, quantity: item.quantity })),
+    shippingCost,
+    store.vat_rate || 0
+  );
+  
+  const finalTotal = vatBreakdown.grandTotal;
 
   return (
     <form onSubmit={handleSubmit}>
@@ -248,7 +257,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
               <div className="border-t pt-4 space-y-2">
                 <div className="flex justify-between text-gray-700">
                   <span>Subtotal</span>
-                  <span className="font-semibold">£{totalAmount.toFixed(2)}</span>
+                  <span className="font-semibold">£{vatBreakdown.itemsSubtotal.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-gray-700">
                   <span>Shipping</span>
@@ -256,10 +265,16 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                     {shippingCost === 0 ? (
                       <span className="text-green-600">FREE</span>
                     ) : (
-                      `£${shippingCost.toFixed(2)}`
+                      `£${vatBreakdown.shippingSubtotal.toFixed(2)}`
                     )}
                   </span>
                 </div>
+                {vatBreakdown.isVatRegistered && vatBreakdown.totalVat > 0 && (
+                  <div className="flex justify-between text-gray-700">
+                    <span>VAT ({formatVATRate(vatBreakdown.vatRate)})</span>
+                    <span className="font-semibold">£{vatBreakdown.totalVat.toFixed(2)}</span>
+                  </div>
+                )}
                 {totalAmount < 30 && (
                   <div className="bg-[#FFEE3E] border-2 border-[#0F140A] rounded-lg p-3 text-center">
                     <p className="text-sm font-black text-[#0F140A] uppercase">
@@ -268,7 +283,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                   </div>
                 )}
                 <div className="border-t pt-2 flex justify-between text-lg font-bold text-gray-900">
-                  <span>Total</span>
+                  <span>Total{vatBreakdown.isVatRegistered ? ' (inc. VAT)' : ''}</span>
                   <span>£{finalTotal.toFixed(2)}</span>
                 </div>
               </div>

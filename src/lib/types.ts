@@ -26,6 +26,9 @@ export interface Store {
   domain?: string;
   description?: string;
   is_active: boolean;
+  vat_rate?: number;
+  vat_number?: string;
+  vat_registered?: boolean;
   created_at: Date;
   updated_at: Date;
 }
