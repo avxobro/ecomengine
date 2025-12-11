@@ -81,12 +81,18 @@ export async function GET(request: NextRequest) {
     const customer = result.rows[0];
 
     const token = await generateToken({ id: customer.id, email: customer.email, type: 'customer' });
-    await setCustomerCookie(token);
-
     const domain = state.originalDomain || (process.env.RAILWAY_PUBLIC_DOMAIN || 'ecomengine-production.up.railway.app');
     const redirectUrl = `https://${domain}${state.returnTo.startsWith('/') ? state.returnTo : `/${state.returnTo}`}`;
 
-    return NextResponse.redirect(redirectUrl);
+    const redirectResponse = NextResponse.redirect(redirectUrl);
+    redirectResponse.cookies.set('customer-token', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 7 * 24 * 60 * 60,
+      path: '/',
+    });
+    return redirectResponse;
   } catch (error: any) {
     return NextResponse.json({ error: error.message || 'OAuth callback failed' }, { status: 500 });
   }
