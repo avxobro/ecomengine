@@ -24,8 +24,7 @@ export async function GET(request: NextRequest) {
   response.cookies.delete('customer-token');
   response.cookies.delete('admin-token');
   
-  // Determine the correct domain for cookie clearing
-  const hostname = host.toLowerCase();
+  // Determine the correct domain for cookie clearing (reuse hostname from above)
   let cookieDomain = '.drinkbubblo.com'; // default
   
   if (hostname.includes('fonzo') || hostname.includes('drinkfonzo')) {
