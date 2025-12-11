@@ -7,16 +7,47 @@ export default function LogoutPage() {
   const router = useRouter();
 
   useEffect(() => {
-    // Call the logout API endpoint
-    fetch('/api/account/auth/logout', {
-      method: 'POST',
-    }).then(() => {
-      // Redirect to homepage after logout
-      router.push('/bubblo');
-    }).catch(() => {
-      // Even if API fails, redirect to homepage
-      router.push('/bubblo');
-    });
+    const performLogout = async () => {
+      try {
+        // Clear local storage and session storage
+        localStorage.clear();
+        sessionStorage.clear();
+        
+        // Call the logout API endpoint
+        await fetch('/api/account/auth/logout', {
+          method: 'POST',
+        });
+        
+        // Force clear any remaining auth state for both domains
+        const domains = ['.drinkbubblo.com', '.drinkfonzo.com', ''];
+        domains.forEach(domain => {
+          const domainStr = domain ? `; domain=${domain}` : '';
+          document.cookie = `customer-token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/${domainStr}`;
+          document.cookie = `admin-token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/${domainStr}`;
+        });
+        
+        // Determine which store to redirect to based on current domain
+        const hostname = window.location.hostname.toLowerCase();
+        let storeSlug = 'bubblo';
+        
+        if (hostname.includes('fonzo') || hostname.includes('drinkfonzo')) {
+          storeSlug = 'fonzo';
+        }
+        
+        // Small delay to ensure cookies are cleared
+        setTimeout(() => {
+          // Force reload to clear any cached auth state
+          window.location.href = `/${storeSlug}`;
+        }, 500);
+        
+      } catch (error) {
+        console.error('Logout error:', error);
+        // Even if API fails, redirect to homepage
+        window.location.href = '/bubblo';
+      }
+    };
+
+    performLogout();
   }, [router]);
 
   return (
@@ -24,7 +55,10 @@ export default function LogoutPage() {
       <div className="text-center">
         <div className="text-6xl mb-4">🫧</div>
         <h1 className="text-2xl font-black text-[#0F140A] mb-2">Logging you out...</h1>
-        <p className="text-[#0F140A]">Please wait while we sign you out.</p>
+        <p className="text-[#0F140A]">Clearing your session and redirecting...</p>
+        <div className="mt-4">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0F140A] mx-auto"></div>
+        </div>
       </div>
     </div>
   );
