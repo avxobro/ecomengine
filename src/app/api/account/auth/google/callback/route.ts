@@ -15,12 +15,17 @@ export async function GET(request: NextRequest) {
 
     const clientId = process.env.GOOGLE_CLIENT_ID;
     const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
-    const redirectUri = process.env.GOOGLE_REDIRECT_URI;
-
 
     if (!clientId || !clientSecret) {
       return NextResponse.json({ error: 'Google OAuth not configured' }, { status: 500 });
     }
+
+    // Dynamically construct redirect URI based on current domain (same as in start route)
+    const forwardedHost = request.headers.get('x-forwarded-host');
+    const host = request.headers.get('host');
+    const protocol = request.headers.get('x-forwarded-proto') || 'https';
+    const currentHost = forwardedHost || host || 'www.drinkbubblo.com';
+    const redirectUri = `${protocol}://${currentHost}/api/account/auth/google/callback`;
 
     let state: { store: string; returnTo: string; originalDomain?: string } = { store: 'bubblo', returnTo: '/bubblo/account/dashboard' };
     if (rawState) {
@@ -29,9 +34,6 @@ export async function GET(request: NextRequest) {
       } catch {}
     }
 
-    if (!redirectUri) {
-      return NextResponse.json({ error: 'GOOGLE_REDIRECT_URI not configured' }, { status: 500 });
-    }
     const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -81,8 +83,10 @@ export async function GET(request: NextRequest) {
     const customer = result.rows[0];
 
     const token = await generateToken({ id: customer.id, email: customer.email, type: 'customer' });
-    const domain = state.originalDomain || (process.env.RAILWAY_PUBLIC_DOMAIN || 'ecomengine-production.up.railway.app');
-    const redirectUrl = `https://${domain}${state.returnTo.startsWith('/') ? state.returnTo : `/${state.returnTo}`}`;
+    
+    // Use the current host for redirect (same domain the user came from)
+    const domain = state.originalDomain || currentHost;
+    const redirectUrl = `${protocol}://${domain}${state.returnTo.startsWith('/') ? state.returnTo : `/${state.returnTo}`}`;
 
     const redirectResponse = NextResponse.redirect(redirectUrl);
     redirectResponse.cookies.set('customer-token', token, {

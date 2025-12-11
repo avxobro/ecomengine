@@ -6,16 +6,19 @@ export async function GET(request: NextRequest) {
   const returnTo = searchParams.get('returnTo') || `/${store}/account/dashboard`;
 
   const clientId = process.env.GOOGLE_CLIENT_ID;
-  const redirectUri = process.env.GOOGLE_REDIRECT_URI;
-
 
   if (!clientId) {
     return NextResponse.json({ error: 'GOOGLE_CLIENT_ID not configured' }, { status: 500 });
   }
 
+  // Dynamically construct redirect URI based on current domain
   const forwardedHost = request.headers.get('x-forwarded-host');
   const host = request.headers.get('host');
-  const originalHostname = (forwardedHost || host || '').split(':')[0].toLowerCase();
+  const protocol = request.headers.get('x-forwarded-proto') || 'https';
+  const currentHost = forwardedHost || host || 'www.drinkbubblo.com';
+  const redirectUri = `${protocol}://${currentHost}/api/account/auth/google/callback`;
+
+  const originalHostname = currentHost.split(':')[0].toLowerCase();
 
   const domainToStore: Record<string, string> = {
     'drinkbubblo.com': 'bubblo',
@@ -31,9 +34,6 @@ export async function GET(request: NextRequest) {
 
   const authUrl = new URL('https://accounts.google.com/o/oauth2/v2/auth');
   authUrl.searchParams.set('client_id', clientId);
-  if (!redirectUri) {
-    return NextResponse.json({ error: 'GOOGLE_REDIRECT_URI not configured' }, { status: 500 });
-  }
   authUrl.searchParams.set('redirect_uri', redirectUri);
   authUrl.searchParams.set('response_type', 'code');
   authUrl.searchParams.set('scope', 'openid email profile');
