@@ -22,7 +22,11 @@ export default async function WholesaleLeadsPage() {
     redirect('/management/login');
   }
 
-  return <WholesaleLeadsClient />;
+  return (
+    <div className="p-8">
+      <WholesaleLeadsClient />
+    </div>
+  );
 }
 
 

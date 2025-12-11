@@ -6,6 +6,7 @@ type StoreBrand = 'bubblo' | 'fonzo';
 
 interface EmailOptions {
   to: string;
+  cc?: string;
   subject: string;
   brand: StoreBrand;
   template?: string; // Template name (without .html extension)
@@ -261,6 +262,7 @@ class EmailClient {
       await this.transporter.sendMail({
         from: `${this.getBrandName(options.brand)} <${this.getFromEmail(options.brand)}>`,
         to: options.to,
+        cc: options.cc || undefined,
         subject: options.subject,
         html: html,
       });

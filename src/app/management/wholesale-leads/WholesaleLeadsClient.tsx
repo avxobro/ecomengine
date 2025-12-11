@@ -37,6 +37,7 @@ interface WholesaleLead {
   email: string;
   phone: string;
   business_type: string;
+  business_type_other: string | null;
   message: string | null;
   status: string;
   notes: string | null;
@@ -113,9 +114,9 @@ export default function WholesaleLeadsClient() {
   const handleExport = async () => {
     try {
       const csvContent = [
-        'Business Name,Contact Name,Email,Phone,Business Type,Status,Message,Date',
+        'Business Name,Contact Name,Email,Phone,Business Type,Business Type Other,Status,Message,Date',
         ...leads.map(l => 
-          `"${l.business_name}","${l.first_name} ${l.last_name}","${l.email}","${l.phone}","${l.business_type}","${l.status}","${l.message || ''}","${new Date(l.created_at).toLocaleDateString()}"`
+          `"${l.business_name}","${l.first_name} ${l.last_name}","${l.email}","${l.phone}","${l.business_type}","${l.business_type_other || ''}","${l.status}","${l.message || ''}","${new Date(l.created_at).toLocaleDateString()}"`
         )
       ].join('\n');
 
@@ -245,7 +246,12 @@ export default function WholesaleLeadsClient() {
                         <div>{lead.first_name} {lead.last_name}</div>
                         <div className="text-sm text-gray-500">{lead.phone}</div>
                       </TableCell>
-                      <TableCell>{lead.business_type}</TableCell>
+                      <TableCell>
+                        <div>{lead.business_type}</div>
+                        {lead.business_type === 'other' && lead.business_type_other && (
+                          <div className="text-sm text-gray-500">({lead.business_type_other})</div>
+                        )}
+                      </TableCell>
                       <TableCell>
                         <Select
                           value={lead.status}
@@ -318,7 +324,12 @@ export default function WholesaleLeadsClient() {
                 </div>
                 <div className="space-y-1">
                   <p className="text-sm text-gray-500">Business Type</p>
-                  <p className="font-medium">{selectedLead.business_type}</p>
+                  <p className="font-medium">
+                    {selectedLead.business_type}
+                    {selectedLead.business_type === 'other' && selectedLead.business_type_other && (
+                      <span className="text-gray-600"> ({selectedLead.business_type_other})</span>
+                    )}
+                  </p>
                 </div>
                 <div className="space-y-1">
                   <p className="text-sm text-gray-500">Contact Name</p>

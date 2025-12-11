@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{subject}}</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333333;
+            background-color: #f5f5f5;
+        }
+        .email-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 0;
+        }
+        .email-body {
+            padding: 50px 30px 40px 30px;
+        }
+        .email-content {
+            color: #333333;
+        }
+        .email-footer {
+            border-top: 1px solid #e0e0e0;
+            padding: 20px 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #666666;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #FF4A5D;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            margin: 20px 0;
+        }
+        .divider {
+            border-top: 1px solid #e0e0e0;
+            margin: 30px 0;
+        }
+        .info-box {
+            background-color: #f9f9f9;
+            border-left: 3px solid #FF4A5D;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .next-steps {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #0F140A;
+            margin: 0 0 20px 0;
+        }
+        h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0F140A;
+            margin: 20px 0 10px 0;
+        }
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0F140A;
+            margin: 15px 0 10px 0;
+        }
+        p {
+            margin: 0 0 15px 0;
+        }
+        a {
+            color: #FF4A5D;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .detail-row {
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #666;
+            display: inline-block;
+            min-width: 120px;
+        }
+        .detail-value {
+            color: #0F140A;
+        }
+        ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="email-body">
+            <div class="email-content">
+                <p>Hello {{customer_name}},</p>
+
+                <h1>Thank you for your wholesale enquiry!</h1>
+                
+                <p>We're excited about the possibility of partnering with <strong>{{business_name}}</strong> to bring our gut-healthy prebiotic sodas to your customers.</p>
+
+                <div class="info-box">
+                    <h3>Your Enquiry Details</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">Business Name:</span>
+                        <span class="detail-value">{{business_name}}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Contact:</span>
+                        <span class="detail-value">{{customer_name}}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Email:</span>
+                        <span class="detail-value">{{customer_email}}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Phone:</span>
+                        <span class="detail-value">{{customer_phone}}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Business Type:</span>
+                        <span class="detail-value">{{business_type}}{{#if business_type_other}} ({{business_type_other}}){{/if}}</span>
+                    </div>
+                    {{#if message}}
+                    <div style="margin-top: 15px;">
+                        <span class="detail-label">Message:</span>
+                        <div style="margin-top: 5px; font-style: italic; color: #666;">{{message}}</div>
+                    </div>
+                    {{/if}}
+                </div>
+                
+                <div class="next-steps">
+                    <h3>What Happens Next?</h3>
+                    <ul>
+                        <li><strong>Within 24 hours:</strong> Our wholesale team will review your enquiry</li>
+                        <li><strong>Within 48 hours:</strong> We'll contact you to discuss your requirements</li>
+                        <li><strong>Partnership setup:</strong> We'll work together to create a tailored wholesale package</li>
+                    </ul>
+                </div>
+                
+                <p>In the meantime, feel free to browse our product range at <a href="https://www.drinkbubblo.com">drinkbubblo.com</a> to get familiar with what we offer.</p>
+                
+                <p>If you have any urgent questions, don't hesitate to reply to this email or contact us directly.</p>
+
+                <div class="divider"></div>
+
+                <p>Looking forward to partnering with you!</p>
+                <p>Best regards,<br>The Bubblo Wholesale Team</p>
+            </div>
+        </div>
+
+        <div class="email-footer">
+            <p>
+                <a href="https://www.drinkbubblo.com">drinkbubblo.com</a>
+            </p>
+            <p>
+                You're receiving this email because you submitted a wholesale enquiry on our website.<br>
+                <a href="mailto:info@drinkbubblo.com">Contact us</a> if you have any questions.
+            </p>
+            <p style="color: #999999; margin-top: 20px;">
+                &copy; {{current_year}} Bubblo. All rights reserved.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

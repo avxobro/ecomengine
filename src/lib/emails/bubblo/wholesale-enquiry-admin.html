@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{subject}}</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333333;
+            background-color: #f5f5f5;
+        }
+        .email-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 0;
+        }
+        .email-body {
+            padding: 50px 30px 40px 30px;
+        }
+        .email-content {
+            color: #333333;
+        }
+        .email-footer {
+            border-top: 1px solid #e0e0e0;
+            padding: 20px 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #666666;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #FF4A5D;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            margin: 10px 5px;
+        }
+        .button-secondary {
+            background-color: #f9f9f9;
+            color: #333333;
+            border: 1px solid #e0e0e0;
+        }
+        .divider {
+            border-top: 1px solid #e0e0e0;
+            margin: 30px 0;
+        }
+        .info-box {
+            background-color: #f9f9f9;
+            border-left: 3px solid #FF4A5D;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .priority-badge {
+            display: inline-block;
+            background-color: #FF4A5D;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-left: 10px;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #0F140A;
+            margin: 0 0 20px 0;
+        }
+        h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0F140A;
+            margin: 20px 0 10px 0;
+        }
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0F140A;
+            margin: 15px 0 10px 0;
+        }
+        p {
+            margin: 0 0 15px 0;
+        }
+        a {
+            color: #FF4A5D;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .detail-row {
+            margin-bottom: 8px;
+            font-size: 13px;
+            padding: 5px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #666;
+            display: inline-block;
+            min-width: 120px;
+        }
+        .detail-value {
+            color: #0F140A;
+        }
+        .message-section {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            border-left: 3px solid #e0e0e0;
+        }
+        .message-section h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #0F140A;
+            margin: 0 0 10px 0;
+        }
+        .message-content {
+            color: #666;
+            font-style: italic;
+            line-height: 1.6;
+        }
+        .action-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+        ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="email-body">
+            <div class="email-content">
+                <h1>New Wholesale Enquiry <span class="priority-badge">Action Required</span></h1>
+                
+                <p>A new wholesale enquiry has been submitted through the Bubblo website. Please review the details below and follow up within 24 hours.</p>
+
+                <div class="info-box">
+                    <h3>Business Information</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">Business Name:</span>
+                        <span class="detail-value"><strong>{{business_name}}</strong></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Business Type:</span>
+                        <span class="detail-value">{{business_type}}{{#if business_type_other}} ({{business_type_other}}){{/if}}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Contact Name:</span>
+                        <span class="detail-value">{{customer_name}}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Email:</span>
+                        <span class="detail-value"><a href="mailto:{{customer_email}}">{{customer_email}}</a></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Phone:</span>
+                        <span class="detail-value"><a href="tel:{{customer_phone}}">{{customer_phone}}</a></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Submitted:</span>
+                        <span class="detail-value">{{submission_date}}</span>
+                    </div>
+                </div>
+                
+                {{#if message}}
+                <div class="message-section">
+                    <h4>Additional Message:</h4>
+                    <div class="message-content">{{message}}</div>
+                </div>
+                {{/if}}
+                
+                <div class="action-section">
+                    <a href="mailto:{{customer_email}}?subject=Re: Wholesale Partnership - {{business_name}}" class="button">
+                        Reply via Email
+                    </a>
+                    <a href="tel:{{customer_phone}}" class="button button-secondary">
+                        Call Now
+                    </a>
+                </div>
+
+                <div class="divider"></div>
+                
+                <h3>Next Steps:</h3>
+                <ul>
+                    <li>Contact the prospect within 24 hours</li>
+                    <li>Assess their business fit and volume requirements</li>
+                    <li>Send wholesale pricing and terms</li>
+                    <li>Update the lead status in the admin panel</li>
+                </ul>
+                
+                <p style="font-size: 13px; color: #666; margin-top: 30px;">
+                    <strong>Admin Panel:</strong> You can manage this enquiry and update its status in the 
+                    <a href="{{admin_url}}/management/wholesale-leads">wholesale leads section</a> 
+                    of the admin panel.
+                </p>
+
+                <p>Best regards,<br>Bubblo Admin System</p>
+            </div>
+        </div>
+
+        <div class="email-footer">
+            <p>
+                <strong>Bubblo Admin System</strong>
+            </p>
+            <p>
+                This is an automated notification from the Bubblo wholesale enquiry system.
+            </p>
+            <p style="color: #999999; margin-top: 20px;">
+                &copy; {{current_year}} Bubblo. All rights reserved.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

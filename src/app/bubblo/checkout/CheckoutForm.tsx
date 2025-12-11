@@ -31,11 +31,23 @@ interface CheckoutFormProps {
   };
 }
 
+interface Charity {
+  id: string;
+  name: string;
+  description: string | null;
+  percentage: number;
+  charity_number: string | null;
+  website_url: string | null;
+  logo_url: string | null;
+}
+
 export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
   const { items, totalAmount, clearCart } = useCart();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [charities, setCharities] = useState<Charity[]>([]);
+  const [selectedCharity, setSelectedCharity] = useState<string>('');
 
   // Shipping information - pre-fill from saved address if available
   const [shippingAddress, setShippingAddress] = useState({
@@ -53,6 +65,23 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
       router.push(`/${store.slug}`);
     }
   }, [items, store.slug, router]);
+
+  // Fetch charities for this store
+  useEffect(() => {
+    const fetchCharities = async () => {
+      try {
+        const response = await fetch(`/api/charities?store=${store.slug}`);
+        if (response.ok) {
+          const data = await response.json();
+          setCharities(data.charities);
+        }
+      } catch (error) {
+        console.error('Error fetching charities:', error);
+      }
+    };
+
+    fetchCharities();
+  }, [store.slug]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -89,6 +118,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
             ...shippingAddress,
             customer_id: customer.id,
           },
+
           // URLs are now handled server-side - these are kept for backward compatibility but ignored
           success_url: `${window.location.origin}/${store.slug}/order-confirmation?session_id={CHECKOUT_SESSION_ID}`,
           cancel_url: `${window.location.origin}/${store.slug}/checkout`,
@@ -101,6 +131,13 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
       }
 
       const { url } = await response.json();
+
+      // Store charity selection in localStorage for post-checkout processing
+      if (selectedCharity) {
+        localStorage.setItem('pending_charity_donation', selectedCharity);
+      } else {
+        localStorage.removeItem('pending_charity_donation');
+      }
 
       // Redirect to Stripe Checkout
       window.location.href = url;
@@ -122,6 +159,12 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
     shippingCost,
     store.vat_rate || 0
   );
+
+  // Calculate charity donation (percentage of subtotal excluding VAT and shipping)
+  const selectedCharityData = charities.find(c => c.id === selectedCharity);
+  const charityDonationAmount = selectedCharityData 
+    ? (vatBreakdown.itemsSubtotal * selectedCharityData.percentage) / 100
+    : 0;
   
   const finalTotal = vatBreakdown.grandTotal;
 
@@ -213,6 +256,74 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
             </CardContent>
           </Card>
 
+          {/* Charity Donation */}
+          {charities.length > 0 && (
+            <Card className="border-4 border-[#8BD2FC] bg-white">
+              <CardHeader className="border-b-4 border-[#0F140A]">
+                <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase font-zalando text-xl">
+                  <span className="text-2xl">💚</span>
+                  Support a Charity
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4 p-6">
+                <p className="text-sm text-gray-600 font-medium">
+                  Choose a charity to support with your purchase. A percentage of your subtotal will be donated.
+                </p>
+                
+                <div className="space-y-3">
+                  <div className="flex items-center space-x-3">
+                    <input
+                      type="radio"
+                      id="no-charity"
+                      name="charity"
+                      value=""
+                      checked={selectedCharity === ''}
+                      onChange={(e) => setSelectedCharity(e.target.value)}
+                      className="w-4 h-4 text-[#FF4A5D] border-2 border-gray-300 focus:ring-[#FF4A5D]"
+                    />
+                    <label htmlFor="no-charity" className="text-sm font-medium text-gray-700">
+                      No donation this time
+                    </label>
+                  </div>
+                  
+                  {charities.map((charity) => (
+                    <div key={charity.id} className="flex items-start space-x-3 p-3 border-2 border-gray-200 rounded-lg hover:border-[#8BD2FC] transition-colors">
+                      <input
+                        type="radio"
+                        id={`charity-${charity.id}`}
+                        name="charity"
+                        value={charity.id}
+                        checked={selectedCharity === charity.id}
+                        onChange={(e) => setSelectedCharity(e.target.value)}
+                        className="w-4 h-4 text-[#FF4A5D] border-2 border-gray-300 focus:ring-[#FF4A5D] mt-1"
+                      />
+                      <div className="flex-1">
+                        <label htmlFor={`charity-${charity.id}`} className="block text-sm font-bold text-gray-900 cursor-pointer">
+                          {charity.name}
+                          <span className="ml-2 text-[#FF4A5D] font-black">
+                            ({charity.percentage}% donation)
+                          </span>
+                        </label>
+                        {charity.description && (
+                          <p className="text-xs text-gray-600 mt-1">{charity.description}</p>
+                        )}
+                        {charity.charity_number && (
+                          <p className="text-xs text-gray-500 mt-1">
+                            Charity No: {charity.charity_number}
+                          </p>
+                        )}
+                        {selectedCharity === charity.id && (
+                          <p className="text-xs text-green-600 font-bold mt-2">
+                            Donation: £{charityDonationAmount.toFixed(2)} from your subtotal
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          )}
 
         </div>
 
@@ -275,6 +386,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                     <span className="font-semibold">£{vatBreakdown.totalVat.toFixed(2)}</span>
                   </div>
                 )}
+
                 {totalAmount < 30 && (
                   <div className="bg-[#FFEE3E] border-2 border-[#0F140A] rounded-lg p-3 text-center">
                     <p className="text-sm font-black text-[#0F140A] uppercase">

@@ -23,6 +23,7 @@ export async function GET(request: NextRequest) {
         we.email,
         we.phone,
         we.business_type,
+        we.business_type_other,
         we.message,
         we.status,
         we.notes,

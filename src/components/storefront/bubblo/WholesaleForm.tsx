@@ -21,6 +21,7 @@ export default function WholesaleForm({ storeSlug }: WholesaleFormProps) {
     email: '',
     phone: '',
     businessType: '',
+    businessTypeOther: '',
     message: '',
   });
 
@@ -183,6 +184,24 @@ export default function WholesaleForm({ storeSlug }: WholesaleFormProps) {
             <option value="other">Other</option>
           </select>
         </div>
+
+        {formData.businessType === 'other' && (
+          <div>
+            <label htmlFor="businessTypeOther" className="block text-[#0F140A] font-black mb-2">
+              Please specify your business type *
+            </label>
+            <Input
+              id="businessTypeOther"
+              name="businessTypeOther"
+              type="text"
+              required
+              value={formData.businessTypeOther}
+              onChange={handleChange}
+              className="w-full px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
+              placeholder="e.g., Event Venue, Office Building, etc."
+            />
+          </div>
+        )}
 
         <div>
           <label htmlFor="message" className="block text-[#0F140A] font-black mb-2">

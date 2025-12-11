@@ -16,7 +16,7 @@ export async function GET() {
       'SELECT * FROM stores ORDER BY created_at DESC'
     );
 
-    return NextResponse.json(result.rows);
+    return NextResponse.json({ stores: result.rows });
   } catch (error) {
     console.error('Get stores error:', error);
     return NextResponse.json(

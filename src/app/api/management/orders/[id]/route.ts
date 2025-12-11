@@ -64,17 +64,20 @@ export async function GET(
 
     const { id } = await params;
 
-    // Get order with customer and store info
+    // Get order with customer, store, and charity info
     const orderResult = await pool.query(`
       SELECT 
         o.*,
         c.name as customer_name,
         c.email as customer_email,
         c.phone as customer_phone,
-        s.name as store_name
+        s.name as store_name,
+        cd.name as charity_name,
+        cd.percentage as charity_percentage
       FROM orders o
       LEFT JOIN customers c ON o.customer_id = c.id
       LEFT JOIN stores s ON o.store_id = s.id
+      LEFT JOIN charity_donations cd ON o.charity_donation_id = cd.id
       WHERE o.id = $1
     `, [id]);
 
