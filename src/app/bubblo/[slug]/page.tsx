@@ -6,7 +6,6 @@ import { Product, Store } from '@/lib/types';
 import { getStoreBasePath } from '@/lib/store-utils';
 import AddToCartButton from '@/components/storefront/default/AddToCartButton';
 import WishlistButton from '@/components/storefront/default/WishlistButton';
-import { FaCcVisa, FaCcMastercard, FaCcApplePay, FaGooglePay, FaCcStripe } from 'react-icons/fa';
 
 interface ProductPageProps {
   params: Promise<{

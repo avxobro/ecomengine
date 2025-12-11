@@ -23,15 +23,37 @@ export default function ContactForm({ storeSlug }: ContactFormProps) {
     e.preventDefault();
     setLoading(true);
 
-    // Simulate form submission (you can add email API later)
-    setTimeout(() => {
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          subject,
+          message,
+          storeSlug,
+        }),
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || 'Failed to send message');
+      }
+
       setSubmitted(true);
-      setLoading(false);
       setName('');
       setEmail('');
       setSubject('');
       setMessage('');
-    }, 1000);
+      setAgreedToTerms(false);
+    } catch (error) {
+      alert(error instanceof Error ? error.message : 'Failed to send message. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (submitted) {

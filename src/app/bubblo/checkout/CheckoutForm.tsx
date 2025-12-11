@@ -4,11 +4,19 @@ import { useState, useEffect } from 'react';
 import { useCart } from '@/lib/cart-context';
 import { useRouter } from 'next/navigation';
 import { Store } from '@/lib/types';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CreditCard, Lock, Truck } from 'lucide-react';
+import { Lock, Truck } from 'lucide-react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { 
+  faCcVisa, 
+  faCcMastercard, 
+  faApplePay, 
+  faGooglePay 
+} from '@fortawesome/free-brands-svg-icons';
 
 interface CheckoutFormProps {
   store: Store;
@@ -26,6 +34,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
   const { items, totalAmount, clearCart } = useCart();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
 
   // Shipping information - pre-fill from saved address if available
   const [shippingAddress, setShippingAddress] = useState({
@@ -53,6 +62,11 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
       if (!shippingAddress.full_name || !shippingAddress.address_line1 || 
           !shippingAddress.city || !shippingAddress.postcode || !shippingAddress.phone) {
         throw new Error('Please fill in all required shipping address fields');
+      }
+
+      // Validate terms agreement
+      if (!agreedToTerms) {
+        throw new Error('Please agree to the Terms of Service and Privacy Policy');
       }
 
       // Create Stripe Checkout Session
@@ -110,68 +124,73 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
           {/* Shipping Address */}
           <Card className="border-4 border-[#FFEE3E] bg-white">
             <CardHeader className="border-b-4 border-[#0F140A]">
-              <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase font-zalando">
+              <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase font-zalando text-xl">
                 <Truck className="h-6 w-6" />
                 Delivery Address
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 p-6">
-              <div className="space-y-2">
-                <Label htmlFor="full_name">Full Name *</Label>
+              <div className="space-y-3">
+                <Label htmlFor="full_name" className="text-lg font-black text-[#0F140A] uppercase">Full Name *</Label>
                 <Input
                   id="full_name"
                   value={shippingAddress.full_name}
                   onChange={(e) => setShippingAddress({ ...shippingAddress, full_name: e.target.value })}
                   required
+                  className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
                 />
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="address_line1">Address Line 1 *</Label>
+              <div className="space-y-3">
+                <Label htmlFor="address_line1" className="text-lg font-black text-[#0F140A] uppercase">Address Line 1 *</Label>
                 <Input
                   id="address_line1"
                   value={shippingAddress.address_line1}
                   onChange={(e) => setShippingAddress({ ...shippingAddress, address_line1: e.target.value })}
                   required
                   placeholder="Street address"
+                  className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
                 />
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="address_line2">Address Line 2</Label>
+              <div className="space-y-3">
+                <Label htmlFor="address_line2" className="text-lg font-black text-[#0F140A] uppercase">Address Line 2</Label>
                 <Input
                   id="address_line2"
                   value={shippingAddress.address_line2}
                   onChange={(e) => setShippingAddress({ ...shippingAddress, address_line2: e.target.value })}
                   placeholder="Apartment, suite, etc. (optional)"
+                  className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="city">City *</Label>
+                <div className="space-y-3">
+                  <Label htmlFor="city" className="text-lg font-black text-[#0F140A] uppercase">City *</Label>
                   <Input
                     id="city"
                     value={shippingAddress.city}
                     onChange={(e) => setShippingAddress({ ...shippingAddress, city: e.target.value })}
                     required
+                    className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
                   />
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="postcode">Postcode *</Label>
+                <div className="space-y-3">
+                  <Label htmlFor="postcode" className="text-lg font-black text-[#0F140A] uppercase">Postcode *</Label>
                   <Input
                     id="postcode"
                     value={shippingAddress.postcode}
                     onChange={(e) => setShippingAddress({ ...shippingAddress, postcode: e.target.value })}
                     required
                     placeholder="SW1A 1AA"
+                    className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
                   />
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="phone">Phone Number *</Label>
+              <div className="space-y-3">
+                <Label htmlFor="phone" className="text-lg font-black text-[#0F140A] uppercase">Phone Number *</Label>
                 <Input
                   id="phone"
                   type="tel"
@@ -179,42 +198,13 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                   onChange={(e) => setShippingAddress({ ...shippingAddress, phone: e.target.value })}
                   required
                   placeholder="+44 1234 567890"
+                  className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
                 />
               </div>
             </CardContent>
           </Card>
 
-          {/* Payment Information */}
-          <Card className="border-4 border-[#FF4A5D] bg-white">
-            <CardHeader className="border-b-4 border-[#0F140A]">
-              <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase font-zalando">
-                <CreditCard className="h-6 w-6" />
-                Secure Payment
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4 p-6">
-              <div className="bg-[#FFEE3E] border-4 border-[#0F140A] p-4 rounded-xl flex items-start gap-3">
-                <Lock className="h-6 w-6 text-[#0F140A] flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-sm font-black text-[#0F140A] uppercase">Powered by Stripe</p>
-                  <p className="text-xs font-bold text-[#0F140A]">
-                    Your payment will be securely processed by Stripe. You'll be redirected to Stripe's secure checkout page to complete your payment.
-                  </p>
-                </div>
-              </div>
 
-              <div className="bg-white border-2 border-[#0F140A] p-4 rounded-xl">
-                <p className="text-sm font-bold text-[#0F140A] mb-2">Accepted Payment Methods:</p>
-                <div className="flex items-center gap-2 text-xs text-gray-600">
-                  <span>💳 Visa</span>
-                  <span>💳 Mastercard</span>
-                  <span>💳 American Express</span>
-                  <span>💳 Apple Pay</span>
-                  <span>💳 Google Pay</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
         </div>
 
         {/* Right Column - Order Summary */}
@@ -271,9 +261,11 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                   </span>
                 </div>
                 {totalAmount < 30 && (
-                  <p className="text-xs text-gray-500">
-                    Add £{(30 - totalAmount).toFixed(2)} more for free delivery
-                  </p>
+                  <div className="bg-[#FFEE3E] border-2 border-[#0F140A] rounded-lg p-3 text-center">
+                    <p className="text-sm font-black text-[#0F140A] uppercase">
+                      🚚 Add £{(30 - totalAmount).toFixed(2)} more for FREE delivery!
+                    </p>
+                  </div>
                 )}
                 <div className="border-t pt-2 flex justify-between text-lg font-bold text-gray-900">
                   <span>Total</span>
@@ -281,11 +273,34 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                 </div>
               </div>
 
+              {/* Terms Checkbox */}
+              <div className="flex items-start gap-3">
+                <input
+                  type="checkbox"
+                  id="terms"
+                  checked={agreedToTerms}
+                  onChange={(e) => setAgreedToTerms(e.target.checked)}
+                  required
+                  className="mt-1 h-5 w-5 rounded border-2 border-[#0F140A] text-[#FF4A5D] focus:ring-[#FF4A5D]"
+                />
+                <label htmlFor="terms" className="text-sm text-[#0F140A] font-medium">
+                  I agree to the{' '}
+                  <Link href={`/${store.slug}/terms-of-service`} className="text-[#FF4A5D] hover:text-[#0F140A] font-black underline">
+                    Terms of Service
+                  </Link>
+                  {' '}and{' '}
+                  <Link href={`/${store.slug}/privacy`} className="text-[#FF4A5D] hover:text-[#0F140A] font-black underline">
+                    Privacy Policy
+                  </Link>
+                  {' '}*
+                </label>
+              </div>
+
               {/* Place Order Button */}
               <Button
                 type="submit"
                 className="w-full bg-[#FF4A5D] hover:bg-[#0F140A] text-white font-black uppercase py-6 text-lg transition-colors"
-                disabled={loading}
+                disabled={loading || !agreedToTerms}
               >
                 {loading ? 'Processing...' : `Place Order - £${finalTotal.toFixed(2)}`}
               </Button>
@@ -293,6 +308,22 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
               <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#0F140A]">
                 <Lock className="h-4 w-4" />
                 <span>Secure checkout powered by Stripe</span>
+              </div>
+
+              {/* Payment Methods */}
+              <div className="flex items-center justify-center gap-4 pt-2">
+                <div className="p-2 border border-gray-300 rounded">
+                  <FontAwesomeIcon icon={faCcVisa} style={{ fontSize: '2rem' }} className="text-blue-600" />
+                </div>
+                <div className="p-2 border border-gray-300 rounded">
+                  <FontAwesomeIcon icon={faCcMastercard} style={{ fontSize: '2rem' }} className="text-red-500" />
+                </div>
+                <div className="p-2 border border-gray-300 rounded">
+                  <FontAwesomeIcon icon={faApplePay} style={{ fontSize: '2rem' }} className="text-gray-800" />
+                </div>
+                <div className="p-2 border border-gray-300 rounded">
+                  <FontAwesomeIcon icon={faGooglePay} style={{ fontSize: '2rem' }} className="text-blue-600" />
+                </div>
               </div>
             </CardContent>
           </Card>
