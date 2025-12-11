@@ -70,12 +70,12 @@ export async function GET(request: NextRequest) {
     }
 
     const result = await pool.query(
-      `INSERT INTO customers (email, name)
-       VALUES ($1, $2)
+      `INSERT INTO customers (email, name, password_hash)
+       VALUES ($1, $2, $3)
        ON CONFLICT (email)
        DO UPDATE SET name = EXCLUDED.name
        RETURNING id, email, name`,
-      [email, name]
+      [email, name, 'oauth']
     );
 
     const customer = result.rows[0];
