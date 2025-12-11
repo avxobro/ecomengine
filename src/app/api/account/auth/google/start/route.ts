@@ -6,8 +6,8 @@ export async function GET(request: NextRequest) {
   const returnTo = searchParams.get('returnTo') || `/${store}/account/dashboard`;
 
   const clientId = process.env.GOOGLE_CLIENT_ID;
-  const redirectDomain = process.env.GOOGLE_REDIRECT_URI || process.env.RAILWAY_PUBLIC_DOMAIN || 'ecomengine-production.up.railway.app';
-  const redirectUri = `https://${redirectDomain}/api/account/auth/google/callback`;
+  const redirectUri = process.env.GOOGLE_REDIRECT_URI;
+
 
   if (!clientId) {
     return NextResponse.json({ error: 'GOOGLE_CLIENT_ID not configured' }, { status: 500 });
@@ -31,6 +31,9 @@ export async function GET(request: NextRequest) {
 
   const authUrl = new URL('https://accounts.google.com/o/oauth2/v2/auth');
   authUrl.searchParams.set('client_id', clientId);
+  if (!redirectUri) {
+    return NextResponse.json({ error: 'GOOGLE_REDIRECT_URI not configured' }, { status: 500 });
+  }
   authUrl.searchParams.set('redirect_uri', redirectUri);
   authUrl.searchParams.set('response_type', 'code');
   authUrl.searchParams.set('scope', 'openid email profile');
@@ -38,4 +41,3 @@ export async function GET(request: NextRequest) {
 
   return NextResponse.redirect(authUrl.toString());
 }
-

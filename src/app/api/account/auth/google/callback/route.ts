@@ -15,8 +15,8 @@ export async function GET(request: NextRequest) {
 
     const clientId = process.env.GOOGLE_CLIENT_ID;
     const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
-    const redirectDomain = process.env.GOOGLE_REDIRECT_URI || process.env.RAILWAY_PUBLIC_DOMAIN || 'ecomengine-production.up.railway.app';
-    const redirectUri = `https://${redirectDomain}/api/account/auth/google/callback`;
+    const redirectUri = process.env.GOOGLE_REDIRECT_URI;
+
 
     if (!clientId || !clientSecret) {
       return NextResponse.json({ error: 'Google OAuth not configured' }, { status: 500 });
@@ -29,6 +29,9 @@ export async function GET(request: NextRequest) {
       } catch {}
     }
 
+    if (!redirectUri) {
+      return NextResponse.json({ error: 'GOOGLE_REDIRECT_URI not configured' }, { status: 500 });
+    }
     const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -88,4 +91,3 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: error.message || 'OAuth callback failed' }, { status: 500 });
   }
 }
-
