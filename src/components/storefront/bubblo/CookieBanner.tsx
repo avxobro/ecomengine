@@ -12,6 +12,7 @@ interface CookieBannerProps {
 export default function CookieBanner({ basePath = '' }: CookieBannerProps) {
   const [showBanner, setShowBanner] = useState(false);
   const [showPreferences, setShowPreferences] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [preferences, setPreferences] = useState({
     essential: true, // Always true, can't be disabled
     analytics: false,
@@ -19,7 +20,8 @@ export default function CookieBanner({ basePath = '' }: CookieBannerProps) {
   });
 
   useEffect(() => {
-    // Check if user has already made a choice
+    setMounted(true);
+    // Check if user has already made a choice (only after hydration)
     const consent = localStorage.getItem('cookie-consent');
     if (!consent) {
       // Show banner after a short delay for better UX
@@ -90,7 +92,7 @@ export default function CookieBanner({ basePath = '' }: CookieBannerProps) {
     setShowPreferences(false);
   };
 
-  if (!showBanner) return null;
+  if (!mounted || !showBanner) return null;
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 bg-[#FFEE3E] border-t-4 border-[#0F140A] shadow-2xl animate-in slide-in-from-bottom duration-300">

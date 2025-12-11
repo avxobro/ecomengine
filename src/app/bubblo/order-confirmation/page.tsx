@@ -5,6 +5,8 @@ import { Store } from '@/lib/types';
 import { CheckCircle, Package, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { stripe } from '@/lib/stripe';
+import { getCustomerCookie } from '@/lib/auth/cookies';
+import { verifyToken } from '@/lib/auth/jwt';
 import ClearCartOnMount from './ClearCartOnMount';
 
 interface OrderConfirmationPageProps {

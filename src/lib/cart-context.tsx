@@ -34,6 +34,7 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export function CartProvider({ children, storeSlug }: { children: ReactNode; storeSlug: string }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   
   // Use a ref to access current items synchronously
   const itemsRef = useRef<CartItem[]>([]);
@@ -43,8 +44,9 @@ export function CartProvider({ children, storeSlug }: { children: ReactNode; sto
     itemsRef.current = items;
   }, [items]);
 
-  // Load cart from localStorage on mount
+  // Load cart from localStorage on mount (only after hydration)
   useEffect(() => {
+    setMounted(true);
     const stored = localStorage.getItem(`cart-${storeSlug}`);
     if (stored) {
       try {
@@ -57,10 +59,12 @@ export function CartProvider({ children, storeSlug }: { children: ReactNode; sto
     }
   }, [storeSlug]);
 
-  // Save cart to localStorage whenever it changes
+  // Save cart to localStorage whenever it changes (only after mounted)
   useEffect(() => {
-    localStorage.setItem(`cart-${storeSlug}`, JSON.stringify(items));
-  }, [items, storeSlug]);
+    if (mounted) {
+      localStorage.setItem(`cart-${storeSlug}`, JSON.stringify(items));
+    }
+  }, [items, storeSlug, mounted]);
 
   const addItem = (item: Omit<CartItem, 'quantity'>, quantity: number = 1): boolean => {
     const newItemIsSubscription = item.isSubscription ?? false;
