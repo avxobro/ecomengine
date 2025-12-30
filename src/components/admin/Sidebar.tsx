@@ -11,7 +11,6 @@ import {
   Tag, 
   Receipt, 
   BarChart, 
-  Settings,
   LogOut,
   PercentCircle,
   PackageOpen,
@@ -39,7 +38,6 @@ const navigation = [
   { name: 'Subscriptions', href: '/management/subscription-plans', icon: Repeat },
   { name: 'Charities', href: '/management/charities', icon: Heart },
   { name: 'VAT Management', href: '/management/vat', icon: Receipt },
-  { name: 'Settings', href: '/management/settings', icon: Settings },
 ];
 
 export default function Sidebar() {

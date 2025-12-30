@@ -93,7 +93,7 @@ export default function WholesaleForm({ storeSlug }: WholesaleFormProps) {
               required
               value={formData.firstName}
               onChange={handleChange}
-              className="w-full px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
+              className="w-full px-6 py-4 h-14 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
               placeholder="John"
             />
           </div>
@@ -109,7 +109,7 @@ export default function WholesaleForm({ storeSlug }: WholesaleFormProps) {
               required
               value={formData.lastName}
               onChange={handleChange}
-              className="w-full px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
+              className="w-full px-6 py-4 h-14 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
               placeholder="Smith"
             />
           </div>
@@ -126,7 +126,7 @@ export default function WholesaleForm({ storeSlug }: WholesaleFormProps) {
             required
             value={formData.businessName}
             onChange={handleChange}
-            className="w-full px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
+            className="w-full px-6 py-4 h-14 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
             placeholder="Your Awesome Business"
           />
         </div>
@@ -142,7 +142,7 @@ export default function WholesaleForm({ storeSlug }: WholesaleFormProps) {
             required
             value={formData.email}
             onChange={handleChange}
-            className="w-full px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
+            className="w-full px-6 py-4 h-14 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
             placeholder="hello@yourbusiness.com"
           />
         </div>
@@ -158,7 +158,7 @@ export default function WholesaleForm({ storeSlug }: WholesaleFormProps) {
             required
             value={formData.phone}
             onChange={handleChange}
-            className="w-full px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
+            className="w-full px-6 py-4 h-14 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
             placeholder="07XXX XXX XXX"
           />
         </div>
@@ -173,7 +173,7 @@ export default function WholesaleForm({ storeSlug }: WholesaleFormProps) {
             required
             value={formData.businessType}
             onChange={handleChange}
-            className="w-full px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
+            className="w-full px-6 py-4 h-14 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D] appearance-none"
           >
             <option value="">Select...</option>
             <option value="retail">Retail Store</option>
@@ -197,7 +197,7 @@ export default function WholesaleForm({ storeSlug }: WholesaleFormProps) {
               required
               value={formData.businessTypeOther}
               onChange={handleChange}
-              className="w-full px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
+              className="w-full px-6 py-4 h-14 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
               placeholder="e.g., Event Venue, Office Building, etc."
             />
           </div>
