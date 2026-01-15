@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { stripe, formatAmountForStripe } from '@/lib/stripe';
+import { getStripe } from '@/lib/stripe';
+import { formatAmountForStripe } from '@/lib/stripe';
 import pool from '@/lib/db';
 import { getCustomerCookie } from '@/lib/auth/cookies';
 import { verifyToken } from '@/lib/auth/jwt';
 import { calculateOrderVAT } from '@/lib/vat';
+import { calculateShippingCost, SHIPPING_CONFIG } from '@/lib/shipping-config';
 import Stripe from 'stripe';
 
 export async function POST(request: NextRequest) {
@@ -149,7 +151,7 @@ export async function POST(request: NextRequest) {
 
     // Calculate shipping cost
     const subtotal = items.reduce((sum: number, item: any) => sum + (item.price * item.quantity), 0);
-    const shippingCost = subtotal >= 30 ? 0 : 4.99;
+    const shippingCost = calculateShippingCost(subtotal, 'standard');
 
     // Calculate VAT breakdown
     const vatBreakdown = calculateOrderVAT(
@@ -190,6 +192,7 @@ export async function POST(request: NextRequest) {
     };
 
     // Create Stripe Checkout Session
+    const stripe = getStripe();
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       line_items: lineItems,

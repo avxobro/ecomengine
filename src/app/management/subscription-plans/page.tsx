@@ -31,13 +31,36 @@ export default async function SubscriptionPlansPage() {
     ORDER BY s.name, p.name, sp.pack_size, sp.interval_days
   `);
 
-  // Fetch stores and products for form
+  // Fetch stores and products for form (including variant prices)
   const storesResult = await pool.query('SELECT id, name, slug FROM stores WHERE is_active = true ORDER BY name');
   const productsResult = await pool.query(`
-    SELECT id, name, slug, store_id 
-    FROM products 
-    WHERE is_subscription_eligible = true 
-    ORDER BY name
+    SELECT 
+      p.id, 
+      p.name, 
+      p.slug, 
+      p.store_id, 
+      p.price,
+      COALESCE(
+        json_agg(
+          json_build_object(
+            'id', pv.id,
+            'price', pv.price,
+            'pack_size', (
+              SELECT CAST(REGEXP_REPLACE(vov.value, '[^0-9]', '', 'g') AS INTEGER)
+              FROM product_variant_options pvo 
+              JOIN variant_option_values vov ON vov.id = pvo.variant_option_value_id
+              JOIN variant_options vo ON vo.id = vov.variant_option_id
+              WHERE pvo.product_variant_id = pv.id AND vo.name = 'pack_size'
+              LIMIT 1
+            )
+          )
+        ) FILTER (WHERE pv.id IS NOT NULL), '[]'
+      ) as variants
+    FROM products p
+    LEFT JOIN product_variants pv ON pv.product_id = p.id AND pv.is_active = true
+    WHERE p.is_subscription_eligible = true 
+    GROUP BY p.id
+    ORDER BY p.name
   `);
 
   return (

@@ -18,6 +18,7 @@ import {
   faGooglePay 
 } from '@fortawesome/free-brands-svg-icons';
 import { calculateOrderVAT, formatVATRate } from '@/lib/vat';
+import { SHIPPING_CONFIG, calculateShippingCost, amountToFreeShipping, qualifiesForFreeShipping } from '@/lib/shipping-config';
 
 interface CheckoutFormProps {
   store: Store;
@@ -48,6 +49,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [charities, setCharities] = useState<Charity[]>([]);
   const [selectedCharity, setSelectedCharity] = useState<string>('');
+  const [shippingMethod, setShippingMethod] = useState<'standard' | 'next_day'>('standard');
 
   // Shipping information - pre-fill from saved address if available
   const [shippingAddress, setShippingAddress] = useState({
@@ -151,7 +153,10 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
     return null;
   }
 
-  const shippingCost = totalAmount >= 30 ? 0 : 4.99;
+  const shippingCost = calculateShippingCost(totalAmount, shippingMethod);
+  const freeShippingThreshold = SHIPPING_CONFIG.FREE_SHIPPING_THRESHOLD;
+  const amountNeededForFree = amountToFreeShipping(totalAmount);
+  const qualifiesForFree = qualifiesForFreeShipping(totalAmount);
   
   // Calculate VAT breakdown
   const vatBreakdown = calculateOrderVAT(
@@ -252,6 +257,81 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                   placeholder="+44 1234 567890"
                   className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
                 />
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Shipping Method Selector */}
+          <Card className="border-4 border-[#8BD2FC] bg-white">
+            <CardHeader className="border-b-4 border-[#0F140A]">
+              <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase font-zalando text-xl">
+                <Truck className="h-6 w-6" />
+                Delivery Method
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3 p-6">
+              {/* Standard Delivery */}
+              <div 
+                className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${
+                  shippingMethod === 'standard' 
+                    ? 'border-[#FF4A5D] bg-[#FFF5F6]' 
+                    : 'border-gray-200 hover:border-[#8BD2FC]'
+                }`}
+                onClick={() => setShippingMethod('standard')}
+              >
+                <div className="flex items-center gap-3">
+                  <input
+                    type="radio"
+                    name="shipping_method"
+                    value="standard"
+                    checked={shippingMethod === 'standard'}
+                    onChange={() => setShippingMethod('standard')}
+                    className="w-5 h-5 text-[#FF4A5D] border-2 border-gray-300 focus:ring-[#FF4A5D]"
+                  />
+                  <div>
+                    <p className="font-bold text-[#0F140A]">Standard Delivery</p>
+                    <p className="text-sm text-gray-600">3-5 business days</p>
+                  </div>
+                </div>
+                <div className="text-right">
+                  {qualifiesForFree ? (
+                    <span className="font-black text-green-600 text-lg">FREE</span>
+                  ) : (
+                    <span className="font-bold text-[#0F140A]">£{SHIPPING_CONFIG.STANDARD_RATE.toFixed(2)}</span>
+                  )}
+                </div>
+              </div>
+
+              {/* Next Day Delivery */}
+              <div 
+                className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${
+                  shippingMethod === 'next_day' 
+                    ? 'border-[#FF4A5D] bg-[#FFF5F6]' 
+                    : 'border-gray-200 hover:border-[#8BD2FC]'
+                }`}
+                onClick={() => setShippingMethod('next_day')}
+              >
+                <div className="flex items-center gap-3">
+                  <input
+                    type="radio"
+                    name="shipping_method"
+                    value="next_day"
+                    checked={shippingMethod === 'next_day'}
+                    onChange={() => setShippingMethod('next_day')}
+                    className="w-5 h-5 text-[#FF4A5D] border-2 border-gray-300 focus:ring-[#FF4A5D]"
+                  />
+                  <div>
+                    <p className="font-bold text-[#0F140A]">Next Day Delivery</p>
+                    <p className="text-sm text-gray-600">Order before 2pm for next day</p>
+                  </div>
+                </div>
+                <div className="text-right">
+                  {qualifiesForFree ? (
+                    <span className="font-black text-green-600 text-lg">FREE</span>
+                  ) : (
+                    <span className="font-bold text-[#0F140A]">£{SHIPPING_CONFIG.NEXT_DAY_RATE.toFixed(2)}</span>
+                  )}
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -371,7 +451,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                   <span className="font-semibold">£{vatBreakdown.itemsSubtotal.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-gray-700">
-                  <span>Shipping</span>
+                  <span>Shipping ({shippingMethod === 'next_day' ? 'Next Day' : 'Standard'})</span>
                   <span className="font-semibold">
                     {shippingCost === 0 ? (
                       <span className="text-green-600">FREE</span>
@@ -387,10 +467,10 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                   </div>
                 )}
 
-                {totalAmount < 30 && (
+                {amountNeededForFree > 0 && (
                   <div className="bg-[#FFEE3E] border-2 border-[#0F140A] rounded-lg p-3 text-center">
                     <p className="text-sm font-black text-[#0F140A] uppercase">
-                      🚚 Add £{(30 - totalAmount).toFixed(2)} more for FREE delivery!
+                      🚚 Add £{amountNeededForFree.toFixed(2)} more for FREE delivery!
                     </p>
                   </div>
                 )}
