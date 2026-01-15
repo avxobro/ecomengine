@@ -52,7 +52,14 @@ interface SubscriptionPlan {
 interface SubscriptionPlansClientProps {
   initialPlans: SubscriptionPlan[];
   stores: { id: string; name: string; slug: string }[];
-  products: { id: string; name: string; slug: string; store_id: string }[];
+  products: { 
+    id: string; 
+    name: string; 
+    slug: string; 
+    store_id: string; 
+    price: number;
+    variants: Array<{ id: string; price: number; pack_size: number | null }>;
+  }[];
 }
 
 export default function SubscriptionPlansClient({ 
@@ -219,7 +226,14 @@ export default function SubscriptionPlansClient({
       const product = products.find(p => p.id === formData.product_id);
       if (product) {
         const name = `${formData.pack_size}-Pack ${product.name} - Every ${formData.interval_days} Days`;
-        setFormData(prev => ({ ...prev, name }));
+        
+        // Find the variant price for this pack size
+        const variant = product.variants?.find(v => v.pack_size === formData.pack_size);
+        const basePrice = variant ? parseFloat(variant.price.toString()) : parseFloat(product.price.toString());
+        
+        // Auto-calculate price: variant price × 0.85 (15% discount)
+        const calculatedPrice = (basePrice * 0.85).toFixed(2);
+        setFormData(prev => ({ ...prev, name, price: calculatedPrice }));
       }
     }
   }, [formData.product_id, formData.pack_size, formData.interval_days, products]);
@@ -402,7 +416,7 @@ export default function SubscriptionPlansClient({
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="price">Price (£) *</Label>
+                  <Label htmlFor="price">Price (£) - Auto-calculated (15% off)</Label>
                   <Input
                     id="price"
                     type="number"
@@ -411,8 +425,19 @@ export default function SubscriptionPlansClient({
                     value={formData.price}
                     onChange={(e) => setFormData({ ...formData, price: e.target.value })}
                     required
-                    placeholder="12.00"
+                    placeholder="Auto-calculated"
+                    className="bg-gray-50"
                   />
+                  {formData.product_id && formData.pack_size > 0 && (() => {
+                    const product = products.find(p => p.id === formData.product_id);
+                    const variant = product?.variants?.find(v => v.pack_size === formData.pack_size);
+                    const basePrice = variant ? parseFloat(variant.price.toString()) : parseFloat(product?.price?.toString() || '0');
+                    return (
+                      <p className="text-xs text-green-600 mt-1">
+                        ✓ {formData.pack_size}-pack price £{basePrice.toFixed(2)} × 0.85 = £{(basePrice * 0.85).toFixed(2)}
+                      </p>
+                    );
+                  })()}
                 </div>
 
                 <div className="space-y-2">
@@ -421,8 +446,13 @@ export default function SubscriptionPlansClient({
                     id="stripe_price_id"
                     value={formData.stripe_price_id}
                     onChange={(e) => setFormData({ ...formData, stripe_price_id: e.target.value })}
-                    placeholder="price_xxx (optional, auto-created)"
+                    placeholder="Auto-created on save"
+                    className="bg-gray-50"
+                    disabled
                   />
+                  <p className="text-xs text-gray-500 mt-1">
+                    Stripe Price will be created automatically when you save
+                  </p>
                 </div>
               </div>
 

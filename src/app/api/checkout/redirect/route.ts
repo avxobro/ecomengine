@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { stripe } from '@/lib/stripe';
 import pool from '@/lib/db';
 
 /**
@@ -24,9 +25,6 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    // Import stripe here to avoid issues if env vars not set
-    const { stripe } = await import('@/lib/stripe');
-    
     // Retrieve the Stripe checkout session to get store info
     const session = await stripe.checkout.sessions.retrieve(sessionId);
     

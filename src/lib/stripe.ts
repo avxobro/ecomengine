@@ -1,14 +1,33 @@
 import Stripe from 'stripe';
 
-if (!process.env.STRIPE_SECRET_KEY) {
-  throw new Error('STRIPE_SECRET_KEY is not set in environment variables');
+// Lazy initialization - only creates Stripe instance when first used
+let _stripe: Stripe | null = null;
+
+export function getStripe(): Stripe {
+  if (!_stripe) {
+    if (!process.env.STRIPE_SECRET_KEY) {
+      throw new Error('STRIPE_SECRET_KEY is not set');
+    }
+    _stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+      apiVersion: '2025-11-17.clover',
+      typescript: true,
+    });
+  }
+  return _stripe;
 }
 
-// Initialize Stripe client
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: '2025-11-17.clover',
-  typescript: true,
-});
+// Export as getter for backward compatibility
+export const stripe = {
+  get checkout() { return getStripe().checkout; },
+  get customers() { return getStripe().customers; },
+  get subscriptions() { return getStripe().subscriptions; },
+  get prices() { return getStripe().prices; },
+  get products() { return getStripe().products; },
+  get paymentIntents() { return getStripe().paymentIntents; },
+  get refunds() { return getStripe().refunds; },
+  get invoices() { return getStripe().invoices; },
+  get webhooks() { return getStripe().webhooks; },
+} as unknown as Stripe;
 
 // Helper function to format amount for Stripe (convert to pence/cents)
 export function formatAmountForStripe(amount: number, currency: string = 'gbp'): number {
@@ -43,6 +62,3 @@ export function formatAmountFromStripe(amount: number, currency: string = 'gbp')
   }
   return zeroDecimalCurrency ? amount : amount / 100;
 }
-
-
-

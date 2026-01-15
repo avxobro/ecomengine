@@ -66,10 +66,10 @@ export async function generateMetadata(): Promise<Metadata> {
     };
   }
 
-  // Default metadata
+  // Default metadata (Fairway Brands)
   return {
-    title: 'Multi-Storefront Ecommerce Platform',
-    description: 'Fairway Distribution Ltd - Multi-Storefront UK Ecommerce Platform',
+    title: 'Fairway Brands - Distributors to Independent Stores',
+    description: 'Distributors to Independent Stores across the North West/North East & Yorkshire. Connecting premium brands with local retailers.',
   };
 }
 
@@ -78,97 +78,26 @@ export default async function Home() {
   const forwardedHost = headersList.get('x-forwarded-host');
   const host = forwardedHost || headersList.get('host') || '';
 
-  // If it's drinkbubblo.com, render the Bubblo store with full layout
-  if (host.includes('drinkbubblo.com')) {
-    // Fetch store data
-    const storeResult = await pool.query(
-      'SELECT * FROM stores WHERE slug = $1 AND is_active = true',
-      ['bubblo']
-    );
+  // Middleware handles routing for drinkbubblo.com -> /bubblo and drinkfonzo.com -> /fonzo
+  // This page serves as the catch-all for:
+  // 1. fairwaybrands.co.uk
+  // 2. localhost:3000 (root)
+  // 3. Any other unmapped domains
 
-    if (storeResult.rows.length === 0) {
-      notFound();
-    }
+  // Fairway Brands (and default)
+  const FairwayHeader = (await import('@/components/fairway/Header')).default;
+  const FairwayHero = (await import('@/components/fairway/Hero')).default;
+  const FairwayContactForm = (await import('@/components/fairway/ContactForm')).default;
+  const FairwayFooter = (await import('@/components/fairway/Footer')).default;
 
-    const store = storeResult.rows[0];
-
-    // Fetch products
-    const productsResult = await pool.query(`
-      SELECT DISTINCT ON (p.id)
-        p.*,
-        b.name as brand_name,
-        pi.url as image_url
-      FROM products p
-      LEFT JOIN brands b ON p.brand_id = b.id
-      LEFT JOIN product_images pi ON p.id = pi.product_id
-      WHERE p.store_id = $1
-      ORDER BY p.id, pi.display_order, pi.created_at
-    `, [store.id]);
-
-    const products = productsResult.rows;
-
-    // Fetch categories for header
-    const categoriesResult = await pool.query(
-      'SELECT id, name, slug FROM categories WHERE store_id = $1 AND parent_id IS NULL ORDER BY name',
-      [store.id]
-    );
-    const categories = categoriesResult.rows;
-
-    // Fetch brands for header
-    const brandsResult = await pool.query(`
-      SELECT DISTINCT b.id, b.name, b.slug
-      FROM brands b
-      INNER JOIN products p ON b.id = p.brand_id
-      WHERE p.store_id = $1
-      ORDER BY b.name
-    `, [store.id]);
-    const brands = brandsResult.rows;
-
-    // Dynamically import components
-    const BubbloHome = (await import('./bubblo/bubblo-home')).default;
-    const Header = (await import('@/components/storefront/bubblo/Header')).default;
-    const Footer = (await import('@/components/storefront/bubblo/Footer')).default;
-    const { CartProvider } = await import('@/lib/cart-context');
-    const { WishlistProvider } = await import('@/lib/wishlist-context');
-    const CartModal = (await import('@/components/storefront/default/CartModal')).default;
-    const { Toaster } = await import('sonner');
-    const WhatsAppButton = (await import('@/components/storefront/bubblo/WhatsAppButton')).default;
-
-    // On custom domain (drinkbubblo.com), use empty basePath for clean URLs
-    const basePath = '';
-
-    return (
-      <WishlistProvider>
-        <CartProvider storeSlug={store.slug}>
-          <div className="min-h-screen flex flex-col">
-            <Header store={store} categories={categories} brands={brands} basePath={basePath} />
-            <main className="flex-1">
-              <BubbloHome store={store} products={products} basePath={basePath} />
-            </main>
-            <Footer store={store} basePath={basePath} />
-            <CartModal storeSlug={store.slug} basePath={basePath} />
-            <Toaster position="top-center" richColors />
-            <WhatsAppButton />
-          </div>
-        </CartProvider>
-      </WishlistProvider>
-    );
-  }
-
-  // If it's drinkfonzo.com, render Fonzo store (for future)
-  if (host.includes('drinkfonzo.com')) {
-    // TODO: Implement Fonzo store
-  }
-
-  // Default "Fairway Distribution Ltd" page for unknown domains
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-gray-900 to-gray-800">
-      <div className="text-center">
-        <h1 className="text-6xl font-bold text-white mb-4">Fairway Distribution Ltd</h1>
-        <p className="text-xl text-gray-300">
-          Multi-Storefront UK Ecommerce Platform
-        </p>
-      </div>
+    <div className="min-h-screen flex flex-col font-sans text-gray-900 bg-white">
+      <FairwayHeader />
+      <main className="flex-grow">
+        <FairwayHero />
+        <FairwayContactForm />
+      </main>
+      <FairwayFooter />
     </div>
   );
 }
