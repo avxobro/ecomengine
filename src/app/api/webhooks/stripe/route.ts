@@ -896,20 +896,28 @@ export async function POST(request: NextRequest) {
       // Subscription Events
       case 'customer.subscription.created': {
         const subscription = event.data.object as Stripe.Subscription;
-        
-        // Update subscription status in database
         const stripeSubscription = subscription as any;
+        
+        // Safely parse timestamps
+        const currentPeriodStart = stripeSubscription.current_period_start 
+          ? new Date(stripeSubscription.current_period_start * 1000)
+          : null;
+        const currentPeriodEnd = stripeSubscription.current_period_end 
+          ? new Date(stripeSubscription.current_period_end * 1000)
+          : null;
+
+        // Update subscription status in database
         await pool.query(
           `UPDATE subscriptions 
            SET status = $1, 
-               current_period_start = $2,
-               current_period_end = $3,
+               current_period_start = COALESCE($2, current_period_start),
+               current_period_end = COALESCE($3, current_period_end),
                updated_at = CURRENT_TIMESTAMP
            WHERE stripe_subscription_id = $4`,
           [
             subscription.status === 'active' ? 'active' : 'trialing',
-            new Date(stripeSubscription.current_period_start * 1000),
-            new Date(stripeSubscription.current_period_end * 1000),
+            currentPeriodStart,
+            currentPeriodEnd,
             subscription.id,
           ]
         );
@@ -936,26 +944,38 @@ export async function POST(request: NextRequest) {
 
       case 'customer.subscription.updated': {
         const subscription = event.data.object as Stripe.Subscription;
+        const stripeSubscription = subscription as any;
         
         const { mapStripeStatusToInternal } = await import('@/lib/stripe-subscriptions');
         const status = mapStripeStatusToInternal(subscription.status);
+
+        // Safely parse timestamps
+        const currentPeriodStart = stripeSubscription.current_period_start 
+          ? new Date(stripeSubscription.current_period_start * 1000)
+          : null;
+        const currentPeriodEnd = stripeSubscription.current_period_end 
+          ? new Date(stripeSubscription.current_period_end * 1000)
+          : null;
+        const canceledAt = stripeSubscription.canceled_at 
+          ? new Date(stripeSubscription.canceled_at * 1000)
+          : null;
 
         // Update subscription in database
         await pool.query(
           `UPDATE subscriptions 
            SET status = $1,
-               current_period_start = $2,
-               current_period_end = $3,
+               current_period_start = COALESCE($2, current_period_start),
+               current_period_end = COALESCE($3, current_period_end),
                cancel_at_period_end = $4,
                cancelled_at = $5,
                updated_at = CURRENT_TIMESTAMP
            WHERE stripe_subscription_id = $6`,
           [
             status,
-            new Date((subscription as any).current_period_start * 1000),
-            new Date((subscription as any).current_period_end * 1000),
-            (subscription as any).cancel_at_period_end || false,
-            (subscription as any).canceled_at ? new Date((subscription as any).canceled_at * 1000) : null,
+            currentPeriodStart,
+            currentPeriodEnd,
+            stripeSubscription.cancel_at_period_end || false,
+            canceledAt,
             subscription.id,
           ]
         );
@@ -975,7 +995,7 @@ export async function POST(request: NextRequest) {
               'updated',
               JSON.stringify({ 
                 status: subscription.status,
-                cancel_at_period_end: subscription.cancel_at_period_end,
+                cancel_at_period_end: stripeSubscription.cancel_at_period_end,
               }),
             ]
           );
