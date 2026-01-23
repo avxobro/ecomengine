@@ -151,6 +151,7 @@ export function CartProvider({ children, storeSlug }: { children: ReactNode; sto
 
   const clearCart = () => {
     setItems([]);
+    setIsOpen(false); // Close cart when clearing
   };
 
   const openCart = () => setIsOpen(true);

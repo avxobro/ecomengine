@@ -762,17 +762,32 @@ export async function POST(request: NextRequest) {
             ? invoice.subscription 
             : invoice.subscription.id;
 
-          // Find subscription in database
+          // Find subscription in database (updated to work without subscription_plans)
           const subResult = await pool.query(
-            `SELECT s.*, sp.product_id, sp.pack_size
+            `SELECT s.* 
              FROM subscriptions s
-             JOIN subscription_plans sp ON s.subscription_plan_id = sp.id
              WHERE s.stripe_subscription_id = $1`,
             [subscriptionId]
           );
 
           if (subResult.rows.length > 0) {
             const subscription = subResult.rows[0];
+            
+            // Get subscription items
+            const itemsResult = await pool.query(
+              `SELECT si.*, p.name as product_name
+               FROM subscription_items si
+               JOIN products p ON si.product_id = p.id
+               WHERE si.subscription_id = $1`,
+              [subscription.id]
+            );
+            
+            if (itemsResult.rows.length === 0) {
+              console.error(`No items found for subscription ${subscription.id}`);
+              break;
+            }
+            
+            const subscriptionItems = itemsResult.rows;
             const client = await pool.connect();
             
             try {
@@ -780,6 +795,11 @@ export async function POST(request: NextRequest) {
 
               // Generate sequential order number (e.g., ORD: 1)
               const order_number = await generateOrderNumber();
+
+              // Parse shipping address
+              const shippingAddress = typeof subscription.shipping_address === 'string'
+                ? JSON.parse(subscription.shipping_address)
+                : subscription.shipping_address;
 
               // Create order for subscription delivery
               const orderResult = await client.query(
@@ -792,25 +812,35 @@ export async function POST(request: NextRequest) {
                   order_number,
                   'confirmed',
                   (invoice.amount_paid || 0) / 100,
-                  subscription.shipping_address,
-                  subscription.shipping_address,
+                  JSON.stringify(shippingAddress),
+                  JSON.stringify(shippingAddress),
                 ]
               );
 
               const order = orderResult.rows[0];
 
-              // Create order item
-              const quantity = subscription.pack_size * subscription.quantity;
-              await client.query(
-                `INSERT INTO order_items (order_id, product_id, quantity, price_at_purchase)
-                 VALUES ($1, $2, $3, $4)`,
-                [
-                  order.id,
-                  subscription.product_id,
-                  quantity,
-                  (invoice.amount_paid || 0) / 100 / subscription.quantity,
-                ]
-              );
+              // Create order items from subscription items
+              for (const item of subscriptionItems) {
+                await client.query(
+                  `INSERT INTO order_items (order_id, product_id, product_variant_id, quantity, price_at_purchase)
+                   VALUES ($1, $2, $3, $4, $5)`,
+                  [
+                    order.id,
+                    item.product_id,
+                    item.product_variant_id || null,
+                    item.quantity,
+                    item.price_at_subscription,
+                  ]
+                );
+                
+                // Update inventory
+                await client.query(
+                  `UPDATE inventory 
+                   SET quantity = quantity - $1
+                   WHERE product_id = $2`,
+                  [item.quantity, item.product_id]
+                );
+              }
 
               // Link order to subscription
               await client.query(
@@ -837,14 +867,6 @@ export async function POST(request: NextRequest) {
                   (invoice.amount_paid || 0) / 100,
                   'completed',
                 ]
-              );
-
-              // Update inventory
-              await client.query(
-                `UPDATE inventory 
-                 SET quantity = quantity - $1
-                 WHERE product_id = $2`,
-                [quantity, subscription.product_id]
               );
 
               // Add to subscription history
@@ -909,6 +931,8 @@ export async function POST(request: NextRequest) {
             } finally {
               client.release();
             }
+          } else {
+            console.log(`Subscription not found for Stripe subscription ID: ${subscriptionId}`);
           }
         }
         break;
