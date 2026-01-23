@@ -477,12 +477,6 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                     )}
                   </span>
                 </div>
-                {vatBreakdown.isVatRegistered && vatBreakdown.totalVat > 0 && (
-                  <div className="flex justify-between text-sm text-gray-600">
-                    <span>VAT ({formatVATRate(vatBreakdown.vatRate)})</span>
-                    <span className="font-medium">£{vatBreakdown.totalVat.toFixed(2)}</span>
-                  </div>
-                )}
 
                 {amountNeededForFree > 0 && (
                   <div className="bg-[#FFEE3E] border-2 border-[#0F140A] rounded-lg p-3 text-center">
@@ -492,7 +486,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                   </div>
                 )}
                 <div className="border-t pt-2 flex justify-between text-lg font-bold text-gray-900">
-                  <span>Total{vatBreakdown.isVatRegistered ? ' (inc. VAT)' : ''}</span>
+                  <span>Total</span>
                   <span>£{finalTotal.toFixed(2)}</span>
                 </div>
               </div>
