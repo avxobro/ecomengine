@@ -62,7 +62,7 @@ export default function BubbloHome({ store, products, basePath = '', firstCatego
       </div>
 
       {/* Features Section */}
-      <div className="bg-[#0F140A] py-20">
+      <div className="bg-[#FF4A5D] py-20">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-5xl font-black text-white mb-4">Why Bubblo?</h2>

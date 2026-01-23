@@ -9,13 +9,33 @@ export default function ContactForm() {
         company: '',
         message: ''
     });
+    const [loading, setLoading] = useState(false);
+    const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        // TODO: Implement form submission logic
-        console.log('Form submitted:', formData);
-        alert('Thank you for your message. We will get back to you shortly.');
-        setFormData({ name: '', email: '', company: '', message: '' });
+        setLoading(true);
+        setStatus('idle');
+
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData),
+            });
+
+            if (!response.ok) {
+                throw new Error('Failed to send message');
+            }
+
+            setStatus('success');
+            setFormData({ name: '', email: '', company: '', message: '' });
+        } catch (error) {
+            console.error('Contact form error:', error);
+            setStatus('error');
+        } finally {
+            setLoading(false);
+        }
     };
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -35,6 +55,17 @@ export default function ContactForm() {
                     </div>
 
                     <form onSubmit={handleSubmit} className="bg-white shadow-xl rounded-2xl p-8 space-y-6">
+                        {status === 'success' && (
+                            <div className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg">
+                                Thank you for your message! We'll get back to you shortly.
+                            </div>
+                        )}
+                        {status === 'error' && (
+                            <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg">
+                                Sorry, there was an error sending your message. Please try again.
+                            </div>
+                        )}
+                        
                         <div>
                             <label htmlFor="name" className="block text-sm font-medium text-gray-700">Name</label>
                             <input
@@ -92,9 +123,10 @@ export default function ContactForm() {
 
                         <button
                             type="submit"
-                            className="w-full flex justify-center py-3 px-4 border border-transparent rounded-full shadow-sm text-sm font-bold text-white bg-black hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black transition-colors"
+                            disabled={loading}
+                            className="w-full flex justify-center py-3 px-4 border border-transparent rounded-full shadow-sm text-sm font-bold text-white bg-black hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                         >
-                            Send Message
+                            {loading ? 'Sending...' : 'Send Message'}
                         </button>
                     </form>
                 </div>

@@ -45,7 +45,7 @@ export default function Newsletter({ storeId }: NewsletterProps) {
   };
 
   return (
-    <div className="bg-[#FFEE3E] py-20">
+    <div className="bg-[#8BD2FC] py-20">
       <div className="max-w-4xl mx-auto px-4 text-center">
         <div className="text-6xl mb-6">🎉</div>
         <h2 className="text-5xl font-black text-[#0F140A] mb-6 font-zalando uppercase">
