@@ -391,6 +391,12 @@ export async function POST(request: NextRequest) {
                         order_items: orderItems,
                         order_url: `${baseUrl}/${storeInfo.slug}/order-confirmation?order=${order.order_number}`,
                         interval_days: interval_days,
+                        next_delivery_date: periodEnd.toLocaleDateString('en-GB', { 
+                          day: 'numeric', 
+                          month: 'long', 
+                          year: 'numeric' 
+                        }),
+                        subscription_url: `${baseUrl}/${storeInfo.slug}/account/dashboard`,
                       },
                     });
                     console.log(`Subscription order confirmation email sent to ${customer.email}`);
