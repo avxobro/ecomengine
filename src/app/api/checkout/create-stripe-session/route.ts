@@ -126,6 +126,14 @@ export async function POST(request: NextRequest) {
         productName = `${product.name} (${variantOptions})`;
       }
 
+      // DEBUG: Log the price calculation
+      console.log('DEBUG - Stripe line item:', {
+        productName,
+        itemPrice: item.price,
+        productPrice: product.price,
+        unitAmount: formatAmountForStripe(item.price),
+      });
+
       return {
         price_data: {
           currency: 'gbp',
@@ -138,7 +146,7 @@ export async function POST(request: NextRequest) {
               store_id: store_id,
             },
           },
-          unit_amount: formatAmountForStripe(item.price * (1 + (store.vat_rate || 0))), // VAT-inclusive price
+          unit_amount: formatAmountForStripe(item.price), // Price is already VAT-inclusive
         },
         quantity: item.quantity,
       };
