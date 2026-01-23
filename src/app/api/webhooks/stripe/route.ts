@@ -93,16 +93,6 @@ export async function POST(request: NextRequest) {
               throw new Error('Session metadata is missing');
             }
 
-            const store_id = metadata.store_id;
-            const customer_id = metadata.customer_id;
-            const shipping_address = metadata.shipping_address 
-              ? JSON.parse(metadata.shipping_address)
-              : null;
-            const cart_items = metadata.cart_items 
-              ? JSON.parse(metadata.cart_items)
-              : [];
-            const interval_days = parseInt(metadata.interval_days || '30');
-
             // Get the Stripe subscription ID from the session
             const stripeSubscriptionId = session.subscription as string;
             
@@ -110,9 +100,34 @@ export async function POST(request: NextRequest) {
               throw new Error('No subscription ID in session');
             }
 
-            // Fetch the subscription from Stripe to get period dates
+            // Fetch the subscription from Stripe to get metadata and period dates
             const stripeSubscriptionResponse = await stripe.subscriptions.retrieve(stripeSubscriptionId);
-            const stripeSubscription = stripeSubscriptionResponse as any; // Stripe SDK type issue
+            const stripeSubscription = stripeSubscriptionResponse as any;
+
+            // Try to get cart_items from subscription metadata first (more reliable), then fall back to session metadata
+            const subscriptionMetadata = stripeSubscription.metadata || {};
+            const cart_items_str = subscriptionMetadata.cart_items || metadata.cart_items;
+            const shipping_address_str = subscriptionMetadata.shipping_address || metadata.shipping_address;
+            const interval_days_str = subscriptionMetadata.interval_days || metadata.interval_days;
+
+            const store_id = metadata.store_id;
+            const customer_id = metadata.customer_id;
+            const shipping_address = shipping_address_str 
+              ? JSON.parse(shipping_address_str)
+              : null;
+            const cart_items = cart_items_str 
+              ? JSON.parse(cart_items_str)
+              : [];
+            const interval_days = parseInt(interval_days_str || '30');
+
+            console.log('DEBUG - Subscription webhook metadata:', {
+              store_id,
+              customer_id,
+              cart_items_count: cart_items.length,
+              cart_items: JSON.stringify(cart_items),
+              interval_days,
+              source: cart_items_str === subscriptionMetadata.cart_items ? 'subscription' : 'session',
+            });
 
             // Calculate total price from items
             const totalPrice = cart_items.reduce((sum: number, item: any) => 
@@ -151,8 +166,23 @@ export async function POST(request: NextRequest) {
 
             const subscriptionId = subscriptionResult.rows[0].id;
 
+            console.log(`DEBUG - Created subscription ${subscriptionId}, inserting ${cart_items.length} items`);
+
             // Insert subscription items
+            if (cart_items.length === 0) {
+              console.error('ERROR - No cart items to insert for subscription!');
+              throw new Error('No cart items provided for subscription');
+            }
+
             for (const item of cart_items) {
+              console.log('DEBUG - Inserting subscription item:', {
+                subscriptionId,
+                product_id: item.product_id,
+                product_variant_id: item.product_variant_id,
+                quantity: item.quantity,
+                price: item.price,
+              });
+
               await client.query(
                 `INSERT INTO subscription_items (subscription_id, product_id, product_variant_id, quantity, price_at_subscription)
                  VALUES ($1, $2, $3, $4, $5)`,

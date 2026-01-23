@@ -133,6 +133,25 @@
   body {
     @apply bg-background text-foreground;
   }
+  
+  /* Fix cursor pointers globally */
+  button,
+  a,
+  [role="button"],
+  [type="button"],
+  [type="submit"],
+  [type="reset"],
+  label[for],
+  select,
+  summary,
+  [tabindex]:not([tabindex="-1"]) {
+    cursor: pointer;
+  }
+  
+  button:disabled,
+  [disabled] {
+    cursor: not-allowed;
+  }
 }
 
 /* Bubblo Custom Fonts */

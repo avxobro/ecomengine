@@ -39,6 +39,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
   const [charities, setCharities] = useState<Charity[]>([]);
   const [selectedCharity, setSelectedCharity] = useState<string>('');
   const [shippingMethod, setShippingMethod] = useState<'standard' | 'next_day'>('standard');
+  const [intervalDays, setIntervalDays] = useState<number>(15);
 
   const [shippingAddress, setShippingAddress] = useState({
     full_name: customer.default_shipping_address?.full_name || customer.name,
@@ -110,6 +111,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
             ...shippingAddress,
             customer_id: customer.id,
           },
+          interval_days: intervalDays,
         }),
       });
 
@@ -227,6 +229,71 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
                   placeholder="+44 1234 567890"
                   className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
                 />
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Shipping Method Selector */}
+          <Card className="border-4 border-[#8BD2FC] bg-white">
+            <CardHeader className="border-b-4 border-[#0F140A]">
+              <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase font-zalando text-xl">
+                <RefreshCw className="h-6 w-6" />
+                Delivery Frequency
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3 p-6">
+              <p className="text-sm text-gray-600 font-medium mb-4">
+                How often would you like to receive your order?
+              </p>
+              
+              {/* 15 Days */}
+              <div 
+                className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${
+                  intervalDays === 15 
+                    ? 'border-[#FF4A5D] bg-[#FFF5F6]' 
+                    : 'border-gray-200 hover:border-[#8BD2FC]'
+                }`}
+                onClick={() => setIntervalDays(15)}
+              >
+                <div className="flex items-center gap-3">
+                  <input
+                    type="radio"
+                    name="interval_days"
+                    value="15"
+                    checked={intervalDays === 15}
+                    onChange={() => setIntervalDays(15)}
+                    className="w-5 h-5 text-[#FF4A5D] border-2 border-gray-300 focus:ring-[#FF4A5D]"
+                  />
+                  <div>
+                    <p className="font-bold text-[#0F140A]">Every 15 Days</p>
+                    <p className="text-sm text-gray-600">Fortnightly delivery</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* 30 Days */}
+              <div 
+                className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${
+                  intervalDays === 30 
+                    ? 'border-[#FF4A5D] bg-[#FFF5F6]' 
+                    : 'border-gray-200 hover:border-[#8BD2FC]'
+                }`}
+                onClick={() => setIntervalDays(30)}
+              >
+                <div className="flex items-center gap-3">
+                  <input
+                    type="radio"
+                    name="interval_days"
+                    value="30"
+                    checked={intervalDays === 30}
+                    onChange={() => setIntervalDays(30)}
+                    className="w-5 h-5 text-[#FF4A5D] border-2 border-gray-300 focus:ring-[#FF4A5D]"
+                  />
+                  <div>
+                    <p className="font-bold text-[#0F140A]">Every 30 Days</p>
+                    <p className="text-sm text-gray-600">Monthly delivery</p>
+                  </div>
+                </div>
               </div>
             </CardContent>
           </Card>
