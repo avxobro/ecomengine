@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { store_id, brand_id, category_id, name, slug, description, price, compare_at_price, is_subscription_eligible } = await request.json();
+    const { store_id, brand_id, category_id, name, slug, description, price, compare_at_price, is_subscription_eligible, is_wholesale } = await request.json();
 
     if (!store_id || !name || !slug || price === undefined) {
       return NextResponse.json(
@@ -67,10 +67,10 @@ export async function POST(request: NextRequest) {
     }
 
     const result = await pool.query(
-      `INSERT INTO products (store_id, brand_id, category_id, name, slug, description, price, compare_at_price, is_subscription_eligible) 
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) 
+      `INSERT INTO products (store_id, brand_id, category_id, name, slug, description, price, compare_at_price, is_subscription_eligible, is_wholesale) 
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) 
        RETURNING *`,
-      [store_id, brand_id || null, category_id || null, name, slug, description || null, price, compare_at_price || null, is_subscription_eligible || false]
+      [store_id, brand_id || null, category_id || null, name, slug, description || null, price, compare_at_price || null, is_subscription_eligible || false, is_wholesale || false]
     );
 
     return NextResponse.json(result.rows[0], { status: 201 });
