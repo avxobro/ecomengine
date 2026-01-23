@@ -38,7 +38,6 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
   const [loading, setLoading] = useState(false);
   const [charities, setCharities] = useState<Charity[]>([]);
   const [selectedCharity, setSelectedCharity] = useState<string>('');
-  const [shippingMethod, setShippingMethod] = useState<'standard' | 'next_day'>('standard');
   const [intervalDays, setIntervalDays] = useState<number>(15);
 
   const [shippingAddress, setShippingAddress] = useState({
@@ -67,10 +66,10 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
     fetchCharities();
   }, [store.slug]);
 
-  // Calculate shipping cost
+  // Calculate shipping cost (always standard for subscriptions)
   const shippingCost = useMemo(() => {
-    return calculateShippingCost(totalAmount, shippingMethod);
-  }, [totalAmount, shippingMethod]);
+    return calculateShippingCost(totalAmount, 'standard');
+  }, [totalAmount]);
 
   const isFreeShipping = useMemo(() => {
     return qualifiesForFreeShipping(totalAmount);
@@ -309,65 +308,16 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
             <CardContent className="space-y-3 p-6">
               {/* Standard Delivery */}
               <div 
-                className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${
-                  shippingMethod === 'standard' 
-                    ? 'border-[#FF4A5D] bg-[#FFF5F6]' 
-                    : 'border-gray-200 hover:border-[#8BD2FC]'
-                }`}
-                onClick={() => setShippingMethod('standard')}
+                className="flex items-center justify-between p-4 border-2 rounded-xl border-[#FF4A5D] bg-[#FFF5F6]"
               >
                 <div className="flex items-center gap-3">
-                  <input
-                    type="radio"
-                    name="shipping_method"
-                    value="standard"
-                    checked={shippingMethod === 'standard'}
-                    onChange={() => setShippingMethod('standard')}
-                    className="w-5 h-5 text-[#FF4A5D] border-2 border-gray-300 focus:ring-[#FF4A5D]"
-                  />
                   <div>
                     <p className="font-bold text-[#0F140A]">Standard Delivery</p>
-                    <p className="text-sm text-gray-600">2 business days</p>
+                    <p className="text-sm text-gray-600">1-2 days</p>
                   </div>
                 </div>
                 <div className="text-right">
-                  {isFreeShipping ? (
-                    <span className="font-black text-green-600 text-lg">FREE</span>
-                  ) : (
-                    <span className="font-bold text-[#0F140A]">£{SHIPPING_CONFIG.STANDARD_RATE.toFixed(2)}</span>
-                  )}
-                </div>
-              </div>
-
-              {/* Next Day Delivery */}
-              <div 
-                className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${
-                  shippingMethod === 'next_day' 
-                    ? 'border-[#FF4A5D] bg-[#FFF5F6]' 
-                    : 'border-gray-200 hover:border-[#8BD2FC]'
-                }`}
-                onClick={() => setShippingMethod('next_day')}
-              >
-                <div className="flex items-center gap-3">
-                  <input
-                    type="radio"
-                    name="shipping_method"
-                    value="next_day"
-                    checked={shippingMethod === 'next_day'}
-                    onChange={() => setShippingMethod('next_day')}
-                    className="w-5 h-5 text-[#FF4A5D] border-2 border-gray-300 focus:ring-[#FF4A5D]"
-                  />
-                  <div>
-                    <p className="font-bold text-[#0F140A]">Next Day Delivery</p>
-                    <p className="text-sm text-gray-600">Order before 2pm for next day</p>
-                  </div>
-                </div>
-                <div className="text-right">
-                  {isFreeShipping ? (
-                    <span className="font-black text-green-600 text-lg">FREE</span>
-                  ) : (
-                    <span className="font-bold text-[#0F140A]">£{SHIPPING_CONFIG.NEXT_DAY_RATE.toFixed(2)}</span>
-                  )}
+                  <span className="font-black text-green-600 text-lg">FREE</span>
                 </div>
               </div>
             </CardContent>
