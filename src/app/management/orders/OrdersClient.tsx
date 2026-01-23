@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Order } from '@/lib/types';
 import { Button } from '@/components/ui/button';
-import { Eye, Package } from 'lucide-react';
+import { Eye, Package, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
 import {
   Table,
@@ -28,6 +28,8 @@ interface OrderWithDetails extends Order {
   customer_email: string;
   store_name: string;
   item_count: number;
+  is_subscription_order: boolean;
+  subscription_id: string | null;
 }
 
 interface OrdersClientProps {
@@ -165,6 +167,7 @@ export default function OrdersClient({ initialOrders }: OrdersClientProps) {
           <TableHeader>
             <TableRow>
               <TableHead>Order Number</TableHead>
+              <TableHead>Type</TableHead>
               <TableHead>Customer</TableHead>
               <TableHead>Store</TableHead>
               <TableHead>Items</TableHead>
@@ -177,7 +180,7 @@ export default function OrdersClient({ initialOrders }: OrdersClientProps) {
           <TableBody>
             {filteredOrders.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={8} className="text-center py-8 text-gray-500">
+                <TableCell colSpan={9} className="text-center py-8 text-gray-500">
                   {searchQuery || statusFilter !== 'all' 
                     ? 'No orders found matching your filters'
                     : 'No orders yet'}
@@ -190,6 +193,20 @@ export default function OrdersClient({ initialOrders }: OrdersClientProps) {
                     <code className="text-sm bg-gray-100 px-2 py-1 rounded">
                       {order.order_number}
                     </code>
+                  </TableCell>
+                  <TableCell>
+                    {order.is_subscription_order ? (
+                      <div className="flex items-center gap-1">
+                        <Badge variant="secondary" className="bg-blue-100 text-blue-700 border-blue-300">
+                          <RefreshCw className="h-3 w-3 mr-1" />
+                          Subscription
+                        </Badge>
+                      </div>
+                    ) : (
+                      <Badge variant="outline" className="text-gray-600">
+                        One-time
+                      </Badge>
+                    )}
                   </TableCell>
                   <TableCell>
                     <div>
@@ -232,11 +249,20 @@ export default function OrdersClient({ initialOrders }: OrdersClientProps) {
                     {new Date(order.created_at).toLocaleDateString('en-GB')}
                   </TableCell>
                   <TableCell className="text-right">
-                    <Link href={`/management/orders/${order.id}`}>
-                      <Button size="sm" variant="outline" title="View Details">
-                        <Eye className="h-4 w-4" />
-                      </Button>
-                    </Link>
+                    <div className="flex gap-1 justify-end">
+                      <Link href={`/management/orders/${order.id}`}>
+                        <Button size="sm" variant="outline" title="View Details">
+                          <Eye className="h-4 w-4" />
+                        </Button>
+                      </Link>
+                      {order.is_subscription_order && order.subscription_id && (
+                        <Link href={`/management/subscriptions/${order.subscription_id}`}>
+                          <Button size="sm" variant="outline" title="View Subscription" className="text-blue-600">
+                            <RefreshCw className="h-4 w-4" />
+                          </Button>
+                        </Link>
+                      )}
+                    </div>
                   </TableCell>
                 </TableRow>
               ))

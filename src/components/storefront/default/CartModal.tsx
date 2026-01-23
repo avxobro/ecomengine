@@ -1,8 +1,9 @@
 'use client';
 
 import { useCart } from '@/lib/cart-context';
-import { X, Plus, Minus, Trash2, ShoppingBag } from 'lucide-react';
+import { X, Plus, Minus, Trash2, ShoppingBag, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 
 interface CartModalProps {
@@ -14,6 +15,10 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
   // Helper to create links
   const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
   const { items, itemCount, totalAmount, isOpen, closeCart, updateQuantity, removeItem } = useCart();
+
+  // Check if cart contains subscription items
+  const hasSubscriptionItems = items.length > 0 && items[0].isSubscription === true;
+  const cartType = hasSubscriptionItems ? 'subscription' : 'one-time';
 
   if (!isOpen) return null;
 
@@ -32,13 +37,21 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
           <div className="flex items-center gap-3">
             <ShoppingBag className="h-6 w-6" />
             <div>
-              <h2 className="text-xl font-black">Your Cart</h2>
+              <div className="flex items-center gap-2">
+                <h2 className="text-xl font-black">Your Cart</h2>
+                {hasSubscriptionItems && (
+                  <Badge className="bg-blue-600 text-white border-blue-700">
+                    <RefreshCw className="h-3 w-3 mr-1" />
+                    Subscription
+                  </Badge>
+                )}
+              </div>
               <p className="text-sm font-bold">{itemCount} {itemCount === 1 ? 'item' : 'items'}</p>
             </div>
           </div>
           <button
             onClick={closeCart}
-            className="hover:bg-[#0F140A]/10 p-2 rounded-full transition-colors"
+            className="hover:bg-[#0F140A]/10 p-2 rounded-full transition-colors cursor-pointer"
           >
             <X className="h-6 w-6" />
           </button>
@@ -76,12 +89,25 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
 
                   {/* Product Info */}
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold text-gray-800 mb-1 truncate">{item.name}</h3>
+                    <div className="flex items-start gap-2 mb-1">
+                      <h3 className="font-semibold text-gray-800 truncate flex-1">{item.name}</h3>
+                      {item.isSubscription && (
+                        <Badge variant="secondary" className="bg-blue-100 text-blue-700 border-blue-300 flex-shrink-0">
+                          <RefreshCw className="h-3 w-3 mr-1" />
+                          Sub
+                        </Badge>
+                      )}
+                    </div>
                     {item.brand_name && (
                       <p className="text-xs text-gray-500 mb-1">{item.brand_name}</p>
                     )}
                     {item.variant_options && (
                       <p className="text-xs text-gray-600 mb-2 font-medium">{item.variant_options}</p>
+                    )}
+                    {item.isSubscription && (
+                      <p className="text-xs text-blue-600 font-bold mb-2">
+                        🎉 15% Subscription Discount Applied
+                      </p>
                     )}
                     <p className="text-lg font-bold text-gray-800">
                       £{item.price.toFixed(2)}
@@ -92,14 +118,14 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                       <div className="flex items-center border border-gray-300 rounded-lg">
                       <button
                         onClick={() => updateQuantity(item.product_id, item.quantity - 1, item.product_variant_id)}
-                        className="p-2 hover:bg-gray-100 transition-colors"
+                        className="p-2 hover:bg-gray-100 transition-colors cursor-pointer"
                       >
                         <Minus className="h-4 w-4" />
                       </button>
                       <span className="px-4 font-medium">{item.quantity}</span>
                       <button
                         onClick={() => updateQuantity(item.product_id, item.quantity + 1, item.product_variant_id)}
-                        className="p-2 hover:bg-gray-100 transition-colors"
+                        className="p-2 hover:bg-gray-100 transition-colors cursor-pointer"
                       >
                         <Plus className="h-4 w-4" />
                       </button>
@@ -107,7 +133,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
 
                     <button
                       onClick={() => removeItem(item.product_id, item.product_variant_id)}
-                      className="text-red-600 hover:text-red-700 p-2"
+                      className="text-red-600 hover:text-red-700 p-2 cursor-pointer"
                       title="Remove item"
                     >
                       <Trash2 className="h-5 w-5" />
@@ -148,15 +174,35 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
             </div>
 
             {/* Checkout Button */}
-            <Link href={link('/checkout')} onClick={closeCart}>
-              <Button className="w-full bg-[#FF4A5D] hover:bg-[#0F140A] text-white font-black py-6 text-lg transition-colors">
-                Proceed to Checkout
-              </Button>
-            </Link>
+            {hasSubscriptionItems ? (
+              <Link href={link('/checkout?type=subscription')} onClick={closeCart}>
+                <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-6 text-lg transition-colors flex items-center justify-center gap-2">
+                  <RefreshCw className="h-5 w-5" />
+                  Continue to Subscription Checkout
+                </Button>
+              </Link>
+            ) : (
+              <Link href={link('/checkout')} onClick={closeCart}>
+                <Button className="w-full bg-[#FF4A5D] hover:bg-[#0F140A] text-white font-black py-6 text-lg transition-colors">
+                  Proceed to Checkout
+                </Button>
+              </Link>
+            )}
+
+            {hasSubscriptionItems && (
+              <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-3 text-xs text-blue-800">
+                <p className="font-bold mb-1">✨ Subscription Benefits:</p>
+                <ul className="list-disc list-inside space-y-0.5 text-xs">
+                  <li>Automatic recurring deliveries</li>
+                  <li>15% discount on every order</li>
+                  <li>Cancel or pause anytime</li>
+                </ul>
+              </div>
+            )}
 
             <button
               onClick={closeCart}
-              className="w-full text-center text-gray-600 hover:text-gray-900 text-sm font-medium py-2"
+              className="w-full text-center text-gray-600 hover:text-gray-900 text-sm font-medium py-2 cursor-pointer"
             >
               Continue Shopping
             </button>

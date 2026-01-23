@@ -28,6 +28,7 @@ const navigation = [
   { name: 'Brands', href: '/management/brands', icon: Tag },
   { name: 'Categories', href: '/management/categories', icon: BarChart },
   { name: 'Orders', href: '/management/orders', icon: ShoppingCart },
+  { name: 'Subscriptions', href: '/management/subscriptions', icon: Repeat },
   { name: 'Customers', href: '/management/customers', icon: Users },
   { name: 'Subscribers', href: '/management/subscribers', icon: Mail },
   { name: 'Wholesale', href: '/management/wholesale-leads', icon: Briefcase },
@@ -35,7 +36,6 @@ const navigation = [
   { name: 'Payments', href: '/management/payments', icon: Receipt },
   { name: 'Inventory', href: '/management/inventory', icon: PackageOpen },
   { name: 'Discounts', href: '/management/discounts', icon: PercentCircle },
-  { name: 'Subscriptions', href: '/management/subscription-plans', icon: Repeat },
   { name: 'Charities', href: '/management/charities', icon: Heart },
   { name: 'VAT Management', href: '/management/vat', icon: Receipt },
 ];

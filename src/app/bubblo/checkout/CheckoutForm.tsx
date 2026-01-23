@@ -290,7 +290,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                   />
                   <div>
                     <p className="font-bold text-[#0F140A]">Standard Delivery</p>
-                    <p className="text-sm text-gray-600">3-5 business days</p>
+                    <p className="text-sm text-gray-600">2 business days</p>
                   </div>
                 </div>
                 <div className="text-right">

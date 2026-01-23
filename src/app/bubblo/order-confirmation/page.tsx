@@ -186,7 +186,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
                   </div>
                   <div>
                     <p className="font-black text-[#0F140A] uppercase mb-1">Delivery</p>
-                    <p className="text-sm font-bold text-[#0F140A]">Your order arrives within 3-5 business days</p>
+                    <p className="text-sm font-bold text-[#0F140A]">Your order arrives within 2 business days</p>
                   </div>
                 </div>
               </div>

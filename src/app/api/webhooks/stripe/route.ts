@@ -81,7 +81,136 @@ export async function POST(request: NextRequest) {
       case 'checkout.session.completed': {
         const session = event.data.object as Stripe.Checkout.Session;
         
-        // Create order in database
+        // Check if this is a subscription checkout
+        if (session.mode === 'subscription') {
+          // Handle subscription checkout
+          const client = await pool.connect();
+          try {
+            await client.query('BEGIN');
+
+            const metadata = session.metadata;
+            if (!metadata) {
+              throw new Error('Session metadata is missing');
+            }
+
+            const store_id = metadata.store_id;
+            const customer_id = metadata.customer_id;
+            const shipping_address = metadata.shipping_address 
+              ? JSON.parse(metadata.shipping_address)
+              : null;
+            const cart_items = metadata.cart_items 
+              ? JSON.parse(metadata.cart_items)
+              : [];
+            const interval_days = parseInt(metadata.interval_days || '30');
+
+            // Get the Stripe subscription ID from the session
+            const stripeSubscriptionId = session.subscription as string;
+            
+            if (!stripeSubscriptionId) {
+              throw new Error('No subscription ID in session');
+            }
+
+            // Fetch the subscription from Stripe to get period dates
+            const stripeSubscriptionResponse = await stripe.subscriptions.retrieve(stripeSubscriptionId);
+            const stripeSubscription = stripeSubscriptionResponse as any; // Stripe SDK type issue
+
+            // Calculate total price from items
+            const totalPrice = cart_items.reduce((sum: number, item: any) => 
+              sum + (item.price * item.quantity), 0
+            );
+
+            // Get period dates from subscription
+            const periodStart = stripeSubscription.current_period_start 
+              ? new Date(stripeSubscription.current_period_start * 1000)
+              : new Date();
+            const periodEnd = stripeSubscription.current_period_end 
+              ? new Date(stripeSubscription.current_period_end * 1000)
+              : new Date(Date.now() + (interval_days * 24 * 60 * 60 * 1000));
+
+            // Create subscription in database
+            const subscriptionResult = await client.query(
+              `INSERT INTO subscriptions 
+               (store_id, customer_id, subscription_plan_id, stripe_subscription_id, stripe_customer_id, 
+                status, quantity, price, current_period_start, current_period_end, shipping_address)
+               VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+               RETURNING id`,
+              [
+                store_id,
+                customer_id,
+                null, // No subscription plan needed
+                stripeSubscriptionId,
+                session.customer as string,
+                stripeSubscription.status,
+                cart_items.reduce((sum: number, item: any) => sum + item.quantity, 0),
+                totalPrice,
+                periodStart,
+                periodEnd,
+                JSON.stringify(shipping_address),
+              ]
+            );
+
+            const subscriptionId = subscriptionResult.rows[0].id;
+
+            // Insert subscription items
+            for (const item of cart_items) {
+              await client.query(
+                `INSERT INTO subscription_items (subscription_id, product_id, product_variant_id, quantity, price_at_subscription)
+                 VALUES ($1, $2, $3, $4, $5)`,
+                [subscriptionId, item.product_id, item.product_variant_id || null, item.quantity, item.price]
+              );
+            }
+
+            // Insert subscription history
+            await client.query(
+              `INSERT INTO subscription_history (subscription_id, event_type, event_data)
+               VALUES ($1, $2, $3)`,
+              [
+                subscriptionId,
+                'created',
+                JSON.stringify({
+                  stripe_subscription_id: stripeSubscriptionId,
+                  stripe_checkout_session_id: session.id,
+                  status: stripeSubscription.status,
+                  created_from: 'checkout',
+                  items: cart_items,
+                }),
+              ]
+            );
+
+            // Update checkout session record
+            await client.query(
+              `UPDATE checkout_sessions 
+               SET processed_at = NOW(), subscription_id = $1
+               WHERE session_id = $2`,
+              [subscriptionId, session.id]
+            );
+
+            await client.query('COMMIT');
+            console.log(`Subscription ${subscriptionId} created from Stripe session ${session.id}`);
+
+            // Send confirmation email
+            const customerResult = await pool.query(
+              'SELECT email, name FROM customers WHERE id = $1',
+              [customer_id]
+            );
+
+            if (customerResult.rows.length > 0) {
+              const customer = customerResult.rows[0];
+              // TODO: Send subscription confirmation email
+              console.log(`Subscription confirmation email should be sent to ${customer.email}`);
+            }
+
+          } catch (error) {
+            await client.query('ROLLBACK');
+            console.error('Error processing subscription checkout.session.completed:', error);
+            throw error;
+          } finally {
+            client.release();
+          }
+          break;
+        }
+        
+        // Handle one-time order checkout
         const client = await pool.connect();
         try {
           await client.query('BEGIN');

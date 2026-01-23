@@ -57,7 +57,7 @@ export default async function FAQPage() {
       questions: [
         {
           question: 'How much is shipping?',
-          answer: 'Standard delivery is £4.99 (3-5 business days) and Express delivery is £9.99 (1-2 business days). We offer FREE standard delivery on orders over £30.'
+          answer: 'Standard delivery is £4.99 (2 business days) and Express delivery is £9.99 (1-2 business days). We offer FREE standard delivery on orders over £30.'
         },
         {
           question: 'Where do you deliver?',
