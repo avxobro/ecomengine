@@ -6,6 +6,7 @@ import { generateOrderNumber } from '@/lib/order-utils';
 import { ensureSubscribedToList } from '@/lib/klaviyo';
 import { sendEmail } from '@/lib/emails/email-client';
 import { calculateReverseVAT } from '@/lib/vat';
+import { createShipStationOrder, formatOrderForShipStation } from '@/lib/shipstation';
 
 // Disable body parsing, we need the raw body for webhook signature verification
 export const runtime = 'nodejs';
@@ -249,6 +250,51 @@ export async function POST(request: NextRequest) {
              GROUP BY oi.id, oi.quantity, oi.price_at_purchase, p.name`,
             [order.id]
           );
+
+          // Push order to ShipStation for fulfillment (only for Bubblo initially)
+          if (storeInfoResult.rows.length > 0 && storeInfoResult.rows[0].slug === 'bubblo') {
+            try {
+              // Parse shipping address
+              const shippingAddressObj = shipping_address 
+                ? (typeof shipping_address === 'string' ? JSON.parse(shipping_address) : shipping_address)
+                : null;
+
+              if (shippingAddressObj) {
+                // Get order items with SKUs for ShipStation
+                const itemsForShipStation = orderItemsResult.rows.map((item: any) => {
+                  // Generate SKU from product name and variant
+                  let sku = item.product_name.replace(/\s+/g, '-').toUpperCase();
+                  if (item.variant_options && item.variant_options.trim() !== '') {
+                    sku += `-${item.variant_options.replace(/\s+/g, '-').toUpperCase()}`;
+                  }
+                  
+                  return {
+                    sku,
+                    name: item.variant_options && item.variant_options.trim() !== '' 
+                      ? `${item.product_name} (${item.variant_options})`
+                      : item.product_name,
+                    quantity: item.quantity,
+                    price: parseFloat(item.price_at_purchase.toString()),
+                  };
+                });
+
+                const shipStationOrder = formatOrderForShipStation(
+                  order.order_number,
+                  customerResult.rows[0]?.email || '',
+                  shippingAddressObj,
+                  itemsForShipStation,
+                  totalAmount,
+                  shippingAmount
+                );
+
+                await createShipStationOrder(shipStationOrder);
+                console.log(`Order ${order.order_number} pushed to ShipStation`);
+              }
+            } catch (shipStationError) {
+              // Log error but don't fail order creation if ShipStation push fails
+              console.error('Failed to push order to ShipStation:', shipStationError);
+            }
+          }
 
           if (customerResult.rows.length > 0 && storeInfoResult.rows.length > 0) {
             const customer = customerResult.rows[0];
