@@ -4,6 +4,7 @@ import { verifyToken } from '@/lib/auth/jwt';
 import pool from '@/lib/db';
 import { stripe } from '@/lib/stripe';
 import { getOrCreateStripeCustomer } from '@/lib/stripe-subscriptions';
+import { calculateShippingCost } from '@/lib/shipping-config';
 
 /**
  * Create subscription from cart items
@@ -33,7 +34,13 @@ export async function POST(request: NextRequest) {
     }
 
     // Calculate total price (already discounted in cart)
-    const totalPrice = items.reduce((sum: number, item: any) => sum + (item.price * item.quantity), 0);
+    const subtotal = items.reduce((sum: number, item: any) => sum + (item.price * item.quantity), 0);
+    
+    // Calculate shipping cost
+    const shippingCost = calculateShippingCost(subtotal, 'standard');
+    
+    // Total price including shipping
+    const totalPrice = subtotal + shippingCost;
     const amountInPence = Math.round(totalPrice * 100);
 
     // Get or create Stripe Product for subscriptions
@@ -141,6 +148,9 @@ export async function POST(request: NextRequest) {
         shipping_address: JSON.stringify(shipping_address),
         cart_items: JSON.stringify(items),
         interval_days: interval_days.toString(),
+        subtotal: subtotal.toFixed(2),
+        shipping_cost: shippingCost.toFixed(2),
+        total_price: totalPrice.toFixed(2),
       },
       subscription_data: {
         metadata: {
@@ -150,6 +160,9 @@ export async function POST(request: NextRequest) {
           shipping_address: JSON.stringify(shipping_address),
           cart_items: JSON.stringify(items),
           interval_days: interval_days.toString(),
+          subtotal: subtotal.toFixed(2),
+          shipping_cost: shippingCost.toFixed(2),
+          total_price: totalPrice.toFixed(2),
         },
       },
     });
@@ -175,6 +188,8 @@ export async function POST(request: NextRequest) {
             shipping_address,
             items,
             interval_days,
+            subtotal,
+            shipping_cost: shippingCost,
             total_price: totalPrice,
           }),
         ]
