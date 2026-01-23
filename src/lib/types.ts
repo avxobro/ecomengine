@@ -248,6 +248,7 @@ export interface Discount {
 export interface JWTPayload {
   id: string;
   email: string;
+  name?: string;
   type: 'admin' | 'customer';
 }
 

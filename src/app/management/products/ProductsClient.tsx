@@ -63,6 +63,7 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
     price: '',
     compare_at_price: '',
     is_subscription_eligible: false,
+    is_wholesale: false,
   });
 
   // Filter products by store
@@ -107,6 +108,7 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
       price: '',
       compare_at_price: '',
       is_subscription_eligible: false,
+      is_wholesale: false,
     });
     setEditingProduct(null);
     setCategories([]);
@@ -129,6 +131,7 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
       price: product.price.toString(),
       compare_at_price: product.compare_at_price?.toString() || '',
       is_subscription_eligible: product.is_subscription_eligible || false,
+      is_wholesale: (product as any).is_wholesale || false,
     });
     if (product.store_id) {
       fetchCategories(product.store_id);
@@ -418,6 +421,27 @@ export default function ProductsClient({ initialProducts, stores, brands }: Prod
                 </div>
                 <p className="text-xs text-gray-500 ml-6">
                   Enable this product to be available for subscription plans (6-pack, 12-pack, etc.)
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex items-center space-x-2">
+                  <Checkbox
+                    id="is_wholesale"
+                    checked={formData.is_wholesale}
+                    onCheckedChange={(checked) => 
+                      setFormData({ ...formData, is_wholesale: checked === true })
+                    }
+                  />
+                  <Label 
+                    htmlFor="is_wholesale"
+                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+                  >
+                    Wholesale Product
+                  </Label>
+                </div>
+                <p className="text-xs text-gray-500 ml-6">
+                  Make this product available in the wholesale portal for wholesale customers
                 </p>
               </div>
 

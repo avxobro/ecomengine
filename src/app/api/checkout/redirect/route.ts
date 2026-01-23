@@ -53,18 +53,51 @@ export async function GET(request: NextRequest) {
 
     const store = storeResult.rows[0];
     
+    // Determine the correct domain for this store
+    let targetDomain: string;
+    
+    // First, try to use the original domain if it was a custom domain request
+    if (originalDomain) {
+      targetDomain = originalDomain;
+    } else {
+      // Use brand-specific domain from environment variables
+      if (store.slug === 'bubblo' && process.env.BUBBLO_DOMAIN) {
+        targetDomain = process.env.BUBBLO_DOMAIN;
+      } else if (store.slug === 'fonzo' && process.env.FONZO_DOMAIN) {
+        targetDomain = process.env.FONZO_DOMAIN;
+      } else {
+        // Fallback to base URL with store slug path
+        targetDomain = process.env.NEXT_PUBLIC_BASE_URL?.replace(/^https?:\/\//, '') || 'localhost:3000';
+      }
+    }
+    
     // Determine redirect URL
-    const railwayDomain = process.env.RAILWAY_PUBLIC_DOMAIN || 'ecomengine-production.up.railway.app';
     let redirectUrl: string;
     
     if (type === 'success') {
       // Redirect to order confirmation
-      // Always include store slug in path - middleware will handle clean URLs on custom domains if needed
-      // But using full path ensures the route is found regardless of middleware behavior
-      redirectUrl = `https://${originalDomain || railwayDomain}/${store.slug}/order-confirmation?session_id=${sessionId}`;
+      // If using custom domain, path is clean (middleware handles it)
+      // If using shared domain, include store slug
+      const isCustomDomain = originalDomain || 
+        (store.slug === 'bubblo' && process.env.BUBBLO_DOMAIN) ||
+        (store.slug === 'fonzo' && process.env.FONZO_DOMAIN);
+      
+      if (isCustomDomain) {
+        redirectUrl = `https://${targetDomain}/${store.slug}/order-confirmation?session_id=${sessionId}`;
+      } else {
+        redirectUrl = `https://${targetDomain}/${store.slug}/order-confirmation?session_id=${sessionId}`;
+      }
     } else {
       // Cancel - redirect back to checkout
-      redirectUrl = `https://${originalDomain || railwayDomain}/${store.slug}/checkout`;
+      const isCustomDomain = originalDomain || 
+        (store.slug === 'bubblo' && process.env.BUBBLO_DOMAIN) ||
+        (store.slug === 'fonzo' && process.env.FONZO_DOMAIN);
+      
+      if (isCustomDomain) {
+        redirectUrl = `https://${targetDomain}/${store.slug}/checkout`;
+      } else {
+        redirectUrl = `https://${targetDomain}/${store.slug}/checkout`;
+      }
     }
 
     return NextResponse.redirect(redirectUrl);

@@ -51,8 +51,8 @@ export async function POST(request: NextRequest) {
     // If no product ID in env, create one
     if (!productId) {
       const product = await stripe.products.create({
-        name: 'Subscription - 15% Discount',
-        description: 'Recurring subscription with automatic 15% discount',
+        name: 'Recurring Subscription',
+        description: `Automatic delivery every ${interval_days} days with 15% discount`,
         metadata: {
           subscription_product: 'true',
         },
@@ -86,6 +86,7 @@ export async function POST(request: NextRequest) {
           interval: 'day',
           interval_count: interval_days,
         },
+        nickname: `Subscription - Every ${interval_days} days`,
         metadata: {
           interval_days: interval_days.toString(),
           amount_pence: amountInPence.toString(), // Store for easier searching
@@ -118,6 +119,16 @@ export async function POST(request: NextRequest) {
 
     const storeSlug = storeResult.rows[0].slug;
 
+    // Determine the correct domain for success/cancel URLs
+    let baseDomain: string;
+    if (storeSlug === 'bubblo' && process.env.BUBBLO_DOMAIN) {
+      baseDomain = `https://${process.env.BUBBLO_DOMAIN}`;
+    } else if (storeSlug === 'fonzo' && process.env.FONZO_DOMAIN) {
+      baseDomain = `https://${process.env.FONZO_DOMAIN}`;
+    } else {
+      baseDomain = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
+    }
+
     // Get or create Stripe customer
     const stripeCustomer = await getOrCreateStripeCustomer({
       email: customerData.email,
@@ -139,20 +150,13 @@ export async function POST(request: NextRequest) {
           quantity: 1,
         },
       ],
-      success_url: `${process.env.NEXT_PUBLIC_BASE_URL}/${storeSlug}/subscription-confirmation?subscription_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL}/${storeSlug}/checkout?type=subscription`,
-      metadata: {
-        store_id: store_id,
-        customer_id: customer.id,
-        store_slug: storeSlug,
-        shipping_address: JSON.stringify(shipping_address),
-        cart_items: JSON.stringify(items),
-        interval_days: interval_days.toString(),
-        subtotal: subtotal.toFixed(2),
-        shipping_cost: shippingCost.toFixed(2),
-        total_price: totalPrice.toFixed(2),
-      },
+      success_url: `${baseDomain}/${storeSlug}/subscription-confirmation?subscription_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${baseDomain}/${storeSlug}/checkout?type=subscription`,
+      payment_method_collection: 'always',
+      billing_address_collection: 'auto',
+      allow_promotion_codes: true,
       subscription_data: {
+        description: `Recurring delivery every ${interval_days} days`,
         metadata: {
           store_id: store_id,
           customer_id: customer.id,
@@ -164,6 +168,22 @@ export async function POST(request: NextRequest) {
           shipping_cost: shippingCost.toFixed(2),
           total_price: totalPrice.toFixed(2),
         },
+      },
+      custom_text: {
+        submit: {
+          message: `You'll be charged £${totalPrice.toFixed(2)} every ${interval_days} days`,
+        },
+      },
+      metadata: {
+        store_id: store_id,
+        customer_id: customer.id,
+        store_slug: storeSlug,
+        shipping_address: JSON.stringify(shipping_address),
+        cart_items: JSON.stringify(items),
+        interval_days: interval_days.toString(),
+        subtotal: subtotal.toFixed(2),
+        shipping_cost: shippingCost.toFixed(2),
+        total_price: totalPrice.toFixed(2),
       },
     });
 
