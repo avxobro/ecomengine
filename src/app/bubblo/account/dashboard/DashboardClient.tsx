@@ -4,8 +4,9 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import OrderDetailsModal from '@/components/storefront/bubblo/OrderDetailsModal';
-import { Eye, LogOut, Pause, Play, X, Package } from 'lucide-react';
+import { Eye, LogOut, Pause, Play, X, Package, RefreshCw } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -25,6 +26,8 @@ interface Order {
   created_at: string;
   shipping_address?: any;
   items?: any[];
+  is_subscription_order?: boolean;
+  subscription_id?: string;
 }
 
 interface Subscription {
@@ -313,7 +316,15 @@ export default function DashboardClient({ customer, orders, subscriptions, store
                   <div key={order.id} className="bg-[#FFEE3E] p-4 rounded-xl border-2 border-[#0F140A] hover:shadow-lg transition-shadow">
                     <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                       <div className="flex-1">
-                        <p className="text-base font-black text-[#0F140A] uppercase mb-1">#{order.order_number}</p>
+                        <div className="flex items-center gap-2 mb-1">
+                          <p className="text-base font-black text-[#0F140A] uppercase">#{order.order_number}</p>
+                          {order.is_subscription_order && (
+                            <Badge className="bg-blue-600 text-white border-blue-700 text-xs">
+                              <RefreshCw className="h-3 w-3 mr-1" />
+                              Subscription
+                            </Badge>
+                          )}
+                        </div>
                         <p className="text-sm font-bold text-[#0F140A]">
                           {new Date(order.created_at).toLocaleDateString('en-GB', { 
                             day: 'numeric', 
