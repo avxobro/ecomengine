@@ -218,6 +218,239 @@ export async function POST(request: NextRequest) {
             await client.query('COMMIT');
             console.log(`Subscription ${subscriptionId} created from Stripe session ${session.id}`);
 
+            // Create initial order for the subscription (after commit so subscription exists)
+            try {
+              const orderClient = await pool.connect();
+              try {
+                await orderClient.query('BEGIN');
+
+                // Generate order number
+                const { generateOrderNumber } = await import('@/lib/order-utils');
+                const order_number = await generateOrderNumber();
+
+                // Calculate shipping cost
+                const { calculateShippingCost } = await import('@/lib/shipping-config');
+                const shippingCost = calculateShippingCost(totalPrice, 'standard');
+                const orderTotal = totalPrice + shippingCost;
+
+                // Create initial order
+                const orderResult = await orderClient.query(
+                  `INSERT INTO orders (
+                    store_id, customer_id, order_number, status, 
+                    total_amount, subtotal_amount, shipping_amount,
+                    shipping_address, billing_address
+                  )
+                   VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+                   RETURNING id, order_number`,
+                  [
+                    store_id,
+                    customer_id,
+                    order_number,
+                    'confirmed',
+                    orderTotal,
+                    totalPrice,
+                    shippingCost,
+                    JSON.stringify(shipping_address),
+                    JSON.stringify(shipping_address),
+                  ]
+                );
+
+                const order = orderResult.rows[0];
+
+                // Create order items from subscription items
+                for (const item of cart_items) {
+                  await orderClient.query(
+                    `INSERT INTO order_items (
+                      order_id, product_id, product_variant_id, quantity, price_at_purchase
+                    )
+                     VALUES ($1, $2, $3, $4, $5)`,
+                    [
+                      order.id,
+                      item.product_id,
+                      item.product_variant_id || null,
+                      item.quantity,
+                      item.price,
+                    ]
+                  );
+
+                  // Update inventory
+                  if (item.product_variant_id) {
+                    await orderClient.query(
+                      `UPDATE inventory 
+                       SET quantity = quantity - $1, reserved = GREATEST(0, reserved - $1)
+                       WHERE product_variant_id = $2`,
+                      [item.quantity, item.product_variant_id]
+                    );
+                  }
+                }
+
+                // Link order to subscription
+                await orderClient.query(
+                  `INSERT INTO subscription_orders (subscription_id, order_id, delivery_date)
+                   VALUES ($1, $2, $3)`,
+                  [subscriptionId, order.id, periodEnd]
+                );
+
+                // Create payment record
+                const paymentIntentId = typeof session.payment_intent === 'string' 
+                  ? session.payment_intent 
+                  : session.payment_intent?.id || session.id;
+
+                await orderClient.query(
+                  `INSERT INTO payments (order_id, stripe_payment_id, amount, status)
+                   VALUES ($1, $2, $3, $4)`,
+                  [order.id, paymentIntentId, orderTotal, 'completed']
+                );
+
+                await orderClient.query('COMMIT');
+                console.log(`Initial subscription order ${order.order_number} created for subscription ${subscriptionId}`);
+
+                // Send order confirmation emails (after commit)
+                const customerResult = await pool.query(
+                  'SELECT email, name FROM customers WHERE id = $1',
+                  [customer_id]
+                );
+
+                const storeInfoResult = await pool.query(
+                  'SELECT slug, name FROM stores WHERE id = $1',
+                  [store_id]
+                );
+
+                if (customerResult.rows.length > 0 && storeInfoResult.rows.length > 0) {
+                  const customer = customerResult.rows[0];
+                  const storeInfo = storeInfoResult.rows[0];
+                  const brand = storeInfo.slug === 'bubblo' ? 'bubblo' : 'fonzo';
+
+                  // Get order items with variant info for email
+                  const orderItemsResult = await pool.query(
+                    `SELECT 
+                      oi.quantity, 
+                      oi.price_at_purchase, 
+                      p.name as product_name,
+                      COALESCE(
+                        string_agg(vov.display_value, ', ' ORDER BY vo.display_name) FILTER (WHERE vov.display_value IS NOT NULL),
+                        ''
+                      ) as variant_options
+                     FROM order_items oi
+                     JOIN products p ON oi.product_id = p.id
+                     LEFT JOIN product_variants pv ON oi.product_variant_id = pv.id
+                     LEFT JOIN product_variant_options pvo ON pvo.product_variant_id = pv.id
+                     LEFT JOIN variant_option_values vov ON vov.id = pvo.variant_option_value_id
+                     LEFT JOIN variant_options vo ON vo.id = vov.variant_option_id
+                     WHERE oi.order_id = $1
+                     GROUP BY oi.id, oi.quantity, oi.price_at_purchase, p.name`,
+                    [order.id]
+                  );
+
+                  const orderItems = orderItemsResult.rows.map((item: any) => {
+                    let itemName = item.product_name;
+                    if (item.variant_options && item.variant_options.trim() !== '') {
+                      itemName = `${item.product_name} (${item.variant_options})`;
+                    }
+                    return {
+                      name: itemName,
+                      quantity: item.quantity,
+                      price: `£${parseFloat(item.price_at_purchase.toString()).toFixed(2)}`,
+                      variant: item.variant_options && item.variant_options.trim() !== '' ? item.variant_options : undefined,
+                    };
+                  });
+
+                  let shippingAddressHtml = '';
+                  if (shipping_address) {
+                    shippingAddressHtml = `
+                      <strong>${shipping_address.full_name || ''}</strong><br>
+                      ${shipping_address.address_line1 || ''}<br>
+                      ${shipping_address.address_line2 ? `${shipping_address.address_line2}<br>` : ''}
+                      ${shipping_address.city || ''}, ${shipping_address.postcode || ''}<br>
+                      ${shipping_address.phone ? `Phone: ${shipping_address.phone}` : ''}
+                    `;
+                  }
+
+                  // Send customer confirmation email
+                  try {
+                    const { sendEmail } = await import('@/lib/emails/email-client');
+                    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.drinkbubblo.com';
+                    await sendEmail({
+                      to: customer.email,
+                      subject: `Subscription Order Confirmation - ${order.order_number}`,
+                      brand: brand,
+                      template: 'subscription-order-confirmation',
+                      data: {
+                        customer_name: customer.name,
+                        customer_email: customer.email,
+                        order_number: order.order_number,
+                        order_date: new Date().toLocaleDateString('en-GB', { 
+                          day: 'numeric', 
+                          month: 'long', 
+                          year: 'numeric' 
+                        }),
+                        payment_status: 'Paid',
+                        order_total: `£${orderTotal.toFixed(2)}`,
+                        shipping_amount: shippingCost > 0 ? `£${shippingCost.toFixed(2)}` : null,
+                        shipping_address: shippingAddressHtml,
+                        order_items: orderItems,
+                        order_url: `${baseUrl}/${storeInfo.slug}/order-confirmation?order=${order.order_number}`,
+                        interval_days: interval_days,
+                      },
+                    });
+                    console.log(`Subscription order confirmation email sent to ${customer.email}`);
+                  } catch (emailError) {
+                    console.error('Failed to send subscription order confirmation email:', emailError);
+                  }
+
+                  // Send admin alert emails
+                  const adminEmails = [
+                    process.env.ADMIN_ORDER_ALERTS_EMAIL_1,
+                    process.env.ADMIN_ORDER_ALERTS_EMAIL_2,
+                  ].filter(Boolean);
+
+                  if (adminEmails.length > 0) {
+                    const managementBaseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.drinkbubblo.com';
+                    await Promise.all(adminEmails.map(async (adminEmail) => {
+                      try {
+                        const { sendEmail } = await import('@/lib/emails/email-client');
+                        await sendEmail({
+                          to: adminEmail!,
+                          subject: `🔄 New Subscription Order - ${order.order_number}`,
+                          brand: brand,
+                          template: 'admin-order-alert',
+                          data: {
+                            customer_name: customer.name,
+                            customer_email: customer.email,
+                            customer_phone: shipping_address?.phone || customer.phone || '',
+                            order_number: order.order_number,
+                            order_date: new Date().toLocaleDateString('en-GB', { 
+                              day: 'numeric', 
+                              month: 'long', 
+                              year: 'numeric' 
+                            }),
+                            payment_status: 'Paid',
+                            order_total: `£${orderTotal.toFixed(2)}`,
+                            shipping_address: shippingAddressHtml,
+                            order_items: orderItems,
+                            order_url: `${managementBaseUrl}/management/orders/${order.id}`,
+                          },
+                        });
+                        console.log(`Admin subscription order alert sent to ${adminEmail}`);
+                      } catch (adminEmailError) {
+                        console.error(`Failed to send admin alert to ${adminEmail}:`, adminEmailError);
+                      }
+                    }));
+                  }
+                }
+
+              } catch (orderError) {
+                await orderClient.query('ROLLBACK');
+                console.error('Failed to create initial subscription order:', orderError);
+                // Don't throw - subscription was created successfully
+              } finally {
+                orderClient.release();
+              }
+            } catch (orderError) {
+              console.error('Failed to create initial subscription order:', orderError);
+              // Don't throw - subscription was created successfully
+            }
+
             // Send confirmation email
             const customerResult = await pool.query(
               'SELECT email, name FROM customers WHERE id = $1',
