@@ -213,7 +213,7 @@ export default async function SubscriptionConfirmationPage({
                 Manage Subscription
               </Button>
             </Link>
-            <Link href="/bubblo" className="flex-1">
+            <Link href="/" className="flex-1">
               <Button variant="outline" className="w-full border-2 border-[#0F140A] text-[#0F140A] hover:bg-[#0F140A] hover:text-white font-black py-6 text-lg">
                 Continue Shopping
               </Button>

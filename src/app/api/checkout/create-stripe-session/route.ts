@@ -4,8 +4,7 @@ import { formatAmountForStripe } from '@/lib/stripe';
 import pool from '@/lib/db';
 import { getCustomerCookie } from '@/lib/auth/cookies';
 import { verifyToken } from '@/lib/auth/jwt';
-import { calculateOrderVAT } from '@/lib/vat';
-import { calculateShippingCost, SHIPPING_CONFIG } from '@/lib/shipping-config';
+import { calculateShippingCost } from '@/lib/shipping-config';
 import Stripe from 'stripe';
 
 export async function POST(request: NextRequest) {
@@ -161,24 +160,17 @@ export async function POST(request: NextRequest) {
     const redirectSuccessUrl = `${baseUrl}/api/checkout/redirect?session_id={CHECKOUT_SESSION_ID}&type=success`;
     const redirectCancelUrl = `${baseUrl}/api/checkout/redirect?session_id={CHECKOUT_SESSION_ID}&type=cancel`;
 
-    // Calculate shipping cost
+    // Calculate shipping cost (already VAT-inclusive)
     const subtotal = items.reduce((sum: number, item: any) => sum + (item.price * item.quantity), 0);
     const shippingCost = calculateShippingCost(subtotal, 'standard');
 
-    // Calculate VAT breakdown
-    const vatBreakdown = calculateOrderVAT(
-      items.map((item: any) => ({ price: item.price, quantity: item.quantity })),
-      shippingCost,
-      store.vat_rate || 0
-    );
-
-    // Prepare shipping options (VAT-inclusive pricing)
+    // Prepare shipping options (prices are already VAT-inclusive, no need to add VAT)
     const shippingOptions: Stripe.Checkout.SessionCreateParams.ShippingOption[] = [
       {
         shipping_rate_data: {
           type: 'fixed_amount',
           fixed_amount: {
-            amount: Math.round((shippingCost + vatBreakdown.shippingVat) * 100), // VAT-inclusive amount in pence
+            amount: Math.round(shippingCost * 100), // VAT-inclusive amount in pence
             currency: 'gbp',
           },
           display_name: shippingCost === 0 ? 'Free Delivery' : 'Standard Delivery',

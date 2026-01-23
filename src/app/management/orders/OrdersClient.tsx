@@ -66,6 +66,9 @@ export default function OrdersClient({ initialOrders }: OrdersClientProps) {
       
       setOrders(orders.map(o => o.id === orderId ? { ...o, status: newStatus } : o));
       setFilteredOrders(filteredOrders.map(o => o.id === orderId ? { ...o, status: newStatus } : o));
+      
+      // Show success message
+      alert(`Order status updated to "${newStatus}". Customer will receive an email notification.`);
     } catch (error) {
       alert(error instanceof Error ? error.message : 'An error occurred');
     }
