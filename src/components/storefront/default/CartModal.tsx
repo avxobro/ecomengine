@@ -12,8 +12,12 @@ interface CartModalProps {
 }
 
 export default function CartModal({ storeSlug, basePath }: CartModalProps) {
-  // Helper to create links
-  const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
+  // Helper to create links - always use full path with store slug for routing
+  const link = (path: string) => {
+    if (path === '') return basePath || '/';
+    // Always include store slug in route, even on custom domains
+    return `/${storeSlug}${path}`;
+  };
   const { items, itemCount, totalAmount, isOpen, closeCart, updateQuantity, removeItem } = useCart();
 
   // Check if cart contains subscription items
