@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useCart } from '@/lib/cart-context';
 import { useRouter } from 'next/navigation';
 import { Store } from '@/lib/types';
@@ -9,6 +9,17 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Truck, RefreshCw, CheckCircle, Lock } from 'lucide-react';
+import { calculateShippingCost, qualifiesForFreeShipping, SHIPPING_CONFIG } from '@/lib/shipping-config';
+
+interface Charity {
+  id: string;
+  name: string;
+  description: string | null;
+  percentage: number;
+  charity_number: string | null;
+  website_url: string | null;
+  logo_url: string | null;
+}
 
 interface SubscriptionCheckoutFormProps {
   store: Store;
@@ -25,6 +36,9 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
   const { items, totalAmount, clearCart } = useCart();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [charities, setCharities] = useState<Charity[]>([]);
+  const [selectedCharity, setSelectedCharity] = useState<string>('');
+  const [shippingMethod, setShippingMethod] = useState<'standard' | 'next_day'>('standard');
 
   const [shippingAddress, setShippingAddress] = useState({
     full_name: customer.default_shipping_address?.full_name || customer.name,
@@ -34,6 +48,40 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
     postcode: customer.default_shipping_address?.postcode || '',
     phone: customer.default_shipping_address?.phone || customer.phone || '',
   });
+
+  // Fetch charities for this store
+  useEffect(() => {
+    const fetchCharities = async () => {
+      try {
+        const response = await fetch(`/api/charities?store=${store.slug}`);
+        if (response.ok) {
+          const data = await response.json();
+          setCharities(data.charities);
+        }
+      } catch (error) {
+        console.error('Error fetching charities:', error);
+      }
+    };
+
+    fetchCharities();
+  }, [store.slug]);
+
+  // Calculate shipping cost
+  const shippingCost = useMemo(() => {
+    return calculateShippingCost(totalAmount, shippingMethod);
+  }, [totalAmount, shippingMethod]);
+
+  const isFreeShipping = useMemo(() => {
+    return qualifiesForFreeShipping(totalAmount);
+  }, [totalAmount]);
+
+  const totalWithShipping = totalAmount + shippingCost;
+
+  // Calculate charity donation
+  const selectedCharityData = charities.find(c => c.id === selectedCharity);
+  const charityDonationAmount = selectedCharityData 
+    ? (totalAmount * selectedCharityData.percentage) / 100
+    : 0;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -100,27 +148,6 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left Column - Forms */}
         <div className="lg:col-span-2 space-y-6">
-          {/* Subscription Info Banner */}
-          <Card className="border-4 border-blue-500 bg-blue-50">
-            <CardContent className="p-6">
-              <div className="flex items-start gap-3">
-                <RefreshCw className="h-6 w-6 text-blue-600 flex-shrink-0 mt-1" />
-                <div>
-                  <h3 className="font-black text-lg text-blue-900 mb-2 uppercase">Subscription Order</h3>
-                  <p className="text-sm font-bold text-blue-800 mb-2">
-                    You're setting up a recurring subscription with automatic deliveries.
-                  </p>
-                  <ul className="text-xs text-blue-700 space-y-1 list-disc list-inside">
-                    <li>15% discount on every delivery</li>
-                    <li>Automatic recurring orders</li>
-                    <li>Cancel or pause anytime from your account</li>
-                    <li>Manage delivery frequency and address</li>
-                  </ul>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
           {/* Shipping Address */}
           <Card className="border-4 border-[#FFEE3E] bg-white">
             <CardHeader className="border-b-4 border-[#0F140A]">
@@ -203,6 +230,150 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
               </div>
             </CardContent>
           </Card>
+
+          {/* Shipping Method Selector */}
+          <Card className="border-4 border-[#8BD2FC] bg-white">
+            <CardHeader className="border-b-4 border-[#0F140A]">
+              <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase font-zalando text-xl">
+                <Truck className="h-6 w-6" />
+                Delivery Method
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3 p-6">
+              {/* Standard Delivery */}
+              <div 
+                className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${
+                  shippingMethod === 'standard' 
+                    ? 'border-[#FF4A5D] bg-[#FFF5F6]' 
+                    : 'border-gray-200 hover:border-[#8BD2FC]'
+                }`}
+                onClick={() => setShippingMethod('standard')}
+              >
+                <div className="flex items-center gap-3">
+                  <input
+                    type="radio"
+                    name="shipping_method"
+                    value="standard"
+                    checked={shippingMethod === 'standard'}
+                    onChange={() => setShippingMethod('standard')}
+                    className="w-5 h-5 text-[#FF4A5D] border-2 border-gray-300 focus:ring-[#FF4A5D]"
+                  />
+                  <div>
+                    <p className="font-bold text-[#0F140A]">Standard Delivery</p>
+                    <p className="text-sm text-gray-600">2 business days</p>
+                  </div>
+                </div>
+                <div className="text-right">
+                  {isFreeShipping ? (
+                    <span className="font-black text-green-600 text-lg">FREE</span>
+                  ) : (
+                    <span className="font-bold text-[#0F140A]">£{SHIPPING_CONFIG.STANDARD_RATE.toFixed(2)}</span>
+                  )}
+                </div>
+              </div>
+
+              {/* Next Day Delivery */}
+              <div 
+                className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${
+                  shippingMethod === 'next_day' 
+                    ? 'border-[#FF4A5D] bg-[#FFF5F6]' 
+                    : 'border-gray-200 hover:border-[#8BD2FC]'
+                }`}
+                onClick={() => setShippingMethod('next_day')}
+              >
+                <div className="flex items-center gap-3">
+                  <input
+                    type="radio"
+                    name="shipping_method"
+                    value="next_day"
+                    checked={shippingMethod === 'next_day'}
+                    onChange={() => setShippingMethod('next_day')}
+                    className="w-5 h-5 text-[#FF4A5D] border-2 border-gray-300 focus:ring-[#FF4A5D]"
+                  />
+                  <div>
+                    <p className="font-bold text-[#0F140A]">Next Day Delivery</p>
+                    <p className="text-sm text-gray-600">Order before 2pm for next day</p>
+                  </div>
+                </div>
+                <div className="text-right">
+                  {isFreeShipping ? (
+                    <span className="font-black text-green-600 text-lg">FREE</span>
+                  ) : (
+                    <span className="font-bold text-[#0F140A]">£{SHIPPING_CONFIG.NEXT_DAY_RATE.toFixed(2)}</span>
+                  )}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Charity Donation */}
+          {charities.length > 0 && (
+            <Card className="border-4 border-[#8BD2FC] bg-white">
+              <CardHeader className="border-b-4 border-[#0F140A]">
+                <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase font-zalando text-xl">
+                  <span className="text-2xl">💚</span>
+                  Support a Charity
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4 p-6">
+                <p className="text-sm text-gray-600 font-medium">
+                  Choose a charity to support with your subscription. A percentage of each delivery will be donated.
+                </p>
+                
+                <div className="space-y-3">
+                  <div className="flex items-center space-x-3">
+                    <input
+                      type="radio"
+                      id="no-charity"
+                      name="charity"
+                      value=""
+                      checked={selectedCharity === ''}
+                      onChange={(e) => setSelectedCharity(e.target.value)}
+                      className="w-4 h-4 text-[#FF4A5D] border-2 border-gray-300 focus:ring-[#FF4A5D]"
+                    />
+                    <label htmlFor="no-charity" className="text-sm font-medium text-gray-700">
+                      No donation this time
+                    </label>
+                  </div>
+                  
+                  {charities.map((charity) => (
+                    <div key={charity.id} className="flex items-start space-x-3 p-3 border-2 border-gray-200 rounded-lg hover:border-[#8BD2FC] transition-colors">
+                      <input
+                        type="radio"
+                        id={`charity-${charity.id}`}
+                        name="charity"
+                        value={charity.id}
+                        checked={selectedCharity === charity.id}
+                        onChange={(e) => setSelectedCharity(e.target.value)}
+                        className="w-4 h-4 text-[#FF4A5D] border-2 border-gray-300 focus:ring-[#FF4A5D] mt-1"
+                      />
+                      <div className="flex-1">
+                        <label htmlFor={`charity-${charity.id}`} className="block text-sm font-bold text-gray-900 cursor-pointer">
+                          {charity.name}
+                          <span className="ml-2 text-[#FF4A5D] font-black">
+                            ({charity.percentage}% donation)
+                          </span>
+                        </label>
+                        {charity.description && (
+                          <p className="text-xs text-gray-600 mt-1">{charity.description}</p>
+                        )}
+                        {charity.charity_number && (
+                          <p className="text-xs text-gray-500 mt-1">
+                            Charity No: {charity.charity_number}
+                          </p>
+                        )}
+                        {selectedCharity === charity.id && (
+                          <p className="text-xs text-green-600 font-bold mt-2">
+                            Donation per delivery: £{charityDonationAmount.toFixed(2)}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          )}
         </div>
 
         {/* Right Column - Order Summary */}
@@ -252,11 +423,13 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
                 </div>
                 <div className="flex justify-between text-sm text-gray-600">
                   <span>Shipping</span>
-                  <span>Calculated at checkout</span>
+                  <span className={isFreeShipping ? 'font-bold text-green-600' : 'font-semibold'}>
+                    {isFreeShipping ? 'FREE' : `£${shippingCost.toFixed(2)}`}
+                  </span>
                 </div>
                 <div className="border-t pt-2 flex justify-between text-lg font-bold text-gray-900">
                   <span>Total per delivery</span>
-                  <span>£{totalAmount.toFixed(2)}</span>
+                  <span>£{totalWithShipping.toFixed(2)}</span>
                 </div>
               </div>
 

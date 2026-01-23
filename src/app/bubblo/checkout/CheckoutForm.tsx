@@ -158,12 +158,29 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
   const amountNeededForFree = amountToFreeShipping(totalAmount);
   const qualifiesForFree = qualifiesForFreeShipping(totalAmount);
   
-  // Calculate VAT breakdown
-  const vatBreakdown = calculateOrderVAT(
-    items.map(item => ({ price: item.price, quantity: item.quantity })),
-    shippingCost,
-    store.vat_rate || 0
-  );
+  // Calculate VAT breakdown using reverse VAT (prices are VAT-inclusive)
+  const itemsTotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const shippingTotal = shippingCost;
+  const grandTotal = itemsTotal + shippingTotal;
+  
+  // Extract VAT from VAT-inclusive amounts
+  const vatRate = store.vat_rate || 0;
+  const itemsExVat = vatRate > 0 ? Math.round((itemsTotal / (1 + vatRate)) * 100) / 100 : itemsTotal;
+  const itemsVat = Math.round((itemsTotal - itemsExVat) * 100) / 100;
+  const shippingExVat = vatRate > 0 ? Math.round((shippingTotal / (1 + vatRate)) * 100) / 100 : shippingTotal;
+  const shippingVat = Math.round((shippingTotal - shippingExVat) * 100) / 100;
+  
+  const vatBreakdown = {
+    itemsSubtotal: itemsExVat,
+    itemsVat: itemsVat,
+    shippingSubtotal: shippingExVat,
+    shippingVat: shippingVat,
+    totalSubtotal: itemsExVat + shippingExVat,
+    totalVat: itemsVat + shippingVat,
+    grandTotal: grandTotal,
+    vatRate: vatRate,
+    isVatRegistered: vatRate > 0,
+  };
 
   // Calculate charity donation (percentage of subtotal excluding VAT and shipping)
   const selectedCharityData = charities.find(c => c.id === selectedCharity);
