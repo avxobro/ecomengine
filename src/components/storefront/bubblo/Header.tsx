@@ -44,7 +44,7 @@ function LogoutButtonInMenu({ storeSlug, onClose }: { storeSlug: string; onClose
     <Button
       onClick={handleLogout}
       disabled={loading}
-      className="w-full bg-red-600 hover:bg-red-700 text-white font-black uppercase"
+      className="w-full bg-red-600 hover:bg-red-700 text-white font-black uppercase cursor-pointer"
     >
       <LogOut className="h-5 w-5 mr-2" />
       {loading ? 'Logging out...' : 'Logout'}
@@ -100,7 +100,7 @@ export default function Header({ store, categories, brands, basePath }: Storefro
       <div className="max-w-7xl mx-auto px-4 xl:px-8 py-5">
         <div className="flex items-center justify-between gap-4 xl:gap-6">
           {/* LEFT - Logo */}
-          <Link href={link('')} className="flex items-center flex-shrink-0">
+          <Link href={link('')} className="flex items-center flex-shrink-0 cursor-pointer">
             <img 
               src="/images/content/bubblo-black-logo.png" 
               alt="Bubblo" 
@@ -112,28 +112,28 @@ export default function Header({ store, categories, brands, basePath }: Storefro
           <nav className="hidden xl:flex items-center gap-6 flex-1 justify-center">
             <Link 
               href={link(`/category/${firstCategorySlug}`)} 
-              className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
+              className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide cursor-pointer"
             >
               Shop
             </Link>
             
             <Link 
               href={link('/why-bubblo')} 
-              className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
+              className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide cursor-pointer"
             >
               Why Bubblo?
             </Link>
             
             <Link 
               href={link('/blog')} 
-              className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
+              className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide cursor-pointer"
             >
               Blog
             </Link>
             
             <Link 
               href={link('/wholesale')} 
-              className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
+              className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide cursor-pointer"
             >
               Wholesale
             </Link>
@@ -141,11 +141,11 @@ export default function Header({ store, categories, brands, basePath }: Storefro
 
           {/* RIGHT - Account, Favorites, Cart */}
           <div className="flex items-center gap-1 xl:gap-2 justify-end">
-            <Link href={link('/account/dashboard')}>
+            <Link href={link('/account/dashboard')} className="cursor-pointer">
               <Button 
                 variant="ghost" 
                 size="lg"
-                className="text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-full p-1.5 xl:p-3"
+                className="text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-full p-1.5 xl:p-3 cursor-pointer"
                 title="Account"
               >
                 <User className="h-7 w-7 xl:h-10 xl:w-10" strokeWidth={2} />
@@ -155,7 +155,7 @@ export default function Header({ store, categories, brands, basePath }: Storefro
             <Button 
               variant="ghost" 
               size="lg"
-              className="hidden xl:flex text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white relative rounded-full p-3"
+              className="hidden xl:flex text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white relative rounded-full p-3 cursor-pointer"
               onClick={() => router.push(link('/account/wishlist'))}
               title="Favorites"
             >
@@ -170,7 +170,7 @@ export default function Header({ store, categories, brands, basePath }: Storefro
             <Button 
               variant="ghost" 
               size="lg"
-              className="text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white relative rounded-full p-1.5 xl:p-3"
+              className="text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white relative rounded-full p-1.5 xl:p-3 cursor-pointer"
               onClick={openCart}
               title="Cart"
             >
@@ -186,7 +186,7 @@ export default function Header({ store, categories, brands, basePath }: Storefro
             <Button
               variant="ghost"
               size="lg"
-              className="xl:hidden text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-full p-1.5"
+              className="xl:hidden text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-full p-1.5 cursor-pointer"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -201,7 +201,7 @@ export default function Header({ store, categories, brands, basePath }: Storefro
           <nav className="flex flex-col px-8 py-4">
             <Link 
               href={link(`/category/${firstCategorySlug}`)}
-              className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
+              className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase cursor-pointer"
               onClick={() => setMobileMenuOpen(false)}
             >
               Shop
@@ -209,7 +209,7 @@ export default function Header({ store, categories, brands, basePath }: Storefro
             
             <Link 
               href={link('/why-bubblo')}
-              className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
+              className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase cursor-pointer"
               onClick={() => setMobileMenuOpen(false)}
             >
               Why Bubblo?
@@ -217,7 +217,7 @@ export default function Header({ store, categories, brands, basePath }: Storefro
             
             <Link 
               href={link('/blog')}
-              className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
+              className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase cursor-pointer"
               onClick={() => setMobileMenuOpen(false)}
             >
               Blog
@@ -225,7 +225,7 @@ export default function Header({ store, categories, brands, basePath }: Storefro
             
             <Link 
               href={link('/wholesale')}
-              className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
+              className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase cursor-pointer"
               onClick={() => setMobileMenuOpen(false)}
             >
               Wholesale
@@ -237,13 +237,13 @@ export default function Header({ store, categories, brands, basePath }: Storefro
                 <LogoutButtonInMenu storeSlug={store.slug} onClose={() => setMobileMenuOpen(false)} />
               ) : (
                 <div className="flex gap-2">
-                  <Link href={link('/account/login')} className="flex-1" onClick={() => setMobileMenuOpen(false)}>
-                    <Button className="w-full bg-[#0F140A] text-white hover:bg-[#FF4A5D] font-black">
+                  <Link href={link('/account/login')} className="flex-1 cursor-pointer" onClick={() => setMobileMenuOpen(false)}>
+                    <Button className="w-full bg-[#0F140A] text-white hover:bg-[#FF4A5D] font-black cursor-pointer">
                       Sign In
                     </Button>
                   </Link>
-                  <Link href={link('/account/register')} className="flex-1" onClick={() => setMobileMenuOpen(false)}>
-                    <Button className="w-full bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black">
+                  <Link href={link('/account/register')} className="flex-1 cursor-pointer" onClick={() => setMobileMenuOpen(false)}>
+                    <Button className="w-full bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black cursor-pointer">
                       Register
                     </Button>
                   </Link>
