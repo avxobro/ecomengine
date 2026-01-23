@@ -128,17 +128,22 @@ export async function POST(request: NextRequest) {
 
       // Calculate VAT-inclusive price
       // Prices from cart are ex VAT, need to add VAT for Stripe
-      const vatRate = store.vat_rate || 0;
+      const vatRate = parseFloat(store.vat_rate?.toString() || '0');
       const priceExVat = item.price;
       const priceIncVat = priceExVat * (1 + vatRate);
 
       // DEBUG: Log the price calculation
       console.log('DEBUG - Stripe line item:', {
         productName,
+        itemPriceRaw: item.price,
+        itemPriceType: typeof item.price,
         priceExVat,
         vatRate,
+        vatRateType: typeof vatRate,
         priceIncVat,
-        unitAmount: formatAmountForStripe(priceIncVat),
+        unitAmountBeforeFormat: priceIncVat,
+        unitAmountAfterFormat: formatAmountForStripe(priceIncVat),
+        expectedPence: Math.round(priceIncVat * 100),
       });
 
       return {

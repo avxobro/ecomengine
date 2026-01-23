@@ -71,6 +71,8 @@ function getAuthHeader(): string {
 export async function createShipStationOrder(order: ShipStationOrder): Promise<any> {
   const { apiUrl } = getShipStationConfig();
   
+  console.log('DEBUG - Sending to ShipStation API:', JSON.stringify(order, null, 2));
+  
   const response = await fetch(`${apiUrl}/orders/createorder`, {
     method: 'POST',
     headers: {
@@ -82,10 +84,13 @@ export async function createShipStationOrder(order: ShipStationOrder): Promise<a
 
   if (!response.ok) {
     const error = await response.text();
+    console.error('ShipStation API error response:', error);
     throw new Error(`ShipStation API error: ${response.status} - ${error}`);
   }
 
-  return response.json();
+  const result = await response.json();
+  console.log('DEBUG - ShipStation API response:', JSON.stringify(result, null, 2));
+  return result;
 }
 
 /**
