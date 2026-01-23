@@ -116,8 +116,8 @@ class EmailClient {
           <div class="order-item-row">
             <span><strong>${item.name || 'Product'}</strong> × ${item.quantity || 1}</span>
             <span>${item.price || '0.00'}</span>
-          </div>
-          ${item.variant ? `<div style="font-size: 12px; color: #666; margin-top: 5px;">${item.variant}</div>` : ''}
+          </div>${item.variant ? `
+          <div style="font-size: 12px; color: #666; margin-top: 5px;">${item.variant}</div>` : ''}
         </div>
       `).join('');
       html = html.replace(/\{\{ORDER_ITEMS\}\}/g, orderItemsHtml);

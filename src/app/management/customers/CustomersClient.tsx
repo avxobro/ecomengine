@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Customer } from '@/lib/types';
-import { Eye } from 'lucide-react';
+import { Eye, Plus } from 'lucide-react';
 import Link from 'next/link';
 import {
   Table,
@@ -16,6 +16,16 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
 
 interface CustomerWithStats extends Customer {
   order_count: number;
@@ -31,6 +41,15 @@ export default function CustomersClient({ initialCustomers }: CustomersClientPro
   const [customers, setCustomers] = useState<CustomerWithStats[]>(initialCustomers);
   const [filteredCustomers, setFilteredCustomers] = useState<CustomerWithStats[]>(initialCustomers);
   const [searchQuery, setSearchQuery] = useState('');
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    password: '',
+    is_wholesale: false,
+  });
 
   const handleSearch = (value: string) => {
     setSearchQuery(value);
@@ -78,6 +97,50 @@ export default function CustomersClient({ initialCustomers }: CustomersClientPro
     }
   };
 
+  const handleCreateCustomer = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/management/customers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || 'Failed to create customer');
+      }
+
+      const newCustomer = await response.json();
+      
+      // Add to customers list
+      const customerWithStats = {
+        ...newCustomer,
+        order_count: 0,
+        total_spent: '0.00',
+      };
+      
+      setCustomers([customerWithStats, ...customers]);
+      setFilteredCustomers([customerWithStats, ...filteredCustomers]);
+      
+      // Reset form and close dialog
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        password: '',
+        is_wholesale: false,
+      });
+      setDialogOpen(false);
+    } catch (error) {
+      alert(error instanceof Error ? error.message : 'An error occurred');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   const totalCustomers = filteredCustomers.length;
   const activeCustomers = filteredCustomers.filter(c => c.order_count > 0).length;
   const wholesaleCustomers = filteredCustomers.filter(c => c.is_wholesale).length;
@@ -110,13 +173,104 @@ export default function CustomersClient({ initialCustomers }: CustomersClientPro
         </div>
       </div>
 
-      {/* Search */}
-      <div className="bg-white p-4 rounded-lg shadow mb-4">
+      {/* Search and Actions */}
+      <div className="bg-white p-4 rounded-lg shadow mb-4 flex gap-4">
         <Input
           placeholder="Search by name, email, or phone..."
           value={searchQuery}
           onChange={(e) => handleSearch(e.target.value)}
+          className="flex-1"
         />
+        
+        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+          <DialogTrigger asChild>
+            <Button>
+              <Plus className="h-4 w-4 mr-2" />
+              Add Customer
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-[500px]">
+            <form onSubmit={handleCreateCustomer}>
+              <DialogHeader>
+                <DialogTitle>Create New Customer</DialogTitle>
+                <DialogDescription>
+                  Add a new customer account. They will be able to log in with the provided credentials.
+                </DialogDescription>
+              </DialogHeader>
+              
+              <div className="grid gap-4 py-4">
+                <div className="grid gap-2">
+                  <Label htmlFor="name">Full Name *</Label>
+                  <Input
+                    id="name"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    required
+                  />
+                </div>
+                
+                <div className="grid gap-2">
+                  <Label htmlFor="email">Email *</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    required
+                  />
+                </div>
+                
+                <div className="grid gap-2">
+                  <Label htmlFor="phone">Phone</Label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  />
+                </div>
+                
+                <div className="grid gap-2">
+                  <Label htmlFor="password">Password *</Label>
+                  <Input
+                    id="password"
+                    type="password"
+                    value={formData.password}
+                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                    required
+                    minLength={8}
+                  />
+                  <p className="text-sm text-gray-500">Minimum 8 characters</p>
+                </div>
+                
+                <div className="flex items-center gap-2">
+                  <Switch
+                    id="is_wholesale"
+                    checked={formData.is_wholesale}
+                    onCheckedChange={(checked) => setFormData({ ...formData, is_wholesale: checked })}
+                  />
+                  <Label htmlFor="is_wholesale" className="cursor-pointer">
+                    Wholesale Customer
+                  </Label>
+                </div>
+              </div>
+              
+              <DialogFooter>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setDialogOpen(false)}
+                  disabled={isSubmitting}
+                >
+                  Cancel
+                </Button>
+                <Button type="submit" disabled={isSubmitting}>
+                  {isSubmitting ? 'Creating...' : 'Create Customer'}
+                </Button>
+              </DialogFooter>
+            </form>
+          </DialogContent>
+        </Dialog>
       </div>
 
       {/* Customers Table */}
