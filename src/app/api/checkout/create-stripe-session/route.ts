@@ -126,12 +126,19 @@ export async function POST(request: NextRequest) {
         productName = `${product.name} (${variantOptions})`;
       }
 
+      // Calculate VAT-inclusive price
+      // Prices from cart are ex VAT, need to add VAT for Stripe
+      const vatRate = store.vat_rate || 0;
+      const priceExVat = item.price;
+      const priceIncVat = priceExVat * (1 + vatRate);
+
       // DEBUG: Log the price calculation
       console.log('DEBUG - Stripe line item:', {
         productName,
-        itemPrice: item.price,
-        productPrice: product.price,
-        unitAmount: formatAmountForStripe(item.price),
+        priceExVat,
+        vatRate,
+        priceIncVat,
+        unitAmount: formatAmountForStripe(priceIncVat),
       });
 
       return {
@@ -146,7 +153,7 @@ export async function POST(request: NextRequest) {
               store_id: store_id,
             },
           },
-          unit_amount: formatAmountForStripe(item.price), // Price is already VAT-inclusive
+          unit_amount: formatAmountForStripe(priceIncVat), // VAT-inclusive price
         },
         quantity: item.quantity,
       };
