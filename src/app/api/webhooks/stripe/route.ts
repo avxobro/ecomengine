@@ -407,6 +407,8 @@ export async function POST(request: NextRequest) {
                   };
                 });
 
+                console.log('DEBUG - ShipStation items:', JSON.stringify(itemsForShipStation, null, 2));
+
                 const shipStationOrder = formatOrderForShipStation(
                   order.order_number,
                   customerResult.rows[0]?.email || '',
@@ -415,6 +417,8 @@ export async function POST(request: NextRequest) {
                   totalAmount,
                   shippingAmount
                 );
+
+                console.log('DEBUG - ShipStation order payload:', JSON.stringify(shipStationOrder, null, 2));
 
                 await createShipStationOrder(shipStationOrder);
                 console.log(`Order ${order.order_number} pushed to ShipStation`);
