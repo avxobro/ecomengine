@@ -27,15 +27,18 @@ export async function POST(request: NextRequest) {
     const adminEmail1 = process.env.ADMIN_ORDER_ALERTS_EMAIL_1;
     const adminEmail2 = process.env.ADMIN_ORDER_ALERTS_EMAIL_2;
 
-    // Build CC list
-    const ccList = [adminEmail1, adminEmail2].filter(Boolean);
+    if (!adminEmail1) {
+      return NextResponse.json(
+        { error: 'Admin email not configured' },
+        { status: 500 }
+      );
+    }
 
-    // Send email
-    await transporter.sendMail({
+    // Build CC list - only include if adminEmail2 exists
+    const mailOptions: any = {
       from: fromEmail,
-      to: adminEmail1, // Primary recipient
-      cc: ccList.slice(1), // CC the second email if it exists
-      subject: `New Contact Form Submission from ${name}`,
+      to: adminEmail1,
+      subject: `FairwayBrands New Message from ${name}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #333;">New Contact Form Submission</h2>
@@ -71,7 +74,15 @@ ${message}
 ---
 This email was sent from the Fairway Brands contact form.
       `,
-    });
+    };
+
+    // Add CC if second admin email exists
+    if (adminEmail2) {
+      mailOptions.cc = adminEmail2;
+    }
+
+    // Send email
+    await transporter.sendMail(mailOptions);
 
     return NextResponse.json(
       { success: true, message: 'Email sent successfully' },
