@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import OrderDetailsModal from '@/components/storefront/bubblo/OrderDetailsModal';
-import { Eye, LogOut, Pause, Play, X, Package, RefreshCw } from 'lucide-react';
+import { Eye, LogOut, X, Package, RefreshCw } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -256,33 +256,13 @@ export default function DashboardClient({ customer, orders, subscriptions, store
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {subscription.status === 'active' && !subscription.cancel_at_period_end && (
-                          <>
-                            <Button
-                              onClick={() => handleSubscriptionAction(subscription.id, 'pause')}
-                              className="bg-yellow-600 hover:bg-yellow-700 text-white"
-                              size="sm"
-                            >
-                              <Pause className="h-4 w-4 mr-1" />
-                              Pause
-                            </Button>
-                            <Button
-                              onClick={() => handleSubscriptionAction(subscription.id, 'cancel')}
-                              className="bg-red-600 hover:bg-red-700 text-white"
-                              size="sm"
-                            >
-                              <X className="h-4 w-4 mr-1" />
-                              Cancel
-                            </Button>
-                          </>
-                        )}
-                        {subscription.status === 'paused' && (
                           <Button
-                            onClick={() => handleSubscriptionAction(subscription.id, 'resume')}
-                            className="bg-green-600 hover:bg-green-700 text-white"
+                            onClick={() => handleSubscriptionAction(subscription.id, 'cancel')}
+                            className="bg-red-600 hover:bg-red-700 text-white"
                             size="sm"
                           >
-                            <Play className="h-4 w-4 mr-1" />
-                            Resume
+                            <X className="h-4 w-4 mr-1" />
+                            Cancel
                           </Button>
                         )}
                         {subscription.cancel_at_period_end && (
@@ -370,16 +350,10 @@ export default function DashboardClient({ customer, orders, subscriptions, store
           <AlertDialogHeader>
             <AlertDialogTitle>
               {subscriptionAction?.action === 'cancel' && 'Cancel Subscription?'}
-              {subscriptionAction?.action === 'pause' && 'Pause Subscription?'}
-              {subscriptionAction?.action === 'resume' && 'Resume Subscription?'}
             </AlertDialogTitle>
             <AlertDialogDescription>
               {subscriptionAction?.action === 'cancel' && 
                 'Your subscription will remain active until the end of the current billing period, then it will be cancelled. You can resume it anytime before then.'}
-              {subscriptionAction?.action === 'pause' && 
-                'Your subscription will be paused. You can resume it anytime.'}
-              {subscriptionAction?.action === 'resume' && 
-                'Your subscription will be resumed and billing will continue.'}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
