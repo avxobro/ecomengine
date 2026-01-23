@@ -10,11 +10,6 @@ export default function Header() {
                             Fairway Brands
                         </Link>
                     </div>
-                    <nav className="hidden md:flex space-x-8">
-                        <Link href="#contact" className="text-sm font-medium text-gray-700 hover:text-black transition-colors">
-                            Contact
-                        </Link>
-                    </nav>
                     <div className="flex items-center">
                         <Link
                             href="#contact"
