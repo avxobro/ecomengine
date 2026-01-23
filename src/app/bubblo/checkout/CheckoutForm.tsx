@@ -465,7 +465,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
               <div className="border-t pt-4 space-y-2">
                 <div className="flex justify-between text-gray-700">
                   <span>Subtotal</span>
-                  <span className="font-semibold">£{vatBreakdown.itemsSubtotal.toFixed(2)}</span>
+                  <span className="font-semibold">£{itemsTotal.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-gray-700">
                   <span>Shipping ({shippingMethod === 'next_day' ? 'Next Day' : 'Standard'})</span>
@@ -473,14 +473,14 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                     {shippingCost === 0 ? (
                       <span className="text-green-600">FREE</span>
                     ) : (
-                      `£${vatBreakdown.shippingSubtotal.toFixed(2)}`
+                      `£${shippingTotal.toFixed(2)}`
                     )}
                   </span>
                 </div>
                 {vatBreakdown.isVatRegistered && vatBreakdown.totalVat > 0 && (
-                  <div className="flex justify-between text-gray-700">
+                  <div className="flex justify-between text-sm text-gray-600">
                     <span>VAT ({formatVATRate(vatBreakdown.vatRate)})</span>
-                    <span className="font-semibold">£{vatBreakdown.totalVat.toFixed(2)}</span>
+                    <span className="font-medium">£{vatBreakdown.totalVat.toFixed(2)}</span>
                   </div>
                 )}
 

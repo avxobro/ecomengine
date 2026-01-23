@@ -25,7 +25,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
             <div>
               <Link href={link('')} className="mb-4 block hover:opacity-80 transition-opacity">
                 <img 
-                  src="/images/content/bubblo-white-logo.png" 
+                  src="/images/content/bubblo-black-logo.png" 
                   alt="Bubblo" 
                   className="h-12 w-auto"
                 />
