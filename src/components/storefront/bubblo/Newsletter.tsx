@@ -68,7 +68,7 @@ export default function Newsletter({ storeId }: NewsletterProps) {
           <button
             type="submit"
             disabled={loading}
-            className="bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black px-8 py-6 rounded-full shadow-xl hover:shadow-2xl transition-all uppercase disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center"
+            className="bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black px-8 py-6 rounded-full shadow-xl hover:shadow-2xl transition-all uppercase disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center"
           >
             {loading ? 'Subscribing...' : 'Subscribe'}
             {!loading && <ArrowRight className="ml-2 h-5 w-5" />}

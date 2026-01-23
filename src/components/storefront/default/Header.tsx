@@ -58,7 +58,7 @@ export default function Header({ store, categories, brands, basePath }: Storefro
             
             {categories.length > 0 && (
               <div className="relative group">
-                <button className="text-gray-700 hover:text-gray-900 font-medium">
+                <button className="text-gray-700 hover:text-gray-900 font-medium cursor-pointer">
                   Categories
                 </button>
                 <div className="absolute top-full left-0 mt-2 w-48 bg-white shadow-lg rounded-md py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
@@ -77,7 +77,7 @@ export default function Header({ store, categories, brands, basePath }: Storefro
 
             {brands.length > 0 && (
               <div className="relative group">
-                <button className="text-gray-700 hover:text-gray-900 font-medium">
+                <button className="text-gray-700 hover:text-gray-900 font-medium cursor-pointer">
                   Brands
                 </button>
                 <div className="absolute top-full left-0 mt-2 w-48 bg-white shadow-lg rounded-md py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">

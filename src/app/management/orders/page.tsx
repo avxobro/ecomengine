@@ -24,12 +24,18 @@ export default async function OrdersPage() {
       c.name as customer_name,
       c.email as customer_email,
       s.name as store_name,
-      COUNT(oi.id) as item_count
+      COUNT(oi.id) as item_count,
+      CASE 
+        WHEN so.subscription_id IS NOT NULL THEN TRUE 
+        ELSE FALSE 
+      END as is_subscription_order,
+      so.subscription_id
     FROM orders o
     LEFT JOIN customers c ON o.customer_id = c.id
     LEFT JOIN stores s ON o.store_id = s.id
     LEFT JOIN order_items oi ON o.id = oi.order_id
-    GROUP BY o.id, c.name, c.email, s.name
+    LEFT JOIN subscription_orders so ON o.id = so.order_id
+    GROUP BY o.id, c.name, c.email, s.name, so.subscription_id
     ORDER BY o.created_at DESC
   `);
 

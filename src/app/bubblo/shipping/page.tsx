@@ -53,7 +53,7 @@ export default async function ShippingPage() {
                   </div>
                   <div>
                     <h3 className="text-2xl font-black text-[#0F140A] uppercase font-zalando">Standard</h3>
-                    <p className="text-base text-gray-600 font-bold">3-5 business days</p>
+                    <p className="text-base text-gray-600 font-bold">2 business days</p>
                   </div>
                 </div>
                 <p className="text-5xl font-black text-[#FF4A5D] mb-3 font-zalando">£4.99</p>

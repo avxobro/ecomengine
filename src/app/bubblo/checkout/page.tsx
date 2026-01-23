@@ -4,6 +4,8 @@ import { redirect, notFound } from 'next/navigation';
 import pool from '@/lib/db';
 import { Store } from '@/lib/types';
 import CheckoutForm from './CheckoutForm';
+import SubscriptionCheckoutForm from './SubscriptionCheckoutForm';
+import { headers } from 'next/headers';
 
 export async function generateMetadata() {
   const result = await pool.query(
@@ -19,7 +21,10 @@ export async function generateMetadata() {
   };
 }
 
-export default async function CheckoutPage() {
+export default async function CheckoutPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
+  const params = await searchParams;
+  const isSubscription = params.type === 'subscription';
+
   // Verify store exists
   const storeResult = await pool.query(
     'SELECT * FROM stores WHERE slug = $1 AND is_active = true',
@@ -61,16 +66,27 @@ export default async function CheckoutPage() {
       {/* Hero Section */}
       <div className="bg-[#FFEE3E] py-12 text-center border-b-4 border-[#0F140A]">
         <div className="max-w-7xl mx-auto px-4">
-          <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-2 uppercase font-zalando">Checkout</h1>
-          <p className="text-xl font-bold text-[#0F140A]">Complete your order 🛒</p>
+          <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-2 uppercase font-zalando">
+            {isSubscription ? 'Subscription Checkout' : 'Checkout'}
+          </h1>
+          <p className="text-xl font-bold text-[#0F140A]">
+            {isSubscription ? 'Set up your recurring order 🔄' : 'Complete your order 🛒'}
+          </p>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 py-12">
-        <CheckoutForm 
-          store={store}
-          customer={customer}
-        />
+        {isSubscription ? (
+          <SubscriptionCheckoutForm 
+            store={store}
+            customer={customer}
+          />
+        ) : (
+          <CheckoutForm 
+            store={store}
+            customer={customer}
+          />
+        )}
       </div>
     </div>
   );

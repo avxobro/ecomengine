@@ -75,7 +75,7 @@ export default function OrderDetailsModal({ order, isOpen, onClose, onFetchItems
             </div>
             <button
               onClick={onClose}
-              className="hover:bg-[#0F140A]/10 p-2 rounded-full transition-colors"
+              className="hover:bg-[#0F140A]/10 p-2 rounded-full transition-colors cursor-pointer"
             >
               <X className="h-6 w-6" />
             </button>

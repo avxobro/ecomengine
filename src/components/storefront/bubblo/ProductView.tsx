@@ -282,7 +282,7 @@ export default function BubbloProductView({
                         <button
                           key={option.value}
                           onClick={() => handleOptionChange(optionName, option.value)}
-                          className={`flex-1 py-3 rounded-full font-black text-lg transition-all ${
+                          className={`flex-1 py-3 rounded-full font-black text-lg transition-all cursor-pointer ${
                             selectedOptions[optionName] === option.value
                               ? 'bg-[#0F140A] text-white'
                               : 'text-[#0F140A] hover:bg-gray-100'
@@ -324,7 +324,7 @@ export default function BubbloProductView({
                 <button
                   onClick={() => handleQuantityChange(-1)}
                   disabled={quantity <= 1}
-                  className="bg-[#0F140A] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl transition-colors"
+                  className="bg-[#0F140A] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   <Minus className="h-6 w-6" />
                 </button>
@@ -334,7 +334,7 @@ export default function BubbloProductView({
                 <button
                   onClick={() => handleQuantityChange(1)}
                   disabled={quantity >= availableQuantity}
-                  className="bg-[#0F140A] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl transition-colors"
+                  className="bg-[#0F140A] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   <Plus className="h-6 w-6" />
                 </button>
@@ -346,7 +346,7 @@ export default function BubbloProductView({
               <button
                 onClick={() => handleAddToCart(true)}
                 disabled={availableQuantity === 0 || !selectedVariant}
-                className="w-full bg-[#FFEE3E] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-[#0F140A] hover:text-white py-6 rounded-full font-black text-xl shadow-xl hover:shadow-2xl transition-all"
+                className="w-full bg-[#FFEE3E] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-[#0F140A] hover:text-white py-6 rounded-full font-black text-xl shadow-xl hover:shadow-2xl transition-all cursor-pointer disabled:cursor-not-allowed"
               >
                 <div className="flex flex-col items-center">
                   <span>Subscribe & Save 15%</span>
@@ -357,7 +357,7 @@ export default function BubbloProductView({
               <button
                 onClick={() => handleAddToCart(false)}
                 disabled={availableQuantity === 0 || !selectedVariant}
-                className="w-full bg-[#0F140A] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-white py-6 rounded-full font-black text-xl shadow-xl hover:shadow-2xl transition-all"
+                className="w-full bg-[#0F140A] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-white py-6 rounded-full font-black text-xl shadow-xl hover:shadow-2xl transition-all cursor-pointer disabled:cursor-not-allowed"
               >
                 <div className="flex flex-col items-center">
                   <span>One-Time Purchase</span>

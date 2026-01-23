@@ -29,7 +29,7 @@ export default function WishlistButton({
       <button
         onClick={handleClick}
         disabled={loading}
-        className={`group ${className}`}
+        className={`group cursor-pointer ${className}`}
         title={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
       >
         <Heart 
