@@ -140,6 +140,12 @@ class EmailClient {
       } else if (status === 'refunded') {
         badgeClass = 'status-refunded';
         badgeText = 'REFUNDED';
+      } else if (status === 'delivered') {
+        badgeClass = 'status-delivered';
+        badgeText = 'DELIVERED';
+      } else if (status === 'processing') {
+        badgeClass = 'status-processing';
+        badgeText = 'PROCESSING';
       }
       
       if (badgeClass && badgeText) {
@@ -163,6 +169,12 @@ class EmailClient {
         contentHtml = `<p>We've cancelled your order as requested. If you've already been charged, a refund will be processed within 5-10 business days.</p>`;
       } else if (status === 'refunded') {
         contentHtml = `<p>Your refund has been processed. The amount will be credited back to your original payment method within 5-10 business days.</p>`;
+      } else if (status === 'delivered') {
+        contentHtml = `<p>Your order has been delivered! We hope you enjoy your purchase.</p>`;
+      } else if (status === 'processing') {
+        contentHtml = `<p>Your order is being processed and will be shipped soon.</p>`;
+      } else {
+        contentHtml = `<p>Your order status has been updated to: <strong>${data.order_status}</strong></p>`;
       }
       
       html = html.replace(/\{\{ORDER_UPDATE_CONTENT\}\}/g, contentHtml);
@@ -285,7 +297,17 @@ class EmailClient {
    * Get brand URL
    */
   private getBrandUrl(brand: StoreBrand): string {
-    return brand === 'bubblo' ? 'https://www.drinkbubblo.com' : 'https://www.drinkfonzo.com';
+    // Check for brand-specific domain env vars first
+    if (brand === 'bubblo' && process.env.BUBBLO_DOMAIN) {
+      return `https://${process.env.BUBBLO_DOMAIN}`;
+    }
+    if (brand === 'fonzo' && process.env.FONZO_DOMAIN) {
+      return `https://${process.env.FONZO_DOMAIN}`;
+    }
+    
+    // Shared domain - include brand prefix
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
+    return `${baseUrl}/${brand}`;
   }
 
   /**

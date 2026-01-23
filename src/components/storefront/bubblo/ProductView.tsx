@@ -247,7 +247,7 @@ export default function BubbloProductView({
             <div className="mb-6">
               {availableQuantity > 0 ? (
                 <p className="text-[#0F140A] font-bold">
-                  ✓ In Stock ({availableQuantity} available)
+                  ✓ In Stock
                 </p>
               ) : (
                 <p className="text-[#FF4A5D] font-bold">

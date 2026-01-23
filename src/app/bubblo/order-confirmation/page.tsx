@@ -83,7 +83,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
               <p className="text-sm font-bold text-[#0F140A] mb-6">
                 Your payment was successful! We're processing your order. You'll receive a confirmation email shortly.
               </p>
-              <Link href="/bubblo/account/dashboard">
+              <Link href="/account/dashboard">
                 <Button className="w-full bg-[#FF4A5D] hover:bg-[#0F140A] text-white font-black uppercase">
                   View My Orders
                 </Button>

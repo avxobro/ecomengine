@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import pool from '@/lib/db';
 import { getAdminCookie } from '@/lib/auth/cookies';
 import { verifyToken } from '@/lib/auth/jwt';
+import { sendOrderStatusEmail } from '@/lib/emails/send-order-status-email';
 
 // PUT update order status
 export async function PUT(
@@ -16,7 +17,7 @@ export async function PUT(
     }
 
     const { id } = await params;
-    const { status } = await request.json();
+    const { status, tracking_number, tracking_url, refund_amount, refund_reason } = await request.json();
 
     if (!status) {
       return NextResponse.json(
@@ -25,6 +26,22 @@ export async function PUT(
       );
     }
 
+    // Get current order status before update
+    const currentOrder = await pool.query(
+      'SELECT status FROM orders WHERE id = $1',
+      [id]
+    );
+
+    if (currentOrder.rows.length === 0) {
+      return NextResponse.json(
+        { error: 'Order not found' },
+        { status: 404 }
+      );
+    }
+
+    const oldStatus = currentOrder.rows[0].status;
+
+    // Update order status
     const result = await pool.query(
       `UPDATE orders 
        SET status = $1, updated_at = CURRENT_TIMESTAMP
@@ -33,11 +50,19 @@ export async function PUT(
       [status, id]
     );
 
-    if (result.rows.length === 0) {
-      return NextResponse.json(
-        { error: 'Order not found' },
-        { status: 404 }
-      );
+    // Send email notification if status changed
+    if (oldStatus !== status) {
+      // Send email asynchronously (don't wait for it)
+      sendOrderStatusEmail({
+        orderId: id,
+        newStatus: status,
+        trackingNumber: tracking_number,
+        trackingUrl: tracking_url,
+        refundAmount: refund_amount,
+        refundReason: refund_reason,
+      }).catch(err => {
+        console.error('Failed to send order status email:', err);
+      });
     }
 
     return NextResponse.json(result.rows[0]);

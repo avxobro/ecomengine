@@ -233,15 +233,26 @@ export async function POST(request: NextRequest) {
 
           // Calculate VAT breakdown from total amount
           const totalAmount = (session.amount_total || 0) / 100;
-          let subtotalAmount = totalAmount;
+          
+          // Extract shipping cost from Stripe session
+          // Stripe includes shipping in total_details
+          const shippingCostDetails = session.total_details?.amount_shipping || 0;
+          const shippingAmount = shippingCostDetails / 100;
+          
+          let subtotalAmount = totalAmount - shippingAmount;
           let vatAmount = 0;
-          let shippingAmount = 0;
           let shippingVatAmount = 0;
 
           if (vat_registered && vat_rate > 0) {
-            // Reverse calculate from VAT-inclusive total
-            subtotalAmount = Math.round((totalAmount / (1 + vat_rate)) * 100) / 100;
-            vatAmount = Math.round((totalAmount - subtotalAmount) * 100) / 100;
+            // Reverse calculate from VAT-inclusive amounts
+            const itemsExVat = Math.round((subtotalAmount / (1 + vat_rate)) * 100) / 100;
+            const itemsVat = Math.round((subtotalAmount - itemsExVat) * 100) / 100;
+            
+            const shippingExVat = Math.round((shippingAmount / (1 + vat_rate)) * 100) / 100;
+            shippingVatAmount = Math.round((shippingAmount - shippingExVat) * 100) / 100;
+            
+            subtotalAmount = itemsExVat;
+            vatAmount = itemsVat;
           }
 
           // Create order with VAT information
@@ -485,9 +496,6 @@ export async function POST(request: NextRequest) {
                   }),
                   payment_status: 'Paid',
                   order_total: `£${totalAmount.toFixed(2)}`,
-                  subtotal_amount: subtotalAmount !== totalAmount ? `£${subtotalAmount.toFixed(2)}` : null,
-                  vat_amount: vatAmount > 0 ? `£${vatAmount.toFixed(2)}` : null,
-                  vat_rate: vat_rate > 0 ? `${(vat_rate * 100).toFixed(1)}%` : null,
                   shipping_amount: shippingAmount > 0 ? `£${shippingAmount.toFixed(2)}` : null,
                   shipping_address: shippingAddressHtml,
                   order_items: orderItems,
