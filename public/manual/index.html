@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fairway Brands Platform Manual</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Sidebar Menu -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1>Fairway Brands</h1>
+            <div class="version">v1.2</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-link active">Welcome</a></li>
+
+            <li class="nav-category">Core Platform</li>
+            <li><a href="core.html#dashboard" class="nav-link">Dashboard</a></li>
+            <li><a href="core.html#products" class="nav-link">Product Management</a></li>
+            <li><a href="core.html#inventory" class="nav-link">Inventory Control</a></li>
+
+            <li class="nav-category">Sales & Operations</li>
+            <li><a href="ops.html#orders" class="nav-link">Order Processing</a></li>
+            <li><a href="ops.html#shipping" class="nav-link">Shipping (ShipStation)</a></li>
+            <li><a href="ops.html#subscriptions" class="nav-link">Subscriptions</a></li>
+
+            <li class="nav-category">Customers & Marketing</li>
+            <li><a href="customers.html#customers" class="nav-link">Customer Profiles</a></li>
+            <li><a href="customers.html#wholesale" class="nav-link">Wholesale Portal</a></li>
+            <li><a href="customers.html#discounts" class="nav-link">Discounts & Promos</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+        <!-- Welcome Section -->
+        <section id="welcome">
+            <div class="page-header">
+                <h1>Welcome to Fairway Brands</h1>
+                <div class="subtitle">Complete documentation for the multi-brand e-commerce engine.</div>
+            </div>
+
+            <p>Welcome to the Fairway Brands Management Platform. This comprehensive system gives you full control over
+                your multi-brand e-commerce operations, allowing you to manage products, orders, inventory, and
+                customers across all your storefronts (Bubblo, Fonzo, etc.) from a single interface.</p>
+
+            <h3>How to use this manual</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4><a href="core.html" style="text-decoration:none; color:inherit;">Core Platform</a></h4>
+                    <p>Start here to understand the basics: Dashboard analytics, creating products, and managing
+                        inventory.</p>
+                    <a href="core.html"
+                        style="color:var(--primary-color); text-decoration:none; font-weight:600; font-size:0.9rem;">Go
+                        to Core Docs &rarr;</a>
+                </div>
+                <div class="feature-card">
+                    <h4><a href="ops.html" style="text-decoration:none; color:inherit;">Sales Strategy</a></h4>
+                    <p>Learn how to process orders, handle shipping, and manage recurring revenue with subscriptions.
+                    </p>
+                    <a href="ops.html"
+                        style="color:var(--primary-color); text-decoration:none; font-weight:600; font-size:0.9rem;">Go
+                        to Ops Docs &rarr;</a>
+                </div>
+                <div class="feature-card">
+                    <h4><a href="customers.html" style="text-decoration:none; color:inherit;">Customer Growth</a></h4>
+                    <p>Deep dive into CRM features, wholesale B2B portals, and discount engine mechanics.</p>
+                    <a href="customers.html"
+                        style="color:var(--primary-color); text-decoration:none; font-weight:600; font-size:0.9rem;">Go
+                        to Customer Docs &rarr;</a>
+                </div>
+            </div>
+
+            <div class="note">
+                <strong>Tip:</strong> This documentation is live. As the platform evolves, this guide will be updated to
+                reflect new features and capabilities.
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Simple script to highlight active section in sidebar and handle cross-page highlighting
+        document.addEventListener('DOMContentLoaded', () => {
+            const links = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            // Set active page immediately
+            const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+            links.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('active-page');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core Platform | Fairway Brands Manual</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Sidebar Menu -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1>Fairway Brands</h1>
+            <div class="version">v1.2</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-link">Welcome</a></li>
+
+            <li class="nav-category">Core Platform</li>
+            <li><a href="core.html#dashboard" class="nav-link">Dashboard</a></li>
+            <li><a href="core.html#products" class="nav-link">Product Management</a></li>
+            <li><a href="core.html#inventory" class="nav-link">Inventory Control</a></li>
+
+            <li class="nav-category">Sales & Operations</li>
+            <li><a href="ops.html#orders" class="nav-link">Order Processing</a></li>
+            <li><a href="ops.html#shipping" class="nav-link">Shipping (ShipStation)</a></li>
+            <li><a href="ops.html#subscriptions" class="nav-link">Subscriptions</a></li>
+
+            <li class="nav-category">Customers & Marketing</li>
+            <li><a href="customers.html#customers" class="nav-link">Customer Profiles</a></li>
+            <li><a href="customers.html#wholesale" class="nav-link">Wholesale Portal</a></li>
+            <li><a href="customers.html#discounts" class="nav-link">Discounts & Promos</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+        <div class="breadcrumb">
+            <a href="index.html">Manual</a>
+            <span class="sep">/</span>
+            <span>Core Platform</span>
+        </div>
+
+        <div class="page-header">
+            <h1>Core Platform</h1>
+            <div class="subtitle">Detailed guide to the foundational elements of the Fairway Brands engine: Dashboard,
+                Products, and Inventory.</div>
+        </div>
+
+        <!-- Dashboard -->
+        <section id="dashboard">
+            <h2>Dashboard Command Center</h2>
+            <p>The Dashboard is the first screen you encounter. It is designed to give you an immediate pulse check on
+                the health of your business across all storefronts (Bubblo, Fonzo, etc.).</p>
+
+            <h3>Real-Time Analytics</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>Total Revenue</h4>
+                    <p>Gross sales volume for the current period. This includes all completed transactions before
+                        refunds or deductions.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Active Orders</h4>
+                    <p>The number of orders currently in the <code>Pending</code> or <code>Confirmed</code> state that
+                        require immediate fulfillment action.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Low Stock Alerts</h4>
+                    <p>Immediate warnings for products that have dipped below their safety stock threshold.</p>
+                </div>
+            </div>
+
+            <h3>Timeframe Controls</h3>
+            <p>You can toggle the dashboard view between <strong>Today</strong>, <strong>Last 7 Days</strong>, and
+                <strong>Last 30 Days</strong>. These filters apply to all revenue graphs and order counts, allowing you
+                to spot trends or immediate issues.</p>
+        </section>
+
+        <!-- Product Management -->
+        <section id="products">
+            <h2>Product Management Deep Dive</h2>
+            <p>The Product Management suite is the heart of the platform. It allows for complex configurations to
+                support varied business models including direct-to-consumer and wholesale.</p>
+
+            <h3>1. General Information</h3>
+            <p>Every product starts with the basics. Ensure these are optimized for both internal identification and
+                customer SEO.</p>
+            <ul>
+                <li><strong>Title:</strong> The public-facing name of the product.</li>
+                <li><strong>Slug:</strong> The URL handle (e.g., <code>/products/cherry-bubblo</code>). This is
+                    auto-generated but can be customized.</li>
+                <li><strong>Description:</strong> Supports rich text HTML. Use this for marketing copy, ingredients, and
+                    usage instructions.</li>
+            </ul>
+
+            <h3>2. Multi-Store Architecture</h3>
+            <div class="note">
+                <strong>Critical Feature:</strong> A single product record can be published to multiple storefronts
+                simultaneously.
+            </div>
+            <p>In the "Publishing" sidebar of the product editor, you can toggle visibility for:</p>
+            <ul>
+                <li><strong>Bubblo Store:</strong> The main consumer facing brand.</li>
+                <li><strong>Fonzo Store:</strong> The secondary brand outlet.</li>
+                <li><strong>Wholesale Portal:</strong> Whether this product is visible to B2B customers.</li>
+            </ul>
+
+            <h3>3. Pricing & Tax</h3>
+            <ul>
+                <li><strong>Price:</strong> The selling price.</li>
+                <li><strong>Compare-at Price:</strong> The "original" price, used to show a strikethrough sale effect.
+                </li>
+                <li><strong>Cost per Item:</strong> Internal use only. Used to calculate profit margins and COGS
+                    reports.</li>
+                <li><strong>Tax Category:</strong> Assign specific tax rules (e.g., Standard Rate, Reduced Rate, Zero
+                    Rated) depending on the region and product type.</li>
+            </ul>
+
+            <h3>4. Complex Variants</h3>
+            <p>For products with multiple options (Size, Color, Flavor), the platform uses a <strong>Variant
+                    Matrix</strong>.</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>Option Sets</h4>
+                    <p>Define keys like "Flavor" and values like "Grape", "Orange". The system generates all
+                        permutations.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>SKU Overrides</h4>
+                    <p>Each variant has its own unique SKU (Stock Keeping Unit) and Barcode (EAN/UPC), crucial for
+                        warehouse scanning.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Variant Pricing</h4>
+                    <p>Override the base price for specific variants (e.g., the "Large" size costs more).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inventory -->
+        <section id="inventory">
+            <h2>Inventory Control System</h2>
+            <p>The inventory engine prevents overselling and helps you plan restocking. It operates on a
+                <strong>First-In-First-Allocated</strong> basis.</p>
+
+            <h3>The Reservation Model</h3>
+            <p>When a customer adds an item to their cart, the system checks availability. Upon <strong>Checkout
+                    Initialization</strong>, stock is hard-reserved for 15 minutes.</p>
+            <ul>
+                <li>If purchase completes: Inventory is permanently deducted.</li>
+                <li>If time expires or cart is abandoned: The reservation is released back to the general pool.</li>
+            </ul>
+
+            <h3>Stock Adjustments</h3>
+            <p>Never simply "edit" a number. Use the <strong>Adjustment</strong> workflow to trace <em>why</em> stock
+                changed:</p>
+            <ul>
+                <li><strong>Received:</strong> New stock arriving from a supplier (Increases stock).</li>
+                <li><strong>Damage/Loss:</strong> Stock broken or lost in warehouse (Decreases stock).</li>
+                <li><strong>Correction:</strong> Fixing a counting error.</li>
+            </ul>
+
+            <div class="note note-warning">
+                <strong>Warning:</strong> Adjustments are immutable ledger entries. They cannot be deleted once
+                committed, only corrected with a counter-adjustment.
+            </div>
+
+            <h3>Low Stock Thresholds</h3>
+            <p>Set a "Low Stock" value (e.g., 10 units) for vital products. When inventory dips below this number:</p>
+            <ol>
+                <li>The item is flagged on the Dashboard.</li>
+                <li>An email notification is sent to the operations manager.</li>
+                <li>(Optional) The product can be automatically hidden from the storefront to prevent backorders.</li>
+            </ol>
+        </section>
+
+    </main>
+
+    <script>
+        // Active state handling for sidebar
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentPath = window.location.pathname.split('/').pop();
+            const links = document.querySelectorAll('.nav-link');
+
+            links.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (linkHref.includes('core.html')) { // Highlight page match
+                    link.classList.add('active-page');
+                }
+            });
+
+            // Scroll Spy for TOC
+            const sections = document.querySelectorAll('section');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                links.forEach(link => {
+                    const href = link.getAttribute('href');
+                    // Check if link points to this page and this section
+                    if (href.includes('core.html') && href.includes('#' + current)) {
+                        link.classList.add('active');
+                    } else if (current) {
+                        link.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers & Marketing | Fairway Brands Manual</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Sidebar Menu -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1>Fairway Brands</h1>
+            <div class="version">v1.2</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-link">Welcome</a></li>
+
+            <li class="nav-category">Core Platform</li>
+            <li><a href="core.html#dashboard" class="nav-link">Dashboard</a></li>
+            <li><a href="core.html#products" class="nav-link">Product Management</a></li>
+            <li><a href="core.html#inventory" class="nav-link">Inventory Control</a></li>
+
+            <li class="nav-category">Sales & Operations</li>
+            <li><a href="ops.html#orders" class="nav-link">Order Processing</a></li>
+            <li><a href="ops.html#shipping" class="nav-link">Shipping (ShipStation)</a></li>
+            <li><a href="ops.html#subscriptions" class="nav-link">Subscriptions</a></li>
+
+            <li class="nav-category">Customers & Marketing</li>
+            <li><a href="customers.html#customers" class="nav-link">Customer Profiles</a></li>
+            <li><a href="customers.html#wholesale" class="nav-link">Wholesale Portal</a></li>
+            <li><a href="customers.html#discounts" class="nav-link">Discounts & Promos</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+        <div class="breadcrumb">
+            <a href="index.html">Manual</a>
+            <span class="sep">/</span>
+            <span>Customers & Marketing</span>
+        </div>
+
+        <div class="page-header">
+            <h1>Customers & Marketing</h1>
+            <div class="subtitle">Tools to manage relationships, drive growth, and handle B2B partners.</div>
+        </div>
+
+        <!-- Customers -->
+        <section id="customers">
+            <h2>Customer Profiles (CRM)</h2>
+            <p>The "People" database is a shared resource across all stores. A customer who signs up on Bubblo using the
+                same email as on Fonzo is recognized as a single identity.</p>
+
+            <h3>The 360° Profile</h3>
+            <p>Clicking into a customer record reveals:</p>
+            <ul>
+                <li><strong>Identity:</strong> Name, Email, Phone, and standard Billing/Shipping addresses.</li>
+                <li><strong>Activity Feed:</strong> A chronological timeline of every login, cart abandonment, purchase,
+                    and support ticket.</li>
+                <li><strong>Metrics:</strong>
+                    <ul>
+                        <li><em>LTV (Lifetime Value):</em> Total revenue generated.</li>
+                        <li><em>AOV (Average Order Value):</em> Metric for spending habits.</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="note">
+                <strong>GDPR Compliance:</strong> The platform includes a "Right to be Forgotten" tool. Using the
+                <strong>Anonymize</strong> button will permanently scrub PII (Personally Identifiable Information) while
+                keeping transaction data for accounting.
+            </div>
+        </section>
+
+        <!-- Wholesale -->
+        <section id="wholesale">
+            <h2>Wholesale Portal (B2B)</h2>
+            <p>The Wholesale Portal acts as a "Store-within a Store". It is hidden from the public internet and search
+                engines.</p>
+
+            <h3>Onboarding Partners</h3>
+            <ol>
+                <li><strong>Application:</strong> Prospective stockists fill out a form at
+                    <code>/wholesale/apply</code>.</li>
+                <li><strong>Review:</strong> You receive an email alert. Review their Companies House details in the
+                    CRM.</li>
+                <li><strong>Approval:</strong> Toggle the "Is Wholesale" flag on their customer profile.</li>
+                <li><strong>Invite:</strong> The system sends an activation link to set their password.</li>
+            </ol>
+
+            <h3>Tax & Pricing Models</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>Ex VAT Pricing</h4>
+                    <p>Wholesale customers typically see prices excluding VAT until checkout, unlike retail customers
+                        who see VAT-inclusive prices.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>MOQ Enforcment</h4>
+                    <p>You can set "Minimum Order Quantities" or "Minimum Order Values" (e.g., £150) that must be met
+                        before checkout is allowed.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Invoice Terms</h4>
+                    <p>Enable "Net 30" or "Net 60" payment terms for trusted partners, allowing them to bypass credit
+                        card payment.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Discounts -->
+        <section id="discounts">
+            <h2>Discounts & Promotions</h2>
+            <p>The Discount Engine is dynamic and rule-based, supporting both unique coupon codes and automatic
+                cart-level promotions.</p>
+
+            <h3>Discount Types</h3>
+            <ul>
+                <li><strong>Percentage Off:</strong> <code>SUMMER20</code> for 20% off.</li>
+                <li><strong>Fixed Amount:</strong> <code>WELCOME10</code> for £10 off.</li>
+                <li><strong>Free Shipping:</strong> Waives the delivery fee if conditions are met.</li>
+                <li><strong>Buy X Get Y:</strong> "Buy 2 Tubs, Get a Free Shaker".</li>
+            </ul>
+
+            <h3>Guardrails & Usage Limits</h3>
+            <p>Prevent abuse of your promotions with granular settings:</p>
+            <ul>
+                <li><strong>One use per customer:</strong> Limits the code to a single use per unique email address.
+                </li>
+                <li><strong>Total Usage Limit:</strong> Hard cap (e.g., "First 500 orders only").</li>
+                <li><strong>Date Scheduling:</strong> Set a start and end date (e.g., Black Friday weekend). The code
+                    will automatically expire.</li>
+                <li><strong>Minimum Spend:</strong> "Save £5 on orders over £50".</li>
+            </ul>
+
+            <div class="note note-warning">
+                <strong>Stacking:</strong> By default, discount codes do <em>not</em> stack. A customer can only use one
+                code per checkout.
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentPath = window.location.pathname.split('/').pop();
+            const links = document.querySelectorAll('.nav-link');
+
+            // Sidebar Active State (Page Matching)
+            links.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (linkHref.includes('customers.html')) {
+                    link.classList.add('active-page');
+                }
+            });
+
+            // Scroll Spy
+            const sections = document.querySelectorAll('section');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                links.forEach(link => {
+                    const href = link.getAttribute('href');
+                    if (href.includes('customers.html') && href.includes('#' + current)) {
+                        link.classList.add('active');
+                    } else if (current) {
+                        link.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

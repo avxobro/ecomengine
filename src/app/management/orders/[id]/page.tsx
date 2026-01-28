@@ -11,6 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { OrderControls } from '@/components/management/OrderControls';
 
 interface OrderDetailsPageProps {
   params: Promise<{ id: string }>;
@@ -33,13 +34,13 @@ async function getOrderDetails(orderId: string) {
 
 export default async function OrderDetailsPage({ params }: OrderDetailsPageProps) {
   const token = await getAdminCookie();
-  
+
   if (!token) {
     redirect('/management/login');
   }
 
   const admin = await verifyToken(token);
-  
+
   if (!admin) {
     redirect('/management/login');
   }
@@ -62,7 +63,7 @@ export default async function OrderDetailsPage({ params }: OrderDetailsPageProps
         >
           ← Back to Orders
         </a>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between mb-6">
           <div>
             <h1 className="text-3xl font-bold text-gray-900">Order Details</h1>
             <p className="text-gray-600 mt-2">Order #{order.order_number}</p>
@@ -71,6 +72,14 @@ export default async function OrderDetailsPage({ params }: OrderDetailsPageProps
             {order.status}
           </Badge>
         </div>
+
+        <OrderControls
+          orderId={order.id}
+          orderStatus={order.status}
+          paymentStatus={payment?.status}
+          paymentTotal={parseFloat(order.total_amount)}
+          stripePaymentId={payment?.stripe_payment_id}
+        />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
@@ -219,7 +228,7 @@ export default async function OrderDetailsPage({ params }: OrderDetailsPageProps
                     {item.product_name}
                     {item.vat_amount && parseFloat(item.vat_amount) > 0 && (
                       <div className="text-xs text-gray-500">
-                        Subtotal: £{parseFloat(item.subtotal_amount || item.price_at_purchase * item.quantity).toFixed(2)} + 
+                        Subtotal: £{parseFloat(item.subtotal_amount || item.price_at_purchase * item.quantity).toFixed(2)} +
                         VAT: £{parseFloat(item.vat_amount).toFixed(2)}
                       </div>
                     )}
