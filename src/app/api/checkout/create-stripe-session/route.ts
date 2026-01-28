@@ -10,13 +10,13 @@ import Stripe from 'stripe';
 export async function POST(request: NextRequest) {
   try {
     const token = await getCustomerCookie();
-    
+
     if (!token) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     const customer = await verifyToken(token);
-    
+
     if (!customer) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
     const forwardedHost = request.headers.get('x-forwarded-host');
     const host = request.headers.get('host');
     const originalHostname = (forwardedHost || host || '').split(':')[0].toLowerCase();
-    
+
     // Determine if this is a custom domain request
     const domainToStore: Record<string, string> = {
       'drinkbubblo.com': 'bubblo',
@@ -59,13 +59,13 @@ export async function POST(request: NextRequest) {
       'drinkfonzo.com': 'fonzo',
       'www.drinkfonzo.com': 'fonzo',
     };
-    
+
     const isCustomDomain = domainToStore[originalHostname] === store.slug;
     const originalDomain = isCustomDomain ? originalHostname : null;
 
-    // Use Railway domain for callbacks (webhook will handle routing)
-    const railwayDomain = process.env.RAILWAY_PUBLIC_DOMAIN || 'ecomengine-production.up.railway.app';
-    const baseUrl = `https://${railwayDomain}`;
+    // Use production domain for callbacks (webhook will handle routing)
+    const railwayDomain = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.fairwaybrands.co.uk';
+    const baseUrl = railwayDomain;
 
     // Fetch product details for line items
     const productIds = items.map((item: any) => item.product_id);
@@ -82,7 +82,7 @@ export async function POST(request: NextRequest) {
     const variantIds = items
       .filter((item: any) => item.product_variant_id)
       .map((item: any) => item.product_variant_id);
-    
+
     let variantsMap = new Map();
     if (variantIds.length > 0) {
       const variantsResult = await pool.query(
@@ -100,7 +100,7 @@ export async function POST(request: NextRequest) {
         GROUP BY pv.id`,
         [variantIds]
       );
-      
+
       variantsMap = new Map(
         variantsResult.rows.map((v: any) => [v.id, v.variant_options || ''])
       );

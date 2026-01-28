@@ -5,16 +5,16 @@ import { sendEmail } from '@/lib/emails/email-client';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { 
-      firstName, 
-      lastName, 
-      businessName, 
-      email, 
-      phone, 
+    const {
+      firstName,
+      lastName,
+      businessName,
+      email,
+      phone,
       businessType,
-      businessTypeOther, 
+      businessTypeOther,
       message,
-      storeSlug 
+      storeSlug
     } = body;
 
     // Validate required fields
@@ -105,9 +105,7 @@ export async function POST(request: NextRequest) {
               hour: '2-digit',
               minute: '2-digit'
             }),
-            admin_url: process.env.NODE_ENV === 'production' 
-              ? 'https://ecomengine-production.up.railway.app' 
-              : 'http://localhost:3000',
+            admin_url: process.env.NEXT_PUBLIC_BASE_URL || 'https://www.fairwaybrands.co.uk',
           },
         });
       }
@@ -116,10 +114,10 @@ export async function POST(request: NextRequest) {
       // Don't fail the request if email fails
     }
 
-    return NextResponse.json({ 
-      success: true, 
+    return NextResponse.json({
+      success: true,
       message: 'Enquiry submitted successfully!',
-      id: result.rows[0].id 
+      id: result.rows[0].id
     });
 
   } catch (error) {

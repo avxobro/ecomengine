@@ -4,7 +4,7 @@ import { verifyToken } from './lib/auth/jwt';
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  
+
   // Get hostname from multiple sources - Railway uses x-forwarded-host
   const forwardedHost = request.headers.get('x-forwarded-host');
   const host = request.headers.get('host');
@@ -39,15 +39,30 @@ export async function middleware(request: NextRequest) {
   }
 
   // Admin routes protection
-  if (pathname.startsWith('/management') && pathname !== '/management/login') {
+  if (pathname.startsWith('/management')) {
+    // 1. Prevent access to management from custom domains (e.g. drinkbubblo.com/management)
+    if (isCustomDomain) {
+      return NextResponse.redirect(new URL('/', request.url));
+    }
+
+    // 2. Handle login page specifically
+    if (pathname === '/management/login') {
+      const adminToken = request.cookies.get('admin-token')?.value;
+      if (adminToken && (await verifyToken(adminToken))) {
+        return NextResponse.redirect(new URL('/management/dashboard', request.url));
+      }
+      return NextResponse.next();
+    }
+
+    // 3. Protect all other management routes
     const adminToken = request.cookies.get('admin-token')?.value;
-    
+
     if (!adminToken) {
       return NextResponse.redirect(new URL('/management/login', request.url));
     }
-    
+
     const verified = await verifyToken(adminToken);
-    
+
     if (!verified) {
       return NextResponse.redirect(new URL('/management/login', request.url));
     }
@@ -63,7 +78,7 @@ export async function middleware(request: NextRequest) {
   if (accountDashboardMatch) {
     const storeid = accountDashboardMatch[1];
     const customerToken = request.cookies.get('customer-token')?.value;
-    
+
     if (!customerToken || !(await verifyToken(customerToken))) {
       const redirectPath = getRedirectPath(`/${storeid}/account/login`, storeid);
       return NextResponse.redirect(new URL(redirectPath, request.url));
@@ -74,20 +89,14 @@ export async function middleware(request: NextRequest) {
   if (accountWishlistMatch) {
     const storeid = accountWishlistMatch[1];
     const customerToken = request.cookies.get('customer-token')?.value;
-    
+
     if (!customerToken || !(await verifyToken(customerToken))) {
       const redirectPath = getRedirectPath(`/${storeid}/account/login`, storeid);
       return NextResponse.redirect(new URL(redirectPath, request.url));
     }
   }
 
-  // Redirect to dashboard if already logged in
-  if (pathname === '/management/login') {
-    const adminToken = request.cookies.get('admin-token')?.value;
-    if (adminToken && (await verifyToken(adminToken))) {
-      return NextResponse.redirect(new URL('/management/dashboard', request.url));
-    }
-  }
+
 
   // Redirect logged-in customers away from login/register
   if (accountLoginMatch || accountRegisterMatch) {
