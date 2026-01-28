@@ -75,29 +75,11 @@ export async function GET(request: NextRequest) {
     let redirectUrl: string;
 
     if (type === 'success') {
-      // Redirect to order confirmation
-      // If using custom domain, path is clean (middleware handles it)
-      // If using shared domain, include store slug
-      const isCustomDomain = originalDomain ||
-        (store.slug === 'bubblo' && process.env.BUBBLO_DOMAIN) ||
-        (store.slug === 'fonzo' && process.env.FONZO_DOMAIN);
-
-      if (isCustomDomain) {
-        redirectUrl = `https://${targetDomain}/order-confirmation?session_id=${sessionId}`;
-      } else {
-        redirectUrl = `https://${targetDomain}/${store.slug}/order-confirmation?session_id=${sessionId}`;
-      }
+      // Always include store slug in path since we have hardcoded route structures (/bubblo, /fonzo)
+      redirectUrl = `https://${targetDomain}/${store.slug}/order-confirmation?session_id=${sessionId}`;
     } else {
       // Cancel - redirect back to checkout
-      const isCustomDomain = originalDomain ||
-        (store.slug === 'bubblo' && process.env.BUBBLO_DOMAIN) ||
-        (store.slug === 'fonzo' && process.env.FONZO_DOMAIN);
-
-      if (isCustomDomain) {
-        redirectUrl = `https://${targetDomain}/checkout`;
-      } else {
-        redirectUrl = `https://${targetDomain}/${store.slug}/checkout`;
-      }
+      redirectUrl = `https://${targetDomain}/${store.slug}/checkout`;
     }
 
     return NextResponse.redirect(redirectUrl);
