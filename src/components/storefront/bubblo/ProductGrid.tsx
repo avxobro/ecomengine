@@ -35,7 +35,7 @@ export default function BubbloProductGrid({ products, storeSlug, basePath, limit
   const displayProducts = limit ? products.slice(0, limit) : products;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
       {displayProducts.map((product) => (
         <Link
           key={product.id}

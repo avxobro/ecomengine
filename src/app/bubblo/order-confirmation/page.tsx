@@ -125,6 +125,10 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
     }
   } else if (orderNumber) {
     // Legacy support: find by order number
+    console.log(`Looking up order by number: ${orderNumber}`);
+
+    // Normalize order number (handle URI encoding or extra spaces if needed)
+    // The query usually expects exact match, but let's be careful
     const orderResult = await pool.query(
       `SELECT o.*, c.email, c.name
        FROM orders o
@@ -134,7 +138,27 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
     );
 
     if (orderResult.rows.length === 0) {
-      notFound();
+      console.warn(`Order not found: ${orderNumber} for store ${store.id}`);
+      return (
+        <div className="bg-[#8BD2FC] min-h-screen flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl shadow-2xl p-8 border-4 border-[#0F140A] max-w-md text-center">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-red-500 rounded-full mb-4 border-4 border-[#0F140A]">
+              <Package className="h-8 w-8 text-white" />
+            </div>
+            <h1 className="text-2xl font-black text-[#0F140A] mb-4 uppercase font-zalando">
+              Order Not Found
+            </h1>
+            <p className="text-sm font-bold text-[#0F140A] mb-6">
+              We couldn't find order <span className="font-mono bg-gray-100 px-1 rounded">{orderNumber}</span>. Please check the number and try again.
+            </p>
+            <Link href={`/${store.slug}/account/dashboard`}>
+              <Button className="w-full bg-[#FF4A5D] hover:bg-[#0F140A] text-white font-black uppercase">
+                View My Orders
+              </Button>
+            </Link>
+          </div>
+        </div>
+      );
     }
 
     order = orderResult.rows[0];

@@ -372,14 +372,13 @@ export async function POST(request: NextRequest) {
 
                     // Determine brand URL
                     let brandUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.drinkbubblo.com';
+                    // ALWAYS include the slug for now to ensure reliability
                     let urlPathPrefix = `/${storeInfo.slug}`;
 
                     if (storeInfo.slug === 'bubblo' && process.env.BUBBLO_DOMAIN) {
                       brandUrl = `https://${process.env.BUBBLO_DOMAIN}`;
-                      urlPathPrefix = '';
                     } else if (storeInfo.slug === 'fonzo' && process.env.FONZO_DOMAIN) {
                       brandUrl = `https://${process.env.FONZO_DOMAIN}`;
-                      urlPathPrefix = '';
                     }
 
                     await sendEmail({
@@ -762,14 +761,13 @@ export async function POST(request: NextRequest) {
             try {
               // Determine brand URL
               let brandUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.drinkbubblo.com';
+              // ALWAYS include the slug for now to ensure reliability
               let urlPathPrefix = `/${storeInfo.slug}`;
 
               if (storeInfo.slug === 'bubblo' && process.env.BUBBLO_DOMAIN) {
                 brandUrl = `https://${process.env.BUBBLO_DOMAIN}`;
-                urlPathPrefix = '';
               } else if (storeInfo.slug === 'fonzo' && process.env.FONZO_DOMAIN) {
                 brandUrl = `https://${process.env.FONZO_DOMAIN}`;
-                urlPathPrefix = '';
               }
 
               await sendEmail({

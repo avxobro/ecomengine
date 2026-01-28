@@ -10,6 +10,10 @@ export async function middleware(request: NextRequest) {
   const host = request.headers.get('host');
   const hostname = (forwardedHost || host || request.nextUrl.hostname || '').split(':')[0].toLowerCase();
 
+  if (pathname.startsWith('/management') || pathname.startsWith('/bubblo')) {
+    console.log(`Middleware: ${pathname} on ${hostname} (forwarded: ${forwardedHost}, host: ${host})`);
+  }
+
   // Domain to store slug mapping
   const domainToStore: Record<string, string> = {
     'drinkbubblo.com': 'bubblo',

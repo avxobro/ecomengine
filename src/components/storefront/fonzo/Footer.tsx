@@ -29,7 +29,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
               <p className="text-white text-sm leading-relaxed font-medium mb-6">
                 Your destination for premium energy drinks. Quality, taste, and energy in every can!
               </p>
-              
+
               {/* Social Media */}
               <div className="flex gap-3">
                 <a href="#" className="bg-[#8BD2FC] hover:bg-[#FF4A5D] text-[#0F140A] hover:text-white p-3 rounded-full transition-colors">
@@ -86,7 +86,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
                 </li>
                 <li className="flex items-center gap-2 text-white">
                   <Phone className="h-4 w-4" />
-                  <span className="text-sm font-medium">020712345678</span>
+                  <span className="text-sm font-medium">01706334913</span>
                 </li>
                 <li className="flex items-start gap-2 text-white">
                   <MapPin className="h-4 w-4 mt-0.5" />

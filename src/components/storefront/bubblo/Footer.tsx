@@ -24,16 +24,16 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
             {/* Brand Column */}
             <div>
               <Link href={link('')} className="mb-4 block hover:opacity-80 transition-opacity">
-                <img 
-                  src="/images/content/bubblo-black-logo.png" 
-                  alt="Bubblo" 
+                <img
+                  src="/images/content/bubblo-black-logo.png"
+                  alt="Bubblo"
                   className="h-12 w-auto"
                 />
               </Link>
               <p className="text-[#0F140A] text-sm leading-relaxed font-medium mb-6">
                 Your destination for refreshing prebiotic sodas. Quality, taste, and gut health in every can!
               </p>
-              
+
               {/* Social Media */}
               <div className="flex gap-3">
                 <a href="#" className="bg-[#0F140A] hover:bg-[#FF4A5D] text-white p-3 rounded-full transition-colors">
@@ -90,7 +90,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
                 </li>
                 <li className="flex items-center gap-2 text-[#0F140A]">
                   <Phone className="h-4 w-4" />
-                  <span className="text-sm font-medium">020712345678</span>
+                  <span className="text-sm font-medium">01706334913</span>
                 </li>
                 <li className="flex items-start gap-2 text-[#0F140A]">
                   <MapPin className="h-4 w-4 mt-0.5" />

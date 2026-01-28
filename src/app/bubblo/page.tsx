@@ -40,7 +40,7 @@ export default async function BubbloHomePage() {
     FROM products p
     LEFT JOIN brands b ON p.brand_id = b.id
     LEFT JOIN product_images pi ON p.id = pi.product_id
-    WHERE p.store_id = $1
+    WHERE p.store_id = $1 AND (p.is_wholesale IS NULL OR p.is_wholesale = false)
     ORDER BY p.id, pi.display_order, pi.created_at
   `, [store.id]);
 
