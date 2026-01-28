@@ -112,7 +112,7 @@ export async function POST(request: NextRequest) {
             // Get tracking URL based on carrier
             let trackingUrl = '';
             if (carrierCode === 'apicode-dpd-local' || carrierCode === 'dpd') {
-              trackingUrl = `https://www.dpd.co.uk/apps/tracking/?reference=${trackingNumber}`;
+              trackingUrl = `https://track.dpdlocal.co.uk/search?reference==${trackingNumber}`;
             } else if (carrierCode === 'royal_mail' || carrierCode === 'apicode-royal-mail') {
               trackingUrl = `https://www.royalmail.com/track-your-item#/tracking-results/${trackingNumber}`;
             }
