@@ -132,6 +132,9 @@ export interface Order {
   total_amount: number;
   shipping_address?: any;
   billing_address?: any;
+  tracking_number?: string;
+  carrier_code?: string;
+  shipped_at?: Date;
   created_at: Date;
   updated_at: Date;
 }
