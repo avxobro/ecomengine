@@ -10,13 +10,13 @@ export async function POST(
 ) {
   try {
     const token = await getCustomerCookie();
-    
+
     if (!token) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     const customer = await verifyToken(token);
-    
+
     if (!customer) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
@@ -40,12 +40,32 @@ export async function POST(
     const stripeSubscriptionId = subscriptionResult.rows[0].stripe_subscription_id;
 
     // Cancel subscription in Stripe
-    await cancelStripeSubscription(stripeSubscriptionId, cancelImmediately === true);
+    const updatedStripeSubscription = await cancelStripeSubscription(stripeSubscriptionId, cancelImmediately === true);
+
+    // Update local database immediately to reflect change
+    if (cancelImmediately) {
+      await pool.query(
+        `UPDATE subscriptions 
+         SET status = 'cancelled', 
+             cancelled_at = NOW(),
+             updated_at = NOW()
+         WHERE id = $1`,
+        [id]
+      );
+    } else {
+      await pool.query(
+        `UPDATE subscriptions 
+         SET cancel_at_period_end = true,
+             updated_at = NOW()
+         WHERE id = $1`,
+        [id]
+      );
+    }
 
     return NextResponse.json({
       success: true,
-      message: cancelImmediately 
-        ? 'Subscription cancelled immediately' 
+      message: cancelImmediately
+        ? 'Subscription cancelled immediately'
         : 'Subscription will be cancelled at the end of the billing period',
     });
   } catch (error: any) {

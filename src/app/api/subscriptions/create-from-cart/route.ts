@@ -125,10 +125,10 @@ export async function POST(request: NextRequest) {
 
     if (storeSlug === 'bubblo' && process.env.BUBBLO_DOMAIN) {
       baseDomain = `https://${process.env.BUBBLO_DOMAIN}`;
-      includeSlug = false;
+      includeSlug = true; // Changed to true based on user request
     } else if (storeSlug === 'fonzo' && process.env.FONZO_DOMAIN) {
       baseDomain = `https://${process.env.FONZO_DOMAIN}`;
-      includeSlug = false;
+      includeSlug = true; // Changed to true based on user request
     } else {
       baseDomain = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
       includeSlug = true;

@@ -144,11 +144,9 @@ export default async function BubbloLayout({ children }: BubbloLayoutProps) {
 
   return (
     <>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Knewave&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet" />
-      </head>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link href="https://fonts.googleapis.com/css2?family=Knewave&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet" />
       <WishlistProvider>
         <CartProvider storeSlug="bubblo">
           <div className="min-h-screen flex flex-col font-[family-name:Nunito]">
