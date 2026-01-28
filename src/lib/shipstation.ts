@@ -70,9 +70,9 @@ function getAuthHeader(): string {
  */
 export async function createShipStationOrder(order: ShipStationOrder): Promise<any> {
   const { apiUrl } = getShipStationConfig();
-  
+
   console.log('DEBUG - Sending to ShipStation API:', JSON.stringify(order, null, 2));
-  
+
   const response = await fetch(`${apiUrl}/orders/createorder`, {
     method: 'POST',
     headers: {
@@ -183,5 +183,27 @@ export async function fetchShipmentDetails(resourceUrl: string): Promise<any> {
     throw new Error(`Failed to fetch shipment details: ${response.status} - ${error}`);
   }
 
-  return response.json();
+  const data = await response.json();
+
+  // ShipStation returns an object with a 'shipments' array
+  const shipments = data.shipments;
+
+  if (!shipments || shipments.length === 0) {
+    return {
+      orderNumber: null,
+      trackingNumber: null,
+      carrierCode: null,
+      shipDate: null,
+    };
+  }
+
+  // We usually process the first shipment found
+  const shipment = shipments[0];
+
+  return {
+    orderNumber: shipment.orderNumber,
+    trackingNumber: shipment.trackingNumber,
+    carrierCode: shipment.carrierCode,
+    shipDate: shipment.shipDate,
+  };
 }

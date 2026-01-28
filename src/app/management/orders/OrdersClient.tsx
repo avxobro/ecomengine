@@ -63,10 +63,10 @@ export default function OrdersClient({ initialOrders }: OrdersClientProps) {
       }
 
       const updatedOrder = await response.json();
-      
+
       setOrders(orders.map(o => o.id === orderId ? { ...o, status: newStatus } : o));
       setFilteredOrders(filteredOrders.map(o => o.id === orderId ? { ...o, status: newStatus } : o));
-      
+
       // Show success message
       alert(`Order status updated to "${newStatus}". Customer will receive an email notification.`);
     } catch (error) {
@@ -85,7 +85,7 @@ export default function OrdersClient({ initialOrders }: OrdersClientProps) {
     // Search filter
     if (search) {
       const query = search.toLowerCase();
-      filtered = filtered.filter(o => 
+      filtered = filtered.filter(o =>
         o.order_number.toLowerCase().includes(query) ||
         o.customer_name.toLowerCase().includes(query) ||
         o.customer_email.toLowerCase().includes(query) ||
@@ -116,21 +116,21 @@ export default function OrdersClient({ initialOrders }: OrdersClientProps) {
           <h3 className="text-sm font-medium text-gray-600">Total Orders</h3>
           <p className="text-3xl font-bold text-gray-900 mt-2">{filteredOrders.length}</p>
         </div>
-        
+
         <div className="bg-white p-6 rounded-lg shadow">
           <h3 className="text-sm font-medium text-gray-600">Total Revenue</h3>
           <p className="text-3xl font-bold text-gray-900 mt-2">
             £{totalRevenue.toFixed(2)}
           </p>
         </div>
-        
+
         <div className="bg-white p-6 rounded-lg shadow">
           <h3 className="text-sm font-medium text-gray-600">Pending</h3>
           <p className="text-3xl font-bold text-orange-600 mt-2">
             {orders.filter(o => o.status === 'pending').length}
           </p>
         </div>
-        
+
         <div className="bg-white p-6 rounded-lg shadow">
           <h3 className="text-sm font-medium text-gray-600">Delivered</h3>
           <p className="text-3xl font-bold text-green-600 mt-2">
@@ -148,7 +148,7 @@ export default function OrdersClient({ initialOrders }: OrdersClientProps) {
             onChange={(e) => handleSearchChange(e.target.value)}
           />
         </div>
-        
+
         <Select value={statusFilter} onValueChange={handleStatusFilterChange}>
           <SelectTrigger className="w-48">
             <SelectValue placeholder="Filter by status" />
@@ -184,7 +184,7 @@ export default function OrdersClient({ initialOrders }: OrdersClientProps) {
             {filteredOrders.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={9} className="text-center py-8 text-gray-500">
-                  {searchQuery || statusFilter !== 'all' 
+                  {searchQuery || statusFilter !== 'all'
                     ? 'No orders found matching your filters'
                     : 'No orders yet'}
                 </TableCell>
@@ -230,23 +230,9 @@ export default function OrdersClient({ initialOrders }: OrdersClientProps) {
                     £{parseFloat(order.total_amount.toString()).toFixed(2)}
                   </TableCell>
                   <TableCell>
-                    <Select
-                      value={order.status}
-                      onValueChange={(value) => handleStatusChange(order.id, value)}
-                    >
-                      <SelectTrigger className="w-32">
-                        <Badge variant={statusColors[order.status] || 'secondary'}>
-                          {order.status}
-                        </Badge>
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="pending">Pending</SelectItem>
-                        <SelectItem value="processing">Processing</SelectItem>
-                        <SelectItem value="shipped">Shipped</SelectItem>
-                        <SelectItem value="delivered">Delivered</SelectItem>
-                        <SelectItem value="cancelled">Cancelled</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <Badge variant={statusColors[order.status] || 'secondary'} className="capitalize">
+                      {order.status}
+                    </Badge>
                   </TableCell>
                   <TableCell className="text-sm text-gray-500">
                     {new Date(order.created_at).toLocaleDateString('en-GB')}
