@@ -172,6 +172,12 @@ export default async function OrderDetailsPage({ params }: OrderDetailsPageProps
                   <p className="font-medium">£{parseFloat(order.subtotal_amount).toFixed(2)}</p>
                 </div>
               )}
+              {order.shipping_amount && parseFloat(order.shipping_amount) > 0 && (
+                <div>
+                  <p className="text-sm text-gray-600">Shipping</p>
+                  <p className="font-medium">£{parseFloat(order.shipping_amount).toFixed(2)}</p>
+                </div>
+              )}
               {order.vat_amount && parseFloat(order.vat_amount) > 0 && (
                 <div>
                   <p className="text-sm text-gray-600">VAT ({(parseFloat(order.vat_rate || 0) * 100).toFixed(1)}%)</p>
@@ -252,6 +258,16 @@ export default async function OrderDetailsPage({ params }: OrderDetailsPageProps
                   </TableCell>
                   <TableCell className="text-right">
                     £{parseFloat(order.subtotal_amount).toFixed(2)}
+                  </TableCell>
+                </TableRow>
+              )}
+              {order.shipping_amount && parseFloat(order.shipping_amount) > 0 && (
+                <TableRow>
+                  <TableCell colSpan={3} className="text-right">
+                    Shipping
+                  </TableCell>
+                  <TableCell className="text-right">
+                    £{parseFloat(order.shipping_amount).toFixed(2)}
                   </TableCell>
                 </TableRow>
               )}
