@@ -44,7 +44,7 @@ export default async function ShippingPage() {
           {/* Shipping Options */}
           <section className="bg-[#FFEE3E] rounded-2xl p-8 md:p-10 shadow-xl">
             <h2 className="text-4xl font-black text-[#0F140A] mb-8 uppercase font-zalando">Delivery Options</h2>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-white p-8 rounded-2xl border-4 border-[#8BD2FC] shadow-lg hover:shadow-xl transition-all">
                 <div className="flex items-center gap-4 mb-6">
@@ -56,7 +56,7 @@ export default async function ShippingPage() {
                     <p className="text-base text-gray-600 font-bold">2 business days</p>
                   </div>
                 </div>
-                <p className="text-5xl font-black text-[#FF4A5D] mb-3 font-zalando">£4.99</p>
+                <p className="text-5xl font-black text-[#FF4A5D] mb-3 font-zalando">£4.00</p>
                 <p className="text-lg font-bold text-gray-700">Free on orders over £30! 🎉</p>
               </div>
 
@@ -70,7 +70,7 @@ export default async function ShippingPage() {
                     <p className="text-base text-gray-600 font-bold">1-2 business days</p>
                   </div>
                 </div>
-                <p className="text-5xl font-black text-[#FF4A5D] mb-3 font-zalando">£9.99</p>
+                <p className="text-5xl font-black text-[#FF4A5D] mb-3 font-zalando">£5.00</p>
                 <p className="text-lg font-bold text-gray-700">Order before 2pm ⚡</p>
               </div>
             </div>
