@@ -13,13 +13,13 @@ import { calculateShippingCost } from '@/lib/shipping-config';
 export async function POST(request: NextRequest) {
   try {
     const token = await getCustomerCookie();
-    
+
     if (!token) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     const customer = await verifyToken(token);
-    
+
     if (!customer) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
@@ -35,19 +35,19 @@ export async function POST(request: NextRequest) {
 
     // Calculate total price (already discounted in cart)
     const subtotal = items.reduce((sum: number, item: any) => sum + (item.price * item.quantity), 0);
-    
+
     // Calculate shipping cost
     const shippingCost = calculateShippingCost(subtotal, 'standard');
-    
+
     // Total price including shipping
     const totalPrice = subtotal + shippingCost;
     const amountInPence = Math.round(totalPrice * 100);
 
     // Get or create Stripe Product for subscriptions
     const stripeProductId = process.env.STRIPE_SUBSCRIPTION_PRODUCT_ID;
-    
+
     let productId = stripeProductId;
-    
+
     // If no product ID in env, create one
     if (!productId) {
       const product = await stripe.products.create({
@@ -121,13 +121,20 @@ export async function POST(request: NextRequest) {
 
     // Determine the correct domain for success/cancel URLs
     let baseDomain: string;
+    let includeSlug = false;
+
     if (storeSlug === 'bubblo' && process.env.BUBBLO_DOMAIN) {
       baseDomain = `https://${process.env.BUBBLO_DOMAIN}`;
+      includeSlug = false;
     } else if (storeSlug === 'fonzo' && process.env.FONZO_DOMAIN) {
       baseDomain = `https://${process.env.FONZO_DOMAIN}`;
+      includeSlug = false;
     } else {
       baseDomain = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
+      includeSlug = true;
     }
+
+    const pathPrefix = includeSlug ? `/${storeSlug}` : '';
 
     // Get or create Stripe customer
     const stripeCustomer = await getOrCreateStripeCustomer({
@@ -150,8 +157,8 @@ export async function POST(request: NextRequest) {
           quantity: 1,
         },
       ],
-      success_url: `${baseDomain}/${storeSlug}/subscription-confirmation?subscription_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${baseDomain}/${storeSlug}/checkout?type=subscription`,
+      success_url: `${baseDomain}${pathPrefix}/subscription-confirmation?subscription_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${baseDomain}${pathPrefix}/checkout?type=subscription`,
       payment_method_collection: 'always',
       billing_address_collection: 'auto',
       allow_promotion_codes: true,

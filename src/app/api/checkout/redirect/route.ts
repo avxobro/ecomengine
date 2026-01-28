@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
   try {
     // Retrieve the Stripe checkout session to get store info
     const session = await stripe.checkout.sessions.retrieve(sessionId);
-    
+
     if (!session.metadata?.store_id) {
       return NextResponse.json(
         { error: 'Store information not found in session' },
@@ -52,10 +52,10 @@ export async function GET(request: NextRequest) {
     }
 
     const store = storeResult.rows[0];
-    
+
     // Determine the correct domain for this store
     let targetDomain: string;
-    
+
     // First, try to use the original domain if it was a custom domain request
     if (originalDomain) {
       targetDomain = originalDomain;
@@ -70,31 +70,31 @@ export async function GET(request: NextRequest) {
         targetDomain = process.env.NEXT_PUBLIC_BASE_URL?.replace(/^https?:\/\//, '') || 'localhost:3000';
       }
     }
-    
+
     // Determine redirect URL
     let redirectUrl: string;
-    
+
     if (type === 'success') {
       // Redirect to order confirmation
       // If using custom domain, path is clean (middleware handles it)
       // If using shared domain, include store slug
-      const isCustomDomain = originalDomain || 
+      const isCustomDomain = originalDomain ||
         (store.slug === 'bubblo' && process.env.BUBBLO_DOMAIN) ||
         (store.slug === 'fonzo' && process.env.FONZO_DOMAIN);
-      
+
       if (isCustomDomain) {
-        redirectUrl = `https://${targetDomain}/${store.slug}/order-confirmation?session_id=${sessionId}`;
+        redirectUrl = `https://${targetDomain}/order-confirmation?session_id=${sessionId}`;
       } else {
         redirectUrl = `https://${targetDomain}/${store.slug}/order-confirmation?session_id=${sessionId}`;
       }
     } else {
       // Cancel - redirect back to checkout
-      const isCustomDomain = originalDomain || 
+      const isCustomDomain = originalDomain ||
         (store.slug === 'bubblo' && process.env.BUBBLO_DOMAIN) ||
         (store.slug === 'fonzo' && process.env.FONZO_DOMAIN);
-      
+
       if (isCustomDomain) {
-        redirectUrl = `https://${targetDomain}/${store.slug}/checkout`;
+        redirectUrl = `https://${targetDomain}/checkout`;
       } else {
         redirectUrl = `https://${targetDomain}/${store.slug}/checkout`;
       }

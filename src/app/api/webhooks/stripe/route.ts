@@ -15,7 +15,7 @@ export const runtime = 'nodejs';
 async function getRawBody(request: NextRequest): Promise<Buffer> {
   const chunks: Uint8Array[] = [];
   const reader = request.body?.getReader();
-  
+
   if (!reader) {
     throw new Error('Request body is not available');
   }
@@ -80,7 +80,7 @@ export async function POST(request: NextRequest) {
     switch (event.type) {
       case 'checkout.session.completed': {
         const session = event.data.object as Stripe.Checkout.Session;
-        
+
         // Check if this is a subscription checkout
         if (session.mode === 'subscription') {
           // Handle subscription checkout
@@ -95,7 +95,7 @@ export async function POST(request: NextRequest) {
 
             // Get the Stripe subscription ID from the session
             const stripeSubscriptionId = session.subscription as string;
-            
+
             if (!stripeSubscriptionId) {
               throw new Error('No subscription ID in session');
             }
@@ -112,10 +112,10 @@ export async function POST(request: NextRequest) {
 
             const store_id = metadata.store_id;
             const customer_id = metadata.customer_id;
-            const shipping_address = shipping_address_str 
+            const shipping_address = shipping_address_str
               ? JSON.parse(shipping_address_str)
               : null;
-            const cart_items = cart_items_str 
+            const cart_items = cart_items_str
               ? JSON.parse(cart_items_str)
               : [];
             const interval_days = parseInt(interval_days_str || '30');
@@ -130,15 +130,15 @@ export async function POST(request: NextRequest) {
             });
 
             // Calculate total price from items
-            const totalPrice = cart_items.reduce((sum: number, item: any) => 
+            const totalPrice = cart_items.reduce((sum: number, item: any) =>
               sum + (item.price * item.quantity), 0
             );
 
             // Get period dates from subscription
-            const periodStart = stripeSubscription.current_period_start 
+            const periodStart = stripeSubscription.current_period_start
               ? new Date(stripeSubscription.current_period_start * 1000)
               : new Date();
-            const periodEnd = stripeSubscription.current_period_end 
+            const periodEnd = stripeSubscription.current_period_end
               ? new Date(stripeSubscription.current_period_end * 1000)
               : new Date(Date.now() + (interval_days * 24 * 60 * 60 * 1000));
 
@@ -292,8 +292,8 @@ export async function POST(request: NextRequest) {
                 );
 
                 // Create payment record
-                const paymentIntentId = typeof session.payment_intent === 'string' 
-                  ? session.payment_intent 
+                const paymentIntentId = typeof session.payment_intent === 'string'
+                  ? session.payment_intent
                   : session.payment_intent?.id || session.id;
 
                 await orderClient.query(
@@ -369,7 +369,19 @@ export async function POST(request: NextRequest) {
                   // Send customer confirmation email
                   try {
                     const { sendEmail } = await import('@/lib/emails/email-client');
-                    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.drinkbubblo.com';
+
+                    // Determine brand URL
+                    let brandUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.drinkbubblo.com';
+                    let urlPathPrefix = `/${storeInfo.slug}`;
+
+                    if (storeInfo.slug === 'bubblo' && process.env.BUBBLO_DOMAIN) {
+                      brandUrl = `https://${process.env.BUBBLO_DOMAIN}`;
+                      urlPathPrefix = '';
+                    } else if (storeInfo.slug === 'fonzo' && process.env.FONZO_DOMAIN) {
+                      brandUrl = `https://${process.env.FONZO_DOMAIN}`;
+                      urlPathPrefix = '';
+                    }
+
                     await sendEmail({
                       to: customer.email,
                       subject: `Subscription Order Confirmation - ${order.order_number}`,
@@ -379,24 +391,24 @@ export async function POST(request: NextRequest) {
                         customer_name: customer.name,
                         customer_email: customer.email,
                         order_number: order.order_number,
-                        order_date: new Date().toLocaleDateString('en-GB', { 
-                          day: 'numeric', 
-                          month: 'long', 
-                          year: 'numeric' 
+                        order_date: new Date().toLocaleDateString('en-GB', {
+                          day: 'numeric',
+                          month: 'long',
+                          year: 'numeric'
                         }),
                         payment_status: 'Paid',
                         order_total: `£${orderTotal.toFixed(2)}`,
                         shipping_amount: shippingCost > 0 ? `£${shippingCost.toFixed(2)}` : null,
                         shipping_address: shippingAddressHtml,
                         order_items: orderItems,
-                        order_url: `${baseUrl}/${storeInfo.slug}/order-confirmation?order=${order.order_number}`,
+                        order_url: `${brandUrl}${urlPathPrefix}/order-confirmation?order=${order.order_number}`,
                         interval_days: interval_days,
-                        next_delivery_date: periodEnd.toLocaleDateString('en-GB', { 
-                          day: 'numeric', 
-                          month: 'long', 
-                          year: 'numeric' 
+                        next_delivery_date: periodEnd.toLocaleDateString('en-GB', {
+                          day: 'numeric',
+                          month: 'long',
+                          year: 'numeric'
                         }),
-                        subscription_url: `${baseUrl}/${storeInfo.slug}/account/dashboard`,
+                        subscription_url: `${brandUrl}${urlPathPrefix}/account/dashboard`,
                       },
                     });
                     console.log(`Subscription order confirmation email sent to ${customer.email}`);
@@ -425,10 +437,10 @@ export async function POST(request: NextRequest) {
                             customer_email: customer.email,
                             customer_phone: shipping_address?.phone || customer.phone || '',
                             order_number: order.order_number,
-                            order_date: new Date().toLocaleDateString('en-GB', { 
-                              day: 'numeric', 
-                              month: 'long', 
-                              year: 'numeric' 
+                            order_date: new Date().toLocaleDateString('en-GB', {
+                              day: 'numeric',
+                              month: 'long',
+                              year: 'numeric'
                             }),
                             payment_status: 'Paid',
                             order_total: `£${orderTotal.toFixed(2)}`,
@@ -478,7 +490,7 @@ export async function POST(request: NextRequest) {
           }
           break;
         }
-        
+
         // Handle one-time order checkout
         const client = await pool.connect();
         try {
@@ -493,7 +505,7 @@ export async function POST(request: NextRequest) {
           const customer_id = metadata.customer_id;
           const vat_rate = parseFloat(metadata.vat_rate || '0');
           const vat_registered = metadata.vat_registered === 'true';
-          const shipping_address = metadata.shipping_address 
+          const shipping_address = metadata.shipping_address
             ? JSON.parse(metadata.shipping_address)
             : null;
 
@@ -502,12 +514,12 @@ export async function POST(request: NextRequest) {
 
           // Calculate VAT breakdown from total amount
           const totalAmount = (session.amount_total || 0) / 100;
-          
+
           // Extract shipping cost from Stripe session
           // Stripe includes shipping in total_details
           const shippingCostDetails = session.total_details?.amount_shipping || 0;
           const shippingAmount = shippingCostDetails / 100;
-          
+
           let subtotalAmount = totalAmount - shippingAmount;
           let vatAmount = 0;
           let shippingVatAmount = 0;
@@ -516,10 +528,10 @@ export async function POST(request: NextRequest) {
             // Reverse calculate from VAT-inclusive amounts
             const itemsExVat = Math.round((subtotalAmount / (1 + vat_rate)) * 100) / 100;
             const itemsVat = Math.round((subtotalAmount - itemsExVat) * 100) / 100;
-            
+
             const shippingExVat = Math.round((shippingAmount / (1 + vat_rate)) * 100) / 100;
             shippingVatAmount = Math.round((shippingAmount - shippingExVat) * 100) / 100;
-            
+
             subtotalAmount = itemsExVat;
             vatAmount = itemsVat;
           }
@@ -566,11 +578,11 @@ export async function POST(request: NextRequest) {
 
             const quantity = item.quantity || 1;
             const priceIncVat = (item.price?.unit_amount || 0) / 100;
-            
+
             // Calculate item-level VAT
             let itemSubtotal = priceIncVat;
             let itemVatAmount = 0;
-            
+
             if (vat_registered && vat_rate > 0) {
               itemSubtotal = Math.round((priceIncVat / (1 + vat_rate)) * 100) / 100;
               itemVatAmount = Math.round((priceIncVat - itemSubtotal) * 100) / 100;
@@ -584,10 +596,10 @@ export async function POST(request: NextRequest) {
               )
                VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
               [
-                order.id, 
-                productId, 
-                productVariantId || null, 
-                quantity, 
+                order.id,
+                productId,
+                productVariantId || null,
+                quantity,
                 priceIncVat,
                 itemSubtotal * quantity,
                 itemVatAmount * quantity,
@@ -609,10 +621,10 @@ export async function POST(request: NextRequest) {
           }
 
           // Create payment record with VAT information
-          const paymentIntentId = typeof session.payment_intent === 'string' 
-            ? session.payment_intent 
+          const paymentIntentId = typeof session.payment_intent === 'string'
+            ? session.payment_intent
             : session.payment_intent?.id || null;
-          
+
           await client.query(
             `INSERT INTO payments (order_id, stripe_payment_id, amount, vat_amount, status)
              VALUES ($1, $2, $3, $4, $5)`,
@@ -634,7 +646,7 @@ export async function POST(request: NextRequest) {
             'SELECT email, name FROM customers WHERE id = $1',
             [customer_id]
           );
-          
+
           const storeInfoResult = await pool.query(
             'SELECT slug, name FROM stores WHERE id = $1',
             [store_id]
@@ -664,7 +676,7 @@ export async function POST(request: NextRequest) {
           if (storeInfoResult.rows.length > 0 && storeInfoResult.rows[0].slug === 'bubblo') {
             try {
               // Parse shipping address
-              const shippingAddressObj = shipping_address 
+              const shippingAddressObj = shipping_address
                 ? (typeof shipping_address === 'string' ? JSON.parse(shipping_address) : shipping_address)
                 : null;
 
@@ -676,10 +688,10 @@ export async function POST(request: NextRequest) {
                   if (item.variant_options && item.variant_options.trim() !== '') {
                     sku += `-${item.variant_options.replace(/\s+/g, '-').toUpperCase()}`;
                   }
-                  
+
                   return {
                     sku,
-                    name: item.variant_options && item.variant_options.trim() !== '' 
+                    name: item.variant_options && item.variant_options.trim() !== ''
                       ? `${item.product_name} (${item.variant_options})`
                       : item.product_name,
                     quantity: item.quantity,
@@ -716,7 +728,7 @@ export async function POST(request: NextRequest) {
             const nameParts = customer.name ? customer.name.split(' ') : [];
             const firstName = nameParts[0] || '';
             const lastName = nameParts.slice(1).join(' ') || '';
-            
+
             // Format order items for email
             // Note: variant_options is a string from string_agg, not an array
             const orderItems = orderItemsResult.rows.map((item: any) => {
@@ -748,7 +760,18 @@ export async function POST(request: NextRequest) {
 
             // Send order confirmation email
             try {
-              const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.drinkbubblo.com';
+              // Determine brand URL
+              let brandUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.drinkbubblo.com';
+              let urlPathPrefix = `/${storeInfo.slug}`;
+
+              if (storeInfo.slug === 'bubblo' && process.env.BUBBLO_DOMAIN) {
+                brandUrl = `https://${process.env.BUBBLO_DOMAIN}`;
+                urlPathPrefix = '';
+              } else if (storeInfo.slug === 'fonzo' && process.env.FONZO_DOMAIN) {
+                brandUrl = `https://${process.env.FONZO_DOMAIN}`;
+                urlPathPrefix = '';
+              }
+
               await sendEmail({
                 to: customer.email,
                 subject: `Order Confirmation - ${order.order_number}`,
@@ -758,17 +781,17 @@ export async function POST(request: NextRequest) {
                   customer_name: customer.name || firstName,
                   customer_email: customer.email,
                   order_number: order.order_number,
-                  order_date: new Date().toLocaleDateString('en-GB', { 
-                    day: 'numeric', 
-                    month: 'long', 
-                    year: 'numeric' 
+                  order_date: new Date().toLocaleDateString('en-GB', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
                   }),
                   payment_status: 'Paid',
                   order_total: `£${totalAmount.toFixed(2)}`,
                   shipping_amount: shippingAmount > 0 ? `£${shippingAmount.toFixed(2)}` : null,
                   shipping_address: shippingAddressHtml,
                   order_items: orderItems,
-                  order_url: `${baseUrl}/${storeInfo.slug}/order-confirmation?order=${order.order_number}`,
+                  order_url: `${brandUrl}${urlPathPrefix}/order-confirmation?order=${order.order_number}`,
                 },
               });
               console.log(`Order confirmation email sent to ${customer.email} for order ${order.order_number}`);
@@ -786,7 +809,7 @@ export async function POST(request: NextRequest) {
             if (adminEmails.length > 0) {
               const managementBaseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.drinkbubblo.com';
               const orderTotal = `£${order.total_amount ? parseFloat(order.total_amount.toString()).toFixed(2) : parseFloat(((session.amount_total || 0) / 100).toString()).toFixed(2)}`;
-              
+
               // Send to all admin emails
               await Promise.all(adminEmails.map(async (adminEmail) => {
                 try {
@@ -800,10 +823,10 @@ export async function POST(request: NextRequest) {
                       customer_email: customer.email,
                       customer_phone: shippingAddressObj?.phone || customer.phone || '',
                       order_number: order.order_number,
-                      order_date: new Date().toLocaleDateString('en-GB', { 
-                        day: 'numeric', 
-                        month: 'long', 
-                        year: 'numeric' 
+                      order_date: new Date().toLocaleDateString('en-GB', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric'
                       }),
                       payment_status: 'Paid',
                       order_total: orderTotal,
@@ -848,7 +871,7 @@ export async function POST(request: NextRequest) {
 
       case 'payment_intent.succeeded': {
         const paymentIntent = event.data.object as Stripe.PaymentIntent;
-        
+
         // Update payment status if order exists
         await pool.query(
           `UPDATE payments 
@@ -861,7 +884,7 @@ export async function POST(request: NextRequest) {
 
       case 'payment_intent.payment_failed': {
         const paymentIntent = event.data.object as Stripe.PaymentIntent;
-        
+
         // Update payment status
         await pool.query(
           `UPDATE payments 
@@ -874,7 +897,7 @@ export async function POST(request: NextRequest) {
 
       case 'charge.refunded': {
         const charge = event.data.object as Stripe.Charge;
-        
+
         // Find payment and create refund record
         const paymentResult = await pool.query(
           'SELECT id, order_id FROM payments WHERE stripe_payment_id = $1',
@@ -883,7 +906,7 @@ export async function POST(request: NextRequest) {
 
         if (paymentResult.rows.length > 0) {
           const payment = paymentResult.rows[0];
-          
+
           await pool.query(
             `INSERT INTO refunds (payment_id, amount, reason, status)
              VALUES ($1, $2, $3, $4)
@@ -903,12 +926,12 @@ export async function POST(request: NextRequest) {
       case 'customer.subscription.created': {
         const subscription = event.data.object as Stripe.Subscription;
         const stripeSubscription = subscription as any;
-        
+
         // Safely parse timestamps
-        const currentPeriodStart = stripeSubscription.current_period_start 
+        const currentPeriodStart = stripeSubscription.current_period_start
           ? new Date(stripeSubscription.current_period_start * 1000)
           : null;
-        const currentPeriodEnd = stripeSubscription.current_period_end 
+        const currentPeriodEnd = stripeSubscription.current_period_end
           ? new Date(stripeSubscription.current_period_end * 1000)
           : null;
 
@@ -951,18 +974,18 @@ export async function POST(request: NextRequest) {
       case 'customer.subscription.updated': {
         const subscription = event.data.object as Stripe.Subscription;
         const stripeSubscription = subscription as any;
-        
+
         const { mapStripeStatusToInternal } = await import('@/lib/stripe-subscriptions');
         const status = mapStripeStatusToInternal(subscription.status);
 
         // Safely parse timestamps
-        const currentPeriodStart = stripeSubscription.current_period_start 
+        const currentPeriodStart = stripeSubscription.current_period_start
           ? new Date(stripeSubscription.current_period_start * 1000)
           : null;
-        const currentPeriodEnd = stripeSubscription.current_period_end 
+        const currentPeriodEnd = stripeSubscription.current_period_end
           ? new Date(stripeSubscription.current_period_end * 1000)
           : null;
-        const canceledAt = stripeSubscription.canceled_at 
+        const canceledAt = stripeSubscription.canceled_at
           ? new Date(stripeSubscription.canceled_at * 1000)
           : null;
 
@@ -999,7 +1022,7 @@ export async function POST(request: NextRequest) {
             [
               subResult.rows[0].id,
               'updated',
-              JSON.stringify({ 
+              JSON.stringify({
                 status: subscription.status,
                 cancel_at_period_end: stripeSubscription.cancel_at_period_end,
               }),
@@ -1011,7 +1034,7 @@ export async function POST(request: NextRequest) {
 
       case 'customer.subscription.deleted': {
         const subscription = event.data.object as Stripe.Subscription;
-        
+
         // Mark subscription as cancelled
         await pool.query(
           `UPDATE subscriptions 
@@ -1044,11 +1067,11 @@ export async function POST(request: NextRequest) {
 
       case 'invoice.payment_succeeded': {
         const invoice = event.data.object as any;
-        
+
         // Check if this is a subscription invoice
         if (invoice.subscription) {
-          const subscriptionId = typeof invoice.subscription === 'string' 
-            ? invoice.subscription 
+          const subscriptionId = typeof invoice.subscription === 'string'
+            ? invoice.subscription
             : invoice.subscription.id;
 
           // Find subscription in database (updated to work without subscription_plans)
@@ -1061,7 +1084,7 @@ export async function POST(request: NextRequest) {
 
           if (subResult.rows.length > 0) {
             const subscription = subResult.rows[0];
-            
+
             // Get subscription items
             const itemsResult = await pool.query(
               `SELECT si.*, p.name as product_name
@@ -1070,15 +1093,15 @@ export async function POST(request: NextRequest) {
                WHERE si.subscription_id = $1`,
               [subscription.id]
             );
-            
+
             if (itemsResult.rows.length === 0) {
               console.error(`No items found for subscription ${subscription.id}`);
               break;
             }
-            
+
             const subscriptionItems = itemsResult.rows;
             const client = await pool.connect();
-            
+
             try {
               await client.query('BEGIN');
 
@@ -1121,7 +1144,7 @@ export async function POST(request: NextRequest) {
                     item.price_at_subscription,
                   ]
                 );
-                
+
                 // Update inventory
                 await client.query(
                   `UPDATE inventory 
@@ -1143,8 +1166,8 @@ export async function POST(request: NextRequest) {
               );
 
               // Create payment record
-              const paymentIntentId = typeof invoice.payment_intent === 'string' 
-                ? invoice.payment_intent 
+              const paymentIntentId = typeof invoice.payment_intent === 'string'
+                ? invoice.payment_intent
                 : invoice.payment_intent?.id || invoice.id;
 
               await client.query(
@@ -1165,7 +1188,7 @@ export async function POST(request: NextRequest) {
                 [
                   subscription.id,
                   'renewed',
-                  JSON.stringify({ 
+                  JSON.stringify({
                     order_id: order.id,
                     order_number: order.order_number,
                     invoice_id: invoice.id,
@@ -1181,23 +1204,23 @@ export async function POST(request: NextRequest) {
                 'SELECT email, name FROM customers WHERE id = $1',
                 [subscription.customer_id]
               );
-              
+
               // Get store slug for Klaviyo
               const storeInfoResult = await pool.query(
                 'SELECT slug FROM stores WHERE id = $1',
                 [subscription.store_id]
               );
-              
+
               if (customerResult.rows.length > 0 && storeInfoResult.rows.length > 0) {
                 const customer = customerResult.rows[0];
                 const storeInfo = storeInfoResult.rows[0];
                 const nameParts = customer.name ? customer.name.split(' ') : [];
                 const firstName = nameParts[0] || '';
                 const lastName = nameParts.slice(1).join(' ') || '';
-                
+
                 try {
                   await ensureSubscribedToList(
-                    customer.email, 
+                    customer.email,
                     storeInfo.slug as 'bubblo' | 'fonzo',
                     {
                       first_name: firstName,
@@ -1229,11 +1252,11 @@ export async function POST(request: NextRequest) {
 
       case 'invoice.payment_failed': {
         const invoice = event.data.object as any;
-        
+
         // Update subscription status to past_due if it's a subscription invoice
         if (invoice.subscription) {
-          const subscriptionId = typeof invoice.subscription === 'string' 
-            ? invoice.subscription 
+          const subscriptionId = typeof invoice.subscription === 'string'
+            ? invoice.subscription
             : invoice.subscription.id;
 
           await pool.query(
