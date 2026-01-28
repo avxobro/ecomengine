@@ -42,7 +42,12 @@ export async function POST(request: NextRequest) {
     );
 
     // Generate reset URL
-    const resetUrl = `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/bubblo/account/reset-password?token=${resetToken}`;
+    const bubbloDomain = process.env.BUBBLO_DOMAIN;
+    const baseUrl = bubbloDomain
+      ? `https://${bubbloDomain}`
+      : `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/bubblo`;
+
+    const resetUrl = `${baseUrl}/account/reset-password?token=${resetToken}`;
 
     // Send password reset email
     try {
