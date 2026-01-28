@@ -47,12 +47,14 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
   // If session_id is provided (from Stripe), retrieve session and find order
   if (session_id) {
     try {
+      console.log('DEBUG: retrieving session', session_id);
+
       // Retrieve the Stripe checkout session to get payment_intent
       const session = await stripe.checkout.sessions.retrieve(session_id);
-      
+
       // Get the payment intent ID from the session
-      const paymentIntentId = typeof session.payment_intent === 'string' 
-        ? session.payment_intent 
+      const paymentIntentId = typeof session.payment_intent === 'string'
+        ? session.payment_intent
         : session.payment_intent?.id || session.id;
 
       // Find order by payment intent ID (or session ID as fallback)
@@ -71,6 +73,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
         order = orderResult.rows[0];
       } else {
         // Order might not be created yet by webhook, show pending message
+        // THIS IS NORMAL during high load or webhook latency
         return (
           <div className="bg-[#8BD2FC] min-h-screen flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl shadow-2xl p-8 border-4 border-[#0F140A] max-w-md text-center">
@@ -83,7 +86,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
               <p className="text-sm font-bold text-[#0F140A] mb-6">
                 Your payment was successful! We're processing your order. You'll receive a confirmation email shortly.
               </p>
-              <Link href="/account/dashboard">
+              <Link href={`/${store.slug}/account/dashboard`}>
                 <Button className="w-full bg-[#FF4A5D] hover:bg-[#0F140A] text-white font-black uppercase">
                   View My Orders
                 </Button>
@@ -92,9 +95,33 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
           </div>
         );
       }
-    } catch (error) {
-      console.error('Error retrieving Stripe session:', error);
-      // Fall through to show error or not found
+    } catch (error: any) {
+      console.error('Error retrieving Stripe session or Order:', error);
+
+      // If the session ID is invalid locally (e.g. test mode vs live mode mismatch), we might end up here.
+      // But we shouldn't show a 404 if the user just paid.
+      // We will show the processing screen but with a generic message if we can't verify details.
+
+      return (
+        <div className="bg-[#8BD2FC] min-h-screen flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl shadow-2xl p-8 border-4 border-[#0F140A] max-w-md text-center">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-red-500 rounded-full mb-4 border-4 border-[#0F140A]">
+              <Package className="h-8 w-8 text-white" />
+            </div>
+            <h1 className="text-2xl font-black text-[#0F140A] mb-4 uppercase font-zalando">
+              Order Received
+            </h1>
+            <p className="text-sm font-bold text-[#0F140A] mb-6">
+              We received your request, but couldn't retrieve the order details right now. Please check your email for confirmation.
+            </p>
+            <Link href={`/${store.slug}/account/dashboard`}>
+              <Button className="w-full bg-[#FF4A5D] hover:bg-[#0F140A] text-white font-black uppercase">
+                Check Order Status
+              </Button>
+            </Link>
+          </div>
+        </div>
+      );
     }
   } else if (orderNumber) {
     // Legacy support: find by order number
@@ -112,6 +139,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
 
     order = orderResult.rows[0];
   } else {
+    // No order ID and no Session ID
     notFound();
   }
 
@@ -125,7 +153,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
           <div className="inline-flex items-center justify-center w-24 h-24 bg-[#8BD2FC] rounded-full mb-6 border-4 border-[#0F140A]">
             <CheckCircle className="h-14 w-14 text-[#0F140A]" strokeWidth={2.5} />
           </div>
-          
+
           <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-4 uppercase font-zalando">Order Confirmed!</h1>
           <p className="text-xl font-bold text-[#0F140A] mb-2">
             Thank you for your order, {order.name}! 🫧
@@ -212,7 +240,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
               Continue Shopping
             </Button>
           </Link>
-          
+
           <Link href="/bubblo/account/dashboard" className="flex-1">
             <Button className="w-full bg-[#FFEE3E] hover:bg-[#8BD2FC] text-[#0F140A] font-black uppercase py-6 text-lg border-4 border-[#0F140A]">
               View My Orders
