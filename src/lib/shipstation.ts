@@ -184,15 +184,20 @@ export async function fetchShipmentDetails(resourceUrl: string): Promise<any> {
   }
 
   const data = await response.json();
-  
+
   console.log('DEBUG - ShipStation resource_url response:', JSON.stringify(data, null, 2));
 
-  // SHIP_NOTIFY webhooks return a single shipment object, not an array
-  // The response structure is the shipment itself
+  // Handle response structure where shipment is nested in 'shipments' array
+  const shipment = (data.shipments && Array.isArray(data.shipments) && data.shipments.length > 0)
+    ? data.shipments[0]
+    : data;
+
+  console.log('DEBUG - Extracted shipment object:', JSON.stringify(shipment, null, 2));
+
   return {
-    orderNumber: data.orderNumber || null,
-    trackingNumber: data.trackingNumber || null,
-    carrierCode: data.carrierCode || null,
-    shipDate: data.shipDate || null,
+    orderNumber: shipment.orderNumber || null,
+    trackingNumber: shipment.trackingNumber || null,
+    carrierCode: shipment.carrierCode || null,
+    shipDate: shipment.shipDate || null,
   };
 }
