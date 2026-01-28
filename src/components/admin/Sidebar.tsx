@@ -24,7 +24,8 @@ import {
   ChevronDown,
   ChevronRight,
   Database,
-  Banknote
+  Banknote,
+  Book
 } from 'lucide-react';
 import {
   Collapsible,
@@ -78,6 +79,7 @@ const navigation: NavigationItem[] = [
       { name: 'Stores', href: '/management/stores', icon: Store },
       { name: 'Vat', href: '/management/vat', icon: Receipt },
       { name: 'Charities', href: '/management/charities', icon: Heart },
+      { name: 'Docs', href: 'https://www.fairwaybrands.co.uk/manual/index.html', icon: Book },
     ]
   },
 ];
@@ -134,8 +136,8 @@ export default function Sidebar() {
                 key={item.name}
                 href={item.href!}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-sm font-medium ${isActive
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'text-gray-300 hover:bg-gray-800 hover:text-white'
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'text-gray-300 hover:bg-gray-800 hover:text-white'
                   }`}
               >
                 <Icon className="h-5 w-5 flex-shrink-0" />
@@ -158,8 +160,8 @@ export default function Sidebar() {
             >
               <CollapsibleTrigger
                 className={`flex items-center justify-between w-full px-3 py-2.5 rounded-lg transition-colors text-sm font-medium ${isChildActive || isOpen
-                    ? 'text-white bg-gray-800/50'
-                    : 'text-gray-300 hover:bg-gray-800 hover:text-white'
+                  ? 'text-white bg-gray-800/50'
+                  : 'text-gray-300 hover:bg-gray-800 hover:text-white'
                   }`}
               >
                 <div className="flex items-center gap-3">
@@ -176,10 +178,13 @@ export default function Sidebar() {
                 {item.children.map((child) => {
                   const isChildItemActive = pathname === child.href;
                   const ChildIcon = child.icon;
+                  const isExternal = child.href.startsWith('http');
+
                   return (
                     <Link
                       key={child.name}
                       href={child.href}
+                      target={isExternal ? '_blank' : undefined}
                       className={`flex items-center gap-3 pl-11 pr-3 py-2 rounded-lg transition-colors text-sm ${isChildItemActive
                           ? 'bg-blue-600/10 text-blue-400'
                           : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
