@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useRef, ReactNode, useCallback } from 'react';
 
 export interface CartItem {
   product_id: string;
@@ -35,10 +35,10 @@ export function CartProvider({ children, storeSlug }: { children: ReactNode; sto
   const [items, setItems] = useState<CartItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-  
+
   // Use a ref to access current items synchronously
   const itemsRef = useRef<CartItem[]>([]);
-  
+
   // Keep ref in sync with state
   useEffect(() => {
     itemsRef.current = items;
@@ -66,7 +66,8 @@ export function CartProvider({ children, storeSlug }: { children: ReactNode; sto
     }
   }, [items, storeSlug, mounted]);
 
-  const addItem = (item: Omit<CartItem, 'quantity'>, quantity: number = 1): boolean => {
+  // Memoize functions to prevent infinite loops in consumers
+  const addItem = useCallback((item: Omit<CartItem, 'quantity'>, quantity: number = 1): boolean => {
     const newItemIsSubscription = item.isSubscription ?? false;
     const currentItems = itemsRef.current;
 
@@ -97,65 +98,65 @@ export function CartProvider({ children, storeSlug }: { children: ReactNode; sto
         // One has variant_id, one doesn't - they're different items
         return false;
       });
-      
+
       if (existingIndex > -1) {
         // Update quantity if item already exists
         const updated = [...current];
         updated[existingIndex].quantity += quantity;
         return updated;
       }
-      
+
       // Add new item
       return [...current, { ...item, quantity }];
     });
     setIsOpen(true); // Auto-open cart when item added
     return true;
-  };
+  }, []); // itemsRef is stable (ref), setItems is stable
 
-  const removeItem = (product_id: string, product_variant_id?: string) => {
+  const removeItem = useCallback((product_id: string, product_variant_id?: string) => {
     setItems(current => current.filter(i => {
       // Keep items that don't match the product_id
       if (i.product_id !== product_id) return true;
-      
+
       // If variant_id is provided, only remove items with matching variant_id
       if (product_variant_id) {
         return i.product_variant_id !== product_variant_id;
       }
-      
+
       // If no variant_id provided, only remove items without variant_id
       return !!i.product_variant_id;
     }));
-  };
+  }, []);
 
-  const updateQuantity = (product_id: string, quantity: number, product_variant_id?: string) => {
+  const updateQuantity = useCallback((product_id: string, quantity: number, product_variant_id?: string) => {
     if (quantity <= 0) {
       removeItem(product_id, product_variant_id);
       return;
     }
-    
-    setItems(current => 
+
+    setItems(current =>
       current.map(i => {
         // Must match product_id
         if (i.product_id !== product_id) return i;
-        
+
         // If variant_id is provided, match by variant_id
         if (product_variant_id) {
           return i.product_variant_id === product_variant_id ? { ...i, quantity } : i;
         }
-        
+
         // If no variant_id provided, only update items without variant_id
         return !i.product_variant_id ? { ...i, quantity } : i;
       })
     );
-  };
+  }, [removeItem]);
 
-  const clearCart = () => {
+  const clearCart = useCallback(() => {
     setItems([]);
     setIsOpen(false); // Close cart when clearing
-  };
+  }, []);
 
-  const openCart = () => setIsOpen(true);
-  const closeCart = () => setIsOpen(false);
+  const openCart = useCallback(() => setIsOpen(true), []);
+  const closeCart = useCallback(() => setIsOpen(false), []);
 
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalAmount = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
