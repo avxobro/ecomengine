@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales & Operations | Fairway Brands Manual</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Sidebar Menu -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1>Fairway Brands</h1>
+            <div class="version">v1.2</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-link">Welcome</a></li>
+
+            <li class="nav-category">Core Platform</li>
+            <li><a href="core.html#dashboard" class="nav-link">Dashboard</a></li>
+            <li><a href="core.html#products" class="nav-link">Product Management</a></li>
+            <li><a href="core.html#inventory" class="nav-link">Inventory Control</a></li>
+
+            <li class="nav-category">Sales & Operations</li>
+            <li><a href="ops.html#orders" class="nav-link">Order Processing</a></li>
+            <li><a href="ops.html#shipping" class="nav-link">Shipping (ShipStation)</a></li>
+            <li><a href="ops.html#subscriptions" class="nav-link">Subscriptions</a></li>
+
+            <li class="nav-category">Customers & Marketing</li>
+            <li><a href="customers.html#customers" class="nav-link">Customer Profiles</a></li>
+            <li><a href="customers.html#wholesale" class="nav-link">Wholesale Portal</a></li>
+            <li><a href="customers.html#discounts" class="nav-link">Discounts & Promos</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+        <div class="breadcrumb">
+            <a href="index.html">Manual</a>
+            <span class="sep">/</span>
+            <span>Sales & Operations</span>
+        </div>
+
+        <div class="page-header">
+            <h1>Sales & Operations</h1>
+            <div class="subtitle">Managing the lifecycle of orders, fulfillment workflows, and recurring revenue.</div>
+        </div>
+
+        <!-- Orders -->
+        <section id="orders">
+            <h2>Order Processing</h2>
+            <p>The Orders module is your central hub for all transactional activity. It aggregates inputs from the web
+                storefronts (Bubblo, Fonzo) and the wholesale portal.</p>
+
+            <h3>The Order Lifecycle</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>1. Pending</h4>
+                    <p>Customer has initiated checkout but payment is not yet finalized. Stock is reserved. If payment
+                        fails or is abandoned, the order moves to <code>Cancelled</code> and stock is released.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>2. Confirmed (Processing)</h4>
+                    <p>Payment has been captured (Stripe/PayPal) or authorized (Invoice). The order is now locked and
+                        queuing for fulfillment.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>3. Completed (Shipped)</h4>
+                    <p>The order has been picked, packed, and handed to the courier. Tracking information is active.</p>
+                </div>
+            </div>
+
+            <h3>Handling Problem Orders</h3>
+            <p>Occasionally, you may need to intervene manually:</p>
+            <ul>
+                <li><strong>Refunds:</strong> You can issue partial or full refunds directly from the Order Detail page.
+                    This will automatically trigger a credit in Stripe.</li>
+                <li><strong>Address Edits:</strong> If a customer emails with a correction <em>before</em> the order
+                    hits ShipStation, you can edit the address in the platform.</li>
+                <li><strong>Manual Cancellations:</strong> Cancelling an order here will ensure the customer is refunded
+                    and the inventory is put back on the shelf.</li>
+            </ul>
+        </section>
+
+        <!-- Shipping -->
+        <section id="shipping">
+            <h2>Shipping & Fulfillment (ShipStation)</h2>
+            <p>We utilize a deep, two-way integration with <strong>ShipStation</strong> to handle high-volume logistics.
+            </p>
+
+            <h3>How the Sync Works</h3>
+            <div class="note">
+                <strong>Important:</strong> The sync happens every 5 minutes. Do not panic if an order does not appear
+                in ShipStation instantly.
+            </div>
+
+            <ol>
+                <li><strong>Export:</strong> Confirmed orders are pushed to ShipStation with all line items, weights,
+                    and customer preferences (e.g., "Note: Leave on porch").</li>
+                <li><strong>Processing:</strong> Your warehouse team works entirely inside ShipStation to generate
+                    labels.</li>
+                <li><strong>Webhooks:</strong> When a label is created, ShipStation "pings" Fairway Brands with the
+                    Tracking Number and Carrier Name.</li>
+                <li><strong>Completion:</strong> Fairway Brands marks the order as <code>Shipped</code> and triggers the
+                    "Order Dispatched" email to the customer.</li>
+            </ol>
+
+            <h3>Supported Carriers</h3>
+            <p>Depending on your ShipStation configuration, the system automatically recognizes tracking links for:</p>
+            <ul>
+                <li>Royal Mail</li>
+                <li>DPD Local</li>
+                <li>DHL Express</li>
+                <li>FedEx</li>
+            </ul>
+        </section>
+
+        <!-- Subscriptions -->
+        <section id="subscriptions">
+            <h2>Subscription Engine</h2>
+            <p>Powered by <strong>Stripe Billing</strong>, the subscription engine allows for recurring revenue models
+                (Subscribe & Save).</p>
+
+            <h3>Subscription Logic</h3>
+            <ul>
+                <li><strong>Anchor Date:</strong> The day of the month the subscription was started. Renewals will
+                    attempt to charge on this day.</li>
+                <li><strong>Smart Retries:</strong> If a card fails (insufficient funds), the system retries up to 4
+                    times over 2 weeks before moving the subscription to <code>Past Due</code>.</li>
+                <li><strong>Inventory Priority:</strong> Subscription renewal orders are generated at 00:00 AM. They are
+                    given priority allocation over new web traffic stock reserves.</li>
+            </ul>
+
+            <h3>Customer Self-Service</h3>
+            <p>To reduce support overhead, customers can manage their own plans via their <code>/account</code> portal:
+            </p>
+            <ul>
+                <li><strong>Skip Delivery:</strong> Push the next order date back by one interval.</li>
+                <li><strong>Swap Product:</strong> Change flavor or variant (if price point allows).</li>
+                <li><strong>Update Payment:</strong> Add a new card if the old one expires.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentPath = window.location.pathname.split('/').pop();
+            const links = document.querySelectorAll('.nav-link');
+
+            // Sidebar Active State (Page Matching)
+            links.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (linkHref.includes('ops.html')) {
+                    link.classList.add('active-page');
+                }
+            });
+
+            // Scroll Spy
+            const sections = document.querySelectorAll('section');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                links.forEach(link => {
+                    const href = link.getAttribute('href');
+                    if (href.includes('ops.html') && href.includes('#' + current)) {
+                        link.classList.add('active');
+                    } else if (current) {
+                        link.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

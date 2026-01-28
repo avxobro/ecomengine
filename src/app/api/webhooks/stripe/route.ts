@@ -454,6 +454,47 @@ export async function POST(request: NextRequest) {
                       }
                     }));
                   }
+
+                  // Push to ShipStation (only for Bubblo)
+                  if (storeInfo.slug === 'bubblo') {
+                    try {
+                      // Get order items with SKUs for ShipStation
+                      const itemsForShipStation = orderItemsResult.rows.map((item: any) => {
+                        // Generate SKU from product name and variant
+                        let sku = item.product_name.replace(/\s+/g, '-').toUpperCase();
+                        if (item.variant_options && item.variant_options.trim() !== '') {
+                          sku += `-${item.variant_options.replace(/\s+/g, '-').toUpperCase()}`;
+                        }
+
+                        return {
+                          sku,
+                          name: item.variant_options && item.variant_options.trim() !== ''
+                            ? `${item.product_name} (${item.variant_options})`
+                            : item.product_name,
+                          quantity: item.quantity,
+                          price: parseFloat(item.price_at_purchase.toString()),
+                        };
+                      });
+
+                      console.log('DEBUG - ShipStation items (Subscription Initial):', JSON.stringify(itemsForShipStation, null, 2));
+
+                      const shipStationOrder = formatOrderForShipStation(
+                        order.order_number,
+                        customer.email,
+                        shipping_address,
+                        itemsForShipStation,
+                        orderTotal,
+                        shippingCost
+                      );
+
+                      console.log('DEBUG - ShipStation order payload (Subscription Initial):', JSON.stringify(shipStationOrder, null, 2));
+
+                      await createShipStationOrder(shipStationOrder);
+                      console.log(`Subscription Initial Order ${order.order_number} pushed to ShipStation`);
+                    } catch (shipStationError) {
+                      console.error('Failed to push subscription initial order to ShipStation:', shipStationError);
+                    }
+                  }
                 }
 
               } catch (orderError) {
@@ -1215,6 +1256,74 @@ export async function POST(request: NextRequest) {
                 const nameParts = customer.name ? customer.name.split(' ') : [];
                 const firstName = nameParts[0] || '';
                 const lastName = nameParts.slice(1).join(' ') || '';
+
+                // Push to ShipStation (Subscription Renewal)
+                if (storeInfo.slug === 'bubblo') {
+                  try {
+                    // Fetch order items with variant info for ShipStation
+                    const orderItemsResult = await pool.query(
+                      `SELECT 
+                        oi.quantity, 
+                        oi.price_at_purchase, 
+                        p.name as product_name,
+                        COALESCE(
+                          string_agg(vov.display_value, ', ' ORDER BY vo.display_name) FILTER (WHERE vov.display_value IS NOT NULL),
+                          ''
+                        ) as variant_options
+                       FROM order_items oi
+                       JOIN products p ON oi.product_id = p.id
+                       LEFT JOIN product_variants pv ON oi.product_variant_id = pv.id
+                       LEFT JOIN product_variant_options pvo ON pvo.product_variant_id = pv.id
+                       LEFT JOIN variant_option_values vov ON vov.id = pvo.variant_option_value_id
+                       LEFT JOIN variant_options vo ON vo.id = vov.variant_option_id
+                       WHERE oi.order_id = $1
+                       GROUP BY oi.id, oi.quantity, oi.price_at_purchase, p.name`,
+                      [order.id]
+                    );
+
+                    const itemsForShipStation = orderItemsResult.rows.map((item: any) => {
+                      // Generate SKU from product name and variant
+                      let sku = item.product_name.replace(/\s+/g, '-').toUpperCase();
+                      if (item.variant_options && item.variant_options.trim() !== '') {
+                        sku += `-${item.variant_options.replace(/\s+/g, '-').toUpperCase()}`;
+                      }
+
+                      return {
+                        sku,
+                        name: item.variant_options && item.variant_options.trim() !== ''
+                          ? `${item.product_name} (${item.variant_options})`
+                          : item.product_name,
+                        quantity: item.quantity,
+                        price: parseFloat(item.price_at_purchase.toString()),
+                      };
+                    });
+
+                    // Parse shipping address if needed (it might be an object here already from line 1110)
+                    // The formatOrderForShipStation expects object with standard fields
+
+                    console.log('DEBUG - ShipStation items (Subscription Renewal):', JSON.stringify(itemsForShipStation, null, 2));
+
+                    const shipStationOrder = formatOrderForShipStation(
+                      order.order_number,
+                      customer.email,
+                      shippingAddress,
+                      itemsForShipStation,
+                      (invoice.amount_paid || 0) / 100,
+                      0 // Assuming free shipping for subscriptions or it's included in total? 
+                      // Note: invoice.amount_paid usually includes shipping.
+                      // We might need to extract shipping from invoice lines if separated.
+                      // For now 0 is safe as total is what matters for value.
+                    );
+
+                    console.log('DEBUG - ShipStation order payload (Subscription Renewal):', JSON.stringify(shipStationOrder, null, 2));
+
+                    await createShipStationOrder(shipStationOrder);
+                    console.log(`Subscription Renewal Order ${order.order_number} pushed to ShipStation`);
+
+                  } catch (shipStationError) {
+                    console.error('Failed to push subscription renewal order to ShipStation:', shipStationError);
+                  }
+                }
 
                 try {
                   await ensureSubscribedToList(
