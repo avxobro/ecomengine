@@ -46,7 +46,7 @@ export default async function ContactPage() {
           <div>
             <div className="bg-white rounded-2xl shadow-xl p-8 mb-6 border-2 border-[#FFEE3E]">
               <h2 className="text-3xl font-black text-[#0F140A] mb-8 uppercase font-zalando">Get in Touch</h2>
-              
+
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
                   <div className="bg-[#8BD2FC] p-4 rounded-full flex-shrink-0">
@@ -54,7 +54,7 @@ export default async function ContactPage() {
                   </div>
                   <div>
                     <h3 className="text-xl font-black text-[#0F140A] mb-2 uppercase">Email</h3>
-                    <a 
+                    <a
                       href={`mailto:info@${store.domain || store.slug + '.com'}`}
                       className="text-[#FF4A5D] hover:text-[#0F140A] font-bold text-lg underline decoration-2 underline-offset-2 transition-colors"
                     >
@@ -69,7 +69,7 @@ export default async function ContactPage() {
                   </div>
                   <div>
                     <h3 className="text-xl font-black text-[#0F140A] mb-2 uppercase">Phone</h3>
-                    <p className="text-lg text-gray-700 font-bold">020712345678</p>
+                    <p className="text-lg text-gray-700 font-bold">01706334913</p>
                     <p className="text-base text-gray-600 font-medium">Mon-Fri: 9am-5pm GMT</p>
                   </div>
                 </div>

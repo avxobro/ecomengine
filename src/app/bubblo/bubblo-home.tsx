@@ -57,7 +57,7 @@ export default function BubbloHome({ store, products, basePath = '', firstCatego
             <h2 className="text-6xl md:text-7xl font-black text-[#0F140A] mb-4 bubblo-heading">Our Flavours</h2>
           </div>
 
-          <BubbloProductGrid products={products} storeSlug={store.slug} basePath={basePath} limit={4} />
+          <BubbloProductGrid products={products} storeSlug={store.slug} basePath={basePath} limit={5} />
         </div>
       </div>
 
@@ -115,14 +115,14 @@ export default function BubbloHome({ store, products, basePath = '', firstCatego
             Thousands are already loving their daily dose of gut-healthy refreshment
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a 
+            <a
               href={link(`/category/${firstCategorySlug}`)}
               className="bg-[#FFEE3E] text-[#0F140A] hover:bg-white px-10 py-5 rounded-full font-black text-lg shadow-2xl hover:shadow-3xl transition-all inline-flex items-center justify-center gap-2"
             >
               Shop Now
               <span className="text-2xl">→</span>
             </a>
-            <a 
+            <a
               href={link('/why-bubblo')}
               className="bg-[#0F140A] text-white hover:bg-[#FF4A5D] px-10 py-5 rounded-full font-black text-lg shadow-2xl hover:shadow-3xl transition-all inline-flex items-center justify-center"
             >

@@ -14,7 +14,7 @@ interface CategoryPageProps {
 
 export async function generateMetadata({ params }: CategoryPageProps) {
   const { slug } = await params;
-  
+
   const categoryResult = await pool.query(
     `SELECT c.*, s.name as store_name 
      FROM categories c 
@@ -89,7 +89,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       ) as pack_sizes
      FROM products p
      LEFT JOIN brands b ON p.brand_id = b.id
-     WHERE p.category_id = $1 
+     WHERE p.category_id = $1 AND (p.is_wholesale IS NULL OR p.is_wholesale = false)
      ORDER BY p.created_at DESC`,
     [category.id]
   );
@@ -114,7 +114,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   // Use Bubblo-specific design
   const BubbloProductGrid = (await import('@/components/storefront/bubblo/ProductGrid')).default;
   const CategoryFilters = (await import('@/components/storefront/bubblo/CategoryFilters')).default;
-  
+
   return (
     <div className="bg-white">
       {/* Hero */}
@@ -134,10 +134,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       {/* Products with Filters */}
       <div className="bg-[#FF4A5D] py-16">
         <div className="max-w-7xl mx-auto px-4">
-          <CategoryFilters 
-            products={products} 
+          <CategoryFilters
+            products={products}
             brands={brands}
-            storeSlug="bubblo" 
+            storeSlug="bubblo"
             basePath={basePath}
           />
         </div>
