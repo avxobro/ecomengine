@@ -29,7 +29,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
   return (
     <>
       {/* Overlay */}
-      <div 
+      <div
         className="fixed inset-0 bg-black/50 z-50 transition-opacity"
         onClick={closeCart}
       />
@@ -79,8 +79,8 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                   {/* Product Image */}
                   <div className="w-20 h-20 bg-gray-200 rounded flex-shrink-0 overflow-hidden">
                     {item.image_url ? (
-                      <img 
-                        src={item.image_url} 
+                      <img
+                        src={item.image_url}
                         alt={item.name}
                         className="w-full h-full object-cover"
                       />
@@ -95,12 +95,6 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start gap-2 mb-1">
                       <h3 className="font-semibold text-gray-800 truncate flex-1">{item.name}</h3>
-                      {item.isSubscription && (
-                        <Badge variant="secondary" className="bg-blue-100 text-blue-700 border-blue-300 flex-shrink-0">
-                          <RefreshCw className="h-3 w-3 mr-1" />
-                          Sub
-                        </Badge>
-                      )}
                     </div>
                     {item.brand_name && (
                       <p className="text-xs text-gray-500 mb-1">{item.brand_name}</p>
@@ -110,7 +104,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                     )}
                     {item.isSubscription && (
                       <p className="text-xs text-blue-600 font-bold mb-2">
-                        🎉 15% Subscription Discount Applied
+                        🎉 15% Discount Applied
                       </p>
                     )}
                     <p className="text-lg font-bold text-gray-800">
@@ -120,28 +114,28 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                     {/* Quantity Controls */}
                     <div className="flex items-center gap-3 mt-3">
                       <div className="flex items-center border border-gray-300 rounded-lg">
-                      <button
-                        onClick={() => updateQuantity(item.product_id, item.quantity - 1, item.product_variant_id)}
-                        className="p-2 hover:bg-gray-100 transition-colors cursor-pointer"
-                      >
-                        <Minus className="h-4 w-4" />
-                      </button>
-                      <span className="px-4 font-medium">{item.quantity}</span>
-                      <button
-                        onClick={() => updateQuantity(item.product_id, item.quantity + 1, item.product_variant_id)}
-                        className="p-2 hover:bg-gray-100 transition-colors cursor-pointer"
-                      >
-                        <Plus className="h-4 w-4" />
-                      </button>
-                    </div>
+                        <button
+                          onClick={() => updateQuantity(item.product_id, item.quantity - 1, item.product_variant_id)}
+                          className="p-2 hover:bg-gray-100 transition-colors cursor-pointer"
+                        >
+                          <Minus className="h-4 w-4" />
+                        </button>
+                        <span className="px-4 font-medium">{item.quantity}</span>
+                        <button
+                          onClick={() => updateQuantity(item.product_id, item.quantity + 1, item.product_variant_id)}
+                          className="p-2 hover:bg-gray-100 transition-colors cursor-pointer"
+                        >
+                          <Plus className="h-4 w-4" />
+                        </button>
+                      </div>
 
-                    <button
-                      onClick={() => removeItem(item.product_id, item.product_variant_id)}
-                      className="text-red-600 hover:text-red-700 p-2 cursor-pointer"
-                      title="Remove item"
-                    >
-                      <Trash2 className="h-5 w-5" />
-                    </button>
+                      <button
+                        onClick={() => removeItem(item.product_id, item.product_variant_id)}
+                        className="text-red-600 hover:text-red-700 p-2 cursor-pointer"
+                        title="Remove item"
+                      >
+                        <Trash2 className="h-5 w-5" />
+                      </button>
                     </div>
                   </div>
 
@@ -182,7 +176,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
               <Link href={link('/checkout?type=subscription')} onClick={closeCart}>
                 <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-6 text-lg transition-colors flex items-center justify-center gap-2">
                   <RefreshCw className="h-5 w-5" />
-                  Continue to Subscription Checkout
+                  Checkout Now
                 </Button>
               </Link>
             ) : (
@@ -194,7 +188,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
             )}
 
             {hasSubscriptionItems && (
-              <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-3 text-xs text-blue-800">
+              <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-3 text-xs text-blue-800 mt-1.5">
                 <p className="font-bold mb-1">✨ Subscription Benefits:</p>
                 <ul className="list-disc list-inside space-y-0.5 text-xs">
                   <li>Automatic recurring deliveries</li>

@@ -156,14 +156,14 @@
 
 /* Bubblo Custom Fonts */
 .bubblo-font {
-  font-family: 'Zalando Sans SemiExpanded', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-weight: 700;
 }
 
 .bubblo-heading {
-  font-family: 'Zalando Sans SemiExpanded', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-weight: 900;
-  letter-spacing: -0.02em;
+  font-family: 'Knewave', cursive, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400; /* Knewave is bold by default */
+  letter-spacing: 0.05em;
 }
 
 /* Tiptap Editor Styles */
