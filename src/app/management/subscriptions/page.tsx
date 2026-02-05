@@ -6,13 +6,13 @@ import pool from '@/lib/db';
 
 export default async function SubscriptionsPage() {
   const token = await getAdminCookie();
-  
+
   if (!token) {
     redirect('/management/login');
   }
 
   const admin = await verifyToken(token);
-  
+
   if (!admin) {
     redirect('/management/login');
   }
@@ -23,12 +23,12 @@ export default async function SubscriptionsPage() {
       s.*,
       c.name as customer_name,
       c.email as customer_email,
-      p.name as product_name,
+      COALESCE(p.name, MAX(p_item.name), 'Unknown Product') as product_name,
       st.name as store_name,
       st.slug as store_slug,
-      sp.interval_days,
-      sp.pack_size,
-      sp.price as plan_price,
+      COALESCE(s.interval_days, sp.interval_days, 30) as interval_days,
+      COALESCE(s.pack_size, sp.pack_size, 12) as pack_size,
+      COALESCE(s.price, sp.price) as plan_price,
       (
         SELECT COUNT(*) 
         FROM subscription_orders so 
@@ -39,6 +39,8 @@ export default async function SubscriptionsPage() {
     LEFT JOIN subscription_plans sp ON s.subscription_plan_id = sp.id
     LEFT JOIN products p ON sp.product_id = p.id
     LEFT JOIN stores st ON s.store_id = st.id
+    LEFT JOIN subscription_items si ON s.id = si.subscription_id
+    LEFT JOIN products p_item ON si.product_id = p_item.id
     GROUP BY s.id, c.name, c.email, p.name, st.name, st.slug, sp.interval_days, sp.pack_size, sp.price
     ORDER BY s.created_at DESC
   `);
@@ -67,8 +69,8 @@ export default async function SubscriptionsPage() {
         <p className="text-gray-600 mt-2">Manage customer subscriptions and recurring orders</p>
       </div>
 
-      <SubscriptionsClient 
-        initialSubscriptions={subscriptionsResult.rows} 
+      <SubscriptionsClient
+        initialSubscriptions={subscriptionsResult.rows}
         stats={stats}
       />
     </div>
