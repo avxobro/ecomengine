@@ -20,9 +20,10 @@ interface HeroProps {
 
 export default function HeroV2({ store, basePath = '', firstCategorySlug = 'drinks', activeDiscount }: HeroProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  
+
   const images = [
     '/images/hero/bubblo-drinks-on-shelf.jpeg',
+    '/images/hero/happypeople2.png',
     '/images/hero/bubblo-drink-in-water.jpeg',
   ];
 
@@ -48,9 +49,8 @@ export default function HeroV2({ store, basePath = '', firstCategorySlug = 'drin
               key={src}
               src={src}
               alt="Bubblo Prebiotic Sodas"
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
-                index === currentImageIndex ? 'opacity-100' : 'opacity-0'
-              }`}
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${index === currentImageIndex ? 'opacity-100' : 'opacity-0'
+                }`}
             />
           ))}
         </div>
@@ -67,13 +67,13 @@ export default function HeroV2({ store, basePath = '', firstCategorySlug = 'drin
                 <span className="block">Actually</span>
                 <span className="block">Does Good</span>
               </span>
-              
+
               {/* Small screens: Two lines */}
               <span className="hidden sm:block lg:hidden text-5xl md:text-6xl">
                 <span className="block">Refreshment That</span>
                 <span className="block">Actually Does Good</span>
               </span>
-              
+
               {/* Large screens: One line */}
               <span className="hidden lg:block text-6xl xl:text-7xl 2xl:text-8xl">
                 Refreshment That Actually Does Good
@@ -95,7 +95,7 @@ export default function HeroV2({ store, basePath = '', firstCategorySlug = 'drin
 
             {/* CTA Button */}
             <Link href={link(`/category/${firstCategorySlug}`)}>
-              <Button 
+              <Button
                 size="lg"
                 className="bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black text-lg sm:text-xl lg:text-2xl px-6 sm:px-8 lg:px-12 py-4 sm:py-6 lg:py-8 shadow-2xl hover:shadow-3xl transition-all rounded-full w-full sm:w-auto"
               >

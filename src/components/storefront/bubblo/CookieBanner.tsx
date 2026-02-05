@@ -95,7 +95,7 @@ export default function CookieBanner({ basePath = '' }: CookieBannerProps) {
   if (!mounted || !showBanner) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-[#FFEE3E] border-t-4 border-[#0F140A] shadow-2xl animate-in slide-in-from-bottom duration-300">
+    <div className="fixed bottom-0 left-0 right-0 z-50 bg-[#FF4A5D] border-t-4 border-[#0F140A] shadow-2xl animate-in slide-in-from-bottom duration-300">
       <div className="max-w-7xl mx-auto px-4 py-6">
         {!showPreferences ? (
           // Main Banner
@@ -108,10 +108,10 @@ export default function CookieBanner({ basePath = '' }: CookieBannerProps) {
                 </h3>
               </div>
               <p className="text-[#0F140A] font-medium leading-relaxed">
-                We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. 
+                We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic.
                 By clicking "Accept All", you consent to our use of cookies.{' '}
-                <Link 
-                  href={`${basePath}/cookies`} 
+                <Link
+                  href={`${basePath}/cookies`}
                   className="underline font-bold hover:text-[#FF4A5D] transition-colors"
                 >
                   Learn more
@@ -188,14 +188,12 @@ export default function CookieBanner({ basePath = '' }: CookieBannerProps) {
                   </div>
                   <button
                     onClick={() => setPreferences({ ...preferences, analytics: !preferences.analytics })}
-                    className={`ml-4 w-14 h-7 rounded-full relative transition-colors ${
-                      preferences.analytics ? 'bg-[#FF4A5D]' : 'bg-gray-300'
-                    }`}
+                    className={`ml-4 w-14 h-7 rounded-full relative transition-colors ${preferences.analytics ? 'bg-[#FF4A5D]' : 'bg-gray-300'
+                      }`}
                   >
                     <div
-                      className={`absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full transition-transform ${
-                        preferences.analytics ? 'translate-x-7' : 'translate-x-0'
-                      }`}
+                      className={`absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full transition-transform ${preferences.analytics ? 'translate-x-7' : 'translate-x-0'
+                        }`}
                     />
                   </button>
                 </div>
@@ -212,14 +210,12 @@ export default function CookieBanner({ basePath = '' }: CookieBannerProps) {
                   </div>
                   <button
                     onClick={() => setPreferences({ ...preferences, marketing: !preferences.marketing })}
-                    className={`ml-4 w-14 h-7 rounded-full relative transition-colors ${
-                      preferences.marketing ? 'bg-[#FF4A5D]' : 'bg-gray-300'
-                    }`}
+                    className={`ml-4 w-14 h-7 rounded-full relative transition-colors ${preferences.marketing ? 'bg-[#FF4A5D]' : 'bg-gray-300'
+                      }`}
                   >
                     <div
-                      className={`absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full transition-transform ${
-                        preferences.marketing ? 'translate-x-7' : 'translate-x-0'
-                      }`}
+                      className={`absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full transition-transform ${preferences.marketing ? 'translate-x-7' : 'translate-x-0'
+                        }`}
                     />
                   </button>
                 </div>

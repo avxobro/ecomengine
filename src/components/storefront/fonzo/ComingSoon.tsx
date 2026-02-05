@@ -16,7 +16,7 @@ export default function ComingSoon({ storeId }: ComingSoonProps) {
 
   const handleNotifyMe = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!email || !email.includes('@')) {
       toast.error('Please enter a valid email address');
       return;
@@ -47,7 +47,7 @@ export default function ComingSoon({ storeId }: ComingSoonProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#FFFFFF] via-[#FFEE3E] to-[#FF4A5D] flex items-center justify-center px-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#FFFFFF] via-[#FF4A5D] to-[#FF4A5D] flex items-center justify-center px-4">
       <div className="max-w-4xl mx-auto text-center">
         {/* Main Content */}
         <div className="bg-white/95 backdrop-blur-sm border-4 border-[#0F140A] rounded-3xl p-8 md:p-12 shadow-2xl">
@@ -72,31 +72,31 @@ export default function ComingSoon({ storeId }: ComingSoonProps) {
               </h2>
               <Clock className="h-8 w-8 text-[#0F140A]" />
             </div>
-            
+
             <p className="text-xl md:text-2xl text-[#0F140A] font-bold mb-6">
               Get ready for the ultimate energy experience! 🚀
             </p>
-            
+
             <p className="text-lg text-[#0F140A] font-medium max-w-2xl mx-auto">
-              Fonzo is launching soon with premium energy drinks that will power your day. 
+              Fonzo is launching soon with premium energy drinks that will power your day.
               Be the first to know when we go live and get exclusive early access!
             </p>
           </div>
 
           {/* Features Preview */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <div className="bg-[#FFEE3E] border-2 border-[#0F140A] rounded-xl p-6">
+            <div className="bg-[#FF4A5D] border-2 border-[#0F140A] rounded-xl p-6">
               <Zap className="h-12 w-12 text-[#0F140A] mx-auto mb-3" />
               <h3 className="text-lg font-black text-[#0F140A] uppercase mb-2">Premium Energy</h3>
               <p className="text-sm font-medium text-[#0F140A]">High-quality ingredients for sustained energy</p>
             </div>
-            
+
             <div className="bg-[#FFFFFF] border-2 border-[#0F140A] rounded-xl p-6">
               <Star className="h-12 w-12 text-[#0F140A] mx-auto mb-3" />
               <h3 className="text-lg font-black text-[#0F140A] uppercase mb-2">Amazing Flavors</h3>
               <p className="text-sm font-medium text-[#0F140A]">Unique taste combinations you'll love</p>
             </div>
-            
+
             <div className="bg-[#FF4A5D] border-2 border-[#0F140A] rounded-xl p-6">
               <ArrowRight className="h-12 w-12 text-white mx-auto mb-3" />
               <h3 className="text-lg font-black text-white uppercase mb-2">Fast Delivery</h3>
@@ -112,7 +112,7 @@ export default function ComingSoon({ storeId }: ComingSoonProps) {
             <p className="text-white font-medium mb-6">
               Join our VIP list for exclusive early access and launch discounts
             </p>
-            
+
             <form onSubmit={handleNotifyMe} className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
               <Input
                 type="email"
@@ -121,12 +121,12 @@ export default function ComingSoon({ storeId }: ComingSoonProps) {
                 placeholder="Enter your email"
                 disabled={loading}
                 required
-                className="flex-1 h-14 text-lg rounded-xl border-2 border-[#FFEE3E] bg-white text-[#0F140A] font-bold focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
+                className="flex-1 h-14 text-lg rounded-xl border-2 border-[#FF4A5D] bg-white text-[#0F140A] font-bold focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
               />
               <Button
                 type="submit"
                 disabled={loading}
-                className="bg-[#FF4A5D] hover:bg-[#FFEE3E] hover:text-[#0F140A] text-white font-black px-8 py-4 h-14 text-lg rounded-xl shadow-xl hover:shadow-2xl transition-all uppercase"
+                className="bg-[#FF4A5D] hover:bg-[#FF4A5D] hover:text-[#0F140A] text-white font-black px-8 py-4 h-14 text-lg rounded-xl shadow-xl hover:shadow-2xl transition-all uppercase"
               >
                 {loading ? 'Subscribing...' : 'Notify Me'}
                 {!loading && <ArrowRight className="ml-2 h-5 w-5" />}

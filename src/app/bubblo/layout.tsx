@@ -83,7 +83,7 @@ export function generateViewport() {
     initialScale: 1,
     maximumScale: 5,
     themeColor: [
-      { media: '(prefers-color-scheme: light)', color: '#FFEE3E' },
+      { media: '(prefers-color-scheme: light)', color: '#FF4A5D' },
       { media: '(prefers-color-scheme: dark)', color: '#0F140A' },
     ],
   };

@@ -24,19 +24,19 @@ export default function WishlistClient({ storeSlug }: WishlistClientProps) {
       image_url: item.image_url,
       isSubscription: false, // Wishlist items are always one-time purchase
     }, 1);
-    
+
     if (!success) {
       toast.error('❌ Cannot add item. Please remove subscription items from your cart first.');
       return;
     }
-    
+
     await removeFromWishlist(item.product_id);
     toast.success('✅ Added to cart!');
   };
 
   if (items.length === 0) {
     return (
-      <div className="bg-white rounded-2xl shadow-xl border-4 border-[#FFEE3E] p-12 text-center">
+      <div className="bg-white rounded-2xl shadow-xl border-4 border-[#FF4A5D] p-12 text-center">
         <Heart className="h-20 w-20 text-[#FF4A5D] mx-auto mb-6" />
         <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">Your Wishlist is Empty</h2>
         <p className="text-lg font-bold text-[#0F140A] mb-8">Save items you love for later! 💚</p>
@@ -52,10 +52,10 @@ export default function WishlistClient({ storeSlug }: WishlistClientProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
       {items.map((item) => (
-        <div key={item.id} className="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl hover:scale-105 transition-all duration-300 border-4 border-[#FFFFFF]">
+        <div key={item.id} className="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl hover:scale-105 transition-all duration-300 border-4 border-[#FF4A5D]">
           {/* Product Image */}
           <Link href={`/${storeSlug}/${item.slug}`} className="block">
-            <div className="aspect-square bg-[#FFEE3E] overflow-hidden">
+            <div className="aspect-square bg-[#E8E6FF] overflow-hidden">
               {item.image_url ? (
                 <img
                   src={item.image_url}
@@ -77,7 +77,7 @@ export default function WishlistClient({ storeSlug }: WishlistClientProps) {
                 {item.name}
               </h3>
             </Link>
-            
+
             <p className="text-2xl font-black text-[#FF4A5D] mb-4 bubblo-heading">
               £{parseFloat(item.price.toString()).toFixed(2)}
             </p>
@@ -93,11 +93,11 @@ export default function WishlistClient({ storeSlug }: WishlistClientProps) {
                 <ShoppingCart className="h-4 w-4 mr-2" />
                 Add to Cart
               </Button>
-              
+
               <Button
                 onClick={() => removeFromWishlist(item.product_id)}
                 disabled={loading}
-                className="bg-[#FFEE3E] hover:bg-[#FF4A5D] text-[#0F140A] hover:text-white font-black"
+                className="bg-[#E8E6FF] hover:bg-[#FF4A5D] text-[#0F140A] hover:text-white font-black"
                 size="sm"
               >
                 <Trash2 className="h-4 w-4" />

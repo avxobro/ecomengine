@@ -6,10 +6,10 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { CheckCircle, RefreshCw, Package, Calendar } from 'lucide-react';
 
-export default async function SubscriptionConfirmationPage({ 
-  searchParams 
-}: { 
-  searchParams: Promise<{ subscription_id?: string }> 
+export default async function SubscriptionConfirmationPage({
+  searchParams
+}: {
+  searchParams: Promise<{ subscription_id?: string }>
 }) {
   const params = await searchParams;
   const sessionOrSubscriptionId = params.subscription_id;
@@ -20,13 +20,13 @@ export default async function SubscriptionConfirmationPage({
 
   // Verify customer is logged in
   const token = await getCustomerCookie();
-  
+
   if (!token) {
     redirect('/bubblo/account/login');
   }
 
   const customerAuth = await verifyToken(token);
-  
+
   if (!customerAuth) {
     redirect('/bubblo/account/login');
   }
@@ -108,7 +108,7 @@ export default async function SubscriptionConfirmationPage({
 
   const subscription = subscriptionResult.rows[0];
   const items = subscription.items || [];
-  
+
   // Calculate interval days from period dates (default 30)
   const periodStart = new Date(subscription.current_period_start);
   const periodEnd = new Date(subscription.current_period_end);
@@ -132,7 +132,7 @@ export default async function SubscriptionConfirmationPage({
           </p>
 
           {/* Subscription Details */}
-          <div className="bg-[#FFEE3E] border-4 border-[#0F140A] rounded-2xl p-6 mb-8 text-left">
+          <div className="bg-[#FF4A5D] border-4 border-[#0F140A] rounded-2xl p-6 mb-8 text-left">
             <h2 className="text-2xl font-black text-[#0F140A] mb-4 uppercase flex items-center gap-2">
               <RefreshCw className="h-6 w-6" />
               Subscription Details

@@ -37,11 +37,11 @@ export default async function ShippingPage() {
           <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">Shipping Info</h1>
           <p className="text-xl text-[#0F140A] font-bold">Everything you need to know about getting your Bubblo 🚚</p>
         </div>
-        
+
         {/* Decorative wave at bottom */}
         <div className="absolute bottom-0 left-0 right-0">
           <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white"/>
+            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white" />
           </svg>
         </div>
       </div>
@@ -49,11 +49,11 @@ export default async function ShippingPage() {
       <div className="max-w-5xl mx-auto px-4 py-12">
         <div className="space-y-12">
           {/* Shipping Options */}
-          <section className="bg-[#FFEE3E] rounded-2xl p-8 md:p-10 shadow-xl">
+          <section>
             <h2 className="text-4xl font-black text-[#0F140A] mb-8 uppercase bubblo-heading">Delivery Options</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-white p-8 rounded-2xl border-4 border-[#FFFFFF] shadow-lg hover:shadow-xl transition-all">
+              <div className="bg-white p-8 rounded-2xl border-4 border-[#FFFFFF] shadow-[0_0_25px_rgba(0,0,0,0.1)] hover:shadow-[0_0_30px_rgba(0,0,0,0.15)] transition-all">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="bg-[#FFFFFF] p-4 rounded-full">
                     <Truck className="h-10 w-10 text-[#0F140A]" strokeWidth={2.5} />
@@ -64,7 +64,7 @@ export default async function ShippingPage() {
                   </div>
                 </div>
                 <p className="text-5xl font-black text-[#FF4A5D] mb-3 bubblo-heading">£4.00</p>
-                <p className="text-lg font-bold text-gray-700">Free on orders over £30! 🎉</p>
+                <p className="text-lg font-bold text-gray-700">Free on orders over £40! 🎉</p>
               </div>
 
               <div className="bg-white p-8 rounded-2xl border-4 border-[#FF4A5D] shadow-lg hover:shadow-xl transition-all">
@@ -149,7 +149,7 @@ export default async function ShippingPage() {
           {/* Important Notes */}
           <section>
             <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase bubblo-heading">Important Info</h2>
-            <div className="bg-[#FFEE3E] p-8 rounded-2xl shadow-lg">
+            <div className="bg-[#ebebeb] p-8 rounded-2xl shadow-lg">
               <ul className="space-y-4 text-lg text-[#0F140A]">
                 <li className="flex items-start gap-3">
                   <span className="text-[#FF4A5D] font-black text-2xl">⚠️</span>

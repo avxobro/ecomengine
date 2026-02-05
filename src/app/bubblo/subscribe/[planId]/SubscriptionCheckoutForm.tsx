@@ -51,8 +51,8 @@ export default function SubscriptionCheckoutForm({ plan, customer }: Subscriptio
 
     try {
       // Validate shipping address
-      if (!shippingAddress.full_name || !shippingAddress.address_line1 || 
-          !shippingAddress.city || !shippingAddress.postcode || !shippingAddress.phone) {
+      if (!shippingAddress.full_name || !shippingAddress.address_line1 ||
+        !shippingAddress.city || !shippingAddress.postcode || !shippingAddress.phone) {
         throw new Error('Please fill in all required shipping address fields');
       }
 
@@ -93,14 +93,14 @@ export default function SubscriptionCheckoutForm({ plan, customer }: Subscriptio
         {/* Left Column - Forms */}
         <div className="lg:col-span-2 space-y-6">
           {/* Subscription Summary */}
-          <Card className="border-4 border-[#FFEE3E] bg-white">
+          <Card className="border-4 border-[#FF4A5D] bg-white">
             <CardHeader className="bg-[#FFFFFF] border-b-4 border-[#0F140A]">
               <CardTitle className="text-[#0F140A] font-black uppercase bubblo-heading">
                 Subscription Details
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 p-6">
-              <div className="bg-[#FFEE3E] border-4 border-[#0F140A] p-4 rounded-xl">
+              <div className="bg-[#FF4A5D] border-4 border-[#0F140A] p-4 rounded-xl">
                 <h3 className="font-black text-lg text-[#0F140A] mb-2 uppercase">{plan.name}</h3>
                 <p className="text-sm font-bold text-[#0F140A]">
                   {plan.pack_size}-Pack of {plan.product_name} delivered every {plan.interval_days} days
@@ -126,7 +126,7 @@ export default function SubscriptionCheckoutForm({ plan, customer }: Subscriptio
           </Card>
 
           {/* Shipping Address */}
-          <Card className="border-4 border-[#FFEE3E] bg-white">
+          <Card className="border-4 border-[#FF4A5D] bg-white">
             <CardHeader className="bg-[#FFFFFF] border-b-4 border-[#0F140A]">
               <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase bubblo-heading">
                 <Truck className="h-6 w-6" />
@@ -211,7 +211,7 @@ export default function SubscriptionCheckoutForm({ plan, customer }: Subscriptio
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 p-6">
-              <div className="bg-[#FFEE3E] border-4 border-[#0F140A] p-4 rounded-xl flex items-start gap-3">
+              <div className="bg-[#FF4A5D] border-4 border-[#0F140A] p-4 rounded-xl flex items-start gap-3">
                 <Lock className="h-6 w-6 text-[#0F140A] flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm font-black text-[#0F140A] uppercase">Secure Payment via Stripe</p>
@@ -227,7 +227,7 @@ export default function SubscriptionCheckoutForm({ plan, customer }: Subscriptio
         {/* Right Column - Order Summary */}
         <div className="lg:col-span-1">
           <Card className="sticky top-24 border-4 border-[#0F140A] bg-white">
-            <CardHeader className="bg-[#0F140A] border-b-4 border-[#FFEE3E]">
+            <CardHeader className="bg-[#0F140A] border-b-4 border-[#FF4A5D]">
               <CardTitle className="text-white font-black uppercase bubblo-heading text-xl">Subscription Summary</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 p-6">
@@ -253,7 +253,7 @@ export default function SubscriptionCheckoutForm({ plan, customer }: Subscriptio
                 </p>
               </div>
 
-              <div className="bg-[#FFEE3E] border-2 border-[#0F140A] p-4 rounded-xl space-y-2">
+              <div className="bg-[#FF4A5D] border-2 border-[#0F140A] p-4 rounded-xl space-y-2">
                 <div className="flex items-start gap-2">
                   <CheckCircle className="h-5 w-5 text-[#0F140A] flex-shrink-0 mt-0.5" />
                   <div className="text-xs font-bold text-[#0F140A]">

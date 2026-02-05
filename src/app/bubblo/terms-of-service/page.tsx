@@ -38,11 +38,11 @@ export default async function TermsOfServicePage() {
             The legal stuff (but we made it less boring!)
           </p>
         </div>
-        
+
         {/* Decorative wave at bottom */}
         <div className="absolute bottom-0 left-0 right-0">
           <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white"/>
+            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white" />
           </svg>
         </div>
       </div>
@@ -149,7 +149,7 @@ export default async function TermsOfServicePage() {
             <div className="text-lg text-[#0F140A] leading-relaxed font-bold space-y-2">
               <p><strong>Fairway Distribution Ltd</strong></p>
               <p>Company number: 12957989</p>
-              <p>Registered Address: 26 Chorley New Road, Bolton, United Kingdom, BL1 4AP</p>
+              <p>Registered Address: Unit 2, Park Works, River Street, Heywood, OL10 4AB</p>
             </div>
           </section>
 
@@ -158,11 +158,11 @@ export default async function TermsOfServicePage() {
             <p className="text-lg leading-relaxed mb-6 font-bold text-[#0F140A]">
               For questions about these Terms of Service, get in touch:
             </p>
-            <a 
-              href={`mailto:hello@drinkbubblo.com`} 
-              className="inline-block bg-white text-[#FF4A5D] hover:bg-[#FFEE3E] hover:text-[#0F140A] font-black text-xl px-8 py-4 rounded-full transition-all shadow-xl hover:shadow-2xl uppercase"
+            <a
+              href={`mailto:info@drinkbubblo.com`}
+              className="inline-block bg-white text-[#FF4A5D] hover:bg-[#FF4A5D] hover:text-[#0F140A] font-black text-xl px-8 py-4 rounded-full transition-all shadow-xl hover:shadow-2xl uppercase"
             >
-              hello@drinkbubblo.com
+              info@drinkbubblo.com
             </a>
           </section>
         </div>

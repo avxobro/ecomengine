@@ -79,7 +79,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
 
   // Calculate charity donation
   const selectedCharityData = charities.find(c => c.id === selectedCharity);
-  const charityDonationAmount = selectedCharityData 
+  const charityDonationAmount = selectedCharityData
     ? (totalAmount * selectedCharityData.percentage) / 100
     : 0;
 
@@ -89,11 +89,11 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
 
     try {
       // Validate shipping address
-      if (!shippingAddress.full_name || !shippingAddress.address_line1 || 
-          !shippingAddress.city || !shippingAddress.postcode || !shippingAddress.phone) {
+      if (!shippingAddress.full_name || !shippingAddress.address_line1 ||
+        !shippingAddress.city || !shippingAddress.postcode || !shippingAddress.phone) {
         throw new Error('Please fill in all required shipping address fields');
       }
-      
+
       // Create subscription checkout session via API
       const response = await fetch('/api/subscriptions/create-from-cart', {
         method: 'POST',
@@ -150,7 +150,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
         {/* Left Column - Forms */}
         <div className="lg:col-span-2 space-y-6">
           {/* Shipping Address */}
-          <Card className="border-4 border-[#FFEE3E] bg-white">
+          <Card className="border-4 border-[#FF4A5D] bg-white">
             <CardHeader className="border-b-4 border-[#0F140A]">
               <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase bubblo-heading text-xl">
                 <Truck className="h-6 w-6" />
@@ -244,14 +244,13 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
               <p className="text-sm text-gray-600 font-medium mb-4">
                 How often would you like to receive your order?
               </p>
-              
+
               {/* 15 Days */}
-              <div 
-                className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${
-                  intervalDays === 15 
-                    ? 'border-[#FF4A5D] bg-[#FFF5F6]' 
+              <div
+                className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${intervalDays === 15
+                    ? 'border-[#FF4A5D] bg-[#FFF5F6]'
                     : 'border-gray-200 hover:border-[#FFFFFF]'
-                }`}
+                  }`}
                 onClick={() => setIntervalDays(15)}
               >
                 <div className="flex items-center gap-3">
@@ -271,12 +270,11 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
               </div>
 
               {/* 30 Days */}
-              <div 
-                className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${
-                  intervalDays === 30 
-                    ? 'border-[#FF4A5D] bg-[#FFF5F6]' 
+              <div
+                className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${intervalDays === 30
+                    ? 'border-[#FF4A5D] bg-[#FFF5F6]'
                     : 'border-gray-200 hover:border-[#FFFFFF]'
-                }`}
+                  }`}
                 onClick={() => setIntervalDays(30)}
               >
                 <div className="flex items-center gap-3">
@@ -307,7 +305,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
             </CardHeader>
             <CardContent className="space-y-3 p-6">
               {/* Standard Delivery */}
-              <div 
+              <div
                 className="flex items-center justify-between p-4 border-2 rounded-xl border-[#FF4A5D] bg-[#FFF5F6]"
               >
                 <div className="flex items-center gap-3">
@@ -336,7 +334,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
                 <p className="text-sm text-gray-600 font-medium">
                   Choose a charity to support with your subscription. A percentage of each delivery will be donated.
                 </p>
-                
+
                 <div className="space-y-3">
                   <div className="flex items-center space-x-3">
                     <input
@@ -352,7 +350,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
                       No donation this time
                     </label>
                   </div>
-                  
+
                   {charities.map((charity) => (
                     <div key={charity.id} className="flex items-start space-x-3 p-3 border-2 border-gray-200 rounded-lg hover:border-[#FFFFFF] transition-colors">
                       <input
@@ -408,8 +406,8 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
                   <div key={`${item.product_id}-${item.product_variant_id || index}`} className="flex gap-3">
                     <div className="w-16 h-16 bg-gray-100 rounded flex-shrink-0 overflow-hidden">
                       {item.image_url ? (
-                        <img 
-                          src={item.image_url} 
+                        <img
+                          src={item.image_url}
                           alt={item.name}
                           className="w-full h-full object-cover"
                         />
@@ -450,7 +448,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
                 </div>
               </div>
 
-              <div className="bg-[#FFEE3E] border-2 border-[#0F140A] rounded-lg p-4">
+              <div className="bg-[#FF4A5D] border-2 border-[#0F140A] rounded-lg p-4">
                 <div className="flex items-start gap-2">
                   <CheckCircle className="h-5 w-5 text-[#0F140A] flex-shrink-0 mt-0.5" />
                   <div className="text-xs font-bold text-[#0F140A]">

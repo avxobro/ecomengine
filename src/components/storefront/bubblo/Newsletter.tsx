@@ -14,7 +14,7 @@ export default function Newsletter({ storeId }: NewsletterProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!email || !email.includes('@')) {
       toast.error('Please enter a valid email address');
       return;
@@ -52,9 +52,8 @@ export default function Newsletter({ storeId }: NewsletterProps) {
           GET A DISCOUNT CODE
         </h2>
         <p className="text-xl text-[#0F140A] mb-8 font-bold font-alan">
-          Get the latest gut health tips, recipes, and Bubblo news delivered to your inbox
+          Get the latest discounts and offers delivered to your inbox
         </p>
-
         <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 max-w-2xl mx-auto">
           <input
             type="email"
@@ -74,10 +73,6 @@ export default function Newsletter({ storeId }: NewsletterProps) {
             {!loading && <ArrowRight className="ml-2 h-5 w-5" />}
           </button>
         </form>
-
-        <p className="text-sm text-[#0F140A] mt-4 font-medium">
-          Join other Bubblo lovers getting weekly gut health tips
-        </p>
       </div>
     </div>
   );

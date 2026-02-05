@@ -59,7 +59,7 @@ export default function OrderDetailsModal({ order, isOpen, onClose, onFetchItems
   return (
     <>
       {/* Overlay */}
-      <div 
+      <div
         className="fixed inset-0 bg-black/50 z-50 transition-opacity"
         onClick={onClose}
       />
@@ -85,17 +85,17 @@ export default function OrderDetailsModal({ order, isOpen, onClose, onFetchItems
           <div className="flex-1 overflow-y-auto p-6 space-y-6">
             {/* Order Info */}
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-[#FFEE3E] p-4 rounded-xl">
+              <div className="bg-[#E8E6FF] p-4 rounded-xl">
                 <p className="text-xs font-bold text-[#0F140A] mb-1 uppercase">Status</p>
                 <p className="text-lg font-black text-[#0F140A] uppercase">{order.status}</p>
               </div>
-              <div className="bg-[#FFEE3E] p-4 rounded-xl">
+              <div className="bg-[#E8E6FF] p-4 rounded-xl">
                 <p className="text-xs font-bold text-[#0F140A] mb-1 uppercase">Date</p>
                 <p className="text-lg font-black text-[#0F140A]">
-                  {new Date(order.created_at).toLocaleDateString('en-GB', { 
-                    day: 'numeric', 
-                    month: 'short', 
-                    year: 'numeric' 
+                  {new Date(order.created_at).toLocaleDateString('en-GB', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric'
                   })}
                 </p>
               </div>
@@ -111,11 +111,11 @@ export default function OrderDetailsModal({ order, isOpen, onClose, onFetchItems
                 <h3 className="text-xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">Items</h3>
                 <div className="space-y-3">
                   {orderItems.map((item: OrderItem) => (
-                    <div key={item.product_id} className="flex gap-4 bg-[#FFEE3E] p-4 rounded-xl">
+                    <div key={item.product_id} className="flex gap-4 bg-[#E8E6FF] p-4 rounded-xl">
                       <div className="w-20 h-20 bg-white rounded-lg flex-shrink-0 overflow-hidden">
                         {item.image_url ? (
-                          <img 
-                            src={item.image_url} 
+                          <img
+                            src={item.image_url}
                             alt={item.name}
                             className="w-full h-full object-cover"
                           />
@@ -170,7 +170,7 @@ export default function OrderDetailsModal({ order, isOpen, onClose, onFetchItems
             <div className="bg-[#0F140A] p-6 rounded-xl">
               <div className="flex justify-between items-center">
                 <span className="text-2xl font-black text-white uppercase bubblo-heading">Total</span>
-                <span className="text-3xl font-black text-[#FFEE3E]">
+                <span className="text-3xl font-black text-[#E8E6FF]">
                   £{parseFloat(order.total_amount.toString()).toFixed(2)}
                 </span>
               </div>
@@ -178,7 +178,7 @@ export default function OrderDetailsModal({ order, isOpen, onClose, onFetchItems
           </div>
 
           {/* Footer */}
-          <div className="border-t-4 border-[#0F140A] p-6 bg-[#FFEE3E]">
+          <div className="border-t-4 border-[#0F140A] p-6 bg-[#FFFFFF]">
             <Button
               onClick={onClose}
               className="w-full bg-[#FF4A5D] hover:bg-[#0F140A] text-white font-black py-4 text-lg uppercase"

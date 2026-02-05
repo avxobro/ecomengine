@@ -38,11 +38,11 @@ export default async function RefundsPage() {
           <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">Returns & Refunds</h1>
           <p className="text-xl text-[#0F140A] font-bold">Our commitment to your satisfaction 💯</p>
         </div>
-        
+
         {/* Decorative wave at bottom */}
         <div className="absolute bottom-0 left-0 right-0">
           <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white"/>
+            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white" />
           </svg>
         </div>
       </div>
@@ -50,7 +50,7 @@ export default async function RefundsPage() {
       <div className="max-w-5xl mx-auto px-4 py-12">
         <div className="space-y-12">
           {/* 14 Day Return Policy */}
-          <section className="bg-[#FFEE3E] border-4 border-[#0F140A] p-8 md:p-10 rounded-2xl shadow-xl">
+          <section className="bg-white border-4 border-[#0F140A] p-8 md:p-10 rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.1)]">
             <div className="flex items-start gap-6">
               <div className="bg-[#FFFFFF] p-4 rounded-full flex-shrink-0">
                 <RotateCcw className="h-12 w-12 text-[#0F140A]" strokeWidth={2.5} />
@@ -75,7 +75,7 @@ export default async function RefundsPage() {
                 <div>
                   <h3 className="text-2xl font-black text-[#0F140A] mb-2 uppercase">Contact Us</h3>
                   <p className="text-lg text-gray-700 font-medium">
-                    Email us at returns@{store.domain || store.slug + '.com'} with your order number and reason for return
+                    Email us at info@{store.domain || store.slug + '.com'} with your order number and reason for return
                   </p>
                 </div>
               </div>
@@ -121,7 +121,7 @@ export default async function RefundsPage() {
           {/* Conditions */}
           <section>
             <h2 className="text-3xl font-black text-[#0F140A] mb-8 uppercase bubblo-heading">Return Conditions</h2>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-[#FFFFFF] p-8 rounded-2xl shadow-lg">
                 <div className="flex items-start gap-4 mb-4">
@@ -170,7 +170,7 @@ export default async function RefundsPage() {
           {/* Refund Process */}
           <section>
             <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase bubblo-heading">Refund Process</h2>
-            <div className="bg-[#FFEE3E] p-8 rounded-2xl shadow-lg">
+            <div className="bg-white p-8 rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.1)]">
               <p className="text-lg text-[#0F140A] leading-relaxed mb-6 font-bold">
                 Once we receive and inspect your return:
               </p>
@@ -207,11 +207,11 @@ export default async function RefundsPage() {
                   <p className="text-lg text-gray-700 leading-relaxed mb-4 font-bold">
                     If you receive a damaged or defective product, please contact us immediately at:
                   </p>
-                  <a 
-                    href={`mailto:support@${store.domain || store.slug + '.com'}`}
+                  <a
+                    href={`mailto:info@${store.domain || store.slug + '.com'}`}
                     className="text-[#FF4A5D] hover:text-[#0F140A] font-black text-xl underline decoration-2 underline-offset-2 transition-colors break-words inline-block"
                   >
-                    support@{store.domain || store.slug + '.com'}
+                    info@{store.domain || store.slug + '.com'}
                   </a>
                   <p className="text-lg text-gray-700 leading-relaxed mt-4 font-bold">
                     We'll arrange a replacement or full refund at no cost to you, including return shipping. 📦✨
@@ -231,9 +231,9 @@ export default async function RefundsPage() {
               <Link href={`/${store.slug}/contact`} className="bg-[#FF4A5D] hover:bg-[#0F140A] text-white px-8 py-4 rounded-full font-black text-lg transition-all shadow-lg hover:shadow-xl uppercase inline-block">
                 Contact Us
               </Link>
-              <a 
-                href={`mailto:returns@${store.domain || store.slug + '.com'}`}
-                className="bg-white hover:bg-[#FFEE3E] text-[#0F140A] px-8 py-4 rounded-full font-black text-lg border-4 border-[#0F140A] transition-all shadow-lg hover:shadow-xl uppercase inline-block"
+              <a
+                href={`mailto:info@${store.domain || store.slug + '.com'}`}
+                className="bg-white hover:bg-[#FF4A5D] text-[#0F140A] px-8 py-4 rounded-full font-black text-lg border-4 border-[#0F140A] transition-all shadow-lg hover:shadow-xl uppercase inline-block"
               >
                 Email Returns Team
               </a>

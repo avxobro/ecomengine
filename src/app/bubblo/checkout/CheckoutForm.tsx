@@ -11,11 +11,11 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Lock, Truck } from 'lucide-react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { 
-  faCcVisa, 
-  faCcMastercard, 
-  faApplePay, 
-  faGooglePay 
+import {
+  faCcVisa,
+  faCcMastercard,
+  faApplePay,
+  faGooglePay
 } from '@fortawesome/free-brands-svg-icons';
 import { calculateOrderVAT, formatVATRate } from '@/lib/vat';
 import { SHIPPING_CONFIG, calculateShippingCost, amountToFreeShipping, qualifiesForFreeShipping } from '@/lib/shipping-config';
@@ -91,8 +91,8 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
 
     try {
       // Validate shipping address
-      if (!shippingAddress.full_name || !shippingAddress.address_line1 || 
-          !shippingAddress.city || !shippingAddress.postcode || !shippingAddress.phone) {
+      if (!shippingAddress.full_name || !shippingAddress.address_line1 ||
+        !shippingAddress.city || !shippingAddress.postcode || !shippingAddress.phone) {
         throw new Error('Please fill in all required shipping address fields');
       }
 
@@ -157,19 +157,19 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
   const freeShippingThreshold = SHIPPING_CONFIG.FREE_SHIPPING_THRESHOLD;
   const amountNeededForFree = amountToFreeShipping(totalAmount);
   const qualifiesForFree = qualifiesForFreeShipping(totalAmount);
-  
+
   // Calculate VAT breakdown using reverse VAT (prices are VAT-inclusive)
   const itemsTotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
   const shippingTotal = shippingCost;
   const grandTotal = itemsTotal + shippingTotal;
-  
+
   // Extract VAT from VAT-inclusive amounts
   const vatRate = store.vat_rate || 0;
   const itemsExVat = vatRate > 0 ? Math.round((itemsTotal / (1 + vatRate)) * 100) / 100 : itemsTotal;
   const itemsVat = Math.round((itemsTotal - itemsExVat) * 100) / 100;
   const shippingExVat = vatRate > 0 ? Math.round((shippingTotal / (1 + vatRate)) * 100) / 100 : shippingTotal;
   const shippingVat = Math.round((shippingTotal - shippingExVat) * 100) / 100;
-  
+
   const vatBreakdown = {
     itemsSubtotal: itemsExVat,
     itemsVat: itemsVat,
@@ -184,10 +184,10 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
 
   // Calculate charity donation (percentage of subtotal excluding VAT and shipping)
   const selectedCharityData = charities.find(c => c.id === selectedCharity);
-  const charityDonationAmount = selectedCharityData 
+  const charityDonationAmount = selectedCharityData
     ? (vatBreakdown.itemsSubtotal * selectedCharityData.percentage) / 100
     : 0;
-  
+
   const finalTotal = vatBreakdown.grandTotal;
 
   return (
@@ -196,7 +196,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
         {/* Left Column - Forms */}
         <div className="lg:col-span-2 space-y-6">
           {/* Shipping Address */}
-          <Card className="border-4 border-[#FFEE3E] bg-white">
+          <Card className="border-4 border-[#FF4A5D] bg-white">
             <CardHeader className="border-b-4 border-[#0F140A]">
               <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase bubblo-heading text-xl">
                 <Truck className="h-6 w-6" />
@@ -288,12 +288,11 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
             </CardHeader>
             <CardContent className="space-y-3 p-6">
               {/* Standard Delivery */}
-              <div 
-                className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${
-                  shippingMethod === 'standard' 
-                    ? 'border-[#FF4A5D] bg-[#FFF5F6]' 
+              <div
+                className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${shippingMethod === 'standard'
+                    ? 'border-[#FF4A5D] bg-[#FFF5F6]'
                     : 'border-gray-200 hover:border-[#FFFFFF]'
-                }`}
+                  }`}
                 onClick={() => setShippingMethod('standard')}
               >
                 <div className="flex items-center gap-3">
@@ -320,12 +319,11 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
               </div>
 
               {/* Next Day Delivery */}
-              <div 
-                className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${
-                  shippingMethod === 'next_day' 
-                    ? 'border-[#FF4A5D] bg-[#FFF5F6]' 
+              <div
+                className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${shippingMethod === 'next_day'
+                    ? 'border-[#FF4A5D] bg-[#FFF5F6]'
                     : 'border-gray-200 hover:border-[#FFFFFF]'
-                }`}
+                  }`}
                 onClick={() => setShippingMethod('next_day')}
               >
                 <div className="flex items-center gap-3">
@@ -366,7 +364,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                 <p className="text-sm text-gray-600 font-medium">
                   Choose a charity to support with your purchase. A percentage of your subtotal will be donated.
                 </p>
-                
+
                 <div className="space-y-3">
                   <div className="flex items-center space-x-3">
                     <input
@@ -382,7 +380,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                       No donation this time
                     </label>
                   </div>
-                  
+
                   {charities.map((charity) => (
                     <div key={charity.id} className="flex items-start space-x-3 p-3 border-2 border-gray-200 rounded-lg hover:border-[#FFFFFF] transition-colors">
                       <input
@@ -437,8 +435,8 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                   <div key={item.product_variant_id ? `${item.product_id}-${item.product_variant_id}` : `${item.product_id}-${index}`} className="flex gap-3">
                     <div className="w-16 h-16 bg-gray-100 rounded flex-shrink-0 overflow-hidden">
                       {item.image_url ? (
-                        <img 
-                          src={item.image_url} 
+                        <img
+                          src={item.image_url}
                           alt={item.name}
                           className="w-full h-full object-cover"
                         />
@@ -479,7 +477,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                 </div>
 
                 {amountNeededForFree > 0 && (
-                  <div className="bg-[#FFEE3E] border-2 border-[#0F140A] rounded-lg p-3 text-center">
+                  <div className="bg-[#FF4A5D] border-2 border-[#0F140A] rounded-lg p-3 text-center">
                     <p className="text-sm font-black text-[#0F140A] uppercase">
                       🚚 Add £{amountNeededForFree.toFixed(2)} more for FREE delivery!
                     </p>

@@ -38,16 +38,16 @@ export default async function WholesalePage() {
     <div className="bg-white">
       {/* Hero Section */}
       <div className="relative bg-[#E8E6FF] py-24 overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 text-center relative z-10">          
+        <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
           <h1 className="text-6xl md:text-7xl font-black text-[#0F140A] mb-6 leading-tight bubblo-heading">
             Stock Bubblo in Your Venue
           </h1>
-          
+
           <p className="text-2xl text-[#0F140A] font-bold leading-relaxed bubblo-font mb-8">
             Join the prebiotic revolution. Partner with the UK's fastest-growing gut-healthy soda brand.
           </p>
 
-          <a 
+          <a
             href="#enquiry-form"
             className="inline-flex items-center justify-center bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black text-xl px-12 py-8 shadow-2xl hover:shadow-3xl transition-all rounded-lg uppercase mb-12"
           >
@@ -59,7 +59,7 @@ export default async function WholesalePage() {
         {/* Decorative wave at bottom */}
         <div className="absolute bottom-0 left-0 right-0">
           <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white"/>
+            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white" />
           </svg>
         </div>
       </div>
@@ -78,7 +78,7 @@ export default async function WholesalePage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="text-center">
-              <div className="bg-[#FFEE3E] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="bg-[#FF4A5D] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
                 <TrendingUp className="h-12 w-12 text-[#FF4A5D]" />
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3 bubblo-font">High Margins</h3>
@@ -108,7 +108,7 @@ export default async function WholesalePage() {
             </div>
 
             <div className="text-center">
-              <div className="bg-[#FFEE3E] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="bg-[#FF4A5D] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Truck className="h-12 w-12 text-[#0F140A]" />
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3 bubblo-font">Fast Delivery</h3>
@@ -217,7 +217,7 @@ export default async function WholesalePage() {
                 <h3 className="text-2xl font-black text-[#0F140A] mb-6 bubblo-font">Partnership Benefits</h3>
                 <ul className="space-y-4">
                   <li className="flex items-start gap-3">
-                    <div className="bg-[#FFEE3E] rounded-full p-2 mt-1">
+                    <div className="bg-[#FF4A5D] rounded-full p-2 mt-1">
                       <CheckCircle className="h-5 w-5 text-[#FF4A5D]" />
                     </div>
                     <div>
@@ -226,7 +226,7 @@ export default async function WholesalePage() {
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <div className="bg-[#FFEE3E] rounded-full p-2 mt-1">
+                    <div className="bg-[#FF4A5D] rounded-full p-2 mt-1">
                       <CheckCircle className="h-5 w-5 text-[#FF4A5D]" />
                     </div>
                     <div>
@@ -235,7 +235,7 @@ export default async function WholesalePage() {
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <div className="bg-[#FFEE3E] rounded-full p-2 mt-1">
+                    <div className="bg-[#FF4A5D] rounded-full p-2 mt-1">
                       <CheckCircle className="h-5 w-5 text-[#FF4A5D]" />
                     </div>
                     <div>

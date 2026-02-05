@@ -82,12 +82,24 @@ export default function BubbloHome({ store, products, basePath = '', firstCatego
       </div>
 
       {/* CTA Section */}
-      <div className="bg-[#FFFFFF] py-20">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-6">
+      {/* CTA Section */}
+      <div className="relative py-64 overflow-hidden">
+        {/* Background Image */}
+        <div className="absolute inset-0">
+          <img
+            src="/images/hero/happypeople.png"
+            alt="Happy people enjoying Bubblo"
+            className="w-full h-full object-cover"
+          />
+          {/* Faint Dark Overlay */}
+          <div className="absolute inset-0 bg-black/40"></div>
+        </div>
+
+        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
+          <h2 className="text-5xl md:text-6xl font-black text-white mb-6 drop-shadow-lg">
             Join the Bubblo Revolution
           </h2>
-          <p className="text-xl md:text-2xl text-[#0F140A] mb-8 font-medium">
+          <p className="text-xl md:text-2xl text-white mb-8 font-medium drop-shadow-md">
             Join others already loving their daily dose of gut-healthy refreshment
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -100,7 +112,7 @@ export default function BubbloHome({ store, products, basePath = '', firstCatego
             </a>
             <a
               href={link('/why-bubblo')}
-              className="bg-[#0F140A] text-white hover:bg-[#FF4A5D] px-10 py-5 rounded-full font-black text-lg shadow-2xl hover:shadow-3xl transition-all inline-flex items-center justify-center"
+              className="bg-white text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white px-10 py-5 rounded-full font-black text-lg shadow-2xl hover:shadow-3xl transition-all inline-flex items-center justify-center"
             >
               Learn More
             </a>

@@ -25,56 +25,56 @@ export async function generateMetadata() {
 
   // Enhanced metadata for Fonzo
   return {
-      title: 'Fonzo - Premium Energy Drinks | Coming Soon',
-      description: 'Get ready for the ultimate energy experience! Fonzo premium energy drinks launching soon with high-quality ingredients and amazing flavors.',
-      keywords: 'energy drinks, premium energy, fonzo, functional beverages, energy boost, performance drinks',
-      authors: [{ name: 'Fonzo' }],
-      creator: 'Fonzo',
-      publisher: 'Fonzo',
-      metadataBase: new URL('https://www.drinkfonzo.com'),
-      alternates: {
-        canonical: '/fonzo',
-      },
-      openGraph: {
-        title: 'Fonzo - Premium Energy Drinks',
-        description: 'Get ready for the ultimate energy experience! Premium energy drinks launching soon.',
-        url: 'https://www.drinkfonzo.com/fonzo',
-        siteName: 'Fonzo',
-        images: [
-          {
-            url: '/images/hero/fonzo-energy-drinks.jpeg',
-            width: 1200,
-            height: 630,
-            alt: 'Fonzo Premium Energy Drinks',
-          },
-        ],
-        locale: 'en_GB',
-        type: 'website',
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: 'Fonzo - Premium Energy Drinks',
-        description: 'Get ready for the ultimate energy experience! Premium energy drinks launching soon.',
-        images: ['/images/hero/fonzo-energy-drinks.jpeg'],
-      },
-      icons: {
-        icon: [
-          { url: '/images/favicons/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-          { url: '/images/favicons/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-        ],
-        shortcut: '/images/favicons/favicon.ico',
-        apple: '/images/favicons/apple-touch-icon.png',
-      },
-      manifest: '/images/favicons/site.webmanifest',
-      appleWebApp: {
-        capable: true,
-        statusBarStyle: 'default',
-        title: 'Fonzo',
-      },
-      formatDetection: {
-        telephone: false,
-      },
-    };
+    title: 'Fonzo - Premium Energy Drinks | Coming Soon',
+    description: 'Get ready for the ultimate energy experience! Fonzo premium energy drinks launching soon with high-quality ingredients and amazing flavors.',
+    keywords: 'energy drinks, premium energy, fonzo, functional beverages, energy boost, performance drinks',
+    authors: [{ name: 'Fonzo' }],
+    creator: 'Fonzo',
+    publisher: 'Fonzo',
+    metadataBase: new URL('https://www.drinkfonzo.com'),
+    alternates: {
+      canonical: '/fonzo',
+    },
+    openGraph: {
+      title: 'Fonzo - Premium Energy Drinks',
+      description: 'Get ready for the ultimate energy experience! Premium energy drinks launching soon.',
+      url: 'https://www.drinkfonzo.com/fonzo',
+      siteName: 'Fonzo',
+      images: [
+        {
+          url: '/images/hero/fonzo-energy-drinks.jpeg',
+          width: 1200,
+          height: 630,
+          alt: 'Fonzo Premium Energy Drinks',
+        },
+      ],
+      locale: 'en_GB',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'Fonzo - Premium Energy Drinks',
+      description: 'Get ready for the ultimate energy experience! Premium energy drinks launching soon.',
+      images: ['/images/hero/fonzo-energy-drinks.jpeg'],
+    },
+    icons: {
+      icon: [
+        { url: '/images/favicons/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+        { url: '/images/favicons/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      ],
+      shortcut: '/images/favicons/favicon.ico',
+      apple: '/images/favicons/apple-touch-icon.png',
+    },
+    manifest: '/images/favicons/site.webmanifest',
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: 'default',
+      title: 'Fonzo',
+    },
+    formatDetection: {
+      telephone: false,
+    },
+  };
 }
 
 export function generateViewport() {
@@ -83,7 +83,7 @@ export function generateViewport() {
     initialScale: 1,
     maximumScale: 5,
     themeColor: [
-      { media: '(prefers-color-scheme: light)', color: '#FFEE3E' },
+      { media: '(prefers-color-scheme: light)', color: '#FF4A5D' },
       { media: '(prefers-color-scheme: dark)', color: '#0F140A' },
     ],
   };
@@ -96,7 +96,7 @@ export default async function FonzoLayout({ children }: FonzoLayoutProps) {
   const forwardedHost = headersList.get('x-forwarded-host');
   const host = forwardedHost || headersList.get('host') || '';
   const hostname = host.split(':')[0].toLowerCase();
-  
+
   const storeResult = await pool.query(
     'SELECT * FROM stores WHERE slug = $1 AND is_active = true',
     ['fonzo']
@@ -107,7 +107,7 @@ export default async function FonzoLayout({ children }: FonzoLayoutProps) {
   }
 
   const store: Store = storeResult.rows[0];
-  
+
   // Get the base path for links (empty string on custom domains, "/fonzo" on localhost)
   const basePath = getStoreBasePath(store.slug, hostname);
 
@@ -146,8 +146,8 @@ export default async function FonzoLayout({ children }: FonzoLayoutProps) {
     <WishlistProvider>
       <CartProvider storeSlug="fonzo">
         <div className="min-h-screen flex flex-col">
-          <Header 
-            store={store} 
+          <Header
+            store={store}
             categories={categories}
             brands={brands}
             basePath={basePath}

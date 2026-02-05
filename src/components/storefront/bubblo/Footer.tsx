@@ -112,7 +112,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
           <div className="border-t-2 border-white/10 mt-10 pt-8">
             <div className="flex flex-col xl:flex-row justify-between items-center gap-4 mb-4">
               <p className="text-white text-sm font-medium">
-                © {new Date().getFullYear()} Bubblo. All rights reserved. Keeping you refreshed! 🫧
+                © {new Date().getFullYear()} Bubblo. Keeping you refreshed! 🫧
               </p>
               <div className="flex gap-6 text-sm">
                 <Link href={link('/privacy')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
@@ -128,7 +128,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
             </div>
             <div className="text-white text-xs font-medium text-center xl:text-left opacity-75">
               <p>Fairway Distribution Ltd | Company number: 12957989</p>
-              <p>Registered Address: 26 Chorley New Road, Bolton, United Kingdom, BL1 4AP</p>
+              <p>Registered Address: Unit 2, Park Works, River Street, Heywood, OL10 4AB</p>
             </div>
           </div>
         </div>

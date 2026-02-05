@@ -114,7 +114,7 @@ export default function DashboardClient({ customer, orders, subscriptions, store
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: subscriptionAction.action === 'cancel' 
+        body: subscriptionAction.action === 'cancel'
           ? JSON.stringify({ cancelImmediately: false })
           : undefined,
       });
@@ -157,18 +157,25 @@ export default function DashboardClient({ customer, orders, subscriptions, store
     <>
       <div className="bg-[#FFFFFF]">
         {/* Hero Section */}
-        <div className="bg-[#FFEE3E] py-12 text-center border-b-4 border-[#0F140A]">
-          <div className="max-w-7xl mx-auto px-4">
-            <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-2 uppercase bubblo-heading">My Account</h1>
-            <p className="text-xl font-bold text-[#0F140A]">Welcome back, {customer.name}! 🫧</p>
+        {/* Hero Section */}
+        <div className="relative bg-[#E8E6FF] py-16 pb-24 text-center overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 relative z-10">
+            <h1 className="text-5xl md:text-6xl font-black mb-4 uppercase bubblo-heading text-[#0F140A]">My Account</h1>
+          </div>
+
+          {/* Decorative wave at bottom */}
+          <div className="absolute bottom-0 left-0 right-0">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white" />
+            </svg>
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 py-12">
+        <div className="max-w-7xl mx-auto px-0 md:px-4 py-8 md:py-12">
           {/* Top Section - Account Details and Quick Actions */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
             {/* Account Details */}
-            <div className="bg-white p-10 rounded-2xl shadow-xl border-4 border-[#FFEE3E]">
+            <div className="bg-white p-6 md:p-10 rounded-xl md:rounded-2xl shadow-xl border-4 border-[#E8E6FF]">
               <h2 className="text-2xl font-black text-[#0F140A] mb-6 uppercase bubblo-heading">Account Details</h2>
               <div className="space-y-4">
                 <div>
@@ -188,10 +195,10 @@ export default function DashboardClient({ customer, orders, subscriptions, store
                 <div>
                   <p className="text-sm font-bold text-[#0F140A] mb-1 uppercase">Member Since</p>
                   <p className="text-lg font-black text-[#0F140A]">
-                    {new Date(customer.created_at).toLocaleDateString('en-GB', { 
-                      day: 'numeric', 
-                      month: 'long', 
-                      year: 'numeric' 
+                    {new Date(customer.created_at).toLocaleDateString('en-GB', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric'
                     })}
                   </p>
                 </div>
@@ -199,16 +206,16 @@ export default function DashboardClient({ customer, orders, subscriptions, store
             </div>
 
             {/* Quick Actions */}
-            <div className="bg-white p-10 rounded-2xl shadow-xl border-4 border-[#FF4A5D]">
+            <div className="bg-white p-6 md:p-10 rounded-xl md:rounded-2xl shadow-xl border-4 border-[#FF4A5D]">
               <h2 className="text-2xl font-black text-[#0F140A] mb-6 uppercase bubblo-heading">Quick Actions</h2>
               <div className="flex flex-col gap-6">
                 <Link href={`/${storeSlug}`} className="w-full">
-                  <Button className="w-full bg-[#FFFFFF] hover:bg-[#0F140A] text-[#0F140A] hover:text-white font-black uppercase py-6">
+                  <Button className="w-full bg-[#ebebeb] hover:bg-[#0F140A] text-[#0F140A] hover:text-white font-black uppercase py-6">
                     Continue Shopping
                   </Button>
                 </Link>
                 <Link href={`/${storeSlug}/account/wishlist`} className="w-full">
-                  <Button className="w-full bg-[#FFEE3E] hover:bg-[#FF4A5D] text-[#0F140A] hover:text-white font-black uppercase py-6">
+                  <Button className="w-full bg-[#E8E6FF] hover:bg-[#FF4A5D] text-[#0F140A] hover:text-white font-black uppercase py-6">
                     My Wishlist
                   </Button>
                 </Link>
@@ -226,14 +233,14 @@ export default function DashboardClient({ customer, orders, subscriptions, store
 
           {/* Subscriptions Section - Full Width */}
           {subscriptions.length > 0 && (
-            <div className="bg-white p-10 rounded-2xl shadow-xl border-4 border-[#FF4A5D] mb-12">
+            <div className="bg-white p-6 md:p-10 rounded-xl md:rounded-2xl shadow-xl border-4 border-[#FF4A5D] mb-8 md:mb-12">
               <h2 className="text-2xl font-black text-[#0F140A] mb-6 uppercase bubblo-heading flex items-center gap-2">
                 <Package className="h-6 w-6" />
                 My Subscriptions
               </h2>
               <div className="space-y-4">
                 {subscriptions.map((subscription: Subscription) => (
-                  <div key={subscription.id} className="bg-[#FFEE3E] p-6 rounded-xl border-2 border-[#0F140A]">
+                  <div key={subscription.id} className="bg-[#E8E6FF] p-6 rounded-xl border-2 border-[#0F140A]">
                     <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                       <div className="flex-1">
                         <h3 className="text-lg font-black text-[#0F140A] uppercase mb-2">
@@ -243,10 +250,10 @@ export default function DashboardClient({ customer, orders, subscriptions, store
                           <p>Quantity: {subscription.quantity} × {subscription.pack_size}-pack</p>
                           <p>Price: £{parseFloat(subscription.price.toString()).toFixed(2)} per delivery</p>
                           <p>
-                            Next delivery: {new Date(subscription.current_period_end).toLocaleDateString('en-GB', { 
-                              day: 'numeric', 
-                              month: 'long', 
-                              year: 'numeric' 
+                            Next delivery: {new Date(subscription.current_period_end).toLocaleDateString('en-GB', {
+                              day: 'numeric',
+                              month: 'long',
+                              year: 'numeric'
                             })}
                           </p>
                           <p>
@@ -279,7 +286,7 @@ export default function DashboardClient({ customer, orders, subscriptions, store
           )}
 
           {/* Orders Section - Full Width */}
-          <div className="bg-white p-10 rounded-2xl shadow-xl border-4 border-[#FFFFFF]">
+          <div className="bg-white p-6 md:p-10 rounded-xl md:rounded-2xl shadow-xl border-4 border-[#FF4A5D]">
             <h2 className="text-2xl font-black text-[#0F140A] mb-6 uppercase bubblo-heading">My Orders</h2>
             {orders.length === 0 ? (
               <div className="text-center py-12">
@@ -293,7 +300,7 @@ export default function DashboardClient({ customer, orders, subscriptions, store
             ) : (
               <div className="space-y-3">
                 {orders.map((order: Order) => (
-                  <div key={order.id} className="bg-[#FFEE3E] p-4 rounded-xl border-2 border-[#0F140A] hover:shadow-lg transition-shadow">
+                  <div key={order.id} className="bg-[#E8E6FF] p-4 rounded-xl border-2 border-[#0F140A] hover:shadow-lg transition-shadow">
                     <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
@@ -306,10 +313,10 @@ export default function DashboardClient({ customer, orders, subscriptions, store
                           )}
                         </div>
                         <p className="text-sm font-bold text-[#0F140A]">
-                          {new Date(order.created_at).toLocaleDateString('en-GB', { 
-                            day: 'numeric', 
-                            month: 'long', 
-                            year: 'numeric' 
+                          {new Date(order.created_at).toLocaleDateString('en-GB', {
+                            day: 'numeric',
+                            month: 'long',
+                            year: 'numeric'
                           })} • £{parseFloat(order.total_amount.toString()).toFixed(2)}
                         </p>
                         <p className="text-sm font-bold text-[#FF4A5D] uppercase mt-1">{order.status}</p>
@@ -352,7 +359,7 @@ export default function DashboardClient({ customer, orders, subscriptions, store
               {subscriptionAction?.action === 'cancel' && 'Cancel Subscription?'}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {subscriptionAction?.action === 'cancel' && 
+              {subscriptionAction?.action === 'cancel' &&
                 'Your subscription will remain active until the end of the current billing period, then it will be cancelled. You can resume it anytime before then.'}
             </AlertDialogDescription>
           </AlertDialogHeader>

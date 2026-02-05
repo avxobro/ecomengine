@@ -149,7 +149,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
             </div>
             <div className="text-white text-xs font-medium text-center xl:text-left opacity-75">
               <p>Fairway Distribution Ltd | Company number: 12957989</p>
-              <p>Registered Address: 26 Chorley New Road, Bolton, United Kingdom, BL1 4AP</p>
+              <p>Registered Address: Unit 2, Park Works, River Street, Heywood, OL10 4AB</p>
             </div>
           </div>
         </div>

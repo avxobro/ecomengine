@@ -62,7 +62,7 @@ export default async function OurStoryPage() {
           <h1 className="text-6xl md:text-7xl font-black text-[#0F140A] mb-6 leading-tight">
             Our Story
           </h1>
-          
+
           <p className="text-2xl text-[#0F140A] font-medium leading-relaxed">
             How we went from frustrated soda lovers to prebiotic pioneers
           </p>
@@ -81,15 +81,15 @@ export default async function OurStoryPage() {
             </div>
 
             <div>
-              <div className="inline-flex items-center gap-2 bg-[#FFEE3E] px-4 py-2 rounded-full mb-6">
+              <div className="inline-flex items-center gap-2 bg-[#FF4A5D] px-4 py-2 rounded-full mb-6">
                 <Lightbulb className="h-5 w-5 text-[#FF4A5D]" />
                 <span className="text-sm font-bold text-[#0F140A] uppercase">The Beginning</span>
               </div>
-              
+
               <h2 className="text-5xl font-black text-[#0F140A] mb-6">
                 It Started With a Problem
               </h2>
-              
+
               <div className="space-y-4 text-[#0F140A] leading-relaxed font-medium text-lg">
                 <p>
                   We loved fizzy drinks. The bubbles, the refreshment, the satisfaction of cracking open a cold can on a hot day. But we hated what came with it.
@@ -116,14 +116,14 @@ export default async function OurStoryPage() {
             <Target className="h-5 w-5 text-[#FF4A5D]" />
             <span className="text-sm font-bold text-[#0F140A] uppercase">Our Mission</span>
           </div>
-          
+
           <h2 className="text-5xl font-black text-white mb-8">
             Making Wellness Delicious
           </h2>
-          
+
           <p className="text-2xl text-white leading-relaxed font-medium max-w-3xl mx-auto">
-            Our mission is simple: create the most delicious prebiotic sodas on the planet. 
-            We believe wellness shouldn't taste like punishment. It should taste like joy, 
+            Our mission is simple: create the most delicious prebiotic sodas on the planet.
+            We believe wellness shouldn't taste like punishment. It should taste like joy,
             celebration, and pure refreshment.
           </p>
         </div>
@@ -153,7 +153,7 @@ export default async function OurStoryPage() {
             </div>
 
             <div className="text-center">
-              <div className="bg-[#FFEE3E] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="bg-[#FF4A5D] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
                 <span className="text-5xl">🌍</span>
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3">Sustainability</h3>
@@ -200,15 +200,15 @@ export default async function OurStoryPage() {
           <div className="bg-white rounded-3xl p-12">
             <div className="space-y-6 text-[#0F140A] leading-relaxed font-medium text-lg">
               <p>
-                Bubblo isn't just tasty—it's backed by science. We spent months working with 
+                Bubblo isn't just tasty—it's backed by science. We spent months working with
                 leading nutritionists and gut health researchers to create the perfect prebiotic formula.
               </p>
               <p>
-                Our prebiotics are clinically proven to support the growth of beneficial gut bacteria, 
+                Our prebiotics are clinically proven to support the growth of beneficial gut bacteria,
                 which can improve digestion, boost immunity, and even support mental health.
               </p>
               <p>
-                But we didn't stop there. We made sure every ingredient serves a purpose, 
+                But we didn't stop there. We made sure every ingredient serves a purpose,
                 from the natural fruit extracts to the plant-based sweeteners.
               </p>
               <p className="text-2xl font-black text-[#FF4A5D]">
@@ -228,10 +228,10 @@ export default async function OurStoryPage() {
           <p className="text-2xl text-[#0F140A] mb-10 font-medium">
             Be part of the movement that's changing how we think about soda
           </p>
-          
+
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href={link(`/category/${firstCategorySlug}`)}>
-              <Button 
+              <Button
                 size="lg"
                 className="bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black text-xl px-12 py-8 shadow-2xl hover:shadow-3xl transition-all"
               >
@@ -239,9 +239,9 @@ export default async function OurStoryPage() {
                 <ArrowRight className="ml-3 h-6 w-6" />
               </Button>
             </Link>
-            
+
             <Link href={link('/why-bubblo')}>
-              <Button 
+              <Button
                 size="lg"
                 variant="outline"
                 className="bg-white text-[#0F140A] hover:bg-[#FFFFFF] border-2 border-[#0F140A] font-black text-xl px-12 py-8 shadow-2xl hover:shadow-3xl transition-all"
