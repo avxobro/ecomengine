@@ -82,7 +82,7 @@ export default async function FAQPage() {
         },
         {
           question: 'How do I return an item?',
-          answer: 'Contact us at returns@' + (store.domain || store.slug + '.com') + ' with your order number. We\'ll provide a return label and instructions.'
+          answer: 'Contact us at info@' + (store.domain || store.slug + '.com') + ' with your order number. We\'ll provide a return label and instructions.'
         },
         {
           question: 'When will I receive my refund?',
@@ -142,11 +142,11 @@ export default async function FAQPage() {
           <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">FAQs</h1>
           <p className="text-xl text-[#0F140A] font-bold">Find answers to common questions 🤔</p>
         </div>
-        
+
         {/* Decorative wave at bottom */}
         <div className="absolute bottom-0 left-0 right-0">
           <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white"/>
+            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white" />
           </svg>
         </div>
       </div>
@@ -167,7 +167,7 @@ export default async function FAQPage() {
           <p className="text-xl text-white mb-8 font-bold">
             Can't find the answer you're looking for? Our customer service team is here to help! 💬
           </p>
-          <Link href={`/${store.slug}/contact`} className="bg-[#FFEE3E] hover:bg-white text-[#0F140A] px-10 py-4 rounded-full font-black text-xl transition-all shadow-lg hover:shadow-xl uppercase inline-block">
+          <Link href={`/${store.slug}/contact`} className="bg-[#FF4A5D] hover:bg-white text-[#0F140A] px-10 py-4 rounded-full font-black text-xl transition-all shadow-lg hover:shadow-xl uppercase inline-block">
             Contact Us
           </Link>
         </div>

@@ -26,7 +26,7 @@ export async function generateMetadata() {
   // Enhanced metadata for Bubblo
   return {
     title: 'Bubblo - Prebiotic Soda | Natural Sugar, 100% Delicious',
-    description: 'Refreshment That Actually Does Good. Discover Bubblo prebiotic soda with Natural Sugar, real fruit flavours, and gut-healthy prebiotics. Vegan friendly & 100% recyclable.',
+    description: 'Finally, a Soda That Loves You Back. Discover Bubblo prebiotic soda with Natural Sugar, real fruit flavours, and gut-healthy prebiotics. Vegan friendly & 100% recyclable.',
     keywords: 'prebiotic soda, Natural Sugar drinks, gut health, vegan drinks, healthy soda, bubblo, functional beverages, prebiotic drinks',
     authors: [{ name: 'Bubblo' }],
     creator: 'Bubblo',
@@ -37,7 +37,7 @@ export async function generateMetadata() {
     },
     openGraph: {
       title: 'Bubblo - Prebiotic Soda',
-      description: 'Refreshment That Actually Does Good. Natural Sugar prebiotic soda with real fruit flavours.',
+      description: 'Finally, a Soda That Loves You Back. Natural Sugar prebiotic soda with real fruit flavours.',
       url: 'https://www.drinkbubblo.com/bubblo',
       siteName: 'Bubblo',
       images: [
@@ -54,7 +54,7 @@ export async function generateMetadata() {
     twitter: {
       card: 'summary_large_image',
       title: 'Bubblo - Prebiotic Soda',
-      description: 'Refreshment That Actually Does Good. Natural Sugar prebiotic soda.',
+      description: 'Finally, a Soda That Loves You Back. Natural Sugar prebiotic soda.',
       images: ['/images/hero/bubblo-drinks-on-shelf.jpeg'],
     },
     icons: {
@@ -83,7 +83,7 @@ export function generateViewport() {
     initialScale: 1,
     maximumScale: 5,
     themeColor: [
-      { media: '(prefers-color-scheme: light)', color: '#FFEE3E' },
+      { media: '(prefers-color-scheme: light)', color: '#FF4A5D' },
       { media: '(prefers-color-scheme: dark)', color: '#0F140A' },
     ],
   };

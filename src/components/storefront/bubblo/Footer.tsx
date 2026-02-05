@@ -31,80 +31,65 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
                 />
               </Link>
               <p className="text-white text-sm leading-relaxed font-medium mb-6">
-                Your destination for refreshing prebiotic sodas. Quality, taste, and gut health in every can!
+                Say goodbye to sugar crashes and hello to a happier gut. Bubblo combines the nostalgic soda flavors you love with plant-based prebiotics and just a fraction of the sugar. It’s the fizzy treat your body actually wants.
               </p>
+            </div>
 
-              {/* Social Media */}
-              <div className="flex gap-3">
-                <a href="#" className="bg-white hover:bg-[#E8E6FF] text-[#FF4A5D] hover:text-[#FF4A5D] p-3 rounded-full transition-colors">
-                  <Instagram className="h-5 w-5" />
-                </a>
-                <a href="#" className="bg-white hover:bg-[#E8E6FF] text-[#FF4A5D] hover:text-[#FF4A5D] p-3 rounded-full transition-colors">
-                  <Facebook className="h-5 w-5" />
-                </a>
-                <a href="#" className="bg-white hover:bg-[#E8E6FF] text-[#FF4A5D] hover:text-[#FF4A5D] p-3 rounded-full transition-colors">
-                  <Twitter className="h-5 w-5" />
-                </a>
+            {/* Links Wrapper */}
+            <div className="grid grid-cols-2 gap-8 col-span-1 xl:col-span-2">
+              {/* Customer Service */}
+              <div>
+                <h4 className="text-lg font-black mb-4 text-white">Help & Support</h4>
+                <ul className="space-y-3">
+                  <li>
+                    <Link href={link('/shipping')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
+                      Shipping Info
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href={link('/refunds')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
+                      Returns & Refunds
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href={link('/faq')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
+                      Common Questions
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href={link('/contact')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
+                      Contact Us
+                    </Link>
+                  </li>
+                </ul>
               </div>
-            </div>
 
-            {/* Customer Service */}
-            <div>
-              <h4 className="text-lg font-black mb-4 text-white">Help & Support</h4>
-              <ul className="space-y-3">
-                <li>
-                  <Link href={link('/account/dashboard')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
-                    My Account
-                  </Link>
-                </li>
-                <li>
-                  <Link href={link('/shipping')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
-                    Shipping Info
-                  </Link>
-                </li>
-                <li>
-                  <Link href={link('/refunds')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
-                    Returns & Refunds
-                  </Link>
-                </li>
-                <li>
-                  <Link href={link('/faq')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
-                    FAQs
-                  </Link>
-                </li>
-                <li>
-                  <Link href={link('/contact')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
-                    Contact Us
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* About Bubblo */}
-            <div>
-              <h4 className="text-lg font-black mb-4 text-white bubblo-font">About Bubblo</h4>
-              <ul className="space-y-3">
-                <li>
-                  <Link href={link('/why-bubblo')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
-                    Why Bubblo?
-                  </Link>
-                </li>
-                <li>
-                  <Link href={link('/our-story')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
-                    Our Story
-                  </Link>
-                </li>
-                <li>
-                  <Link href={link('/wholesale')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
-                    Wholesale
-                  </Link>
-                </li>
-                <li>
-                  <Link href={link('/blog')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
-                    Blog
-                  </Link>
-                </li>
-              </ul>
+              {/* About Bubblo */}
+              <div>
+                <h4 className="text-lg font-black mb-4 text-white bubblo-font">About Bubblo</h4>
+                <ul className="space-y-3">
+                  <li>
+                    <Link href={link('/why-bubblo')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
+                      Why Bubblo?
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href={link('/our-story')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
+                      Our Story
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href={link('/wholesale')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
+                      Wholesale
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href={link('/blog')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
+                      News & Updates
+                    </Link>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
 
@@ -112,7 +97,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
           <div className="border-t-2 border-white/10 mt-10 pt-8">
             <div className="flex flex-col xl:flex-row justify-between items-center gap-4 mb-4">
               <p className="text-white text-sm font-medium">
-                © {new Date().getFullYear()} Bubblo. All rights reserved. Keeping you refreshed! 🫧
+                © {new Date().getFullYear()} Fairway Distribution Ltd | Company: 12957989
               </p>
               <div className="flex gap-6 text-sm">
                 <Link href={link('/privacy')} className="text-white hover:text-[#E8E6FF] transition-colors font-medium">
@@ -125,10 +110,6 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
                   Cookies
                 </Link>
               </div>
-            </div>
-            <div className="text-white text-xs font-medium text-center xl:text-left opacity-75">
-              <p>Fairway Distribution Ltd | Company number: 12957989</p>
-              <p>Registered Address: 26 Chorley New Road, Bolton, United Kingdom, BL1 4AP</p>
             </div>
           </div>
         </div>

@@ -201,16 +201,18 @@ export default function BubbloProductView({
 
             {/* Thumbnail Reel */}
             {images.length > 1 && (
-              <div className="flex gap-2 overflow-x-auto pb-2">
+              <div
+                className="flex gap-2 overflow-x-auto pb-2 [&::-webkit-scrollbar]:hidden"
+                style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+              >
                 {images.map((image, idx) => (
                   <button
                     key={idx}
                     onClick={() => setSelectedImageIndex(idx)}
-                    className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
-                      selectedImageIndex === idx
-                        ? 'border-[#FF4A5D] ring-2 ring-[#FF4A5D] ring-offset-2'
-                        : 'border-gray-200 hover:border-gray-400'
-                    }`}
+                    className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${selectedImageIndex === idx
+                      ? 'border-[#FF4A5D] ring-2 ring-[#FF4A5D] ring-offset-2'
+                      : 'border-gray-200 hover:border-gray-400'
+                      }`}
                   >
                     <img
                       src={image.url}
@@ -404,7 +406,7 @@ export default function BubbloProductView({
         {relatedProducts.length > 0 && (
           <div className="bg-[#f7faee] w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] pt-20 pb-16">
             <div className="max-w-7xl mx-auto px-4 md:px-8">
-              <h2 className="text-5xl font-black text-[#0F140A] mb-10 uppercase bubblo-heading">You May Also Like</h2>
+              <h2 className="text-5xl font-black text-[#0F140A] mb-10 uppercase bubblo-heading">More Bubbles with Benefits</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {relatedProducts.map((relatedProduct: any) => (
                   <Link

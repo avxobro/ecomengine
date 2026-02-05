@@ -73,7 +73,7 @@ export default function Header({ store, categories, brands, basePath }: Storefro
         setIsAuthenticated(false);
       }
     };
-    
+
     checkAuth();
     // Re-check when mobile menu opens/closes
     if (mobileMenuOpen) {
@@ -85,10 +85,10 @@ export default function Header({ store, categories, brands, basePath }: Storefro
   const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
 
   return (
-    <header className="bg-[#FFEE3E] sticky top-0 z-50 shadow-lg">
+    <header className="bg-[#FF4A5D] sticky top-0 z-50 shadow-lg">
       {/* Marquee Ribbon */}
       <MarqueeRibbon />
-      
+
       {/* Main Header - Contained */}
       <div className="max-w-7xl mx-auto px-4 xl:px-8 py-5">
         <div className="flex items-center justify-between gap-4 xl:gap-6">
@@ -101,29 +101,29 @@ export default function Header({ store, categories, brands, basePath }: Storefro
 
           {/* MIDDLE - Navigation Menu */}
           <nav className="hidden xl:flex items-center gap-6 flex-1 justify-center">
-            <Link 
-              href={link(`/category/${firstCategorySlug}`)} 
+            <Link
+              href={link(`/category/${firstCategorySlug}`)}
               className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
             >
               Shop
             </Link>
-            
-            <Link 
-              href={link('/why-fonzo')} 
+
+            <Link
+              href={link('/why-fonzo')}
               className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
             >
               Why Fonzo?
             </Link>
-            
-            <Link 
-              href={link('/blog')} 
+
+            <Link
+              href={link('/blog')}
               className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
             >
               Blog
             </Link>
-            
-            <Link 
-              href={link('/wholesale')} 
+
+            <Link
+              href={link('/wholesale')}
               className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
             >
               Wholesale
@@ -133,8 +133,8 @@ export default function Header({ store, categories, brands, basePath }: Storefro
           {/* RIGHT - Account, Favorites, Cart */}
           <div className="flex items-center gap-1 xl:gap-2 justify-end">
             <Link href={link('/account/dashboard')}>
-              <Button 
-                variant="ghost" 
+              <Button
+                variant="ghost"
                 size="lg"
                 className="text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-full p-1.5 xl:p-3"
                 title="Account"
@@ -142,9 +142,9 @@ export default function Header({ store, categories, brands, basePath }: Storefro
                 <User className="h-7 w-7 xl:h-10 xl:w-10" strokeWidth={2} />
               </Button>
             </Link>
-            
-            <Button 
-              variant="ghost" 
+
+            <Button
+              variant="ghost"
               size="lg"
               className="hidden xl:flex text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white relative rounded-full p-3"
               onClick={() => router.push(link('/account/wishlist'))}
@@ -158,8 +158,8 @@ export default function Header({ store, categories, brands, basePath }: Storefro
               )}
             </Button>
 
-            <Button 
-              variant="ghost" 
+            <Button
+              variant="ghost"
               size="lg"
               className="text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white relative rounded-full p-1.5 xl:p-3"
               onClick={openCart}
@@ -190,31 +190,31 @@ export default function Header({ store, categories, brands, basePath }: Storefro
       {mobileMenuOpen && (
         <div className="xl:hidden bg-[#FFFFFF] border-t border-[#0F140A]/10">
           <nav className="flex flex-col px-8 py-4">
-            <Link 
+            <Link
               href={link(`/category/${firstCategorySlug}`)}
               className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
               onClick={() => setMobileMenuOpen(false)}
             >
               Shop
             </Link>
-            
-            <Link 
+
+            <Link
               href={link('/why-fonzo')}
               className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
               onClick={() => setMobileMenuOpen(false)}
             >
               Why Fonzo?
             </Link>
-            
-            <Link 
+
+            <Link
               href={link('/blog')}
               className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
               onClick={() => setMobileMenuOpen(false)}
             >
               Blog
             </Link>
-            
-            <Link 
+
+            <Link
               href={link('/wholesale')}
               className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
               onClick={() => setMobileMenuOpen(false)}

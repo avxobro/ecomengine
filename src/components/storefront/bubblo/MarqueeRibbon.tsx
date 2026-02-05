@@ -12,18 +12,18 @@ export default function MarqueeRibbon() {
     'Wholesale Options',
   ];
 
-  // Duplicate items for seamless infinite scroll (need at least 2 copies)
-  const duplicatedItems = [...items, ...items];
+  // Duplicate items 4 times to ensure seamless infinite scroll on all screen sizes
+  const duplicatedItems = [...items, ...items, ...items, ...items];
 
   return (
-    <div className="bg-[#0F140A] text-white py-2 overflow-hidden relative w-full">
-      <div className="flex animate-marquee whitespace-nowrap">
+    <div className="bg-[#0F140A] text-white py-3 overflow-hidden relative w-full group">
+      <div className="flex whitespace-nowrap animate-[marquee_5s_linear_infinite] md:animate-[marquee_10s_linear_infinite] group-hover:[animation-play-state:paused]">
         {duplicatedItems.map((item, index) => (
           <div key={`${item}-${index}`} className="inline-flex items-center mx-6 md:mx-8 flex-shrink-0">
             <span className="text-xs md:text-sm font-black uppercase tracking-wider">
               {item}
             </span>
-            <span className="mx-6 md:mx-8 text-[#FFEE3E] text-lg">•</span>
+            <span className="mx-6 md:mx-8 text-[#FF4A5D] text-lg">•</span>
           </div>
         ))}
       </div>

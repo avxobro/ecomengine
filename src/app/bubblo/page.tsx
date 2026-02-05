@@ -32,16 +32,28 @@ export default async function BubbloHomePage() {
   const firstCategorySlug = categoriesResult.rows[0]?.slug || 'drinks';
 
   // Fetch products for this store with first image
+  // Fetch products for this store with all images
   const productsResult = await pool.query(`
-    SELECT DISTINCT ON (p.id)
+    SELECT 
       p.*,
       b.name as brand_name,
-      pi.url as image_url
+      (
+        SELECT url 
+        FROM product_images pi 
+        WHERE pi.product_id = p.id 
+        ORDER BY pi.display_order ASC, pi.created_at ASC 
+        LIMIT 1
+      ) as image_url,
+      ARRAY(
+        SELECT url
+        FROM product_images pi
+        WHERE pi.product_id = p.id
+        ORDER BY pi.display_order ASC, pi.created_at ASC
+      ) as images
     FROM products p
     LEFT JOIN brands b ON p.brand_id = b.id
-    LEFT JOIN product_images pi ON p.id = pi.product_id
     WHERE p.store_id = $1 AND (p.is_wholesale IS NULL OR p.is_wholesale = false)
-    ORDER BY p.id, pi.display_order, pi.created_at
+    ORDER BY p.id
   `, [store.id]);
 
   const products = productsResult.rows;

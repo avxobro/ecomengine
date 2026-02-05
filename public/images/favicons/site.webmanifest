@@ -1,7 +1,7 @@
 {
   "name": "Bubblo - Prebiotic Soda",
   "short_name": "Bubblo",
-  "description": "Refreshment That Actually Does Good. Natural Sugar prebiotic soda with real fruit flavours.",
+  "description": "Finally, a Soda That Loves You Back. Natural Sugar prebiotic soda with real fruit flavours.",
   "icons": [
     {
       "src": "/images/favicons/android-chrome-192x192.png",
@@ -14,7 +14,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#FFEE3E",
+  "theme_color": "#FF4A5D",
   "background_color": "#FFFFFF",
   "display": "standalone",
   "start_url": "/bubblo",

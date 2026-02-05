@@ -39,13 +39,13 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
 
   // Verify customer is logged in
   const token = await getCustomerCookie();
-  
+
   if (!token) {
     redirect('/bubblo/account/login');
   }
 
   const customerAuth = await verifyToken(token);
-  
+
   if (!customerAuth) {
     redirect('/bubblo/account/login');
   }
@@ -64,7 +64,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
   return (
     <div className="bg-[#FFFFFF]">
       {/* Hero Section */}
-      <div className="bg-[#FFEE3E] py-12 text-center border-b-4 border-[#0F140A]">
+      <div className="bg-[#E8E6FF] py-12 text-center">
         <div className="max-w-7xl mx-auto px-4">
           <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-2 uppercase bubblo-heading">
             {isSubscription ? 'Subscription Checkout' : 'Checkout'}
@@ -77,12 +77,12 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
 
       <div className="max-w-7xl mx-auto px-4 py-12">
         {isSubscription ? (
-          <SubscriptionCheckoutForm 
+          <SubscriptionCheckoutForm
             store={store}
             customer={customer}
           />
         ) : (
-          <CheckoutForm 
+          <CheckoutForm
             store={store}
             customer={customer}
           />

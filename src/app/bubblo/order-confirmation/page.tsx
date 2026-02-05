@@ -77,7 +77,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
         return (
           <div className="bg-[#FFFFFF] min-h-screen flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl shadow-2xl p-8 border-4 border-[#0F140A] max-w-md text-center">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-[#FFEE3E] rounded-full mb-4 border-4 border-[#0F140A]">
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-[#FF4A5D] rounded-full mb-4 border-4 border-[#0F140A]">
                 <Package className="h-8 w-8 text-[#0F140A]" />
               </div>
               <h1 className="text-2xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">
@@ -172,7 +172,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
       <ClearCartOnMount />
       <CharityProcessor orderId={order.id} storeId={store.id} />
       {/* Hero Section */}
-      <div className="bg-[#FFEE3E] py-16 text-center border-b-4 border-[#0F140A]">
+      <div className="bg-[#FF4A5D] py-16 text-center border-b-4 border-[#0F140A]">
         <div className="max-w-3xl mx-auto px-4">
           <div className="inline-flex items-center justify-center w-24 h-24 bg-[#FFFFFF] rounded-full mb-6 border-4 border-[#0F140A]">
             <CheckCircle className="h-14 w-14 text-[#0F140A]" strokeWidth={2.5} />
@@ -191,7 +191,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
       <div className="max-w-3xl mx-auto px-4 py-12">
         {/* Order Details Card */}
         <div className="bg-white rounded-2xl shadow-2xl p-8 mb-6 border-4 border-[#0F140A]">
-          <div className="flex items-center justify-between mb-6 pb-6 border-b-4 border-[#FFEE3E]">
+          <div className="flex items-center justify-between mb-6 pb-6 border-b-4 border-[#FF4A5D]">
             <div>
               <p className="text-sm font-bold text-[#0F140A] mb-1 uppercase">Order Number</p>
               <p className="text-3xl font-black text-[#0F140A] uppercase bubblo-heading">#{order.order_number}</p>
@@ -212,7 +212,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
                 What Happens Next?
               </h2>
               <div className="space-y-4">
-                <div className="flex gap-4 bg-[#FFEE3E] p-4 rounded-xl">
+                <div className="flex gap-4 bg-[#FF4A5D] p-4 rounded-xl">
                   <div className="bg-[#0F140A] text-white font-black w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-lg">
                     1
                   </div>
@@ -232,7 +232,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
                   </div>
                 </div>
 
-                <div className="flex gap-4 bg-[#FFEE3E] p-4 rounded-xl">
+                <div className="flex gap-4 bg-[#FF4A5D] p-4 rounded-xl">
                   <div className="bg-[#0F140A] text-white font-black w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-lg">
                     3
                   </div>
@@ -266,7 +266,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
           </Link>
 
           <Link href="/bubblo/account/dashboard" className="flex-1">
-            <Button className="w-full bg-[#FFEE3E] hover:bg-[#FFFFFF] text-[#0F140A] font-black uppercase py-6 text-lg border-4 border-[#0F140A]">
+            <Button className="w-full bg-[#FF4A5D] hover:bg-[#FFFFFF] text-[#0F140A] font-black uppercase py-6 text-lg border-4 border-[#0F140A]">
               View My Orders
             </Button>
           </Link>

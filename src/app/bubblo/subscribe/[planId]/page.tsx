@@ -13,13 +13,13 @@ export default async function SubscriptionCheckoutPage({ params }: SubscriptionC
 
   // Verify customer is logged in
   const token = await getCustomerCookie();
-  
+
   if (!token) {
     redirect('/bubblo/account/login');
   }
 
   const customerAuth = await verifyToken(token);
-  
+
   if (!customerAuth) {
     redirect('/bubblo/account/login');
   }
@@ -60,7 +60,7 @@ export default async function SubscriptionCheckoutPage({ params }: SubscriptionC
 
   return (
     <div className="bg-[#FFFFFF] min-h-screen">
-      <div className="bg-[#FFEE3E] py-12 text-center border-b-4 border-[#0F140A]">
+      <div className="bg-[#FF4A5D] py-12 text-center border-b-4 border-[#0F140A]">
         <div className="max-w-3xl mx-auto px-4">
           <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-2 uppercase bubblo-heading">
             Subscribe & Save
@@ -72,7 +72,7 @@ export default async function SubscriptionCheckoutPage({ params }: SubscriptionC
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-12">
-        <SubscriptionCheckoutForm 
+        <SubscriptionCheckoutForm
           plan={plan}
           customer={customer}
         />

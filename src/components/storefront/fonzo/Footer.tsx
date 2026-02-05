@@ -49,11 +49,6 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
               <h4 className="text-lg font-black mb-4 text-white">Help & Support</h4>
               <ul className="space-y-3">
                 <li>
-                  <Link href={link('/account/dashboard')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
-                    My Account
-                  </Link>
-                </li>
-                <li>
                   <Link href={link('/shipping')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
                     Shipping Info
                   </Link>
@@ -65,7 +60,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
                 </li>
                 <li>
                   <Link href={link('/faq')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
-                    FAQs
+                    Common Questions
                   </Link>
                 </li>
                 <li>
@@ -149,7 +144,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
             </div>
             <div className="text-white text-xs font-medium text-center xl:text-left opacity-75">
               <p>Fairway Distribution Ltd | Company number: 12957989</p>
-              <p>Registered Address: 26 Chorley New Road, Bolton, United Kingdom, BL1 4AP</p>
+              <p>Registered Address: Unit 2, Park Works, River Street, Heywood, OL10 4AB</p>
             </div>
           </div>
         </div>
