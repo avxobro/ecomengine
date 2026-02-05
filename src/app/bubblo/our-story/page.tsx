@@ -252,7 +252,7 @@ export default async function OurStoryPage() {
           </div>
 
           <p className="text-[#0F140A] mt-8 font-bold text-lg">
-            🫧 Refreshment that actually does good 🫧
+            🫧 Finally, a Soda That Loves You Back 🫧
           </p>
         </div>
       </div>

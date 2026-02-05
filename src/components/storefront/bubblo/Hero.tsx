@@ -49,7 +49,7 @@ export default function Hero({ store }: HeroProps) {
                 size="lg"
                 className="w-full sm:w-auto bg-[#FF4A5D] text-white hover:bg-[#0F140A] hover:text-white font-bold text-lg px-8 py-6 shadow-xl hover:shadow-2xl transition-all"
               >
-                Shop Now
+                Shop Flavours
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>

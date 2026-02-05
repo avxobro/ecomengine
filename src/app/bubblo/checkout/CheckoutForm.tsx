@@ -196,9 +196,9 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
         {/* Left Column - Forms */}
         <div className="lg:col-span-2 space-y-6">
           {/* Shipping Address */}
-          <Card className="border-4 border-[#FF4A5D] bg-white">
-            <CardHeader className="border-b-4 border-[#0F140A]">
-              <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase bubblo-heading text-xl">
+          <Card className="border border-gray-200 shadow-sm bg-white rounded-lg overflow-hidden py-0 gap-0">
+            <CardHeader className="bg-[#FF4A5D] p-6 rounded-t-lg">
+              <CardTitle className="flex items-center gap-2 text-white font-black uppercase bubblo-heading text-lg">
                 <Truck className="h-6 w-6" />
                 Delivery Address
               </CardTitle>
@@ -211,7 +211,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                   value={shippingAddress.full_name}
                   onChange={(e) => setShippingAddress({ ...shippingAddress, full_name: e.target.value })}
                   required
-                  className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
+                  className="h-11 text-base rounded-md border border-gray-300 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
                 />
               </div>
 
@@ -223,7 +223,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                   onChange={(e) => setShippingAddress({ ...shippingAddress, address_line1: e.target.value })}
                   required
                   placeholder="Street address"
-                  className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
+                  className="h-11 text-base rounded-md border border-gray-300 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
                 />
               </div>
 
@@ -234,7 +234,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                   value={shippingAddress.address_line2}
                   onChange={(e) => setShippingAddress({ ...shippingAddress, address_line2: e.target.value })}
                   placeholder="Apartment, suite, etc. (optional)"
-                  className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
+                  className="h-11 text-base rounded-md border border-gray-300 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
                 />
               </div>
 
@@ -246,7 +246,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                     value={shippingAddress.city}
                     onChange={(e) => setShippingAddress({ ...shippingAddress, city: e.target.value })}
                     required
-                    className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
+                    className="h-11 text-base rounded-md border border-gray-300 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
                   />
                 </div>
 
@@ -258,7 +258,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                     onChange={(e) => setShippingAddress({ ...shippingAddress, postcode: e.target.value })}
                     required
                     placeholder="SW1A 1AA"
-                    className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
+                    className="h-11 text-base rounded-md border border-gray-300 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
                   />
                 </div>
               </div>
@@ -272,16 +272,16 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                   onChange={(e) => setShippingAddress({ ...shippingAddress, phone: e.target.value })}
                   required
                   placeholder="+44 1234 567890"
-                  className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
+                  className="h-11 text-base rounded-md border border-gray-300 focus:border-[#FF4A5D] focus:ring-[#FF4A5D]"
                 />
               </div>
             </CardContent>
           </Card>
 
           {/* Shipping Method Selector */}
-          <Card className="border-4 border-[#FFFFFF] bg-white">
-            <CardHeader className="border-b-4 border-[#0F140A]">
-              <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase bubblo-heading text-xl">
+          <Card className="border border-gray-200 shadow-sm bg-white rounded-lg overflow-hidden py-0 gap-0">
+            <CardHeader className="bg-[#FF4A5D] p-6 rounded-t-lg">
+              <CardTitle className="flex items-center gap-2 text-white font-black uppercase bubblo-heading text-lg">
                 <Truck className="h-6 w-6" />
                 Delivery Method
               </CardTitle>
@@ -289,63 +289,67 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
             <CardContent className="space-y-3 p-6">
               {/* Standard Delivery */}
               <div
-                className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${shippingMethod === 'standard'
-                    ? 'border-[#FF4A5D] bg-[#FFF5F6]'
-                    : 'border-gray-200 hover:border-[#FFFFFF]'
+                className={`flex flex-col justify-between p-4 border-2 rounded-xl cursor-pointer transition-all h-full ${shippingMethod === 'standard'
+                  ? 'border-[#FF4A5D] bg-[#FFF5F6]'
+                  : 'border-gray-200 hover:border-[#FFFFFF]'
                   }`}
                 onClick={() => setShippingMethod('standard')}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-start gap-3 w-full">
                   <input
                     type="radio"
                     name="shipping_method"
                     value="standard"
                     checked={shippingMethod === 'standard'}
                     onChange={() => setShippingMethod('standard')}
-                    className="w-5 h-5 text-[#FF4A5D] border-2 border-gray-300 focus:ring-[#FF4A5D]"
+                    className="w-5 h-5 text-[#FF4A5D] border-2 border-gray-300 focus:ring-[#FF4A5D] mt-1"
                   />
-                  <div>
-                    <p className="font-bold text-[#0F140A]">Standard Delivery</p>
+                  <div className="flex-1">
+                    <div className="flex justify-between items-center">
+                      <p className="font-bold text-[#0F140A]">Standard</p>
+                      <div>
+                        {qualifiesForFree ? (
+                          <span className="font-black text-green-600 text-base">FREE</span>
+                        ) : (
+                          <span className="font-bold text-[#0F140A] text-base">£{SHIPPING_CONFIG.STANDARD_RATE.toFixed(2)}</span>
+                        )}
+                      </div>
+                    </div>
                     <p className="text-sm text-gray-600">2 business days</p>
                   </div>
-                </div>
-                <div className="text-right">
-                  {qualifiesForFree ? (
-                    <span className="font-black text-green-600 text-lg">FREE</span>
-                  ) : (
-                    <span className="font-bold text-[#0F140A]">£{SHIPPING_CONFIG.STANDARD_RATE.toFixed(2)}</span>
-                  )}
                 </div>
               </div>
 
               {/* Next Day Delivery */}
               <div
-                className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${shippingMethod === 'next_day'
-                    ? 'border-[#FF4A5D] bg-[#FFF5F6]'
-                    : 'border-gray-200 hover:border-[#FFFFFF]'
+                className={`flex flex-col justify-between p-4 border-2 rounded-xl cursor-pointer transition-all h-full ${shippingMethod === 'next_day'
+                  ? 'border-[#FF4A5D] bg-[#FFF5F6]'
+                  : 'border-gray-200 hover:border-[#FFFFFF]'
                   }`}
                 onClick={() => setShippingMethod('next_day')}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-start gap-3 w-full">
                   <input
                     type="radio"
                     name="shipping_method"
                     value="next_day"
                     checked={shippingMethod === 'next_day'}
                     onChange={() => setShippingMethod('next_day')}
-                    className="w-5 h-5 text-[#FF4A5D] border-2 border-gray-300 focus:ring-[#FF4A5D]"
+                    className="w-5 h-5 text-[#FF4A5D] border-2 border-gray-300 focus:ring-[#FF4A5D] mt-1"
                   />
-                  <div>
-                    <p className="font-bold text-[#0F140A]">Next Day Delivery</p>
-                    <p className="text-sm text-gray-600">Order before 2pm for next day</p>
+                  <div className="flex-1">
+                    <div className="flex justify-between items-center">
+                      <p className="font-bold text-[#0F140A]">Next Day</p>
+                      <div>
+                        {qualifiesForFree ? (
+                          <span className="font-black text-green-600 text-base">FREE</span>
+                        ) : (
+                          <span className="font-bold text-[#0F140A] text-base">£{SHIPPING_CONFIG.NEXT_DAY_RATE.toFixed(2)}</span>
+                        )}
+                      </div>
+                    </div>
+                    <p className="text-sm text-gray-600">Order by 2pm</p>
                   </div>
-                </div>
-                <div className="text-right">
-                  {qualifiesForFree ? (
-                    <span className="font-black text-green-600 text-lg">FREE</span>
-                  ) : (
-                    <span className="font-bold text-[#0F140A]">£{SHIPPING_CONFIG.NEXT_DAY_RATE.toFixed(2)}</span>
-                  )}
                 </div>
               </div>
             </CardContent>
@@ -353,9 +357,9 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
 
           {/* Charity Donation */}
           {charities.length > 0 && (
-            <Card className="border-4 border-[#FFFFFF] bg-white">
-              <CardHeader className="border-b-4 border-[#0F140A]">
-                <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase bubblo-heading text-xl">
+            <Card className="border border-gray-200 shadow-sm bg-white rounded-lg overflow-hidden py-0 gap-0">
+              <CardHeader className="bg-[#FF4A5D] p-6 rounded-t-lg">
+                <CardTitle className="flex items-center gap-2 text-white font-black uppercase bubblo-heading text-lg">
                   <span className="text-2xl">💚</span>
                   Support a Charity
                 </CardTitle>
@@ -424,9 +428,9 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
 
         {/* Right Column - Order Summary */}
         <div className="lg:col-span-1">
-          <Card className="sticky top-24 border-4 border-[#0F140A] bg-white">
-            <CardHeader className="border-b-4 border-[#0F140A]">
-              <CardTitle className="text-[#0F140A] font-black uppercase bubblo-heading text-xl">Order Summary</CardTitle>
+          <Card className="sticky top-24 border border-gray-200 shadow-sm bg-white rounded-lg overflow-hidden py-0 gap-0">
+            <CardHeader className="bg-[#FF4A5D] p-6 rounded-t-lg">
+              <CardTitle className="text-white font-black uppercase bubblo-heading text-lg">Order Summary</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 p-6">
               {/* Items */}
@@ -477,8 +481,8 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                 </div>
 
                 {amountNeededForFree > 0 && (
-                  <div className="bg-[#FF4A5D] border-2 border-[#0F140A] rounded-lg p-3 text-center">
-                    <p className="text-sm font-black text-[#0F140A] uppercase">
+                  <div className="bg-[#FF4A5D] border-2 border-white rounded-lg p-3 text-center">
+                    <p className="text-sm font-black text-white uppercase">
                       🚚 Add £{amountNeededForFree.toFixed(2)} more for FREE delivery!
                     </p>
                   </div>

@@ -42,9 +42,9 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
             <ShoppingBag className="h-6 w-6" />
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-xl font-black">Your Cart</h2>
+                <h2 className="text-xl font-black">Cart</h2>
                 {hasSubscriptionItems && (
-                  <Badge className="bg-blue-600 text-white border-blue-700">
+                  <Badge className="bg-[#E8E6FF] text-[#FF4A5D] border-[#FF4A5D] font-bold">
                     <RefreshCw className="h-3 w-3 mr-1" />
                     Subscription
                   </Badge>
@@ -103,7 +103,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                       <p className="text-xs text-gray-600 mb-2 font-medium">{item.variant_options}</p>
                     )}
                     {item.isSubscription && (
-                      <p className="text-xs text-blue-600 font-bold mb-2">
+                      <p className="text-xs text-[#FF4A5D] font-black mb-2">
                         🎉 15% Discount Applied
                       </p>
                     )}
@@ -174,7 +174,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
             {/* Checkout Button */}
             {hasSubscriptionItems ? (
               <Link href={link('/checkout?type=subscription')} onClick={closeCart}>
-                <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-6 text-lg transition-colors flex items-center justify-center gap-2">
+                <Button className="w-full bg-[#FF4A5D] hover:bg-[#0F140A] text-white font-black py-6 text-lg transition-colors flex items-center justify-center gap-2">
                   <RefreshCw className="h-5 w-5" />
                   Checkout Now
                 </Button>
@@ -188,8 +188,8 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
             )}
 
             {hasSubscriptionItems && (
-              <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-3 text-xs text-blue-800 mt-1.5">
-                <p className="font-bold mb-1">✨ Subscription Benefits:</p>
+              <div className="bg-[#E8E6FF] border-2 border-[#FF4A5D] rounded-lg p-3 text-xs text-[#0F140A] mt-1.5 font-bold">
+                <p className="font-black mb-1 uppercase text-[#FF4A5D]">✨ Subscription Benefits:</p>
                 <ul className="list-disc list-inside space-y-0.5 text-xs">
                   <li>Automatic recurring deliveries</li>
                   <li>15% discount on every order</li>

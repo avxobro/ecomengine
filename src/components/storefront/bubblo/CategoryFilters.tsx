@@ -16,6 +16,7 @@ import {
 interface ProductWithVariants extends Product {
   brand_name?: string;
   image_url?: string;
+  images: string[];
   pack_sizes?: string[];
 }
 
@@ -69,9 +70,9 @@ export default function CategoryFilters({ products, brands, storeSlug, basePath 
 
       // Pack size filter (check if product has variants with this pack size)
       if (selectedPackSize !== 'all') {
-        const hasPackSize = product.pack_sizes && 
-          Array.isArray(product.pack_sizes) && 
-          product.pack_sizes.some((size: string) => 
+        const hasPackSize = product.pack_sizes &&
+          Array.isArray(product.pack_sizes) &&
+          product.pack_sizes.some((size: string) =>
             size.toLowerCase().includes(selectedPackSize.toLowerCase())
           );
         if (!hasPackSize) {
@@ -98,7 +99,7 @@ export default function CategoryFilters({ products, brands, storeSlug, basePath 
   return (
     <div>
       {/* Filters Header */}
-      <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      {/* <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4 flex-wrap">
           <Button
             variant="outline"
@@ -129,7 +130,7 @@ export default function CategoryFilters({ products, brands, storeSlug, basePath 
             {filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'} found
           </p>
         </div>
-      </div>
+      </div> */}
 
       {/* Filters Panel */}
       {showFilters && (
@@ -205,10 +206,10 @@ export default function CategoryFilters({ products, brands, storeSlug, basePath 
       )}
 
       {/* Product Grid */}
-      <BubbloProductGrid 
-        products={filteredProducts} 
-        storeSlug={storeSlug} 
-        basePath={basePath} 
+      <BubbloProductGrid
+        products={filteredProducts}
+        storeSlug={storeSlug}
+        basePath={basePath}
       />
 
       {filteredProducts.length === 0 && (

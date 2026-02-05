@@ -49,11 +49,6 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
               <h4 className="text-lg font-black mb-4 text-white">Help & Support</h4>
               <ul className="space-y-3">
                 <li>
-                  <Link href={link('/account/dashboard')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
-                    My Account
-                  </Link>
-                </li>
-                <li>
                   <Link href={link('/shipping')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
                     Shipping Info
                   </Link>
@@ -65,7 +60,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
                 </li>
                 <li>
                   <Link href={link('/faq')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">
-                    FAQs
+                    Common Questions
                   </Link>
                 </li>
                 <li>
