@@ -135,7 +135,7 @@ export default async function FAQPage() {
   ];
 
   return (
-    <div className="bg-white font-alan">
+    <div className="bg-[#FFF7E5] font-alan">
       {/* Hero Section */}
       <div className="relative bg-[#E8E6FF] pt-16 pb-28 text-center overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 relative z-10">
@@ -146,7 +146,7 @@ export default async function FAQPage() {
         {/* Decorative wave at bottom */}
         <div className="absolute bottom-0 left-0 right-0">
           <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white" />
+            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="#FFF7E5" />
           </svg>
         </div>
       </div>
@@ -154,7 +154,7 @@ export default async function FAQPage() {
       <div className="max-w-5xl mx-auto px-4 py-12">
         <div className="space-y-10">
           {faqs.map((category, idx) => (
-            <section key={idx} className="bg-white rounded-2xl shadow-lg p-8 border-2 border-[#FFFFFF]">
+            <section key={idx} className="bg-[#FFF] rounded-2xl shadow-lg p-8 border-2 border-[#FFFFFF]">
               <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase bubblo-heading">{category.category}</h2>
               <FAQAccordion questions={category.questions} />
             </section>

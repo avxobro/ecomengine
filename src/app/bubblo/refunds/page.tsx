@@ -31,7 +31,7 @@ export default async function RefundsPage() {
   const store: Store = storeResult.rows[0];
 
   return (
-    <div className="bg-white font-alan">
+    <div className="bg-[#FFF7E5] font-alan">
       {/* Hero Section */}
       <div className="relative bg-[#E8E6FF] pt-16 pb-28 text-center overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 relative z-10">
@@ -42,7 +42,7 @@ export default async function RefundsPage() {
         {/* Decorative wave at bottom */}
         <div className="absolute bottom-0 left-0 right-0">
           <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white" />
+            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="#FFF7E5" />
           </svg>
         </div>
       </div>
@@ -50,7 +50,7 @@ export default async function RefundsPage() {
       <div className="max-w-5xl mx-auto px-4 py-12">
         <div className="space-y-12">
           {/* 14 Day Return Policy */}
-          <section className="bg-white border-4 border-[#0F140A] p-8 md:p-10 rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.1)]">
+          <section className="bg-[#FFF] border-4 border-[#0F140A] p-8 md:p-10 rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.1)]">
             <div className="flex items-start gap-6">
               <div className="bg-[#FFFFFF] p-4 rounded-full flex-shrink-0">
                 <RotateCcw className="h-12 w-12 text-[#0F140A]" strokeWidth={2.5} />
@@ -68,7 +68,7 @@ export default async function RefundsPage() {
           <section>
             <h2 className="text-3xl font-black text-[#0F140A] mb-8 uppercase bubblo-heading">How to Return an Item</h2>
             <div className="space-y-6">
-              <div className="flex items-start gap-6 bg-white p-6 rounded-2xl shadow-lg border-2 border-[#FFFFFF]">
+              <div className="flex items-start gap-6 bg-[#FFF] p-6 rounded-2xl shadow-lg border-2 border-[#FFFFFF]">
                 <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl bubblo-heading">
                   1
                 </div>
@@ -80,7 +80,7 @@ export default async function RefundsPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-6 bg-white p-6 rounded-2xl shadow-lg border-2 border-[#FFFFFF]">
+              <div className="flex items-start gap-6 bg-[#FFF] p-6 rounded-2xl shadow-lg border-2 border-[#FFFFFF]">
                 <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl bubblo-heading">
                   2
                 </div>
@@ -92,7 +92,7 @@ export default async function RefundsPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-6 bg-white p-6 rounded-2xl shadow-lg border-2 border-[#FFFFFF]">
+              <div className="flex items-start gap-6 bg-[#FFF] p-6 rounded-2xl shadow-lg border-2 border-[#FFFFFF]">
                 <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl bubblo-heading">
                   3
                 </div>
@@ -104,7 +104,7 @@ export default async function RefundsPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-6 bg-white p-6 rounded-2xl shadow-lg border-2 border-[#FFFFFF]">
+              <div className="flex items-start gap-6 bg-[#FFF] p-6 rounded-2xl shadow-lg border-2 border-[#FFFFFF]">
                 <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl bubblo-heading">
                   4
                 </div>
@@ -170,7 +170,7 @@ export default async function RefundsPage() {
           {/* Refund Process */}
           <section>
             <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase bubblo-heading">Refund Process</h2>
-            <div className="bg-white p-8 rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.1)]">
+            <div className="bg-[#FFF] p-8 rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.1)]">
               <p className="text-lg text-[#0F140A] leading-relaxed mb-6 font-bold">
                 Once we receive and inspect your return:
               </p>
@@ -198,7 +198,7 @@ export default async function RefundsPage() {
           {/* Damaged Items */}
           <section>
             <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase bubblo-heading">Damaged or Defective Items</h2>
-            <div className="bg-white p-8 rounded-2xl border-4 border-[#FF4A5D] shadow-lg">
+            <div className="bg-[#FFF] p-8 rounded-2xl border-4 border-[#FF4A5D] shadow-lg">
               <div className="flex items-start gap-6">
                 <div className="bg-[#FF4A5D] p-4 rounded-full flex-shrink-0">
                   <AlertCircle className="h-10 w-10 text-white" strokeWidth={2.5} />

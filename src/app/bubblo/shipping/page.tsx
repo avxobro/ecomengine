@@ -30,7 +30,7 @@ export default async function ShippingPage() {
   const store: Store = storeResult.rows[0];
 
   return (
-    <div className="bg-white font-alan">
+    <div className="bg-[#FFF7E5] font-alan">
       {/* Hero Section */}
       <div className="relative bg-[#E8E6FF] pt-16 pb-28 text-center overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 relative z-10">
@@ -41,7 +41,7 @@ export default async function ShippingPage() {
         {/* Decorative wave at bottom */}
         <div className="absolute bottom-0 left-0 right-0">
           <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white" />
+            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="#FFF7E5" />
           </svg>
         </div>
       </div>
@@ -53,7 +53,7 @@ export default async function ShippingPage() {
             <h2 className="text-4xl font-black text-[#0F140A] mb-8 uppercase bubblo-heading">Delivery Options</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-white p-8 rounded-2xl border-4 border-[#FFFFFF] shadow-[0_0_25px_rgba(0,0,0,0.1)] hover:shadow-[0_0_30px_rgba(0,0,0,0.15)] transition-all">
+              <div className="bg-[#FFF] p-8 rounded-2xl border-4 border-[#FFFFFF] shadow-[0_0_25px_rgba(0,0,0,0.1)] hover:shadow-[0_0_30px_rgba(0,0,0,0.15)] transition-all">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="bg-[#FFFFFF] p-4 rounded-full">
                     <Truck className="h-10 w-10 text-[#0F140A]" strokeWidth={2.5} />
@@ -67,10 +67,10 @@ export default async function ShippingPage() {
                 <p className="text-lg font-bold text-gray-700">Free on orders over £40! 🎉</p>
               </div>
 
-              <div className="bg-white p-8 rounded-2xl border-4 border-[#FF4A5D] shadow-lg hover:shadow-xl transition-all">
+              <div className="bg-[#FFF] p-8 rounded-2xl border-4 border-[#FF4A5D] shadow-lg hover:shadow-xl transition-all">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="bg-[#FF4A5D] p-4 rounded-full">
-                    <Package className="h-10 w-10 text-white" strokeWidth={2.5} />
+                  <div className="bg-[#FFFFFF] p-4 rounded-full border-2 border-[#0F140A]/5 shadow-sm">
+                    <Package className="h-10 w-10 text-[#0F140A]" strokeWidth={2.5} />
                   </div>
                   <div>
                     <h3 className="text-2xl font-black text-[#0F140A] uppercase bubblo-heading">Express</h3>
@@ -86,7 +86,7 @@ export default async function ShippingPage() {
           {/* Delivery Areas */}
           <section>
             <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase bubblo-heading">Delivery Areas</h2>
-            <div className="bg-white p-8 rounded-2xl border-2 border-[#FFFFFF] shadow-lg">
+            <div className="bg-[#FFF] p-8 rounded-2xl border-2 border-[#FFFFFF] shadow-lg">
               <div className="flex items-start gap-4">
                 <div className="bg-[#FFFFFF] p-3 rounded-full flex-shrink-0">
                   <MapPin className="h-8 w-8 text-[#0F140A]" strokeWidth={2.5} />
@@ -104,7 +104,7 @@ export default async function ShippingPage() {
           {/* Processing Times */}
           <section>
             <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase bubblo-heading">Order Processing</h2>
-            <div className="bg-white p-8 rounded-2xl border-2 border-[#FF4A5D] shadow-lg">
+            <div className="bg-[#FFF] p-8 rounded-2xl border-2 border-[#FF4A5D] shadow-lg">
               <div className="flex items-start gap-4">
                 <div className="bg-[#FF4A5D] p-3 rounded-full flex-shrink-0">
                   <Clock className="h-8 w-8 text-white" strokeWidth={2.5} />
