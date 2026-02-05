@@ -58,9 +58,9 @@ export default function ContactForm({ storeSlug }: ContactFormProps) {
 
   if (submitted) {
     return (
-      <div className="bg-[#8BD2FC] border-4 border-[#0F140A] rounded-2xl p-8 text-center shadow-xl">
+      <div className="bg-[#FFFFFF] border-4 border-[#0F140A] rounded-2xl p-8 text-center shadow-xl">
         <div className="text-6xl mb-4">✅</div>
-        <h3 className="text-3xl font-black text-[#0F140A] mb-3 uppercase font-zalando">Message Sent!</h3>
+        <h3 className="text-3xl font-black text-[#0F140A] mb-3 uppercase bubblo-heading">Message Sent!</h3>
         <p className="text-lg text-[#0F140A] mb-6 font-bold">
           Thank you for contacting us. We'll get back to you as soon as possible! 💬
         </p>

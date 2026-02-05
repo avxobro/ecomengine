@@ -63,7 +63,7 @@ export default function WholesaleForm({ storeSlug }: WholesaleFormProps) {
 
   if (submitted) {
     return (
-      <div className="bg-[#FFEE3E] rounded-3xl p-12 shadow-2xl text-center">
+      <div className="bg-[#fefefe] rounded-3xl p-12 shadow-2xl text-center border border-gray-200">
         <div className="bg-[#FF4A5D] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
           <CheckCircle className="h-12 w-12 text-white" />
         </div>
@@ -79,7 +79,7 @@ export default function WholesaleForm({ storeSlug }: WholesaleFormProps) {
   }
 
   return (
-    <div className="bg-[#FFEE3E] rounded-3xl p-12 shadow-2xl">
+    <div className="bg-[#fefefe] rounded-3xl p-12 shadow-2xl border border-gray-200">
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid md:grid-cols-2 gap-6">
           <div>

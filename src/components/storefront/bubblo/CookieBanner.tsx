@@ -122,7 +122,7 @@ export default function CookieBanner({ basePath = '' }: CookieBannerProps) {
               <Button
                 onClick={() => setShowPreferences(true)}
                 variant="outline"
-                className="bg-white text-[#0F140A] hover:bg-[#8BD2FC] border-2 border-[#0F140A] font-black uppercase"
+                className="bg-white text-[#0F140A] hover:bg-[#FFFFFF] border-2 border-[#0F140A] font-black uppercase"
               >
                 Customize
               </Button>
@@ -155,7 +155,7 @@ export default function CookieBanner({ basePath = '' }: CookieBannerProps) {
                 onClick={() => setShowPreferences(false)}
                 variant="ghost"
                 size="sm"
-                className="text-[#0F140A] hover:bg-[#8BD2FC]"
+                className="text-[#0F140A] hover:bg-[#FFFFFF]"
               >
                 <X className="h-5 w-5" />
               </Button>

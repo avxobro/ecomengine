@@ -5,7 +5,7 @@ export default function StructuredData() {
     name: 'Bubblo',
     url: 'https://www.drinkbubblo.com/bubblo',
     logo: 'https://www.drinkbubblo.com/images/hero/bubblo-drinks-on-shelf.jpeg',
-    description: 'Refreshment That Actually Does Good. Zero sugar prebiotic soda with real fruit flavours.',
+    description: 'Refreshment That Actually Does Good. Natural Sugar prebiotic soda with real fruit flavours.',
     sameAs: [
       'https://www.instagram.com/drinkbubblo',
       'https://www.facebook.com/drinkbubblo',

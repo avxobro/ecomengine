@@ -188,7 +188,7 @@ export default function Header({ store, categories, brands, basePath }: Storefro
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-[#8BD2FC] border-t border-[#0F140A]/10">
+        <div className="xl:hidden bg-[#FFFFFF] border-t border-[#0F140A]/10">
           <nav className="flex flex-col px-8 py-4">
             <Link 
               href={link(`/category/${firstCategorySlug}`)}

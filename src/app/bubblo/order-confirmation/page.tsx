@@ -75,12 +75,12 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
         // Order might not be created yet by webhook, show pending message
         // THIS IS NORMAL during high load or webhook latency
         return (
-          <div className="bg-[#8BD2FC] min-h-screen flex items-center justify-center p-4">
+          <div className="bg-[#FFFFFF] min-h-screen flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl shadow-2xl p-8 border-4 border-[#0F140A] max-w-md text-center">
               <div className="inline-flex items-center justify-center w-16 h-16 bg-[#FFEE3E] rounded-full mb-4 border-4 border-[#0F140A]">
                 <Package className="h-8 w-8 text-[#0F140A]" />
               </div>
-              <h1 className="text-2xl font-black text-[#0F140A] mb-4 uppercase font-zalando">
+              <h1 className="text-2xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">
                 Processing Your Order
               </h1>
               <p className="text-sm font-bold text-[#0F140A] mb-6">
@@ -103,12 +103,12 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
       // We will show the processing screen but with a generic message if we can't verify details.
 
       return (
-        <div className="bg-[#8BD2FC] min-h-screen flex items-center justify-center p-4">
+        <div className="bg-[#FFFFFF] min-h-screen flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl p-8 border-4 border-[#0F140A] max-w-md text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-red-500 rounded-full mb-4 border-4 border-[#0F140A]">
               <Package className="h-8 w-8 text-white" />
             </div>
-            <h1 className="text-2xl font-black text-[#0F140A] mb-4 uppercase font-zalando">
+            <h1 className="text-2xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">
               Order Received
             </h1>
             <p className="text-sm font-bold text-[#0F140A] mb-6">
@@ -140,12 +140,12 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
     if (orderResult.rows.length === 0) {
       console.warn(`Order not found: ${orderNumber} for store ${store.id}`);
       return (
-        <div className="bg-[#8BD2FC] min-h-screen flex items-center justify-center p-4">
+        <div className="bg-[#FFFFFF] min-h-screen flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl p-8 border-4 border-[#0F140A] max-w-md text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-red-500 rounded-full mb-4 border-4 border-[#0F140A]">
               <Package className="h-8 w-8 text-white" />
             </div>
-            <h1 className="text-2xl font-black text-[#0F140A] mb-4 uppercase font-zalando">
+            <h1 className="text-2xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">
               Order Not Found
             </h1>
             <p className="text-sm font-bold text-[#0F140A] mb-6">
@@ -168,17 +168,17 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
   }
 
   return (
-    <div className="bg-[#8BD2FC]">
+    <div className="bg-[#FFFFFF]">
       <ClearCartOnMount />
       <CharityProcessor orderId={order.id} storeId={store.id} />
       {/* Hero Section */}
       <div className="bg-[#FFEE3E] py-16 text-center border-b-4 border-[#0F140A]">
         <div className="max-w-3xl mx-auto px-4">
-          <div className="inline-flex items-center justify-center w-24 h-24 bg-[#8BD2FC] rounded-full mb-6 border-4 border-[#0F140A]">
+          <div className="inline-flex items-center justify-center w-24 h-24 bg-[#FFFFFF] rounded-full mb-6 border-4 border-[#0F140A]">
             <CheckCircle className="h-14 w-14 text-[#0F140A]" strokeWidth={2.5} />
           </div>
 
-          <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-4 uppercase font-zalando">Order Confirmed!</h1>
+          <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">Order Confirmed!</h1>
           <p className="text-xl font-bold text-[#0F140A] mb-2">
             Thank you for your order, {order.name}! 🫧
           </p>
@@ -194,11 +194,11 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
           <div className="flex items-center justify-between mb-6 pb-6 border-b-4 border-[#FFEE3E]">
             <div>
               <p className="text-sm font-bold text-[#0F140A] mb-1 uppercase">Order Number</p>
-              <p className="text-3xl font-black text-[#0F140A] uppercase font-zalando">#{order.order_number}</p>
+              <p className="text-3xl font-black text-[#0F140A] uppercase bubblo-heading">#{order.order_number}</p>
             </div>
             <div className="text-right">
               <p className="text-sm font-bold text-[#0F140A] mb-1 uppercase">Total</p>
-              <p className="text-3xl font-black text-[#FF4A5D] font-zalando">
+              <p className="text-3xl font-black text-[#FF4A5D] bubblo-heading">
                 £{parseFloat(order.total_amount).toFixed(2)}
               </p>
             </div>
@@ -207,7 +207,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
           <div className="space-y-6">
             {/* What's Next */}
             <div>
-              <h2 className="text-2xl font-black text-[#0F140A] mb-6 flex items-center gap-3 uppercase font-zalando">
+              <h2 className="text-2xl font-black text-[#0F140A] mb-6 flex items-center gap-3 uppercase bubblo-heading">
                 <Package className="h-6 w-6" />
                 What Happens Next?
               </h2>
@@ -222,7 +222,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
                   </div>
                 </div>
 
-                <div className="flex gap-4 bg-[#8BD2FC] p-4 rounded-xl">
+                <div className="flex gap-4 bg-[#FFFFFF] p-4 rounded-xl">
                   <div className="bg-[#FF4A5D] text-white font-black w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-lg">
                     2
                   </div>
@@ -245,7 +245,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
             </div>
 
             {/* Email Confirmation */}
-            <div className="bg-[#8BD2FC] border-4 border-[#0F140A] p-6 rounded-xl flex items-start gap-4">
+            <div className="bg-[#FFFFFF] border-4 border-[#0F140A] p-6 rounded-xl flex items-start gap-4">
               <Mail className="h-6 w-6 text-[#0F140A] flex-shrink-0 mt-0.5" />
               <div>
                 <p className="text-sm font-black text-[#0F140A] mb-1 uppercase">Confirmation Email Sent</p>
@@ -266,7 +266,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
           </Link>
 
           <Link href="/bubblo/account/dashboard" className="flex-1">
-            <Button className="w-full bg-[#FFEE3E] hover:bg-[#8BD2FC] text-[#0F140A] font-black uppercase py-6 text-lg border-4 border-[#0F140A]">
+            <Button className="w-full bg-[#FFEE3E] hover:bg-[#FFFFFF] text-[#0F140A] font-black uppercase py-6 text-lg border-4 border-[#0F140A]">
               View My Orders
             </Button>
           </Link>

@@ -103,7 +103,7 @@ export default function CategoryFilters({ products, brands, storeSlug, basePath 
           <Button
             variant="outline"
             onClick={() => setShowFilters(!showFilters)}
-            className="bg-white text-[#0F140A] border-2 border-[#0F140A] hover:bg-[#8BD2FC] font-black uppercase"
+            className="bg-white text-[#0F140A] border-2 border-[#0F140A] hover:bg-[#FFFFFF] font-black uppercase"
           >
             <Filter className="h-4 w-4 mr-2" />
             Filters
@@ -217,7 +217,7 @@ export default function CategoryFilters({ products, brands, storeSlug, basePath 
           <Button
             onClick={clearFilters}
             variant="outline"
-            className="bg-white text-[#0F140A] border-2 border-white hover:bg-[#8BD2FC] font-black uppercase"
+            className="bg-white text-[#0F140A] border-2 border-white hover:bg-[#FFFFFF] font-black uppercase"
           >
             Clear Filters
           </Button>

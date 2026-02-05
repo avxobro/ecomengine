@@ -57,8 +57,8 @@ export default async function WhyBubbloPage() {
   return (
     <div className="bg-white">
       {/* Hero Section */}
-      <div className="bg-[#8BD2FC] py-20">
-        <div className="max-w-4xl mx-auto px-4 text-center">
+      <div className="relative bg-[#E8E6FF] py-20 overflow-hidden">
+        <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
           <div className="inline-flex items-center gap-2 bg-[#FFEE3E] px-6 py-3 rounded-full mb-6 shadow-lg">
             <Sparkles className="h-5 w-5 text-[#FF4A5D]" />
             <span className="text-sm font-bold text-[#0F140A] uppercase tracking-wide">The Science Behind Bubblo</span>
@@ -72,6 +72,13 @@ export default async function WhyBubbloPage() {
             We're not just another soda. We're a gut-healthy revolution in a can, 
             combining delicious taste with powerful prebiotic benefits.
           </p>
+        </div>
+        
+        {/* Decorative wave at bottom */}
+        <div className="absolute bottom-0 left-0 right-0">
+          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white"/>
+          </svg>
         </div>
       </div>
 
@@ -128,7 +135,7 @@ export default async function WhyBubbloPage() {
       </div>
 
       {/* The Solution Section */}
-      <div className="py-20 bg-[#FFEE3E]">
+      <div className="py-20 bg-[#fefefe]">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-black text-[#0F140A] mb-4">
@@ -141,7 +148,7 @@ export default async function WhyBubbloPage() {
 
           <div className="grid md:grid-cols-3 gap-8">
             <div className="bg-white rounded-3xl p-8 shadow-xl">
-              <div className="bg-[#8BD2FC] w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="bg-[#FFFFFF] w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Heart className="h-10 w-10 text-[#FF4A5D]" />
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3 text-center">Prebiotic Powered</h3>
@@ -154,14 +161,14 @@ export default async function WhyBubbloPage() {
               <div className="bg-[#FF4A5D] w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Zap className="h-10 w-10 text-white" />
               </div>
-              <h3 className="text-2xl font-black text-[#0F140A] mb-3 text-center">Zero Sugar</h3>
+              <h3 className="text-2xl font-black text-[#0F140A] mb-3 text-center">Natural Sugar</h3>
               <p className="text-[#0F140A] text-center leading-relaxed font-medium">
                 All the flavor, none of the guilt. Naturally sweetened for sustained energy without the crash.
               </p>
             </div>
 
             <div className="bg-white rounded-3xl p-8 shadow-xl">
-              <div className="bg-[#8BD2FC] w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="bg-[#FFFFFF] w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Leaf className="h-10 w-10 text-[#0F140A]" />
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3 text-center">Real Ingredients</h3>
@@ -185,7 +192,7 @@ export default async function WhyBubbloPage() {
             </p>
           </div>
 
-          <div className="bg-[#8BD2FC] rounded-3xl p-12 mb-12">
+          <div className="bg-[#FFFFFF] rounded-3xl p-12 mb-12">
             <p className="text-2xl text-[#0F140A] leading-relaxed font-medium text-center">
               Prebiotics are special plant fibers that act as food for the good bacteria 
               in your gut. They help your gut microbiome thrive, which supports digestion, 
@@ -256,7 +263,7 @@ export default async function WhyBubbloPage() {
       </div>
 
       {/* Comparison Section */}
-      <div className="py-20 bg-[#8BD2FC]">
+      <div className="py-20 bg-[#FFFFFF]">
         <div className="max-w-6xl mx-auto px-4">
           <h2 className="text-5xl font-black text-[#0F140A] mb-12 text-center">
             The Bubblo Difference

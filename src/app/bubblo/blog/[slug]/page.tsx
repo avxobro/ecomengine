@@ -101,36 +101,21 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 
   return (
     <div className="bg-white min-h-screen">
-      {/* Back to Blog Button */}
-      <div className="bg-[#FFEE3E] border-b-2 border-[#0F140A]">
-        <div className="max-w-4xl mx-auto px-4 py-4">
-          <Link href={`${basePath}/blog`}>
-            <Button
-              variant="ghost"
-              className="text-[#0F140A] hover:bg-[#8BD2FC] font-black uppercase"
-            >
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Blog
-            </Button>
-          </Link>
-        </div>
-      </div>
-
-      {/* Article Header Image */}
-      {article.image_url && (
-        <div className="max-w-4xl mx-auto px-4 pt-12 pb-8">
-          <div className="relative overflow-hidden rounded-2xl">
-            <img
-              src={article.image_url}
-              alt={article.title}
-              className="w-full h-auto"
-            />
-          </div>
-        </div>
-      )}
-
       {/* Article Content */}
       <article className="max-w-5xl mx-auto px-4 py-12">
+        {/* Article Header Image */}
+        {article.image_url && (
+          <div className="mb-8">
+            <div className="relative overflow-hidden">
+              <img
+                src={article.image_url}
+                alt={article.title}
+                className="w-full h-auto"
+              />
+            </div>
+          </div>
+        )}
+
         {/* Article Meta */}
         <div className="mb-8">
           {article.is_featured && (
@@ -139,7 +124,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
             </div>
           )}
           
-          <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-6 leading-tight font-zalando uppercase">
+          <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-6 leading-tight bubblo-heading uppercase">
             {article.title}
           </h1>
 
@@ -165,7 +150,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
         {/* Article Body */}
         <div className="max-w-none">
           <div 
-            className="prose prose-lg max-w-none text-[#0F140A] prose-headings:text-[#0F140A] prose-p:text-[#0F140A] prose-a:text-[#FF4A5D] prose-a:no-underline hover:prose-a:underline prose-strong:text-[#0F140A] prose-ul:text-[#0F140A] prose-ol:text-[#0F140A] prose-li:text-[#0F140A] prose-blockquote:text-[#0F140A] prose-blockquote:border-[#8BD2FC]"
+            className="prose prose-lg max-w-none text-[#0F140A] prose-headings:text-[#0F140A] prose-p:text-[#0F140A] prose-a:text-[#FF4A5D] prose-a:no-underline hover:prose-a:underline prose-strong:text-[#0F140A] prose-ul:text-[#0F140A] prose-ol:text-[#0F140A] prose-li:text-[#0F140A] prose-blockquote:text-[#0F140A] prose-blockquote:border-[#FFFFFF]"
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
         </div>
@@ -175,7 +160,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
           <Link href={`${basePath}/blog`}>
             <Button
               size="lg"
-              className="bg-[#8BD2FC] text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white font-black text-lg px-8 py-6 shadow-xl hover:shadow-2xl transition-all uppercase"
+              className="bg-[#FFFFFF] text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white font-black text-lg px-8 py-6 shadow-xl hover:shadow-2xl transition-all uppercase"
             >
               <ArrowLeft className="mr-2 h-5 w-5" />
               Back to All Articles

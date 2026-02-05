@@ -94,8 +94,8 @@ export default function SubscriptionCheckoutForm({ plan, customer }: Subscriptio
         <div className="lg:col-span-2 space-y-6">
           {/* Subscription Summary */}
           <Card className="border-4 border-[#FFEE3E] bg-white">
-            <CardHeader className="bg-[#8BD2FC] border-b-4 border-[#0F140A]">
-              <CardTitle className="text-[#0F140A] font-black uppercase font-zalando">
+            <CardHeader className="bg-[#FFFFFF] border-b-4 border-[#0F140A]">
+              <CardTitle className="text-[#0F140A] font-black uppercase bubblo-heading">
                 Subscription Details
               </CardTitle>
             </CardHeader>
@@ -127,8 +127,8 @@ export default function SubscriptionCheckoutForm({ plan, customer }: Subscriptio
 
           {/* Shipping Address */}
           <Card className="border-4 border-[#FFEE3E] bg-white">
-            <CardHeader className="bg-[#8BD2FC] border-b-4 border-[#0F140A]">
-              <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase font-zalando">
+            <CardHeader className="bg-[#FFFFFF] border-b-4 border-[#0F140A]">
+              <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase bubblo-heading">
                 <Truck className="h-6 w-6" />
                 Delivery Address
               </CardTitle>
@@ -205,7 +205,7 @@ export default function SubscriptionCheckoutForm({ plan, customer }: Subscriptio
           {/* Payment Info */}
           <Card className="border-4 border-[#FF4A5D] bg-white">
             <CardHeader className="bg-[#FF4A5D] border-b-4 border-[#0F140A]">
-              <CardTitle className="flex items-center gap-2 text-white font-black uppercase font-zalando">
+              <CardTitle className="flex items-center gap-2 text-white font-black uppercase bubblo-heading">
                 <CreditCard className="h-6 w-6" />
                 Payment
               </CardTitle>
@@ -228,7 +228,7 @@ export default function SubscriptionCheckoutForm({ plan, customer }: Subscriptio
         <div className="lg:col-span-1">
           <Card className="sticky top-24 border-4 border-[#0F140A] bg-white">
             <CardHeader className="bg-[#0F140A] border-b-4 border-[#FFEE3E]">
-              <CardTitle className="text-white font-black uppercase font-zalando text-xl">Subscription Summary</CardTitle>
+              <CardTitle className="text-white font-black uppercase bubblo-heading text-xl">Subscription Summary</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 p-6">
               <div className="space-y-3">

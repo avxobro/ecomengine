@@ -53,7 +53,7 @@ export default function LogoutPage() {
   }, [router]);
 
   return (
-    <div className="min-h-screen bg-[#8BD2FC] flex items-center justify-center">
+    <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center">
       <div className="text-center">
         <div className="text-6xl mb-4">🫧</div>
         <h1 className="text-2xl font-black text-[#0F140A] mb-2">Logging you out...</h1>

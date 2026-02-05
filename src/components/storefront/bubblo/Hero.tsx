@@ -9,7 +9,7 @@ interface HeroProps {
 
 export default function Hero({ store }: HeroProps) {
   return (
-    <div className="relative bg-[#8BD2FC] overflow-hidden">
+    <div className="relative bg-[#FFFFFF] overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0">
         <img
@@ -18,7 +18,7 @@ export default function Hero({ store }: HeroProps) {
           className="w-full h-full object-cover opacity-70"
         />
         {/* Gradient overlay for better text readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#8BD2FC]/60 via-[#8BD2FC]/40 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/60 via-[#FFFFFF]/40 to-transparent"></div>
       </div>
 
       {/* Content */}
