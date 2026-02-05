@@ -137,18 +137,25 @@ export default async function FAQPage() {
   return (
     <div className="bg-white font-alan">
       {/* Hero Section */}
-      <div className="bg-[#FFEE3E] py-16 text-center">
-        <div className="max-w-4xl mx-auto px-4">
-          <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-4 uppercase font-zalando">FAQs</h1>
+      <div className="relative bg-[#E8E6FF] pt-16 pb-28 text-center overflow-hidden">
+        <div className="max-w-4xl mx-auto px-4 relative z-10">
+          <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">FAQs</h1>
           <p className="text-xl text-[#0F140A] font-bold">Find answers to common questions 🤔</p>
+        </div>
+        
+        {/* Decorative wave at bottom */}
+        <div className="absolute bottom-0 left-0 right-0">
+          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white"/>
+          </svg>
         </div>
       </div>
 
       <div className="max-w-5xl mx-auto px-4 py-12">
         <div className="space-y-10">
           {faqs.map((category, idx) => (
-            <section key={idx} className="bg-white rounded-2xl shadow-lg p-8 border-2 border-[#8BD2FC]">
-              <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase font-zalando">{category.category}</h2>
+            <section key={idx} className="bg-white rounded-2xl shadow-lg p-8 border-2 border-[#FFFFFF]">
+              <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase bubblo-heading">{category.category}</h2>
               <FAQAccordion questions={category.questions} />
             </section>
           ))}
@@ -156,7 +163,7 @@ export default async function FAQPage() {
 
         {/* Still Have Questions */}
         <div className="mt-12 bg-[#FF4A5D] p-10 rounded-2xl shadow-xl text-center">
-          <h2 className="text-4xl font-black text-white mb-4 uppercase font-zalando">Still Have Questions?</h2>
+          <h2 className="text-4xl font-black text-white mb-4 uppercase bubblo-heading">Still Have Questions?</h2>
           <p className="text-xl text-white mb-8 font-bold">
             Can't find the answer you're looking for? Our customer service team is here to help! 💬
           </p>

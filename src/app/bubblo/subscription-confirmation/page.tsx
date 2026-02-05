@@ -115,7 +115,7 @@ export default async function SubscriptionConfirmationPage({
   const intervalDays = Math.round((periodEnd.getTime() - periodStart.getTime()) / (1000 * 60 * 60 * 24));
 
   return (
-    <div className="bg-[#8BD2FC] min-h-screen">
+    <div className="bg-[#FFFFFF] min-h-screen">
       <div className="max-w-3xl mx-auto px-4 py-12">
         {/* Success Card */}
         <div className="bg-white rounded-3xl border-4 border-[#0F140A] p-8 md:p-12 text-center shadow-2xl">
@@ -123,7 +123,7 @@ export default async function SubscriptionConfirmationPage({
             <CheckCircle className="h-16 w-16 text-green-600" />
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-black text-[#0F140A] mb-4 uppercase font-zalando">
+          <h1 className="text-4xl md:text-5xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">
             Subscription Active!
           </h1>
 

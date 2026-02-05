@@ -152,7 +152,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
           {/* Shipping Address */}
           <Card className="border-4 border-[#FFEE3E] bg-white">
             <CardHeader className="border-b-4 border-[#0F140A]">
-              <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase font-zalando text-xl">
+              <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase bubblo-heading text-xl">
                 <Truck className="h-6 w-6" />
                 Delivery Address
               </CardTitle>
@@ -233,9 +233,9 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
           </Card>
 
           {/* Shipping Method Selector */}
-          <Card className="border-4 border-[#8BD2FC] bg-white">
+          <Card className="border-4 border-[#FFFFFF] bg-white">
             <CardHeader className="border-b-4 border-[#0F140A]">
-              <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase font-zalando text-xl">
+              <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase bubblo-heading text-xl">
                 <RefreshCw className="h-6 w-6" />
                 Delivery Frequency
               </CardTitle>
@@ -250,7 +250,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
                 className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${
                   intervalDays === 15 
                     ? 'border-[#FF4A5D] bg-[#FFF5F6]' 
-                    : 'border-gray-200 hover:border-[#8BD2FC]'
+                    : 'border-gray-200 hover:border-[#FFFFFF]'
                 }`}
                 onClick={() => setIntervalDays(15)}
               >
@@ -275,7 +275,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
                 className={`flex items-center justify-between p-4 border-2 rounded-xl cursor-pointer transition-all ${
                   intervalDays === 30 
                     ? 'border-[#FF4A5D] bg-[#FFF5F6]' 
-                    : 'border-gray-200 hover:border-[#8BD2FC]'
+                    : 'border-gray-200 hover:border-[#FFFFFF]'
                 }`}
                 onClick={() => setIntervalDays(30)}
               >
@@ -298,9 +298,9 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
           </Card>
 
           {/* Shipping Method Selector */}
-          <Card className="border-4 border-[#8BD2FC] bg-white">
+          <Card className="border-4 border-[#FFFFFF] bg-white">
             <CardHeader className="border-b-4 border-[#0F140A]">
-              <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase font-zalando text-xl">
+              <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase bubblo-heading text-xl">
                 <Truck className="h-6 w-6" />
                 Delivery Method
               </CardTitle>
@@ -325,9 +325,9 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
 
           {/* Charity Donation */}
           {charities.length > 0 && (
-            <Card className="border-4 border-[#8BD2FC] bg-white">
+            <Card className="border-4 border-[#FFFFFF] bg-white">
               <CardHeader className="border-b-4 border-[#0F140A]">
-                <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase font-zalando text-xl">
+                <CardTitle className="flex items-center gap-2 text-[#0F140A] font-black uppercase bubblo-heading text-xl">
                   <span className="text-2xl">💚</span>
                   Support a Charity
                 </CardTitle>
@@ -354,7 +354,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
                   </div>
                   
                   {charities.map((charity) => (
-                    <div key={charity.id} className="flex items-start space-x-3 p-3 border-2 border-gray-200 rounded-lg hover:border-[#8BD2FC] transition-colors">
+                    <div key={charity.id} className="flex items-start space-x-3 p-3 border-2 border-gray-200 rounded-lg hover:border-[#FFFFFF] transition-colors">
                       <input
                         type="radio"
                         id={`charity-${charity.id}`}
@@ -397,7 +397,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
         <div className="lg:col-span-1">
           <Card className="sticky top-24 border-4 border-[#0F140A] bg-white">
             <CardHeader className="border-b-4 border-[#0F140A]">
-              <CardTitle className="text-[#0F140A] font-black uppercase font-zalando text-xl">
+              <CardTitle className="text-[#0F140A] font-black uppercase bubblo-heading text-xl">
                 Subscription Summary
               </CardTitle>
             </CardHeader>

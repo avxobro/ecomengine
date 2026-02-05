@@ -46,11 +46,11 @@ export default async function WishlistPage() {
   }
 
   return (
-    <div className="bg-[#8BD2FC]">
+    <div className="bg-[#FFFFFF]">
       {/* Hero Section */}
       <div className="bg-[#FFEE3E] py-12 text-center border-b-4 border-[#0F140A]">
         <div className="max-w-7xl mx-auto px-4">
-          <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-2 uppercase font-zalando">My Wishlist</h1>
+          <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-2 uppercase bubblo-heading">My Wishlist</h1>
           <p className="text-xl font-bold text-[#0F140A]">Your saved favorites 💚</p>
         </div>
       </div>

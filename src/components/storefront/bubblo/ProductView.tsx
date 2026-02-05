@@ -151,7 +151,7 @@ export default function BubbloProductView({
           {/* Left Column - Product Image & Thumbnails */}
           <div className="flex flex-col">
             {/* Main Product Image Carousel */}
-            <div className="relative group bg-white rounded-3xl overflow-hidden mb-6 aspect-square shadow-lg border-2 border-[#0F140A]/5">
+            <div className="relative group bg-white rounded-3xl overflow-hidden mb-4 aspect-square shadow-lg border-2 border-[#0F140A]/5">
               {images.length > 0 ? (
                 <>
                   <div className="w-full h-full relative">
@@ -186,21 +186,6 @@ export default function BubbloProductView({
                       >
                         <ChevronRight className="h-6 w-6" strokeWidth={3} />
                       </button>
-
-                      {/* Dot Indicators */}
-                      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-                        {images.map((_, idx) => (
-                          <button
-                            key={idx}
-                            onClick={() => setSelectedImageIndex(idx)}
-                            className={`w-3 h-3 rounded-full transition-all shadow-sm ${selectedImageIndex === idx
-                              ? 'bg-[#FF4A5D] w-8'
-                              : 'bg-white/80 hover:bg-white'
-                              }`}
-                            aria-label={`Go to slide ${idx + 1}`}
-                          />
-                        ))}
-                      </div>
                     </>
                   )}
                 </>
@@ -208,36 +193,51 @@ export default function BubbloProductView({
                 <div className="text-gray-400 text-center flex items-center justify-center h-full bg-gray-50">
                   <div>
                     <p className="text-6xl mb-4">🫧</p>
-                    <p className="font-medium font-zalando">No image available</p>
+                    <p className="font-medium bubblo-heading">No image available</p>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Benefits Badges */}
-            <div className="grid grid-cols-3 gap-3">
-              <div className="bg-[#0F140A] rounded-xl p-4 text-center border-2 border-[#0F140A]">
-                <Leaf className="h-6 w-6 text-white mx-auto mb-2" />
-                <span className="text-sm font-black text-white uppercase">Vegan</span>
+            {/* Thumbnail Reel */}
+            {images.length > 1 && (
+              <div className="flex gap-2 overflow-x-auto pb-2">
+                {images.map((image, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setSelectedImageIndex(idx)}
+                    className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
+                      selectedImageIndex === idx
+                        ? 'border-[#FF4A5D] ring-2 ring-[#FF4A5D] ring-offset-2'
+                        : 'border-gray-200 hover:border-gray-400'
+                    }`}
+                  >
+                    <img
+                      src={image.url}
+                      alt={image.alt_text || `${product.name} thumbnail ${idx + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
               </div>
-              <div className="bg-[#FFEE3E] rounded-xl p-4 text-center border-2 border-[#0F140A]">
-                <Star className="h-6 w-6 text-[#FF4A5D] mx-auto mb-2" />
-                <span className="text-sm font-black text-[#0F140A] uppercase">Zero Sugar</span>
-              </div>
-              <div className="bg-[#FF4A5D] rounded-xl p-4 text-center border-2 border-[#0F140A]">
-                <Droplet className="h-6 w-6 text-white mx-auto mb-2" />
-                <span className="text-sm font-black text-white uppercase">Prebiotic</span>
-              </div>
-            </div>
+            )}
+
+
           </div>
 
           {/* Right Column - Product Details */}
           <div>
-            {/* Brand */}
-            <div className="mb-2">
-              <p className="text-sm text-[#0F140A] font-medium uppercase">
-                {product.brand_name || 'BUBBLO'}
-              </p>
+            {/* Product Badges */}
+            <div className="flex gap-2 mb-4">
+              <span className="bg-[#0F140A] text-white text-xs font-black px-3 py-1 rounded-full uppercase">
+                Vegan
+              </span>
+              <span className="bg-[#0F140A] text-white text-xs font-black px-3 py-1 rounded-full uppercase">
+                Natural Sugar
+              </span>
+              <span className="bg-[#0F140A] text-white text-xs font-black px-3 py-1 rounded-full uppercase">
+                Prebiotic
+              </span>
             </div>
 
             {/* Product Title */}
@@ -249,7 +249,7 @@ export default function BubbloProductView({
             {selectedVariant && (
               <div className="mb-4">
                 <div className="flex items-center gap-3">
-                  <p className="text-4xl font-black text-[#0F140A]">
+                  <p className="text-4xl font-black text-[#FF4A5D]">
                     £{basePrice.toFixed(2)}
                   </p>
                   {selectedVariant.compare_at_price && selectedVariant.compare_at_price > basePrice && (
@@ -283,7 +283,7 @@ export default function BubbloProductView({
             {product.description && (
               <div className="mb-8">
                 <div
-                  className="text-[#0F140A] leading-relaxed font-medium"
+                  className="text-[#0F140A] leading-relaxed font-medium [&>p]:mb-4 [&>p]:mt-0 [&>ul]:mb-4 [&>ol]:mb-4 [&>li]:mb-2"
                   dangerouslySetInnerHTML={{ __html: product.description }}
                 />
               </div>
@@ -300,14 +300,14 @@ export default function BubbloProductView({
                     <label className="block text-[#0F140A] font-black mb-3 text-lg">
                       {displayName}
                     </label>
-                    <div className="flex items-center justify-between border-2 border-[#0F140A] rounded-full p-2">
+                    <div className="flex items-center justify-between gap-2">
                       {values.map((option) => (
                         <button
                           key={option.value}
                           onClick={() => handleOptionChange(optionName, option.value)}
                           className={`flex-1 py-3 rounded-full font-black text-lg transition-all cursor-pointer ${selectedOptions[optionName] === option.value
-                            ? 'bg-[#0F140A] text-white'
-                            : 'text-[#0F140A] hover:bg-gray-100'
+                            ? 'bg-[#FF4A5D] text-white border-2 border-[#FF4A5D]'
+                            : 'text-[#0F140A] hover:bg-gray-100 border-2 border-[#ccc]'
                             }`}
                         >
                           {option.display_value}
@@ -341,55 +341,55 @@ export default function BubbloProductView({
             })}
 
             {/* Quantity Selector */}
-            <div className="mb-8">
-              <div className="flex items-center justify-center gap-6 bg-gray-50 rounded-full py-4 px-8 w-full">
+            <div className="mb-6">
+              <div className="flex items-center justify-center gap-4 bg-gray-50 rounded-full py-2 px-6 w-fit mx-auto">
                 <button
                   onClick={() => handleQuantityChange(-1)}
                   disabled={quantity <= 1}
-                  className="bg-[#0F140A] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl transition-colors cursor-pointer disabled:cursor-not-allowed"
+                  className="bg-[#0F140A] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-white w-9 h-9 rounded-full flex items-center justify-center font-bold transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
-                  <Minus className="h-6 w-6" />
+                  <Minus className="h-4 w-4" />
                 </button>
-                <span className="text-3xl font-black text-[#0F140A] min-w-[3rem] text-center">
+                <span className="text-xl font-black text-[#0F140A] min-w-[2.5rem] text-center">
                   {quantity}
                 </span>
                 <button
                   onClick={() => handleQuantityChange(1)}
                   disabled={quantity >= availableQuantity}
-                  className="bg-[#0F140A] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl transition-colors cursor-pointer disabled:cursor-not-allowed"
+                  className="bg-[#0F140A] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-white w-9 h-9 rounded-full flex items-center justify-center font-bold transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
-                  <Plus className="h-6 w-6" />
+                  <Plus className="h-4 w-4" />
                 </button>
               </div>
             </div>
 
             {/* CTA Buttons */}
-            <div className="space-y-4 mb-6">
+            <div className="space-y-3 mb-6">
               <button
                 onClick={() => handleAddToCart(true)}
                 disabled={availableQuantity === 0 || !selectedVariant}
-                className="w-full bg-[#FFEE3E] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-[#0F140A] hover:text-white py-6 rounded-full font-black text-xl shadow-xl hover:shadow-2xl transition-all cursor-pointer disabled:cursor-not-allowed"
+                className="w-full bg-[#E8E6FF] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-[#0F140A] hover:text-white py-4 rounded-full font-black text-lg shadow-xl hover:shadow-2xl transition-all cursor-pointer disabled:cursor-not-allowed"
               >
-                <div className="flex flex-col items-center">
+                <div className="flex items-center justify-center gap-2">
                   <span>Subscribe & Save 15%</span>
-                  <span className="text-2xl">£{(subscribePrice * quantity).toFixed(2)}</span>
+                  <span className="text-xl">£{(subscribePrice * quantity).toFixed(2)}</span>
                 </div>
               </button>
 
               <button
                 onClick={() => handleAddToCart(false)}
                 disabled={availableQuantity === 0 || !selectedVariant}
-                className="w-full bg-[#0F140A] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-white py-6 rounded-full font-black text-xl shadow-xl hover:shadow-2xl transition-all cursor-pointer disabled:cursor-not-allowed"
+                className="w-full bg-[#93D1FD] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-[#0F140A] hover:text-white py-4 rounded-full font-black text-lg shadow-xl hover:shadow-2xl transition-all cursor-pointer disabled:cursor-not-allowed"
               >
-                <div className="flex flex-col items-center">
+                <div className="flex items-center justify-center gap-2">
                   <span>One-Time Purchase</span>
-                  <span className="text-2xl">£{(basePrice * quantity).toFixed(2)}</span>
+                  <span className="text-xl">£{(basePrice * quantity).toFixed(2)}</span>
                 </div>
               </button>
             </div>
 
             {/* Payment Icons */}
-            <div className="mb-6 flex justify-center">
+            <div className="mb-20 flex justify-center">
               <img
                 src="/images/content/cards.png"
                 alt="Accepted Payment Methods"
@@ -397,15 +397,14 @@ export default function BubbloProductView({
               />
             </div>
 
-
           </div>
         </div>
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
-          <div className="bg-[#8BD2FC] w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] pt-20 pb-16">
+          <div className="bg-[#f7faee] w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] pt-20 pb-16">
             <div className="max-w-7xl mx-auto px-4 md:px-8">
-              <h2 className="text-5xl font-black text-[#0F140A] mb-10 text-center uppercase font-zalando">You May Also Like</h2>
+              <h2 className="text-5xl font-black text-[#0F140A] mb-10 uppercase bubblo-heading">You May Also Like</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {relatedProducts.map((relatedProduct: any) => (
                   <Link
@@ -430,10 +429,10 @@ export default function BubbloProductView({
 
                     {/* Product Info - Inside the card, centered */}
                     <div className="p-6 text-center bg-white">
-                      <h3 className="font-black text-xl text-[#0F140A] mb-2 line-clamp-2 group-hover:text-[#FF4A5D] transition-colors uppercase font-zalando">
+                      <h3 className="font-black text-xl text-[#0F140A] mb-2 line-clamp-2 group-hover:text-[#FF4A5D] transition-colors uppercase bubblo-heading">
                         {relatedProduct.name}
                       </h3>
-                      <p className="text-3xl font-black text-[#FF4A5D] font-zalando">
+                      <p className="text-3xl font-black text-[#FF4A5D] bubblo-heading">
                         £{parseFloat(relatedProduct.price).toFixed(2)}
                       </p>
                     </div>

@@ -4,7 +4,7 @@ export default function MarqueeRibbon() {
   const items = [
     'Free Delivery',
     'Vegan Friendly',
-    'Zero Sugar',
+    'Natural Sugar',
     'Prebiotic Power',
     '100% Recyclable',
     '5 Star Reviews',

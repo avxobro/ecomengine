@@ -38,7 +38,7 @@ export default function WishlistClient({ storeSlug }: WishlistClientProps) {
     return (
       <div className="bg-white rounded-2xl shadow-xl border-4 border-[#FFEE3E] p-12 text-center">
         <Heart className="h-20 w-20 text-[#FF4A5D] mx-auto mb-6" />
-        <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase font-zalando">Your Wishlist is Empty</h2>
+        <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">Your Wishlist is Empty</h2>
         <p className="text-lg font-bold text-[#0F140A] mb-8">Save items you love for later! 💚</p>
         <Link href={`/${storeSlug}`}>
           <Button className="bg-[#FF4A5D] hover:bg-[#0F140A] text-white font-black uppercase py-6 px-8 text-lg">
@@ -52,7 +52,7 @@ export default function WishlistClient({ storeSlug }: WishlistClientProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
       {items.map((item) => (
-        <div key={item.id} className="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl hover:scale-105 transition-all duration-300 border-4 border-[#8BD2FC]">
+        <div key={item.id} className="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl hover:scale-105 transition-all duration-300 border-4 border-[#FFFFFF]">
           {/* Product Image */}
           <Link href={`/${storeSlug}/${item.slug}`} className="block">
             <div className="aspect-square bg-[#FFEE3E] overflow-hidden">
@@ -73,12 +73,12 @@ export default function WishlistClient({ storeSlug }: WishlistClientProps) {
           {/* Product Info */}
           <div className="p-6 bg-white">
             <Link href={`/${storeSlug}/${item.slug}`}>
-              <h3 className="font-black text-[#0F140A] mb-2 line-clamp-2 hover:text-[#FF4A5D] transition-colors uppercase font-zalando">
+              <h3 className="font-black text-[#0F140A] mb-2 line-clamp-2 hover:text-[#FF4A5D] transition-colors uppercase bubblo-heading">
                 {item.name}
               </h3>
             </Link>
             
-            <p className="text-2xl font-black text-[#FF4A5D] mb-4 font-zalando">
+            <p className="text-2xl font-black text-[#FF4A5D] mb-4 bubblo-heading">
               £{parseFloat(item.price.toString()).toFixed(2)}
             </p>
 

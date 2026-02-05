@@ -32,13 +32,13 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
 
               {/* Social Media */}
               <div className="flex gap-3">
-                <a href="#" className="bg-[#8BD2FC] hover:bg-[#FF4A5D] text-[#0F140A] hover:text-white p-3 rounded-full transition-colors">
+                <a href="#" className="bg-[#FFFFFF] hover:bg-[#FF4A5D] text-[#0F140A] hover:text-white p-3 rounded-full transition-colors">
                   <Instagram className="h-5 w-5" />
                 </a>
-                <a href="#" className="bg-[#8BD2FC] hover:bg-[#FF4A5D] text-[#0F140A] hover:text-white p-3 rounded-full transition-colors">
+                <a href="#" className="bg-[#FFFFFF] hover:bg-[#FF4A5D] text-[#0F140A] hover:text-white p-3 rounded-full transition-colors">
                   <Facebook className="h-5 w-5" />
                 </a>
-                <a href="#" className="bg-[#8BD2FC] hover:bg-[#FF4A5D] text-[#0F140A] hover:text-white p-3 rounded-full transition-colors">
+                <a href="#" className="bg-[#FFFFFF] hover:bg-[#FF4A5D] text-[#0F140A] hover:text-white p-3 rounded-full transition-colors">
                   <Twitter className="h-5 w-5" />
                 </a>
               </div>
@@ -95,7 +95,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
               </ul>
 
               <div className="mt-6">
-                <Link href={link('/contact')} className="inline-block bg-[#FF4A5D] text-white hover:bg-[#8BD2FC] hover:text-[#0F140A] font-bold px-6 py-3 rounded-lg transition-colors">
+                <Link href={link('/contact')} className="inline-block bg-[#FF4A5D] text-white hover:bg-[#FFFFFF] hover:text-[#0F140A] font-bold px-6 py-3 rounded-lg transition-colors">
                   Contact Us
                 </Link>
               </div>

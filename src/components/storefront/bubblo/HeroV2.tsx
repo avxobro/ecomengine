@@ -39,7 +39,7 @@ export default function HeroV2({ store, basePath = '', firstCategorySlug = 'drin
   const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
 
   return (
-    <div className="relative bg-[#8BD2FC] w-full overflow-hidden">
+    <div className="relative bg-[#FFFFFF] w-full overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[100vh] lg:min-h-[80vh]">
         {/* LEFT - Image Carousel */}
         <div className="relative h-[50vh] lg:h-full overflow-hidden order-1 lg:order-1">
@@ -56,7 +56,7 @@ export default function HeroV2({ store, basePath = '', firstCategorySlug = 'drin
         </div>
 
         {/* RIGHT - Content */}
-        <div className="flex items-center justify-center lg:justify-start order-2 lg:order-2 py-8 sm:py-12 lg:py-16">
+        <div className="flex items-center justify-center lg:justify-start order-2 lg:order-2 py-8 sm:py-12 lg:py-16 bg-[#E8E6FF]">
           <div className="w-full px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 text-center lg:text-left">
             {/* Giant Headline - Responsive Text */}
             <h1 className="font-black text-[#0F140A] leading-[0.85] tracking-tight bubblo-heading mb-6 sm:mb-8 lg:mb-10">
@@ -80,22 +80,18 @@ export default function HeroV2({ store, basePath = '', firstCategorySlug = 'drin
               </span>
             </h1>
 
-            {/* Promo Code */}
-            {activeDiscount && (
-              <div className="mb-6 sm:mb-8 lg:mb-10">
-                <p className="text-base sm:text-lg md:text-xl lg:text-2xl font-black text-[#0F140A] bubblo-font">
-                  USE CODE{' '}
-                  <span className="bg-[#FFEE3E] px-2 sm:px-3 py-1 rounded-lg text-[#FF4A5D] inline-block">
-                    '{activeDiscount.code}'
-                  </span>{' '}
-                  for{' '}
-                  <span className="text-[#FF4A5D]">
-                    {activeDiscount.type === 'percentage' ? `${activeDiscount.value}%` : `£${activeDiscount.value}`}
-                  </span>{' '}
-                  off
-                </p>
-              </div>
-            )}
+            {/* Feature Badges */}
+            <div className="mb-6 sm:mb-8 lg:mb-10 flex flex-wrap gap-3">
+              <span className="bg-[#FF4A5D] text-white px-4 py-2 rounded-full font-black text-sm uppercase">
+                Vegan Friendly
+              </span>
+              <span className="bg-[#FF4A5D] text-white px-4 py-2 rounded-full font-black text-sm uppercase">
+                Prebiotic Power
+              </span>
+              <span className="bg-[#FF4A5D] text-white px-4 py-2 rounded-full font-black text-sm uppercase">
+                100% Recyclable
+              </span>
+            </div>
 
             {/* CTA Button */}
             <Link href={link(`/category/${firstCategorySlug}`)}>

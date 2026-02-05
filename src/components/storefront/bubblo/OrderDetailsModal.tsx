@@ -68,9 +68,9 @@ export default function OrderDetailsModal({ order, isOpen, onClose, onFetchItems
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
         <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col animate-in zoom-in-95 duration-300">
           {/* Header */}
-          <div className="bg-[#8BD2FC] text-[#0F140A] p-6 flex items-center justify-between border-b-4 border-[#0F140A]">
+          <div className="bg-[#FFFFFF] text-[#0F140A] p-6 flex items-center justify-between border-b-4 border-[#0F140A]">
             <div>
-              <h2 className="text-2xl font-black uppercase font-zalando">Order Details</h2>
+              <h2 className="text-2xl font-black uppercase bubblo-heading">Order Details</h2>
               <p className="text-sm font-bold mt-1">#{order.order_number}</p>
             </div>
             <button
@@ -108,7 +108,7 @@ export default function OrderDetailsModal({ order, isOpen, onClose, onFetchItems
               </div>
             ) : orderItems && orderItems.length > 0 ? (
               <div>
-                <h3 className="text-xl font-black text-[#0F140A] mb-4 uppercase font-zalando">Items</h3>
+                <h3 className="text-xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">Items</h3>
                 <div className="space-y-3">
                   {orderItems.map((item: OrderItem) => (
                     <div key={item.product_id} className="flex gap-4 bg-[#FFEE3E] p-4 rounded-xl">
@@ -150,8 +150,8 @@ export default function OrderDetailsModal({ order, isOpen, onClose, onFetchItems
             {/* Shipping Address */}
             {shippingAddress && (
               <div>
-                <h3 className="text-xl font-black text-[#0F140A] mb-4 uppercase font-zalando">Shipping Address</h3>
-                <div className="bg-[#8BD2FC] p-4 rounded-xl">
+                <h3 className="text-xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">Shipping Address</h3>
+                <div className="bg-[#FFFFFF] p-4 rounded-xl">
                   <p className="font-bold text-[#0F140A]">{shippingAddress.full_name}</p>
                   <p className="text-[#0F140A]">{shippingAddress.address_line1}</p>
                   {shippingAddress.address_line2 && (
@@ -169,7 +169,7 @@ export default function OrderDetailsModal({ order, isOpen, onClose, onFetchItems
             {/* Total */}
             <div className="bg-[#0F140A] p-6 rounded-xl">
               <div className="flex justify-between items-center">
-                <span className="text-2xl font-black text-white uppercase font-zalando">Total</span>
+                <span className="text-2xl font-black text-white uppercase bubblo-heading">Total</span>
                 <span className="text-3xl font-black text-[#FFEE3E]">
                   £{parseFloat(order.total_amount.toString()).toFixed(2)}
                 </span>

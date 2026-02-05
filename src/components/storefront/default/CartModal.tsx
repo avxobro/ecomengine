@@ -37,7 +37,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
       {/* Cart Drawer */}
       <div className="fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl z-50 flex flex-col animate-in slide-in-from-right duration-300">
         {/* Header */}
-        <div className="bg-[#8BD2FC] text-[#0F140A] p-6 flex items-center justify-between">
+        <div className="bg-[#FFFFFF] text-[#0F140A] p-6 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <ShoppingBag className="h-6 w-6" />
             <div>

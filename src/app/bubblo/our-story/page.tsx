@@ -57,7 +57,7 @@ export default async function OurStoryPage() {
   return (
     <div className="bg-white">
       {/* Hero Section */}
-      <div className="bg-[#FFEE3E] py-20">
+      <div className="bg-[#FFFFFF] py-20">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h1 className="text-6xl md:text-7xl font-black text-[#0F140A] mb-6 leading-tight">
             Our Story
@@ -73,7 +73,7 @@ export default async function OurStoryPage() {
       <div className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="bg-[#8BD2FC] rounded-3xl p-12 h-96 flex items-center justify-center">
+            <div className="bg-[#FFFFFF] rounded-3xl p-12 h-96 flex items-center justify-center">
               <div className="text-center">
                 <div className="text-8xl mb-4">💡</div>
                 <p className="text-2xl font-black text-[#0F140A]">A Simple Idea</p>
@@ -143,7 +143,7 @@ export default async function OurStoryPage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="text-center">
-              <div className="bg-[#8BD2FC] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="bg-[#FFFFFF] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Heart className="h-12 w-12 text-[#FF4A5D]" />
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3">Health First</h3>
@@ -173,7 +173,7 @@ export default async function OurStoryPage() {
             </div>
 
             <div className="text-center">
-              <div className="bg-[#8BD2FC] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="bg-[#FFFFFF] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Users className="h-12 w-12 text-[#0F140A]" />
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3">Community</h3>
@@ -186,7 +186,7 @@ export default async function OurStoryPage() {
       </div>
 
       {/* The Science */}
-      <div className="py-20 bg-[#8BD2FC]">
+      <div className="py-20 bg-[#FFFFFF]">
         <div className="max-w-5xl mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-5xl font-black text-[#0F140A] mb-4">
@@ -220,7 +220,7 @@ export default async function OurStoryPage() {
       </div>
 
       {/* Join Us */}
-      <div className="py-20 bg-[#FFEE3E]">
+      <div className="py-20 bg-[#fefefe]">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-6">
             Join the Revolution
@@ -244,7 +244,7 @@ export default async function OurStoryPage() {
               <Button 
                 size="lg"
                 variant="outline"
-                className="bg-white text-[#0F140A] hover:bg-[#8BD2FC] border-2 border-[#0F140A] font-black text-xl px-12 py-8 shadow-2xl hover:shadow-3xl transition-all"
+                className="bg-white text-[#0F140A] hover:bg-[#FFFFFF] border-2 border-[#0F140A] font-black text-xl px-12 py-8 shadow-2xl hover:shadow-3xl transition-all"
               >
                 Learn More
               </Button>

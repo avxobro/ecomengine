@@ -59,10 +59,10 @@ export default async function SubscriptionCheckoutPage({ params }: SubscriptionC
   }
 
   return (
-    <div className="bg-[#8BD2FC] min-h-screen">
+    <div className="bg-[#FFFFFF] min-h-screen">
       <div className="bg-[#FFEE3E] py-12 text-center border-b-4 border-[#0F140A]">
         <div className="max-w-3xl mx-auto px-4">
-          <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-2 uppercase font-zalando">
+          <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-2 uppercase bubblo-heading">
             Subscribe & Save
           </h1>
           <p className="text-xl font-bold text-[#0F140A]">

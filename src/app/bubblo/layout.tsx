@@ -25,9 +25,9 @@ export async function generateMetadata() {
 
   // Enhanced metadata for Bubblo
   return {
-    title: 'Bubblo - Prebiotic Soda | Zero Sugar, 100% Delicious',
-    description: 'Refreshment That Actually Does Good. Discover Bubblo prebiotic soda with zero sugar, real fruit flavours, and gut-healthy prebiotics. Vegan friendly & 100% recyclable.',
-    keywords: 'prebiotic soda, zero sugar drinks, gut health, vegan drinks, healthy soda, bubblo, functional beverages, prebiotic drinks',
+    title: 'Bubblo - Prebiotic Soda | Natural Sugar, 100% Delicious',
+    description: 'Refreshment That Actually Does Good. Discover Bubblo prebiotic soda with Natural Sugar, real fruit flavours, and gut-healthy prebiotics. Vegan friendly & 100% recyclable.',
+    keywords: 'prebiotic soda, Natural Sugar drinks, gut health, vegan drinks, healthy soda, bubblo, functional beverages, prebiotic drinks',
     authors: [{ name: 'Bubblo' }],
     creator: 'Bubblo',
     publisher: 'Bubblo',
@@ -37,7 +37,7 @@ export async function generateMetadata() {
     },
     openGraph: {
       title: 'Bubblo - Prebiotic Soda',
-      description: 'Refreshment That Actually Does Good. Zero sugar prebiotic soda with real fruit flavours.',
+      description: 'Refreshment That Actually Does Good. Natural Sugar prebiotic soda with real fruit flavours.',
       url: 'https://www.drinkbubblo.com/bubblo',
       siteName: 'Bubblo',
       images: [
@@ -54,7 +54,7 @@ export async function generateMetadata() {
     twitter: {
       card: 'summary_large_image',
       title: 'Bubblo - Prebiotic Soda',
-      description: 'Refreshment That Actually Does Good. Zero sugar prebiotic soda.',
+      description: 'Refreshment That Actually Does Good. Natural Sugar prebiotic soda.',
       images: ['/images/hero/bubblo-drinks-on-shelf.jpeg'],
     },
     icons: {
@@ -146,7 +146,7 @@ export default async function BubbloLayout({ children }: BubbloLayoutProps) {
     <>
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      <link href="https://fonts.googleapis.com/css2?family=Knewave&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet" />
       <WishlistProvider>
         <CartProvider storeSlug="bubblo">
           <div className="min-h-screen flex flex-col font-[family-name:Nunito]">

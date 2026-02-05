@@ -47,13 +47,13 @@ export default function ComingSoon({ storeId }: ComingSoonProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#8BD2FC] via-[#FFEE3E] to-[#FF4A5D] flex items-center justify-center px-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#FFFFFF] via-[#FFEE3E] to-[#FF4A5D] flex items-center justify-center px-4">
       <div className="max-w-4xl mx-auto text-center">
         {/* Main Content */}
         <div className="bg-white/95 backdrop-blur-sm border-4 border-[#0F140A] rounded-3xl p-8 md:p-12 shadow-2xl">
           {/* Logo/Brand */}
           <div className="mb-8">
-            <h1 className="text-6xl md:text-8xl font-black text-[#0F140A] mb-4 font-zalando tracking-tighter">
+            <h1 className="text-6xl md:text-8xl font-black text-[#0F140A] mb-4 bubblo-heading tracking-tighter">
               FONZO
             </h1>
             <div className="flex items-center justify-center gap-2 text-2xl md:text-3xl font-black text-[#FF4A5D] uppercase">
@@ -67,7 +67,7 @@ export default function ComingSoon({ storeId }: ComingSoonProps) {
           <div className="mb-8">
             <div className="flex items-center justify-center gap-3 mb-4">
               <Clock className="h-8 w-8 text-[#0F140A]" />
-              <h2 className="text-3xl md:text-4xl font-black text-[#0F140A] uppercase font-zalando">
+              <h2 className="text-3xl md:text-4xl font-black text-[#0F140A] uppercase bubblo-heading">
                 Coming Soon
               </h2>
               <Clock className="h-8 w-8 text-[#0F140A]" />
@@ -91,7 +91,7 @@ export default function ComingSoon({ storeId }: ComingSoonProps) {
               <p className="text-sm font-medium text-[#0F140A]">High-quality ingredients for sustained energy</p>
             </div>
             
-            <div className="bg-[#8BD2FC] border-2 border-[#0F140A] rounded-xl p-6">
+            <div className="bg-[#FFFFFF] border-2 border-[#0F140A] rounded-xl p-6">
               <Star className="h-12 w-12 text-[#0F140A] mx-auto mb-3" />
               <h3 className="text-lg font-black text-[#0F140A] uppercase mb-2">Amazing Flavors</h3>
               <p className="text-sm font-medium text-[#0F140A]">Unique taste combinations you'll love</p>
@@ -106,7 +106,7 @@ export default function ComingSoon({ storeId }: ComingSoonProps) {
 
           {/* Email Signup */}
           <div className="bg-[#0F140A] rounded-2xl p-8 mb-6">
-            <h3 className="text-2xl md:text-3xl font-black text-white uppercase mb-4 font-zalando">
+            <h3 className="text-2xl md:text-3xl font-black text-white uppercase mb-4 bubblo-heading">
               Get Notified First! ⚡
             </h3>
             <p className="text-white font-medium mb-6">

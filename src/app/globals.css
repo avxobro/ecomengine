@@ -161,9 +161,9 @@
 }
 
 .bubblo-heading {
-  font-family: 'Knewave', cursive, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-weight: 400; /* Knewave is bold by default */
-  letter-spacing: 0.05em;
+  font-family: 'Luckiest Guy', cursive, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
 }
 
 /* Tiptap Editor Styles */
@@ -315,7 +315,7 @@
   font-style: italic;
   color: #0F140A;
   border-left-width: 0.25rem;
-  border-left-color: #8BD2FC;
+  border-left-color: #FFFFFF;
   quotes: "\201C""\201D""\2018""\2019";
   margin-top: 1.6em;
   margin-bottom: 1.6em;

@@ -14,9 +14,9 @@ export async function generateMetadata(): Promise<Metadata> {
   // Bubblo SEO metadata
   if (host.includes('drinkbubblo.com')) {
     return {
-      title: 'Bubblo - Prebiotic Soda | Zero Sugar, 100% Delicious',
-      description: 'Refreshment That Actually Does Good. Discover Bubblo prebiotic soda with zero sugar, real fruit flavours, and gut-healthy prebiotics. Vegan friendly & 100% recyclable.',
-      keywords: 'prebiotic soda, zero sugar drinks, gut health, vegan drinks, healthy soda, bubblo, functional beverages, prebiotic drinks UK',
+      title: 'Bubblo - Prebiotic Soda | Natural Sugar, 100% Delicious',
+      description: 'Refreshment That Actually Does Good. Discover Bubblo prebiotic soda with Natural Sugar, real fruit flavours, and gut-healthy prebiotics. Vegan friendly & 100% recyclable.',
+      keywords: 'prebiotic soda, Natural Sugar drinks, gut health, vegan drinks, healthy soda, bubblo, functional beverages, prebiotic drinks UK',
       authors: [{ name: 'Bubblo' }],
       creator: 'Bubblo',
       publisher: 'Bubblo',
@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
       },
       openGraph: {
         title: 'Bubblo - Prebiotic Soda | Refreshment That Actually Does Good',
-        description: 'Zero sugar prebiotic soda with real fruit flavours. Vegan friendly, gut-healthy, and 100% recyclable. Try Bubblo today!',
+        description: 'Natural Sugar prebiotic soda with real fruit flavours. Vegan friendly, gut-healthy, and 100% recyclable. Try Bubblo today!',
         url: 'https://www.drinkbubblo.com',
         siteName: 'Bubblo',
         images: [
@@ -42,8 +42,8 @@ export async function generateMetadata(): Promise<Metadata> {
       },
       twitter: {
         card: 'summary_large_image',
-        title: 'Bubblo - Prebiotic Soda | Zero Sugar, 100% Delicious',
-        description: 'Refreshment That Actually Does Good. Zero sugar prebiotic soda with real fruit flavours.',
+        title: 'Bubblo - Prebiotic Soda | Natural Sugar, 100% Delicious',
+        description: 'Refreshment That Actually Does Good. Natural Sugar prebiotic soda with real fruit flavours.',
         images: ['https://www.drinkbubblo.com/images/hero/bubblo-drinks-on-shelf.jpeg'],
       },
       icons: {

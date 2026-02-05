@@ -33,10 +33,17 @@ export default async function RefundsPage() {
   return (
     <div className="bg-white font-alan">
       {/* Hero Section */}
-      <div className="bg-[#FF4A5D] py-16 text-center">
-        <div className="max-w-4xl mx-auto px-4">
-          <h1 className="text-5xl md:text-6xl font-black text-white mb-4 uppercase font-zalando">Returns & Refunds</h1>
-          <p className="text-xl text-white font-bold">Our commitment to your satisfaction 💯</p>
+      <div className="relative bg-[#E8E6FF] pt-16 pb-28 text-center overflow-hidden">
+        <div className="max-w-4xl mx-auto px-4 relative z-10">
+          <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">Returns & Refunds</h1>
+          <p className="text-xl text-[#0F140A] font-bold">Our commitment to your satisfaction 💯</p>
+        </div>
+        
+        {/* Decorative wave at bottom */}
+        <div className="absolute bottom-0 left-0 right-0">
+          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white"/>
+          </svg>
         </div>
       </div>
 
@@ -45,11 +52,11 @@ export default async function RefundsPage() {
           {/* 14 Day Return Policy */}
           <section className="bg-[#FFEE3E] border-4 border-[#0F140A] p-8 md:p-10 rounded-2xl shadow-xl">
             <div className="flex items-start gap-6">
-              <div className="bg-[#8BD2FC] p-4 rounded-full flex-shrink-0">
+              <div className="bg-[#FFFFFF] p-4 rounded-full flex-shrink-0">
                 <RotateCcw className="h-12 w-12 text-[#0F140A]" strokeWidth={2.5} />
               </div>
               <div>
-                <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase font-zalando">14-Day Return Policy</h2>
+                <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">14-Day Return Policy</h2>
                 <p className="text-lg text-[#0F140A] leading-relaxed font-bold">
                   Under the Consumer Contracts Regulations 2013, you have the right to return your purchase within 14 days of receipt for a full refund, no questions asked. 🔄
                 </p>
@@ -59,10 +66,10 @@ export default async function RefundsPage() {
 
           {/* How to Return */}
           <section>
-            <h2 className="text-3xl font-black text-[#0F140A] mb-8 uppercase font-zalando">How to Return an Item</h2>
+            <h2 className="text-3xl font-black text-[#0F140A] mb-8 uppercase bubblo-heading">How to Return an Item</h2>
             <div className="space-y-6">
-              <div className="flex items-start gap-6 bg-white p-6 rounded-2xl shadow-lg border-2 border-[#8BD2FC]">
-                <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl font-zalando">
+              <div className="flex items-start gap-6 bg-white p-6 rounded-2xl shadow-lg border-2 border-[#FFFFFF]">
+                <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl bubblo-heading">
                   1
                 </div>
                 <div>
@@ -73,8 +80,8 @@ export default async function RefundsPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-6 bg-white p-6 rounded-2xl shadow-lg border-2 border-[#8BD2FC]">
-                <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl font-zalando">
+              <div className="flex items-start gap-6 bg-white p-6 rounded-2xl shadow-lg border-2 border-[#FFFFFF]">
+                <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl bubblo-heading">
                   2
                 </div>
                 <div>
@@ -85,8 +92,8 @@ export default async function RefundsPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-6 bg-white p-6 rounded-2xl shadow-lg border-2 border-[#8BD2FC]">
-                <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl font-zalando">
+              <div className="flex items-start gap-6 bg-white p-6 rounded-2xl shadow-lg border-2 border-[#FFFFFF]">
+                <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl bubblo-heading">
                   3
                 </div>
                 <div>
@@ -97,8 +104,8 @@ export default async function RefundsPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-6 bg-white p-6 rounded-2xl shadow-lg border-2 border-[#8BD2FC]">
-                <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl font-zalando">
+              <div className="flex items-start gap-6 bg-white p-6 rounded-2xl shadow-lg border-2 border-[#FFFFFF]">
+                <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl bubblo-heading">
                   4
                 </div>
                 <div>
@@ -113,13 +120,13 @@ export default async function RefundsPage() {
 
           {/* Conditions */}
           <section>
-            <h2 className="text-3xl font-black text-[#0F140A] mb-8 uppercase font-zalando">Return Conditions</h2>
+            <h2 className="text-3xl font-black text-[#0F140A] mb-8 uppercase bubblo-heading">Return Conditions</h2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-[#8BD2FC] p-8 rounded-2xl shadow-lg">
+              <div className="bg-[#FFFFFF] p-8 rounded-2xl shadow-lg">
                 <div className="flex items-start gap-4 mb-4">
                   <CheckCircle className="h-10 w-10 text-[#0F140A] flex-shrink-0" strokeWidth={2.5} />
-                  <h3 className="text-2xl font-black text-[#0F140A] uppercase font-zalando">Eligible ✓</h3>
+                  <h3 className="text-2xl font-black text-[#0F140A] uppercase bubblo-heading">Eligible ✓</h3>
                 </div>
                 <ul className="space-y-3 text-lg text-[#0F140A] font-bold">
                   <li className="flex items-start gap-2">
@@ -140,7 +147,7 @@ export default async function RefundsPage() {
               <div className="bg-[#FF4A5D] p-8 rounded-2xl shadow-lg">
                 <div className="flex items-start gap-4 mb-4">
                   <XCircle className="h-10 w-10 text-white flex-shrink-0" strokeWidth={2.5} />
-                  <h3 className="text-2xl font-black text-white uppercase font-zalando">Not Eligible ✗</h3>
+                  <h3 className="text-2xl font-black text-white uppercase bubblo-heading">Not Eligible ✗</h3>
                 </div>
                 <ul className="space-y-3 text-lg text-white font-bold">
                   <li className="flex items-start gap-2">
@@ -162,7 +169,7 @@ export default async function RefundsPage() {
 
           {/* Refund Process */}
           <section>
-            <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase font-zalando">Refund Process</h2>
+            <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase bubblo-heading">Refund Process</h2>
             <div className="bg-[#FFEE3E] p-8 rounded-2xl shadow-lg">
               <p className="text-lg text-[#0F140A] leading-relaxed mb-6 font-bold">
                 Once we receive and inspect your return:
@@ -190,7 +197,7 @@ export default async function RefundsPage() {
 
           {/* Damaged Items */}
           <section>
-            <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase font-zalando">Damaged or Defective Items</h2>
+            <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase bubblo-heading">Damaged or Defective Items</h2>
             <div className="bg-white p-8 rounded-2xl border-4 border-[#FF4A5D] shadow-lg">
               <div className="flex items-start gap-6">
                 <div className="bg-[#FF4A5D] p-4 rounded-full flex-shrink-0">
@@ -215,8 +222,8 @@ export default async function RefundsPage() {
           </section>
 
           {/* Contact */}
-          <section className="bg-[#8BD2FC] p-8 rounded-2xl shadow-lg text-center">
-            <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase font-zalando">Questions About Returns?</h2>
+          <section className="bg-[#FFFFFF] p-8 rounded-2xl shadow-lg text-center">
+            <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">Questions About Returns?</h2>
             <p className="text-lg text-[#0F140A] leading-relaxed mb-8 font-bold">
               If you have any questions about our returns and refunds policy, please don't hesitate to contact us:
             </p>

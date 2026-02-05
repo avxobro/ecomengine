@@ -42,10 +42,10 @@ export default function CustomerLoginPage() {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center bg-[#FF4A5D] py-16 px-4">
-      <div className="w-full max-w-xl bg-white rounded-3xl shadow-2xl p-10">
+    <div className="min-h-[80vh] flex items-center justify-center bg-white py-16 px-4">
+      <div className="w-full max-w-xl bg-white rounded-3xl shadow-2xl p-10 border border-gray-200">
         <div className="text-center mb-10">
-          <h1 className="text-5xl font-black text-[#0F140A] mb-3 uppercase font-zalando tracking-tight">
+          <h1 className="text-5xl font-black text-[#0F140A] mb-3 uppercase bubblo-heading tracking-tight">
             Welcome Back!
           </h1>
           <p className="text-xl text-gray-600 font-medium font-alan">
@@ -78,7 +78,7 @@ export default function CustomerLoginPage() {
               onChange={(e) => setEmail(e.target.value)}
               required
               placeholder="your@email.com"
-              className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#8BD2FC] focus:ring-[#8BD2FC] transition-all"
+              className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FFFFFF] focus:ring-[#FFFFFF] transition-all"
             />
           </div>
 
@@ -93,7 +93,7 @@ export default function CustomerLoginPage() {
               onChange={(e) => setPassword(e.target.value)}
               required
               placeholder="Enter your password"
-              className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#8BD2FC] focus:ring-[#8BD2FC] transition-all"
+              className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FFFFFF] focus:ring-[#FFFFFF] transition-all"
             />
           </div>
 
