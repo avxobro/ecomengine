@@ -34,17 +34,10 @@ export default async function PrivacyPage() {
       {/* Hero Section */}
       <div className="relative bg-[#E8E6FF] py-16 pb-24 text-center overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 relative z-10">
-          <h1 className="text-5xl md:text-6xl font-black mb-4 uppercase bubblo-heading text-[#0F140A]">Privacy Policy 🔒</h1>
+          <h1 className="text-5xl md:text-6xl font-black mb-4 uppercase bubblo-heading text-[#0F140A]">Privacy Policy</h1>
           <p className="text-xl md:text-2xl font-bold text-[#0F140A]">
             Your data, our promise - we keep it safe!
           </p>
-        </div>
-
-        {/* Decorative wave at bottom */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="#FFF7E5" />
-          </svg>
         </div>
       </div>
 

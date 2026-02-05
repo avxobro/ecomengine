@@ -69,8 +69,8 @@ export default async function ShippingPage() {
 
               <div className="bg-[#FFF] p-8 rounded-2xl border-4 border-[#FF4A5D] shadow-lg hover:shadow-xl transition-all">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="bg-[#FF4A5D] p-4 rounded-full">
-                    <Package className="h-10 w-10 text-white" strokeWidth={2.5} />
+                  <div className="bg-[#FFFFFF] p-4 rounded-full border-2 border-[#0F140A]/5 shadow-sm">
+                    <Package className="h-10 w-10 text-[#0F140A]" strokeWidth={2.5} />
                   </div>
                   <div>
                     <h3 className="text-2xl font-black text-[#0F140A] uppercase bubblo-heading">Express</h3>

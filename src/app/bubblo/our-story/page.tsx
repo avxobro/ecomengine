@@ -57,7 +57,7 @@ export default async function OurStoryPage() {
   return (
     <div className="bg-[#FFF7E5]">
       {/* Hero Section */}
-      <div className="py-20">
+      <div className="relative bg-[#E8E6FF] py-20 overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h1 className="text-6xl md:text-7xl font-black text-[#0F140A] mb-6 leading-tight">
             Our Story
@@ -73,19 +73,15 @@ export default async function OurStoryPage() {
       <div className="py-20">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="bg-[#FFF] rounded-3xl p-12 h-96 flex items-center justify-center">
-              <div className="text-center">
-                <div className="text-8xl mb-4">💡</div>
-                <p className="text-2xl font-black text-[#0F140A]">A Simple Idea</p>
-              </div>
+            <div className="rounded-3xl overflow-hidden shadow-2xl h-96">
+              <img
+                src="/images/falvours/cola/Cola 2.jpg"
+                alt="Bubblo Cola"
+                className="w-full h-full object-cover"
+              />
             </div>
 
             <div>
-              <div className="inline-flex items-center gap-2 bg-[#FF4A5D] px-4 py-2 rounded-full mb-6">
-                <Lightbulb className="h-5 w-5 text-[#FF4A5D]" />
-                <span className="text-sm font-bold text-[#0F140A] uppercase">The Beginning</span>
-              </div>
-
               <h2 className="text-5xl font-black text-[#0F140A] mb-6">
                 It Started With a Problem
               </h2>
@@ -143,8 +139,8 @@ export default async function OurStoryPage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="text-center">
-              <div className="bg-[#FFF] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Heart className="h-12 w-12 text-[#FF4A5D]" />
+              <div className="bg-[#FFF] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-[#0F140A]/5">
+                <Heart className="h-12 w-12 text-[#0F140A]" />
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3">Health First</h3>
               <p className="text-[#0F140A] font-medium leading-relaxed">
@@ -153,7 +149,7 @@ export default async function OurStoryPage() {
             </div>
 
             <div className="text-center">
-              <div className="bg-[#FF4A5D] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="bg-white w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-[#0F140A]/5">
                 <span className="text-5xl">🌍</span>
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3">Sustainability</h3>
@@ -163,7 +159,7 @@ export default async function OurStoryPage() {
             </div>
 
             <div className="text-center">
-              <div className="bg-[#FF4A5D] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="bg-white w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-[#0F140A]/5">
                 <span className="text-5xl">✨</span>
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3">Transparency</h3>
@@ -216,44 +212,6 @@ export default async function OurStoryPage() {
               </p>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Join Us */}
-      <div className="py-20">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-6">
-            Join the Revolution
-          </h2>
-          <p className="text-2xl text-[#0F140A] mb-10 font-medium">
-            Be part of the movement that's changing how we think about soda
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href={link(`/category/${firstCategorySlug}`)}>
-              <Button
-                size="lg"
-                className="bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black text-xl px-12 py-8 shadow-2xl hover:shadow-3xl transition-all"
-              >
-                Shop Bubblo
-                <ArrowRight className="ml-3 h-6 w-6" />
-              </Button>
-            </Link>
-
-            <Link href={link('/why-bubblo')}>
-              <Button
-                size="lg"
-                variant="outline"
-                className="bg-white text-[#0F140A] hover:bg-[#FFFFFF] border-2 border-[#0F140A] font-black text-xl px-12 py-8 shadow-2xl hover:shadow-3xl transition-all"
-              >
-                Learn More
-              </Button>
-            </Link>
-          </div>
-
-          <p className="text-[#0F140A] mt-8 font-bold text-lg">
-            🫧 Finally, a Soda That Loves You Back 🫧
-          </p>
         </div>
       </div>
     </div>

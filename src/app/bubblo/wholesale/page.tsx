@@ -78,8 +78,8 @@ export default async function WholesalePage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="text-center">
-              <div className="bg-[#FF4A5D] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-                <TrendingUp className="h-12 w-12 text-[#FF4A5D]" />
+              <div className="bg-[#FFF] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+                <TrendingUp className="h-12 w-12 text-[#0F140A]" />
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3 bubblo-font">High Margins</h3>
               <p className="text-[#0F140A] font-medium leading-relaxed">
@@ -98,8 +98,8 @@ export default async function WholesalePage() {
             </div>
 
             <div className="text-center">
-              <div className="bg-[#FF4A5D] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Users className="h-12 w-12 text-white" />
+              <div className="bg-[#FFF] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Users className="h-12 w-12 text-[#0F140A]" />
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3 bubblo-font">Growing Demand</h3>
               <p className="text-[#0F140A] font-medium leading-relaxed">
@@ -108,7 +108,7 @@ export default async function WholesalePage() {
             </div>
 
             <div className="text-center">
-              <div className="bg-[#FF4A5D] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="bg-[#FFF] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Truck className="h-12 w-12 text-[#0F140A]" />
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3 bubblo-font">Fast Delivery</h3>
@@ -217,8 +217,8 @@ export default async function WholesalePage() {
                 <h3 className="text-2xl font-black text-[#0F140A] mb-6 bubblo-font">Partnership Benefits</h3>
                 <ul className="space-y-4">
                   <li className="flex items-start gap-3">
-                    <div className="bg-[#FF4A5D] rounded-full p-2 mt-1">
-                      <CheckCircle className="h-5 w-5 text-[#FF4A5D]" />
+                    <div className="bg-white rounded-full p-2 mt-1">
+                      <CheckCircle className="h-5 w-5 text-[#0F140A]" />
                     </div>
                     <div>
                       <p className="font-bold text-[#0F140A]">Marketing Materials</p>
@@ -226,8 +226,8 @@ export default async function WholesalePage() {
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <div className="bg-[#FF4A5D] rounded-full p-2 mt-1">
-                      <CheckCircle className="h-5 w-5 text-[#FF4A5D]" />
+                    <div className="bg-white rounded-full p-2 mt-1">
+                      <CheckCircle className="h-5 w-5 text-[#0F140A]" />
                     </div>
                     <div>
                       <p className="font-bold text-[#0F140A]">Dedicated Support</p>
@@ -235,8 +235,8 @@ export default async function WholesalePage() {
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <div className="bg-[#FF4A5D] rounded-full p-2 mt-1">
-                      <CheckCircle className="h-5 w-5 text-[#FF4A5D]" />
+                    <div className="bg-white rounded-full p-2 mt-1">
+                      <CheckCircle className="h-5 w-5 text-[#0F140A]" />
                     </div>
                     <div>
                       <p className="font-bold text-[#0F140A]">Social Media Features</p>
@@ -250,8 +250,8 @@ export default async function WholesalePage() {
                 <h3 className="text-2xl font-black text-[#0F140A] mb-6 bubblo-font">Product Range</h3>
                 <ul className="space-y-4">
                   <li className="flex items-start gap-3">
-                    <div className="bg-[#FF4A5D] rounded-full p-2 mt-1">
-                      <StoreIcon className="h-5 w-5 text-white" />
+                    <div className="bg-white rounded-full p-2 mt-1">
+                      <StoreIcon className="h-5 w-5 text-[#0F140A]" />
                     </div>
                     <div>
                       <p className="font-bold text-[#0F140A]">5 Delicious Flavours</p>
@@ -259,8 +259,8 @@ export default async function WholesalePage() {
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <div className="bg-[#FF4A5D] rounded-full p-2 mt-1">
-                      <Package className="h-5 w-5 text-white" />
+                    <div className="bg-white rounded-full p-2 mt-1">
+                      <Package className="h-5 w-5 text-[#0F140A]" />
                     </div>
                     <div>
                       <p className="font-bold text-[#0F140A]">Multiple Pack Sizes</p>
@@ -268,8 +268,8 @@ export default async function WholesalePage() {
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <div className="bg-[#FF4A5D] rounded-full p-2 mt-1">
-                      <CheckCircle className="h-5 w-5 text-white" />
+                    <div className="bg-white rounded-full p-2 mt-1">
+                      <CheckCircle className="h-5 w-5 text-[#0F140A]" />
                     </div>
                     <div>
                       <p className="font-bold text-[#0F140A]">Long Shelf Life</p>

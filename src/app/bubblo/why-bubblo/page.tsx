@@ -103,7 +103,7 @@ export default async function WhyBubbloPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="bg-[#FF4A5D] text-white rounded-full p-2 mt-1">
+                  <div className="bg-white text-[#0F140A] rounded-full p-2 mt-1 border-2 border-[#0F140A]/10 shadow-sm">
                     <span className="text-xl">✕</span>
                   </div>
                   <div>
@@ -138,8 +138,8 @@ export default async function WhyBubbloPage() {
 
           <div className="grid md:grid-cols-3 gap-8">
             <div className="bg-[#FFF] rounded-3xl p-8 shadow-xl">
-              <div className="bg-[#FF4A5D] w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Heart className="h-10 w-10 text-[#FFFFFF]" />
+              <div className="bg-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-[#0F140A]/5 shadow-sm">
+                <Heart className="h-10 w-10 text-[#0F140A]" />
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3 text-center">Prebiotic Powered</h3>
               <p className="text-[#0F140A] text-center leading-relaxed font-medium">
@@ -148,8 +148,8 @@ export default async function WhyBubbloPage() {
             </div>
 
             <div className="bg-[#FFF] rounded-3xl p-8 shadow-xl">
-              <div className="bg-[#FF4A5D] w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Zap className="h-10 w-10 text-[#FFFFFF]" />
+              <div className="bg-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-[#0F140A]/5 shadow-sm">
+                <Zap className="h-10 w-10 text-[#0F140A]" />
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3 text-center">Natural Sugar</h3>
               <p className="text-[#0F140A] text-center leading-relaxed font-medium">
@@ -158,8 +158,8 @@ export default async function WhyBubbloPage() {
             </div>
 
             <div className="bg-[#FFF] rounded-3xl p-8 shadow-xl">
-              <div className="bg-[#FF4A5D] w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Leaf className="h-10 w-10 text-[#FFFFFF]" />
+              <div className="bg-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-[#0F140A]/5 shadow-sm">
+                <Leaf className="h-10 w-10 text-[#0F140A]" />
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3 text-center">Real Ingredients</h3>
               <p className="text-[#0F140A] text-center leading-relaxed font-medium">

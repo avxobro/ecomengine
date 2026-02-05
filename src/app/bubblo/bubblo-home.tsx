@@ -97,7 +97,7 @@ export default function BubbloHome({ store, products, basePath = '', firstCatego
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
           <h2 className="text-5xl md:text-6xl font-black text-white mb-6 drop-shadow-lg">
-            Join the Bubblo Revolution
+            Science-Backed Soda for a Happier Gut
           </h2>
           <p className="text-xl md:text-2xl text-white mb-8 font-medium drop-shadow-md">
             Deliciously Good for Your Gut" or "Soda, Reimagined for Your Gut.
