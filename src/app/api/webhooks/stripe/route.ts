@@ -146,8 +146,8 @@ export async function POST(request: NextRequest) {
             const subscriptionResult = await client.query(
               `INSERT INTO subscriptions 
                (store_id, customer_id, subscription_plan_id, stripe_subscription_id, stripe_customer_id, 
-                status, quantity, price, current_period_start, current_period_end, shipping_address)
-               VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+                status, quantity, price, current_period_start, current_period_end, shipping_address, interval_days, pack_size)
+               VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
                RETURNING id`,
               [
                 store_id,
@@ -161,6 +161,8 @@ export async function POST(request: NextRequest) {
                 periodStart,
                 periodEnd,
                 JSON.stringify(shipping_address),
+                interval_days,
+                12, // Default pack size to 12 for now
               ]
             );
 
