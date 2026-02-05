@@ -55,9 +55,9 @@ export default async function OurStoryPage() {
   const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#FFF7E5]">
       {/* Hero Section */}
-      <div className="bg-[#FFFFFF] py-20">
+      <div className="py-20">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h1 className="text-6xl md:text-7xl font-black text-[#0F140A] mb-6 leading-tight">
             Our Story
@@ -70,10 +70,10 @@ export default async function OurStoryPage() {
       </div>
 
       {/* The Beginning */}
-      <div className="py-20 bg-white">
+      <div className="py-20">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="bg-[#FFFFFF] rounded-3xl p-12 h-96 flex items-center justify-center">
+            <div className="bg-[#FFF] rounded-3xl p-12 h-96 flex items-center justify-center">
               <div className="text-center">
                 <div className="text-8xl mb-4">💡</div>
                 <p className="text-2xl font-black text-[#0F140A]">A Simple Idea</p>
@@ -130,7 +130,7 @@ export default async function OurStoryPage() {
       </div>
 
       {/* Our Values */}
-      <div className="py-20 bg-white">
+      <div className="py-20">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-black text-[#0F140A] mb-4">
@@ -143,7 +143,7 @@ export default async function OurStoryPage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="text-center">
-              <div className="bg-[#FFFFFF] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="bg-[#FFF] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Heart className="h-12 w-12 text-[#FF4A5D]" />
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3">Health First</h3>
@@ -173,7 +173,7 @@ export default async function OurStoryPage() {
             </div>
 
             <div className="text-center">
-              <div className="bg-[#FFFFFF] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="bg-[#FFF] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Users className="h-12 w-12 text-[#0F140A]" />
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3">Community</h3>
@@ -186,7 +186,7 @@ export default async function OurStoryPage() {
       </div>
 
       {/* The Science */}
-      <div className="py-20 bg-[#FFFFFF]">
+      <div className="py-20">
         <div className="max-w-5xl mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-5xl font-black text-[#0F140A] mb-4">
@@ -197,7 +197,7 @@ export default async function OurStoryPage() {
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl p-12">
+          <div className="bg-[#FFF] rounded-3xl p-12">
             <div className="space-y-6 text-[#0F140A] leading-relaxed font-medium text-lg">
               <p>
                 Bubblo isn't just tasty—it's backed by science. We spent months working with
@@ -220,7 +220,7 @@ export default async function OurStoryPage() {
       </div>
 
       {/* Join Us */}
-      <div className="py-20 bg-[#fefefe]">
+      <div className="py-20">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-6">
             Join the Revolution

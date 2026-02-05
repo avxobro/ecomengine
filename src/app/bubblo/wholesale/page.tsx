@@ -35,7 +35,7 @@ export default async function WholesalePage() {
   const store: Store = storeResult.rows[0];
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#FFF7E5]">
       {/* Hero Section */}
       <div className="relative bg-[#E8E6FF] py-24 overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
@@ -59,13 +59,13 @@ export default async function WholesalePage() {
         {/* Decorative wave at bottom */}
         <div className="absolute bottom-0 left-0 right-0">
           <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white" />
+            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="#FFF7E5" />
           </svg>
         </div>
       </div>
 
       {/* Why Partner With Us */}
-      <div className="py-20 bg-white">
+      <div className="py-20">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-black text-[#0F140A] mb-4 bubblo-heading">
@@ -88,7 +88,7 @@ export default async function WholesalePage() {
             </div>
 
             <div className="text-center">
-              <div className="bg-[#FFFFFF] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="bg-[#FFF] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Package className="h-12 w-12 text-[#0F140A]" />
               </div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3 bubblo-font">Flexible Ordering</h3>
@@ -121,7 +121,7 @@ export default async function WholesalePage() {
       </div>
 
       {/* Perfect For Section */}
-      <div className="py-20 bg-[#fefefe]">
+      <div className="py-20">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-black text-[#0F140A] mb-4 bubblo-heading">
@@ -130,7 +130,7 @@ export default async function WholesalePage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white rounded-3xl p-8 shadow-xl hover:scale-105 transition-transform">
+            <div className="bg-[#FFF] rounded-3xl p-8 shadow-xl hover:scale-105 transition-transform">
               <div className="text-6xl mb-6 text-center">🏪</div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3 text-center bubblo-font">Retail Stores</h3>
               <ul className="space-y-2">
@@ -153,7 +153,7 @@ export default async function WholesalePage() {
               </ul>
             </div>
 
-            <div className="bg-white rounded-3xl p-8 shadow-xl hover:scale-105 transition-transform">
+            <div className="bg-[#FFF] rounded-3xl p-8 shadow-xl hover:scale-105 transition-transform">
               <div className="text-6xl mb-6 text-center">☕</div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3 text-center bubblo-font">Cafés & Restaurants</h3>
               <ul className="space-y-2">
@@ -176,7 +176,7 @@ export default async function WholesalePage() {
               </ul>
             </div>
 
-            <div className="bg-white rounded-3xl p-8 shadow-xl hover:scale-105 transition-transform">
+            <div className="bg-[#FFF] rounded-3xl p-8 shadow-xl hover:scale-105 transition-transform">
               <div className="text-6xl mb-6 text-center">🏋️</div>
               <h3 className="text-2xl font-black text-[#0F140A] mb-3 text-center bubblo-font">Fitness & Wellness</h3>
               <ul className="space-y-2">
@@ -203,7 +203,7 @@ export default async function WholesalePage() {
       </div>
 
       {/* What You Get */}
-      <div className="py-20 bg-[#FFFFFF]">
+      <div className="py-20">
         <div className="max-w-5xl mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-5xl font-black text-[#0F140A] mb-4 bubblo-heading">
@@ -211,7 +211,7 @@ export default async function WholesalePage() {
             </h2>
           </div>
 
-          <div className="bg-white rounded-3xl p-12 shadow-2xl">
+          <div className="bg-[#FFF] rounded-3xl p-12 shadow-2xl">
             <div className="grid md:grid-cols-2 gap-8">
               <div>
                 <h3 className="text-2xl font-black text-[#0F140A] mb-6 bubblo-font">Partnership Benefits</h3>
@@ -284,7 +284,7 @@ export default async function WholesalePage() {
       </div>
 
       {/* Enquiry Form */}
-      <div id="enquiry-form" className="py-20 bg-white">
+      <div id="enquiry-form" className="py-20">
         <div className="max-w-3xl mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-5xl font-black text-[#0F140A] mb-4 bubblo-heading">

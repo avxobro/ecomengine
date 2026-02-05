@@ -31,7 +31,7 @@ export default async function ContactPage() {
   const store: Store = storeResult.rows[0];
 
   return (
-    <div className="bg-white font-alan">
+    <div className="bg-[#FFF7E5] font-alan">
       {/* Hero Section */}
       <div className="relative bg-[#E8E6FF] pt-16 pb-28 text-center overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 relative z-10">
@@ -42,7 +42,7 @@ export default async function ContactPage() {
         {/* Decorative wave at bottom */}
         <div className="absolute bottom-0 left-0 right-0">
           <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white" />
+            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="#FFF7E5" />
           </svg>
         </div>
       </div>
@@ -51,7 +51,7 @@ export default async function ContactPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Contact Information */}
           <div>
-            <div className="bg-white rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.1)] p-8 mb-6">
+            <div className="bg-[#FFF] rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.1)] p-8 mb-6">
               <h2 className="text-3xl font-black text-[#0F140A] mb-8 uppercase bubblo-heading">Get in Touch</h2>
 
               <div className="space-y-6">
@@ -103,7 +103,7 @@ export default async function ContactPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.1)] overflow-hidden min-h-[300px]">
+            <div className="bg-[#FFF] rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.1)] overflow-hidden min-h-[300px]">
               <iframe
                 width="100%"
                 height="100%"
@@ -117,7 +117,7 @@ export default async function ContactPage() {
           </div>
 
           {/* Contact Form */}
-          <div className="bg-white rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.1)] p-8">
+          <div className="bg-[#FFF] rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.1)] p-8">
             <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase bubblo-heading">Send us a Message</h2>
             <ContactForm storeSlug="bubblo" />
           </div>
