@@ -27,7 +27,7 @@ export default function BubbloHome({ store, products, basePath = '', firstCatego
       <HeroV2 store={store} basePath={basePath} firstCategorySlug={firstCategorySlug} activeDiscount={activeDiscount} />
 
       {/* Products Section */}
-      <div className="bg-white py-20">
+      <div className="bg-[#FFF7E5] py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="mb-16 text-center">
             <h2 className="text-6xl md:text-7xl font-black text-[#0F140A] mb-4 bubblo-heading">Refreshment, Upgraded</h2>

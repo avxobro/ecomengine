@@ -82,23 +82,7 @@ export default function BlogClient({ store, basePath, featuredPost, blogPosts }:
                   {featuredPost.excerpt}
                 </p>
 
-                <div className="flex items-center gap-6 mb-6 text-[#0F140A] font-bold">
-                  <div className="flex items-center gap-2">
-                    <Calendar className="h-4 w-4" />
-                    <span className="text-sm">
-                      {new Date(featuredPost.date).toLocaleDateString('en-GB', {
-                        day: 'numeric',
-                        month: 'short',
-                        year: 'numeric'
-                      })}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <User className="h-4 w-4" />
-                    <span className="text-sm">{featuredPost.author}</span>
-                  </div>
-                  <div className="text-sm">{featuredPost.readTime}</div>
-                </div>
+
 
                 <Link href={`${basePath}/blog/${featuredPost.slug}`}>
                   <Button
@@ -155,14 +139,7 @@ export default function BlogClient({ store, basePath, featuredPost, blogPosts }:
                         {post.excerpt}
                       </p>
 
-                      <div className="flex items-center gap-4 text-sm text-[#0F140A] mb-4 font-bold">
-                        <div className="flex items-center gap-1">
-                          <Calendar className="h-4 w-4" />
-                          <span>{new Date(post.date).toLocaleDateString('en-GB', { month: 'short', day: 'numeric' })}</span>
-                        </div>
-                        <span>•</span>
-                        <span>{post.readTime}</span>
-                      </div>
+
 
                       <Button
                         variant="outline"

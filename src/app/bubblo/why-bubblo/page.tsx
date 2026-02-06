@@ -125,7 +125,7 @@ export default async function WhyBubbloPage() {
       </div>
 
       {/* The Solution Section */}
-      <div className="py-20 bg-[#fefefe]">
+      <div className="py-20 bg-[#FFF7E5]">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-black text-[#0F140A] mb-4">
@@ -248,58 +248,6 @@ export default async function WhyBubbloPage() {
                 </li>
               </ul>
             </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Comparison Section */}
-      <div className="py-20">
-        <div className="max-w-6xl mx-auto px-4">
-          <h2 className="text-5xl font-black text-[#0F140A] mb-12 text-center">
-            The Bubblo Difference
-          </h2>
-
-          <div className="overflow-x-auto">
-            <table className="w-full bg-[#FFF] rounded-3xl overflow-hidden shadow-2xl">
-              <thead className="bg-[#0F140A] text-white">
-                <tr>
-                  <th className="px-6 py-4 text-left font-black text-lg">Feature</th>
-                  <th className="px-6 py-4 text-center font-black text-lg">
-                    <div className="text-[#FF4A5D]">BUBBLO</div>
-                  </th>
-                  <th className="px-6 py-4 text-center font-black text-lg">Traditional Soda</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200">
-                <tr>
-                  <td className="px-6 py-4 font-bold text-[#0F140A]">Sugar Content</td>
-                  <td className="px-6 py-4 text-center">
-                    <span className="bg-[#FF4A5D] text-[#FFFFFF] px-4 py-2 rounded-full font-black">0g</span>
-                  </td>
-                  <td className="px-6 py-4 text-center text-[#FF4A5D] font-bold">35-40g</td>
-                </tr>
-                <tr className="bg-gray-50">
-                  <td className="px-6 py-4 font-bold text-[#0F140A]">Prebiotics</td>
-                  <td className="px-6 py-4 text-center text-3xl">✅</td>
-                  <td className="px-6 py-4 text-center text-3xl">❌</td>
-                </tr>
-                <tr>
-                  <td className="px-6 py-4 font-bold text-[#0F140A]">Natural Ingredients</td>
-                  <td className="px-6 py-4 text-center text-3xl">✅</td>
-                  <td className="px-6 py-4 text-center text-3xl">❌</td>
-                </tr>
-                <tr className="bg-gray-50">
-                  <td className="px-6 py-4 font-bold text-[#0F140A]">Gut Health Benefits</td>
-                  <td className="px-6 py-4 text-center text-3xl">✅</td>
-                  <td className="px-6 py-4 text-center text-3xl">❌</td>
-                </tr>
-                <tr>
-                  <td className="px-6 py-4 font-bold text-[#0F140A]">Vegan & Gluten-Free</td>
-                  <td className="px-6 py-4 text-center text-3xl">✅</td>
-                  <td className="px-6 py-4 text-center">Varies</td>
-                </tr>
-              </tbody>
-            </table>
           </div>
         </div>
       </div>
