@@ -15,7 +15,7 @@ interface ProductPageProps {
 
 export async function generateMetadata({ params }: ProductPageProps) {
   const { slug } = await params;
-  
+
   const productResult = await pool.query(
     `SELECT p.*, s.name as store_name 
      FROM products p 
@@ -131,6 +131,23 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   const relatedProducts = relatedProductsResult.rows;
 
+  // Fetch published blog articles for this store
+  const blogsResult = await pool.query(
+    `SELECT * FROM blog_articles 
+     WHERE store_id = $1 AND is_published = true 
+     ORDER BY is_featured DESC, published_at DESC NULLS LAST, created_at DESC
+     LIMIT 4`,
+    [store.id]
+  );
+
+  const blogPosts = blogsResult.rows.map(blog => ({
+    id: blog.id,
+    slug: blog.slug,
+    title: blog.title,
+    excerpt: blog.excerpt || blog.content.substring(0, 150) + '...',
+    image: blog.image_url || '/images/blog/placeholder.jpg',
+  }));
+
   // Use custom Bubblo product view
   const BubbloProductView = (await import('@/components/storefront/bubblo/ProductView')).default;
   return (
@@ -141,6 +158,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       storeSlug="bubblo"
       relatedProducts={relatedProducts}
       basePath={basePath}
+      blogPosts={blogPosts}
     />
   );
 }

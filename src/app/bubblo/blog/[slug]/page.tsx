@@ -15,7 +15,7 @@ interface BlogArticlePageProps {
 
 export async function generateMetadata({ params }: BlogArticlePageProps) {
   const { slug } = await params;
-  
+
   const storeResult = await pool.query(
     'SELECT * FROM stores WHERE slug = $1 AND is_active = true',
     ['bubblo']
@@ -123,7 +123,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               FEATURED
             </div>
           )}
-          
+
           <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-6 leading-tight bubblo-heading uppercase">
             {article.title}
           </h1>
@@ -149,7 +149,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 
         {/* Article Body */}
         <div className="max-w-none">
-          <div 
+          <div
             className="prose prose-lg max-w-none text-[#0F140A] prose-headings:text-[#0F140A] prose-p:text-[#0F140A] prose-a:text-[#FF4A5D] prose-a:no-underline hover:prose-a:underline prose-strong:text-[#0F140A] prose-ul:text-[#0F140A] prose-ol:text-[#0F140A] prose-li:text-[#0F140A] prose-blockquote:text-[#0F140A] prose-blockquote:border-[#FFFFFF]"
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
@@ -160,7 +160,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
           <Link href={`${basePath}/blog`}>
             <Button
               size="lg"
-              className="bg-[#FFFFFF] text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white font-black text-lg px-8 py-6 shadow-xl hover:shadow-2xl transition-all uppercase"
+              className="bg-[#FF4A5D] text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white font-black text-lg px-8 py-6 shadow-xl hover:shadow-2xl transition-all uppercase"
             >
               <ArrowLeft className="mr-2 h-5 w-5" />
               Back to All Articles

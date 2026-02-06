@@ -105,6 +105,23 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     pack_sizes: product.pack_sizes || [],
   }));
 
+  // Fetch published blog articles for this store
+  const blogsResult = await pool.query(
+    `SELECT * FROM blog_articles 
+     WHERE store_id = $1 AND is_published = true 
+     ORDER BY is_featured DESC, published_at DESC NULLS LAST, created_at DESC
+     LIMIT 4`,
+    [store.id]
+  );
+
+  const blogPosts = blogsResult.rows.map(blog => ({
+    id: blog.id,
+    slug: blog.slug,
+    title: blog.title,
+    excerpt: blog.excerpt || blog.content.substring(0, 150) + '...',
+    image: blog.image_url || '/images/blog/placeholder.jpg',
+  }));
+
   // Fetch brands for this category
   const brandsResult = await pool.query(
     `SELECT DISTINCT b.id, b.name
@@ -153,6 +170,61 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           />
         </div>
       </div>
+
+      {/* Blogs Section */}
+      {blogPosts.length > 0 && (
+        <div className="bg-[#FFF7E5] py-20 pb-32">
+          <div className="max-w-7xl mx-auto px-4">
+            <h2 className="text-5xl font-black text-[#0F140A] mb-12 uppercase bubblo-heading text-center">The Bubblo Digest</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {blogPosts.map((post) => (
+                <Link
+                  key={post.id}
+                  href={`${basePath}/blog/${post.slug}`}
+                  className="block bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:scale-105"
+                >
+                  <article>
+                    {/* Article Image */}
+                    <div className="h-48 relative overflow-hidden">
+                      {post.image ? (
+                        <img
+                          src={post.image}
+                          alt={post.title}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="bg-gray-200 h-full flex items-center justify-center">
+                          <div className="text-center">
+                            <div className="text-4xl mb-2">✍️</div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Article Content */}
+                    <div className="p-6">
+                      <h3 className="text-xl font-black text-[#0F140A] mb-3 font-alan line-clamp-2 uppercase leading-tight">
+                        {post.title}
+                      </h3>
+
+                      <p className="text-[#0F140A] text-sm mb-4 leading-relaxed font-medium line-clamp-2">
+                        {post.excerpt}
+                      </p>
+
+                      <div className="flex items-center text-[#FF4A5D] font-black uppercase text-sm">
+                        Read More
+                        <svg className="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M9 5l7 7-7 7" />
+                        </svg>
+                      </div>
+                    </div>
+                  </article>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
