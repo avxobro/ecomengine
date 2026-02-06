@@ -10,6 +10,12 @@ interface ProductWithImage extends Product {
   brand_name?: string;
 }
 
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
+
 interface BubbloProductGridProps {
   products: ProductWithImage[];
   storeSlug: string;
@@ -110,15 +116,34 @@ export default function BubbloProductGrid({ products, storeSlug, basePath, limit
   const displayProducts = limit ? products.slice(0, limit) : products;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-      {displayProducts.map((product) => (
-        <BubbloProductCard
-          key={product.id}
-          product={product}
-          href={link(`/${product.slug}`)}
-        />
-      ))}
-    </div>
+    <>
+      {/* Mobile Carousel - Only visible on smallest screens */}
+      <div className="block sm:hidden">
+        <Carousel opts={{ align: "start", dragFree: true }} className="w-full">
+          <CarouselContent className="-ml-2">
+            {displayProducts.map((product) => (
+              <CarouselItem key={product.id} className="pl-2 basis-[85%]">
+                <BubbloProductCard
+                  product={product}
+                  href={link(`/${product.slug}`)}
+                />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+      </div>
+
+      {/* Desktop/Tablet Grid - Hidden on mobile */}
+      <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {displayProducts.map((product) => (
+          <BubbloProductCard
+            key={product.id}
+            product={product}
+            href={link(`/${product.slug}`)}
+          />
+        ))}
+      </div>
+    </>
   );
 }
 

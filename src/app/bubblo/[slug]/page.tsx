@@ -122,10 +122,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
      WHERE p.store_id = $1 
        AND p.id != $2
        AND (p.category_id = $3 OR p.brand_id = $4)
+       AND (p.is_wholesale IS NULL OR p.is_wholesale = false)
      ORDER BY 
        CASE WHEN p.category_id = $3 THEN 1 ELSE 2 END,
        p.created_at DESC
-     LIMIT 3`,
+     LIMIT 5`,
     [store.id, product.id, product.category_id, product.brand_id]
   );
 
@@ -162,4 +163,3 @@ export default async function ProductPage({ params }: ProductPageProps) {
     />
   );
 }
-

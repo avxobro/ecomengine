@@ -13,6 +13,11 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
 
 interface ProductVariant {
   id: string;
@@ -499,7 +504,46 @@ export default function BubbloProductView({
           <div className="bg-[#FFF7E5] w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] pt-20 pb-16">
             <div className="max-w-7xl mx-auto px-4 md:px-8">
               <h2 className="text-5xl font-black text-[#0F140A] mb-10 uppercase bubblo-heading">More Bubbles with Benefits</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {/* Mobile Carousel - Only visible on smallest screens */}
+              <div className="block sm:hidden">
+                <Carousel opts={{ align: "start", dragFree: true }} className="w-full">
+                  <CarouselContent className="-ml-4">
+                    {relatedProducts.map((relatedProduct: any) => (
+                      <CarouselItem key={relatedProduct.id} className="pl-4 basis-[85%]">
+                        <Link
+                          href={`${basePath}/${relatedProduct.slug}`}
+                          className="group block bg-white rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden"
+                        >
+                          <div className="aspect-square overflow-hidden">
+                            {relatedProduct.image_url ? (
+                              <img
+                                src={relatedProduct.image_url}
+                                alt={relatedProduct.name}
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400 text-6xl">
+                                🫧
+                              </div>
+                            )}
+                          </div>
+                          <div className="p-6 text-center bg-white">
+                            <h3 className="font-black text-xl text-[#0F140A] mb-2 line-clamp-2 uppercase bubblo-heading">
+                              {relatedProduct.name}
+                            </h3>
+                            <p className="text-3xl font-black text-[#FF4A5D] bubblo-heading">
+                              £{parseFloat(relatedProduct.price).toFixed(2)}
+                            </p>
+                          </div>
+                        </Link>
+                      </CarouselItem>
+                    ))}
+                  </CarouselContent>
+                </Carousel>
+              </div>
+
+              {/* Desktop/Tablet Grid - Hidden on mobile */}
+              <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {relatedProducts.map((relatedProduct: any) => (
                   <Link
                     key={relatedProduct.id}
