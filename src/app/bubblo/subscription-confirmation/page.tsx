@@ -133,18 +133,18 @@ export default async function SubscriptionConfirmationPage({
 
           {/* Subscription Details */}
           <div className="bg-[#FF4A5D] border-4 border-[#0F140A] rounded-2xl p-6 mb-8 text-left">
-            <h2 className="text-2xl font-black text-[#0F140A] mb-4 uppercase flex items-center gap-2">
-              <RefreshCw className="h-6 w-6" />
+            <h2 className="text-2xl font-black text-white mb-4 uppercase flex items-center gap-2">
+              <RefreshCw className="h-6 w-6 text-white" />
               Subscription Details
             </h2>
 
             <div className="space-y-3">
               <div className="flex items-start gap-3">
-                <Package className="h-5 w-5 text-[#0F140A] mt-0.5 flex-shrink-0" />
+                <Package className="h-5 w-5 text-white mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="font-bold text-[#0F140A]">Products</p>
+                  <p className="font-bold text-white">Products</p>
                   {items.map((item: any, idx: number) => (
-                    <p key={idx} className="text-gray-700">
+                    <p key={idx} className="text-gray-100">
                       {item.product_name} (Qty: {item.quantity}) - £{item.price.toFixed(2)}
                     </p>
                   ))}
@@ -152,18 +152,18 @@ export default async function SubscriptionConfirmationPage({
               </div>
 
               <div className="flex items-start gap-3">
-                <Calendar className="h-5 w-5 text-[#0F140A] mt-0.5 flex-shrink-0" />
+                <Calendar className="h-5 w-5 text-white mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="font-bold text-[#0F140A]">Delivery Frequency</p>
-                  <p className="text-gray-700">Every {intervalDays} days</p>
+                  <p className="font-bold text-white">Delivery Frequency</p>
+                  <p className="text-gray-100">Every {intervalDays} days</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <RefreshCw className="h-5 w-5 text-[#0F140A] mt-0.5 flex-shrink-0" />
+                <RefreshCw className="h-5 w-5 text-white mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="font-bold text-[#0F140A]">Next Delivery</p>
-                  <p className="text-gray-700">
+                  <p className="font-bold text-white">Next Delivery</p>
+                  <p className="text-gray-100">
                     {new Date(subscription.current_period_end).toLocaleDateString('en-GB', {
                       day: 'numeric',
                       month: 'long',
@@ -174,10 +174,10 @@ export default async function SubscriptionConfirmationPage({
               </div>
 
               <div className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-[#0F140A] mt-0.5 flex-shrink-0" />
+                <CheckCircle className="h-5 w-5 text-white mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="font-bold text-[#0F140A]">Status</p>
-                  <p className="text-green-600 font-bold uppercase">{subscription.status}</p>
+                  <p className="font-bold text-white">Status</p>
+                  <p className="text-white font-black uppercase text-lg">{subscription.status}</p>
                 </div>
               </div>
             </div>

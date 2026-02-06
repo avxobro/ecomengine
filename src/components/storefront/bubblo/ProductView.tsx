@@ -4,9 +4,15 @@ import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { Product } from '@/lib/types';
 import { Button } from '@/components/ui/button';
-import { Minus, Plus, Leaf, Star, Droplet, Heart, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Minus, Plus, Leaf, Star, Droplet, Heart, ChevronLeft, ChevronRight, Apple } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
 import { toast } from 'sonner';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 interface ProductVariant {
   id: string;
@@ -270,11 +276,7 @@ export default function BubbloProductView({
 
             {/* Stock Status */}
             <div className="mb-6">
-              {availableQuantity > 0 ? (
-                <p className="text-[#0F140A] font-bold">
-                  ✓ In Stock
-                </p>
-              ) : (
+              {availableQuantity <= 0 && (
                 <p className="text-[#FF4A5D] font-bold">
                   ✗ Out of Stock
                 </p>
@@ -290,6 +292,80 @@ export default function BubbloProductView({
                 />
               </div>
             )}
+
+            {/* Info Accordion */}
+            <div className="mb-8">
+              <Accordion type="single" collapsible className="w-full">
+                {/* Nutrition Facts Item */}
+                <AccordionItem value="nutrition" className="border-2 border-[#0F140A]/5 rounded-2xl px-6 mb-4 bg-gray-50 overflow-hidden">
+                  <AccordionTrigger className="hover:no-underline py-4">
+                    <div className="flex items-center gap-3">
+                      <Droplet className="h-5 w-5 text-[#FF4A5D]" />
+                      <span className="text-lg font-black text-[#0F140A] uppercase">Nutrition Facts</span>
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <div className="pb-4">
+                      <p className="text-sm font-bold text-gray-500 mb-4">(per 100ml)</p>
+                      <div className="space-y-1">
+                        <div className="flex justify-between py-1 border-b border-[#0F140A]/5">
+                          <span className="font-bold text-[#0F140A]">Calories</span>
+                          <span className="font-black text-[#0F140A]">18</span>
+                        </div>
+                        <div className="flex justify-between py-1 border-b border-[#0F140A]/5">
+                          <span className="font-bold text-[#0F140A]">Fat</span>
+                          <span className="font-black text-[#0F140A]">0 grams</span>
+                        </div>
+                        <div className="flex justify-between py-1 border-b border-[#0F140A]/5 pl-4">
+                          <span className="text-[#0F140A]/60 font-bold">Saturates</span>
+                          <span className="font-bold text-[#0F140A]">0 grams</span>
+                        </div>
+                        <div className="flex justify-between py-1 border-b border-[#0F140A]/5">
+                          <span className="font-bold text-[#0F140A]">Carbohydrates</span>
+                          <span className="font-black text-[#0F140A]">4.5 grams</span>
+                        </div>
+                        <div className="flex justify-between py-1 border-b border-[#0F140A]/5 pl-4">
+                          <span className="text-[#0F140A]/60 font-bold">Sugars</span>
+                          <span className="font-bold text-[#0F140A]">4.5 grams</span>
+                        </div>
+                        <div className="flex justify-between py-1 border-b border-[#0F140A]/5">
+                          <span className="font-bold text-[#0F140A]">Fibre</span>
+                          <span className="font-black text-[#0F140A]">1.2 grams</span>
+                        </div>
+                        <div className="flex justify-between py-1 border-b border-[#0F140A]/5">
+                          <span className="font-bold text-[#0F140A]">Protein</span>
+                          <span className="font-black text-[#0F140A]">&#62; 0.1 gram</span>
+                        </div>
+                        <div className="flex justify-between py-1">
+                          <span className="font-bold text-[#0F140A]">Salt</span>
+                          <span className="font-black text-[#0F140A]">Trace</span>
+                        </div>
+                      </div>
+                      <p className="mt-4 text-[10px] text-gray-500 leading-tight italic">
+                        * Daily values are based on a 2200 calorie diet. Your daily values may be higher or lower depending on your calorie needs.
+                      </p>
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+
+                {/* Ingredients Item */}
+                <AccordionItem value="ingredients" className="border-2 border-[#0F140A]/5 rounded-2xl px-6 bg-gray-50 overflow-hidden">
+                  <AccordionTrigger className="hover:no-underline py-4">
+                    <div className="flex items-center gap-3">
+                      <Apple className="h-5 w-5 text-[#FF4A5D]" />
+                      <span className="text-lg font-black text-[#0F140A] uppercase">Ingredients</span>
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <div className="pb-6">
+                      <p className="text-[#0F140A] leading-relaxed font-bold">
+                        Carbonated water, sugar, vegetable glycerine, fibre, acid (citric acid), flavourings (containing stabilisers (E414),(E445)), colour (BRILLIANT BLUE FCF), preservative (potassium sorbate, sodium benzoate), sucralose.
+                      </p>
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </div>
 
             {/* Variant Options */}
             {Object.entries(variantOptions).map(([optionName, values]) => {

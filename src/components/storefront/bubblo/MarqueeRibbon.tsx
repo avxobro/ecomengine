@@ -23,7 +23,7 @@ export default function MarqueeRibbon() {
             <span className="text-xs md:text-sm font-black uppercase tracking-wider">
               {item}
             </span>
-            <span className="mx-6 md:mx-8 text-[#FF4A5D] text-lg">•</span>
+            <span className="mx-6 md:mx-8 text-[#FDBA27] text-lg">★</span>
           </div>
         ))}
       </div>
