@@ -19,6 +19,7 @@ import {
 } from '@fortawesome/free-brands-svg-icons';
 import { calculateOrderVAT, formatVATRate } from '@/lib/vat';
 import { SHIPPING_CONFIG, calculateShippingCost, amountToFreeShipping, qualifiesForFreeShipping } from '@/lib/shipping-config';
+import CheckoutCrossSell from './CheckoutCrossSell';
 
 interface CheckoutFormProps {
   store: Store;
@@ -428,6 +429,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
 
         {/* Right Column - Order Summary */}
         <div className="lg:col-span-1">
+          <CheckoutCrossSell storeSlug={store.slug} />
           <Card className="sticky top-24 border border-gray-200 shadow-sm bg-white rounded-lg overflow-hidden py-0 gap-0">
             <CardHeader className="bg-[#FF4A5D] p-6 rounded-t-lg">
               <CardTitle className="text-white font-black uppercase bubblo-heading text-lg">Order Summary</CardTitle>

@@ -5,6 +5,7 @@ import { X, Plus, Minus, Trash2, ShoppingBag, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
+import CartUpsell from './CartUpsell';
 
 interface CartModalProps {
   storeSlug: string;
@@ -73,6 +74,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
               </Button>
             </div>
           ) : (
+            <>
             <div className="space-y-4">
               {items.map((item, index) => (
                 <div key={`${item.product_id}-${item.product_variant_id || index}`} className="flex gap-4 bg-gray-50 p-4 rounded-lg">
@@ -149,6 +151,8 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                 </div>
               ))}
             </div>
+            <CartUpsell storeSlug={storeSlug} />
+            </>
           )}
         </div>
 
