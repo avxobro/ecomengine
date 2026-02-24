@@ -4,6 +4,7 @@ import { redirect, notFound } from 'next/navigation';
 import pool from '@/lib/db';
 import { Store } from '@/lib/types';
 import WishlistClient from './WishlistClient';
+import { Sparkles } from 'lucide-react';
 
 export async function generateMetadata() {
   const result = await pool.query(
@@ -46,29 +47,33 @@ export default async function WishlistPage() {
   }
 
   return (
-    <div className="bg-[#FFFFFF]">
-      {/* Hero Section */}
-      {/* Hero Section */}
-      <div className="relative bg-[#E8E6FF] py-16 pb-24 text-center overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 relative z-10">
-          <h1 className="text-5xl md:text-6xl font-black mb-4 uppercase bubblo-heading text-[#0F140A]">My Wishlist</h1>
-          <p className="text-xl md:text-2xl font-bold text-[#0F140A] mb-12">
-            Your saved favorites 💚
-          </p>
-        </div>
+    <div className="bg-[#000000] min-h-screen text-white overflow-x-hidden font-alan">
+      {/* Decorative Glows */}
+      <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
+        <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] bg-[#FF4A5D]/5 rounded-full blur-[120px]"></div>
+        <div className="absolute bottom-[-10%] left-[-10%] w-[60%] h-[60%] bg-[#93D1FD]/5 rounded-full blur-[120px]"></div>
+      </div>
 
-        {/* Decorative wave at bottom */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white" />
-          </svg>
+      {/* Hero Section */}
+      <div className="relative pt-48 pb-24 md:pt-56 md:pb-32 overflow-hidden bg-[#000000]">
+        <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <Sparkles className="h-6 w-6 text-[#FF4A5D] animate-pulse" />
+            <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-sm block italic">Saved Intel</span>
+            <Sparkles className="h-6 w-6 text-[#FF4A5D] animate-pulse" />
+          </div>
+          <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-white mb-8 leading-none bubblo-heading uppercase italic">
+            My <span className="text-[#93D1FD]">Wishlist</span>
+          </h1>
+          <p className="text-white/40 text-xl font-black tracking-widest uppercase italic max-w-2xl mx-auto">
+            Items marked for future infiltration. 🫧
+          </p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-7xl mx-auto px-4 py-12 md:py-20 relative z-10">
         <WishlistClient storeSlug="bubblo" />
       </div>
     </div>
   );
 }
-

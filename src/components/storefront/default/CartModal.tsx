@@ -151,7 +151,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                 </div>
               ))}
             </div>
-            <CartUpsell storeSlug={storeSlug} />
+            {!hasSubscriptionItems && <CartUpsell storeSlug={storeSlug} />}
             </>
           )}
         </div>

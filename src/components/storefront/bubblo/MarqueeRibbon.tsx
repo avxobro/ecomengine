@@ -2,32 +2,35 @@
 
 export default function MarqueeRibbon() {
   const items = [
-    'Free Delivery',
-    'Vegan Friendly',
-    'Natural Sugar',
-    'Prebiotic Power',
-    '100% Recyclable',
-    '5 Star Reviews',
-    'UK Wide Delivery',
-    'Wholesale Options',
+    { text: 'Free Delivery', icon: '🚚' },
+    { text: 'Vegan Friendly', icon: '🌿' },
+    { text: 'Natural Sugar', icon: '🍓' },
+    { text: 'Prebiotic Power', icon: '⚡' },
+    { text: '100% Recyclable', icon: '♻️' },
+    { text: '5 Star Reviews', icon: '⭐' },
+    { text: 'UK Wide Delivery', icon: '🇬🇧' },
+    { text: 'Wholesale Options', icon: '📦' },
   ];
 
-  // Duplicate items 4 times to ensure seamless infinite scroll on all screen sizes
+  // Duplicate items to ensure seamless infinite scroll
   const duplicatedItems = [...items, ...items, ...items, ...items];
 
   return (
-    <div className="bg-[#0F140A] text-white py-3 overflow-hidden relative w-full group">
-      <div className="flex whitespace-nowrap animate-[marquee_5s_linear_infinite] md:animate-[marquee_10s_linear_infinite] group-hover:[animation-play-state:paused]">
+    <div className="bg-[#FF4A5D] text-white py-4 overflow-hidden relative w-full group border-b border-black/10">
+      <div className="flex whitespace-nowrap animate-[marquee_15s_linear_infinite] group-hover:[animation-play-state:paused]">
         {duplicatedItems.map((item, index) => (
-          <div key={`${item}-${index}`} className="inline-flex items-center mx-6 md:mx-8 flex-shrink-0">
-            <span className="text-xs md:text-sm font-black uppercase tracking-wider">
-              {item}
+          <div key={`${item.text}-${index}`} className="inline-flex items-center mx-10 md:mx-16 flex-shrink-0">
+            <span className="text-sm md:text-base font-black uppercase tracking-[0.2em] italic font-alan">
+              {item.text}
             </span>
-            <span className="mx-6 md:mx-8 text-[#FDBA27] text-lg">★</span>
+            <span className="ml-6 text-xl filter drop-shadow-lg">{item.icon}</span>
           </div>
         ))}
       </div>
+
+      {/* Subtle Overlay Gradients for depth */}
+      <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#FF4A5D] to-transparent pointer-events-none z-10"></div>
+      <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#FF4A5D] to-transparent pointer-events-none z-10"></div>
     </div>
   );
 }
-

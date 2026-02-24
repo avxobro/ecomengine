@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import pool from '@/lib/db';
 import { Store } from '@/lib/types';
-import { RotateCcw, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
+import { RotateCcw, CheckCircle, XCircle, AlertCircle, ArrowRight, Sparkles, Mail } from 'lucide-react';
 
 export async function generateMetadata() {
   const result = await pool.query(
@@ -31,217 +31,161 @@ export default async function RefundsPage() {
   const store: Store = storeResult.rows[0];
 
   return (
-    <div className="bg-[#FFF7E5] font-alan">
+    <div className="bg-[#000000] min-h-screen text-white overflow-x-hidden font-alan">
       {/* Hero Section */}
-      <div className="relative bg-[#E8E6FF] pt-16 pb-28 text-center overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 relative z-10">
-          <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">Returns & Refunds</h1>
-          <p className="text-xl text-[#0F140A] font-bold">Our commitment to your satisfaction 💯</p>
+      <div className="relative py-24 md:py-32 overflow-hidden bg-[#000000]">
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
+          <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] bg-[#FF4A5D]/5 rounded-full blur-[120px]"></div>
+          <div className="absolute bottom-[-10%] left-[-10%] w-[60%] h-[60%] bg-[#93D1FD]/5 rounded-full blur-[120px]"></div>
         </div>
 
-        {/* Decorative wave at bottom */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="#FFF7E5" />
-          </svg>
+        <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
+          <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-sm mb-6 block">Satisfaction</span>
+          <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-white mb-8 leading-none bubblo-heading uppercase italic">
+            Returns <span className="text-[#FF4A5D]">&</span> Refunds
+          </h1>
+          <p className="text-white/40 text-xl font-black tracking-widest uppercase italic max-w-2xl mx-auto">
+            Our commitment to your satisfaction 💯
+          </p>
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 py-12">
-        <div className="space-y-12">
+      <div className="max-w-5xl mx-auto px-4 py-20 relative z-10">
+        <div className="space-y-24 md:space-y-40">
           {/* 14 Day Return Policy */}
-          <section className="bg-[#FFF] border-4 border-[#0F140A] p-8 md:p-10 rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.1)]">
-            <div className="flex items-start gap-6">
-              <div className="bg-[#FFFFFF] p-4 rounded-full flex-shrink-0">
-                <RotateCcw className="h-12 w-12 text-[#0F140A]" strokeWidth={2.5} />
-              </div>
-              <div>
-                <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">14-Day Return Policy</h2>
-                <p className="text-lg text-[#0F140A] leading-relaxed font-bold">
-                  Under the Consumer Contracts Regulations 2013, you have the right to return your purchase within 14 days of receipt for a full refund, no questions asked. 🔄
-                </p>
+          <section className="relative group">
+            <div className="absolute inset-0 bg-white rounded-[48px] blur-[60px] opacity-[0.02] group-hover:opacity-[0.05] transition-opacity"></div>
+            <div className="relative bg-[#1a1f14] border border-white/5 p-12 md:p-16 rounded-[48px] overflow-hidden">
+              <div className="flex flex-col md:flex-row items-center gap-12">
+                <div className="bg-[#000000] p-10 rounded-[40px] shadow-2xl group-hover:rotate-12 transition-transform duration-500">
+                  <RotateCcw className="h-20 w-20 text-[#FF4A5D]" strokeWidth={3} />
+                </div>
+                <div className="text-center md:text-left">
+                  <h2 className="text-4xl md:text-6xl font-black text-white mb-6 uppercase italic bubblo-heading leading-tight">14-Day <br /><span className="text-[#93D1FD]">Peace Of Mind</span></h2>
+                  <p className="text-xl md:text-2xl text-white/50 leading-relaxed font-bold italic uppercase tracking-tighter">
+                    Under the Consumer Contracts Regulations 2013, you have the right to return your purchase within 14 days of receipt for a full refund. No hoops, no stress.
+                  </p>
+                </div>
               </div>
             </div>
           </section>
 
           {/* How to Return */}
           <section>
-            <h2 className="text-3xl font-black text-[#0F140A] mb-8 uppercase bubblo-heading">How to Return an Item</h2>
-            <div className="space-y-6">
-              <div className="flex items-start gap-6 bg-[#FFF] p-6 rounded-2xl shadow-lg border-2 border-[#FFFFFF]">
-                <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl bubblo-heading">
-                  1
-                </div>
-                <div>
-                  <h3 className="text-2xl font-black text-[#0F140A] mb-2 uppercase">Contact Us</h3>
-                  <p className="text-lg text-gray-700 font-medium">
-                    Email us at info@{store.domain || store.slug + '.com'} with your order number and reason for return
-                  </p>
-                </div>
-              </div>
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-7xl font-black text-white uppercase italic bubblo-heading leading-tight">How To <span className="text-[#FF4A5D]">Return</span></h2>
+            </div>
 
-              <div className="flex items-start gap-6 bg-[#FFF] p-6 rounded-2xl shadow-lg border-2 border-[#FFFFFF]">
-                <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl bubblo-heading">
-                  2
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {[
+                { step: "01", title: "Contact Us", desc: `Email info@${store.domain || store.slug + '.com'} with your order number.`, color: "#FF4A5D" },
+                { step: "02", title: "Pack It", desc: "Ensure products are unused and in original packaging with tags.", color: "#93D1FD" },
+                { step: "03", title: "Ship It", desc: "Use the provided label or our return address in your email.", color: "#FFFFFF" },
+                { step: "04", title: "Get Paid", desc: "Refunds processed within 14 days of receipt.", color: "#FF4A5D" }
+              ].map((item, idx) => (
+                <div key={idx} className="bg-[#1a1f14] p-10 rounded-[40px] border border-white/5 group hover:border-white/20 transition-all">
+                  <span className="text-5xl font-black bubblo-heading italic opacity-20 block mb-6 group-hover:opacity-100 group-hover:scale-110 transition-all origin-left" style={{ color: item.color }}>{item.step}</span>
+                  <h3 className="text-3xl font-black text-white mb-4 uppercase italic bubblo-heading">{item.title}</h3>
+                  <p className="text-lg text-white/40 font-bold leading-relaxed">{item.desc}</p>
                 </div>
-                <div>
-                  <h3 className="text-2xl font-black text-[#0F140A] mb-2 uppercase">Pack Your Item</h3>
-                  <p className="text-lg text-gray-700 font-medium">
-                    Ensure the product is unused and in its original packaging with all tags attached
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-6 bg-[#FFF] p-6 rounded-2xl shadow-lg border-2 border-[#FFFFFF]">
-                <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl bubblo-heading">
-                  3
-                </div>
-                <div>
-                  <h3 className="text-2xl font-black text-[#0F140A] mb-2 uppercase">Send It Back</h3>
-                  <p className="text-lg text-gray-700 font-medium">
-                    Use the return label provided or send to the address in our return confirmation email
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-6 bg-[#FFF] p-6 rounded-2xl shadow-lg border-2 border-[#FFFFFF]">
-                <div className="bg-[#FF4A5D] text-white font-black w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 text-3xl bubblo-heading">
-                  4
-                </div>
-                <div>
-                  <h3 className="text-2xl font-black text-[#0F140A] mb-2 uppercase">Receive Your Refund</h3>
-                  <p className="text-lg text-gray-700 font-medium">
-                    Refunds are processed within 14 days of receiving your return 💰
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
           </section>
 
           {/* Conditions */}
           <section>
-            <h2 className="text-3xl font-black text-[#0F140A] mb-8 uppercase bubblo-heading">Return Conditions</h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-[#FFFFFF] p-8 rounded-2xl shadow-lg">
-                <div className="flex items-start gap-4 mb-4">
-                  <CheckCircle className="h-10 w-10 text-[#0F140A] flex-shrink-0" strokeWidth={2.5} />
-                  <h3 className="text-2xl font-black text-[#0F140A] uppercase bubblo-heading">Eligible ✓</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+              <div className="bg-white text-black p-12 rounded-[50px] shadow-2xl transform rotate-1 hover:rotate-0 transition-transform">
+                <div className="flex items-center gap-6 mb-10">
+                  <div className="bg-black text-white p-4 rounded-3xl">
+                    <CheckCircle className="h-8 w-8 text-green-400" strokeWidth={3} />
+                  </div>
+                  <h3 className="text-3xl font-black uppercase italic bubblo-heading">Eligible ✓</h3>
                 </div>
-                <ul className="space-y-3 text-lg text-[#0F140A] font-bold">
-                  <li className="flex items-start gap-2">
-                    <span>✓</span>
-                    <span>Unopened products in original packaging</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span>✓</span>
-                    <span>Items returned within 14 days of delivery</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span>✓</span>
-                    <span>Products with proof of purchase</span>
-                  </li>
+                <ul className="space-y-6">
+                  {["Unopened products", "Original packaging", "Proof of purchase"].map((check, i) => (
+                    <li key={i} className="flex items-center gap-4 font-black uppercase italic tracking-tighter">
+                      <span className="text-gray-300">→</span> {check}
+                    </li>
+                  ))}
                 </ul>
               </div>
 
-              <div className="bg-[#FF4A5D] p-8 rounded-2xl shadow-lg">
-                <div className="flex items-start gap-4 mb-4">
-                  <XCircle className="h-10 w-10 text-white flex-shrink-0" strokeWidth={2.5} />
-                  <h3 className="text-2xl font-black text-white uppercase bubblo-heading">Not Eligible ✗</h3>
+              <div className="bg-[#FF4A5D] text-white p-12 rounded-[50px] shadow-2xl transform -rotate-1 hover:rotate-0 transition-transform">
+                <div className="flex items-center gap-6 mb-10">
+                  <div className="bg-black text-white p-4 rounded-3xl">
+                    <XCircle className="h-8 w-8 text-[#FF4A5D]" strokeWidth={3} />
+                  </div>
+                  <h3 className="text-3xl font-black uppercase italic bubblo-heading">Restricted ✗</h3>
                 </div>
-                <ul className="space-y-3 text-lg text-white font-bold">
-                  <li className="flex items-start gap-2">
-                    <span>✗</span>
-                    <span>Opened food and drink products (safety reasons)</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span>✗</span>
-                    <span>Products without original packaging</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span>✗</span>
-                    <span>Items damaged due to misuse</span>
-                  </li>
+                <ul className="space-y-6">
+                  {["Opened food/drink", "Missing packaging", "Items used or damaged"].map((check, i) => (
+                    <li key={i} className="flex items-center gap-4 font-black uppercase italic tracking-tighter">
+                      <span className="text-black/20 font-black tracking-widest">XXXXX</span> {check}
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
           </section>
 
-          {/* Refund Process */}
-          <section>
-            <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase bubblo-heading">Refund Process</h2>
-            <div className="bg-[#FFF] p-8 rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.1)]">
-              <p className="text-lg text-[#0F140A] leading-relaxed mb-6 font-bold">
-                Once we receive and inspect your return:
+          {/* Refund Process Steps */}
+          <section className="bg-[#1a1f14] p-12 md:p-20 rounded-[60px] border border-white/5 relative overflow-hidden group">
+            <div className="absolute top-[-50px] left-[-50px] w-64 h-64 bg-[#93D1FD]/5 rounded-full blur-[80px]"></div>
+            <div className="relative z-10">
+              <h2 className="text-4xl md:text-6xl font-black text-white mb-12 uppercase italic bubblo-heading leading-tight">The <span className="text-[#93D1FD]">Refund</span> Process</h2>
+              <div className="space-y-8">
+                {[
+                  "We'll ping you an email confirmation on receipt",
+                  "Inspection usually takes 48 hours for safety",
+                  "Approved refunds hit your card in 5-10 business days",
+                  "Final notification sent when funds are dispatched"
+                ].map((text, i) => (
+                  <div key={i} className="flex items-center gap-6 group/item">
+                    <div className="w-12 h-12 bg-[#000000] rounded-2xl flex items-center justify-center font-black text-[#93D1FD] bubblo-heading italic group-hover/item:bg-[#93D1FD] group-hover/item:text-black transition-colors">
+                      {i + 1}
+                    </div>
+                    <p className="text-xl md:text-2xl text-white/50 font-bold italic uppercase tracking-tighter group-hover/item:text-white transition-colors">{text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Damaged Items - Alert style */}
+          <section className="bg-[#FF4A5D] text-white p-12 md:p-20 rounded-[60px] shadow-[0_40px_80px_-20px_rgba(255,74,93,0.4)] relative overflow-hidden">
+            <div className="absolute top-0 right-0 p-12 text-9xl leading-none opacity-20 font-black bubblo-heading select-none italic text-black">DAMAGED</div>
+            <div className="relative z-10 max-w-2xl">
+              <div className="bg-black text-white w-20 h-20 rounded-3xl flex items-center justify-center mb-10 shadow-3xl">
+                <AlertCircle className="h-10 w-10 text-[#FF4A5D]" strokeWidth={3} />
+              </div>
+              <h2 className="text-4xl md:text-6xl font-black mb-8 uppercase italic bubblo-heading leading-tight">Broken? <br />We'll <span className="text-black">Fix It.</span></h2>
+              <p className="text-xl md:text-2xl font-bold italic uppercase tracking-tighter leading-tight mb-12">
+                If your order arrives damaged, ping us immediately at info@{store.domain || store.slug + '.com'}. We'll send a fresh batch at zero cost.
               </p>
-              <ul className="space-y-4 text-lg text-[#0F140A]">
-                <li className="flex items-start gap-3">
-                  <span className="text-[#FF4A5D] font-black text-2xl">→</span>
-                  <span className="font-bold">We'll send you an email confirmation</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-[#FF4A5D] font-black text-2xl">→</span>
-                  <span className="font-bold">Approved refunds are processed within 5-10 business days</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-[#FF4A5D] font-black text-2xl">→</span>
-                  <span className="font-bold">Refunds are issued to your original payment method</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-[#FF4A5D] font-black text-2xl">→</span>
-                  <span className="font-bold">You'll receive an email notification when the refund is processed</span>
-                </li>
-              </ul>
-            </div>
-          </section>
 
-          {/* Damaged Items */}
-          <section>
-            <h2 className="text-3xl font-black text-[#0F140A] mb-6 uppercase bubblo-heading">Damaged or Defective Items</h2>
-            <div className="bg-[#FFF] p-8 rounded-2xl border-4 border-[#FF4A5D] shadow-lg">
-              <div className="flex items-start gap-6">
-                <div className="bg-[#FF4A5D] p-4 rounded-full flex-shrink-0">
-                  <AlertCircle className="h-10 w-10 text-white" strokeWidth={2.5} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-lg text-gray-700 leading-relaxed mb-4 font-bold">
-                    If you receive a damaged or defective product, please contact us immediately at:
-                  </p>
-                  <a
-                    href={`mailto:info@${store.domain || store.slug + '.com'}`}
-                    className="text-[#FF4A5D] hover:text-[#0F140A] font-black text-xl underline decoration-2 underline-offset-2 transition-colors break-words inline-block"
-                  >
-                    info@{store.domain || store.slug + '.com'}
-                  </a>
-                  <p className="text-lg text-gray-700 leading-relaxed mt-4 font-bold">
-                    We'll arrange a replacement or full refund at no cost to you, including return shipping. 📦✨
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Contact */}
-          <section className="bg-[#FFFFFF] p-8 rounded-2xl shadow-lg text-center">
-            <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">Questions About Returns?</h2>
-            <p className="text-lg text-[#0F140A] leading-relaxed mb-8 font-bold">
-              If you have any questions about our returns and refunds policy, please don't hesitate to contact us:
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href={`/${store.slug}/contact`} className="bg-[#FF4A5D] hover:bg-[#0F140A] text-white px-8 py-4 rounded-full font-black text-lg transition-all shadow-lg hover:shadow-xl uppercase inline-block">
-                Contact Us
-              </Link>
               <a
                 href={`mailto:info@${store.domain || store.slug + '.com'}`}
-                className="bg-white hover:bg-[#FF4A5D] text-[#0F140A] px-8 py-4 rounded-full font-black text-lg border-4 border-[#0F140A] transition-all shadow-lg hover:shadow-xl uppercase inline-block"
+                className="bg-black text-white hover:bg-white hover:text-black px-12 py-6 rounded-full font-black text-xl transition-all shadow-2xl uppercase italic flex items-center justify-center gap-4 w-full sm:w-auto inline-flex"
               >
+                <Mail className="h-6 w-6" />
                 Email Returns Team
               </a>
             </div>
           </section>
+
+          {/* CTA */}
+          <div className="text-center pt-20">
+            <Link
+              href="/bubblo"
+              className="inline-flex bg-white text-black hover:bg-[#93D1FD] px-16 py-8 rounded-full font-black text-2xl shadow-3xl transition-all flex items-center justify-center gap-6 group active:scale-95 uppercase italic"
+            >
+              Let's Keep Shopping 🫧
+              <ArrowRight className="h-8 w-8 group-hover:translate-x-2 transition-transform" strokeWidth={4} />
+            </Link>
+          </div>
         </div>
       </div>
     </div>
   );
 }
-

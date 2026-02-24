@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
 import pool from '@/lib/db';
 import { Store } from '@/lib/types';
+import { Gavel, FileText, Scale, ShieldAlert, ArrowRight, Sparkles } from 'lucide-react';
+import Link from 'next/link';
 
 export async function generateMetadata() {
   const result = await pool.query(
@@ -29,138 +31,127 @@ export default async function TermsOfServicePage() {
   const store: Store = storeResult.rows[0];
 
   return (
-    <div className="bg-[#FFF7E5] font-alan">
+    <div className="bg-[#000000] min-h-screen text-white overflow-x-hidden font-alan">
       {/* Hero Section */}
-      <div className="relative bg-[#E8E6FF] py-16 pb-24 text-center overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 relative z-10">
-          <h1 className="text-5xl md:text-6xl font-black mb-4 uppercase bubblo-heading text-[#0F140A]">Terms of Service</h1>
-          <p className="text-xl md:text-2xl font-bold text-[#0F140A]">
-            The legal stuff (but we made it less boring!)
+      <div className="relative py-24 md:py-32 overflow-hidden bg-[#000000]">
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
+          <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] bg-[#FF4A5D]/5 rounded-full blur-[120px]"></div>
+          <div className="absolute bottom-[-10%] left-[-10%] w-[60%] h-[60%] bg-[#93D1FD]/5 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
+          <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-sm mb-6 block">The Agreement</span>
+          <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-white mb-8 leading-none bubblo-heading uppercase italic">
+            Terms Of <span className="text-[#FF4A5D]">Service</span>
+          </h1>
+          <p className="text-white/40 text-xl font-black tracking-widest uppercase italic max-w-2xl mx-auto">
+            The legal stuff (but simplified for the squad) ⚖️
           </p>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 py-12">
-        <div className="space-y-8">
-          <div className="bg-[#FFF] rounded-2xl p-6 text-center">
-            <p className="text-lg text-[#0F140A] font-bold">
+      <div className="max-w-4xl mx-auto px-4 py-20 relative z-10">
+        <div className="space-y-16 md:space-y-24">
+          <div className="bg-[#1a1f14] rounded-[32px] p-8 text-center border border-white/5">
+            <p className="text-lg text-white/30 font-black uppercase italic tracking-widest">
               Last updated: {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
             </p>
           </div>
 
-          <section className="bg-[#FFF] rounded-2xl p-8 border-4 border-[#FFFFFF] shadow-lg">
-            <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">1. Use of Service 🎯</h2>
-            <p className="text-lg text-[#0F140A] leading-relaxed font-bold">
-              You must be at least 18 years old to use this service. By using {store.name}, you represent that you are of legal age to form a binding contract and meet all eligibility requirements.
+          <section className="bg-[#1a1f14] rounded-[48px] p-10 md:p-16 border border-white/5 group">
+            <div className="flex items-center gap-6 mb-8">
+              <div className="bg-black p-5 rounded-2xl group-hover:scale-110 transition-transform">
+                <Gavel className="h-8 w-8 text-[#FF4A5D]" strokeWidth={3} />
+              </div>
+              <h2 className="text-3xl md:text-5xl font-black text-white uppercase italic bubblo-heading">1. Use Of <span className="text-[#FF4A5D]">Service</span></h2>
+            </div>
+            <p className="text-xl text-white/50 leading-relaxed font-bold italic uppercase tracking-tighter">
+              By using {store.name}, you represent that you are of legal age to form a binding contract and meet all eligibility requirements. We keep it 100 — you must be at least 18 years old to ride with us.
             </p>
           </section>
 
-          <section className="bg-[#FFF] rounded-2xl p-8 shadow-lg">
-            <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">2. Account Registration 📝</h2>
-            <p className="text-lg text-[#0F140A] leading-relaxed mb-4 font-bold">
-              When you create an account with us, you must:
-            </p>
-            <ul className="space-y-3 text-lg text-[#0F140A] font-bold">
-              <li className="flex items-start gap-3">
-                <span className="text-[#FF4A5D] text-2xl font-black">→</span>
-                <span>Provide accurate and complete information</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-[#FF4A5D] text-2xl font-black">→</span>
-                <span>Maintain the security of your password</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-[#FF4A5D] text-2xl font-black">→</span>
-                <span>Accept responsibility for all activities under your account</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-[#FF4A5D] text-2xl font-black">→</span>
-                <span>Notify us immediately of any unauthorized access</span>
-              </li>
-            </ul>
-          </section>
-
-          <section className="bg-[#FFF] rounded-2xl p-8 shadow-lg">
-            <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">3. Intellectual Property ©️</h2>
-            <p className="text-lg text-[#0F140A] leading-relaxed font-bold">
-              All content on this website, including text, graphics, logos, images, and software, is the property of {store.name} or its content suppliers and is protected by UK and international copyright laws. You may not reproduce, distribute, or create derivative works without our express written permission.
-            </p>
-          </section>
-
-          <section className="bg-[#FFF] rounded-2xl p-8 shadow-lg">
-            <h2 className="text-3xl font-black mb-4 uppercase bubblo-heading text-[#0F140A]">4. Prohibited Activities 🚫</h2>
-            <p className="text-lg leading-relaxed mb-4 font-bold text-[#0F140A]">
-              You agree not to:
-            </p>
-            <ul className="space-y-3 text-lg font-bold text-[#0F140A]">
-              <li className="flex items-start gap-3">
-                <span className="text-[#FF4A5D] text-2xl font-black">✗</span>
-                <span>Use the service for any illegal purpose</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-[#FF4A5D] text-2xl font-black">✗</span>
-                <span>Attempt to interfere with the proper functioning of the website</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-[#FF4A5D] text-2xl font-black">✗</span>
-                <span>Engage in any automated use of the system</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-[#FF4A5D] text-2xl font-black">✗</span>
-                <span>Impersonate any person or entity</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-[#FF4A5D] text-2xl font-black">✗</span>
-                <span>Upload viruses or malicious code</span>
-              </li>
-            </ul>
-          </section>
-
-          <section className="bg-[#FFF] rounded-2xl p-8 border-4 border-[#FFFFFF] shadow-lg">
-            <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">5. Product Information 📦</h2>
-            <p className="text-lg text-[#0F140A] leading-relaxed font-bold">
-              We strive to provide accurate product descriptions and images. However, we do not warrant that product descriptions, pricing, or other content is accurate, complete, reliable, current, or error-free.
-            </p>
-          </section>
-
-          <section className="bg-[#FFF] rounded-2xl p-8 shadow-lg">
-            <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">6. Disclaimers ⚠️</h2>
-            <p className="text-lg text-[#0F140A] leading-relaxed font-bold">
-              The service is provided "as is" and "as available" without any warranties of any kind, either express or implied. We do not guarantee uninterrupted, timely, secure, or error-free service.
-            </p>
-          </section>
-
-          <section className="bg-[#FFF] rounded-2xl p-8 shadow-lg">
-            <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">7. Modifications 🔄</h2>
-            <p className="text-lg text-[#0F140A] leading-relaxed font-bold">
-              We reserve the right to modify or discontinue the service at any time without notice. We may also revise these Terms of Service at any time. Continued use of the service constitutes acceptance of revised terms.
-            </p>
-          </section>
-
-          <section className="bg-[#FFF] rounded-2xl p-8 border-4 border-[#fefefe] shadow-lg">
-            <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">9. Company Information 🏢</h2>
-            <div className="text-lg text-[#0F140A] leading-relaxed font-bold space-y-2">
-              <p><strong>Fairway Distribution Ltd</strong></p>
-              <p>Company number: 12957989</p>
-              <p>Registered Address: Unit 2, Park Works, River Street, Heywood, OL10 4AB</p>
+          <section className="bg-[#1a1f14] rounded-[48px] p-10 md:p-16 border border-white/5 group">
+            <h2 className="text-3xl md:text-5xl font-black text-white mb-10 uppercase italic bubblo-heading leading-tight underline decoration-[#93D1FD]">2. Account <br />Registration</h2>
+            <div className="grid gap-6">
+              {[
+                "Provide accurate and complete intel",
+                "Guard your password like your life depends on it",
+                "Assume full responsibility for your account energy",
+                "Instantly notify us of any security leaks"
+              ].map((text, i) => (
+                <div key={i} className="flex items-center gap-6 bg-black/40 p-6 rounded-3xl border border-white/5">
+                  <span className="text-[#93D1FD] font-black text-2xl italic">✓</span>
+                  <p className="text-lg text-white/40 font-bold uppercase italic tracking-tighter">{text}</p>
+                </div>
+              ))}
             </div>
           </section>
 
-          <section className="bg-[#FFF] rounded-2xl p-8 shadow-lg text-center">
-            <h2 className="text-3xl font-black mb-4 uppercase bubblo-heading text-[#0F140A]">10. Questions? Let's Talk! 💬</h2>
-            <p className="text-lg leading-relaxed mb-6 font-bold text-[#0F140A]">
-              For questions about these Terms of Service, get in touch:
+          <section className="bg-white text-black rounded-[48px] p-10 md:p-16 shadow-3xl transform -rotate-1">
+            <div className="flex items-center gap-6 mb-8">
+              <Sparkles className="h-10 w-10 text-black" strokeWidth={3} />
+              <h2 className="text-3xl md:text-5xl font-black uppercase italic bubblo-heading leading-tight">Intellectual Property</h2>
+            </div>
+            <p className="text-xl leading-relaxed font-black uppercase italic tracking-tighter">
+              All content — including text, logos, visuals, and the secret sauce — belongs to {store.name}. No stealing our vibe. Do not reproduce, distribute, or create derivative energy without our express written consent.
             </p>
-            <a
-              href={`mailto:info@drinkbubblo.com`}
-              className="inline-block bg-white text-[#FF4A5D] hover:bg-[#FF4A5D] hover:text-[#0F140A] font-black text-xl px-8 py-4 rounded-full transition-all shadow-xl hover:shadow-2xl uppercase"
-            >
-              info@drinkbubblo.com
-            </a>
           </section>
+
+          <section className="bg-[#1a1f14] rounded-[48px] p-10 md:p-16 border border-white/5 group border-l-8 border-l-red-500">
+            <div className="flex items-center gap-6 mb-10">
+              <ShieldAlert className="h-10 w-10 text-red-500" strokeWidth={3} />
+              <h2 className="text-3xl md:text-5xl font-black text-white uppercase italic bubblo-heading">Prohibited <span className="text-red-500">Actions</span></h2>
+            </div>
+            <div className="space-y-4">
+              {[
+                "Zero tolerance for illegal activity",
+                "No tampering with the bubblo matrix",
+                "Avoid automated bot behavior",
+                "No impersonating other legends",
+                "Keep your viruses to yourself"
+              ].map((text, i) => (
+                <div key={i} className="flex items-center gap-4 text-white/30 font-black uppercase italic tracking-widest text-sm">
+                  <div className="w-2 h-2 rounded-full bg-red-500"></div>
+                  {text}
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="bg-[#1a1f14] rounded-[48px] p-10 md:p-16 border border-white/5">
+            <h2 className="text-3xl md:text-5xl font-black text-white mb-8 uppercase italic bubblo-heading">Corporate <span className="text-[#93D1FD]">Stats</span></h2>
+            <div className="text-xl text-white/40 font-bold italic uppercase tracking-tighter space-y-4">
+              <p className="text-white">Fairway Distribution Ltd</p>
+              <p>Company number: 12957989</p>
+              <p>Reg: Unit 2, Park Works, River St, Heywood, OL10 4AB</p>
+            </div>
+          </section>
+
+          <section className="relative overflow-hidden bg-[#93D1FD] text-black rounded-[60px] p-12 md:p-20 shadow-2xl">
+            <div className="absolute top-0 right-0 p-12 text-9xl leading-none opacity-20 font-black italic select-none">!</div>
+            <div className="relative z-10 max-w-2xl">
+              <h2 className="text-4xl md:text-6xl font-black mb-8 uppercase italic bubblo-heading leading-tight">Legal <br /><span className="text-white">Questions?</span></h2>
+              <p className="text-xl md:text-2xl font-black italic uppercase tracking-tighter mb-12">
+                Confused about the fine print? Don't stress. Ping our legal squad for a breakdown.
+              </p>
+              <a
+                href={`mailto:info@drinkbubblo.com`}
+                className="bg-black text-white hover:bg-white hover:text-black px-12 py-6 rounded-full font-black text-xl transition-all shadow-2xl uppercase italic inline-flex items-center gap-4"
+              >
+                Contact Legal Squad
+                <ArrowRight className="h-6 w-6" strokeWidth={3} />
+              </a>
+            </div>
+          </section>
+        </div>
+
+        {/* Back Link */}
+        <div className="mt-40 text-center pb-20">
+          <Link href="/bubblo" className="text-white/20 font-black uppercase italic tracking-widest hover:text-[#FF4A5D] transition-colors underline decoration-1 underline-offset-[12px]">
+            Return To The Main Feed
+          </Link>
         </div>
       </div>
     </div>
   );
 }
-

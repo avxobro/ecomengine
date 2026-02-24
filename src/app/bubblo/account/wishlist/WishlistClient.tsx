@@ -2,7 +2,7 @@
 
 import { useWishlist } from '@/lib/wishlist-context';
 import Link from 'next/link';
-import { Trash2, ShoppingCart, Heart } from 'lucide-react';
+import { Trash2, ShoppingCart, Heart, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/lib/cart-context';
 import { toast } from 'sonner';
@@ -36,72 +36,72 @@ export default function WishlistClient({ storeSlug }: WishlistClientProps) {
 
   if (items.length === 0) {
     return (
-      <div className="bg-white rounded-2xl shadow-xl border-4 border-[#FF4A5D] p-12 text-center">
-        <Heart className="h-20 w-20 text-[#FF4A5D] mx-auto mb-6" />
-        <h2 className="text-3xl font-black text-[#0F140A] mb-4 uppercase bubblo-heading">Your Wishlist is Empty</h2>
-        <p className="text-lg font-bold text-[#0F140A] mb-8">Save items you love for later! 💚</p>
+      <div className="bg-[#1a1f14] rounded-[56px] border border-white/5 p-16 md:p-24 text-center shadow-3xl relative overflow-hidden group">
+        <div className="absolute top-0 right-0 p-12 text-9xl opacity-[0.02] italic font-black select-none group-hover:scale-110 transition-transform duration-1000">EMPTY</div>
+        <Heart className="h-24 w-24 text-[#FF4A5D] mx-auto mb-10 opacity-20" />
+        <h2 className="text-4xl font-black text-white mb-6 uppercase italic bubblo-heading">Silence in the Ranks</h2>
+        <p className="text-xl text-white/40 font-bold italic uppercase tracking-tighter mb-12">Capture the items you love for future deployment. 🫧</p>
         <Link href={`/${storeSlug}`}>
-          <Button className="bg-[#FF4A5D] hover:bg-[#0F140A] text-white font-black uppercase py-6 px-8 text-lg">
-            Start Shopping
-          </Button>
+          <button className="bg-white text-black hover:bg-[#93D1FD] px-16 py-6 rounded-full font-black uppercase italic shadow-2xl transition-all active:scale-95 flex items-center justify-center gap-4 mx-auto group">
+            Commence Shopping
+            <ArrowRight className="h-6 w-6 group-hover:translate-x-2 transition-transform" />
+          </button>
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10">
       {items.map((item) => (
-        <div key={item.id} className="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl hover:scale-105 transition-all duration-300 border-4 border-[#FF4A5D]">
+        <div key={item.id} className="group bg-[#1a1f14] rounded-[48px] border border-white/5 overflow-hidden transition-all duration-500 hover:border-white/20 hover:-translate-y-3 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] flex flex-col">
           {/* Product Image */}
-          <Link href={`/${storeSlug}/${item.slug}`} className="block">
-            <div className="aspect-square bg-[#E8E6FF] overflow-hidden">
-              {item.image_url ? (
-                <img
-                  src={item.image_url}
-                  alt={item.name}
-                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-[#0F140A] text-6xl">
-                  🫧
-                </div>
-              )}
-            </div>
+          <Link href={`/${storeSlug}/${item.slug}`} className="block aspect-[4/5] bg-[#0F140A] relative overflow-hidden">
+            {item.image_url ? (
+              <img
+                src={item.image_url}
+                alt={item.name}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-white/5 text-8xl">
+                🫧
+              </div>
+            )}
+            <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
           </Link>
 
           {/* Product Info */}
-          <div className="p-6 bg-white">
-            <Link href={`/${storeSlug}/${item.slug}`}>
-              <h3 className="font-black text-[#0F140A] mb-2 line-clamp-2 hover:text-[#FF4A5D] transition-colors uppercase bubblo-heading">
-                {item.name}
-              </h3>
-            </Link>
-
-            <p className="text-2xl font-black text-[#FF4A5D] mb-4 bubblo-heading">
-              £{parseFloat(item.price.toString()).toFixed(2)}
-            </p>
+          <div className="p-10 flex-1 flex flex-col justify-between">
+            <div>
+              <Link href={`/${storeSlug}/${item.slug}`}>
+                <h3 className="text-2xl font-black text-white mb-3 uppercase italic bubblo-heading group-hover:text-[#93D1FD] transition-colors line-clamp-2">
+                  {item.name}
+                </h3>
+              </Link>
+              <p className="text-3xl font-black text-[#FF4A5D] bubblo-heading mb-8">
+                £{parseFloat(item.price.toString()).toFixed(2)}
+              </p>
+            </div>
 
             {/* Actions */}
-            <div className="flex gap-2">
-              <Button
+            <div className="flex gap-4">
+              <button
                 onClick={() => handleMoveToCart(item)}
                 disabled={loading}
-                className="flex-1 bg-[#FF4A5D] hover:bg-[#0F140A] text-white font-black uppercase"
-                size="sm"
+                className="flex-1 h-16 bg-white text-black hover:bg-[#93D1FD] font-black uppercase italic rounded-2xl transition-all flex items-center justify-center gap-3 active:scale-95 shadow-xl"
               >
-                <ShoppingCart className="h-4 w-4 mr-2" />
-                Add to Cart
-              </Button>
+                <ShoppingCart className="h-5 w-5" />
+                Deploy
+              </button>
 
-              <Button
+              <button
                 onClick={() => removeFromWishlist(item.product_id)}
                 disabled={loading}
-                className="bg-[#E8E6FF] hover:bg-[#FF4A5D] text-[#0F140A] hover:text-white font-black"
-                size="sm"
+                className="w-16 h-16 bg-black text-white/30 hover:text-white hover:bg-[#FF4A5D] font-black rounded-2xl border border-white/5 transition-all flex items-center justify-center active:scale-95"
               >
-                <Trash2 className="h-4 w-4" />
-              </Button>
+                <Trash2 className="h-5 w-5" />
+              </button>
             </div>
           </div>
         </div>
@@ -109,4 +109,3 @@ export default function WishlistClient({ storeSlug }: WishlistClientProps) {
     </div>
   );
 }
-

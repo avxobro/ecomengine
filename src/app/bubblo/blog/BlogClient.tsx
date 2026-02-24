@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Calendar, User, ArrowRight } from 'lucide-react';
+import { Calendar, User, ArrowRight, Sparkles, Clock, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Store } from '@/lib/types';
 
@@ -26,72 +26,70 @@ interface BlogClientProps {
 export default function BlogClient({ store, basePath, featuredPost, blogPosts }: BlogClientProps) {
 
   return (
-    <div className="bg-[#FFF7E5]">
+    <div className="bg-[#000000] min-h-screen text-white overflow-x-hidden font-alan">
       {/* Hero Section */}
-      <div className="relative bg-[#E8E6FF] py-20 pb-28 overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-          <h1 className="text-6xl md:text-7xl font-black text-[#0F140A] mb-6 leading-tight bubblo-heading uppercase">
-            The Bubblo Blog
-          </h1>
-
-          <p className="text-2xl text-[#0F140A] font-bold leading-relaxed font-alan">
-            Gut health tips, recipes, and the latest from our team
-          </p>
+      <div className="relative pt-48 pb-24 md:pt-56 md:pb-32 overflow-hidden bg-[#000000]">
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
+          <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-[#FF4A5D]/5 rounded-full blur-[120px]"></div>
+          <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-[#93D1FD]/5 rounded-full blur-[120px]"></div>
         </div>
 
-        {/* Decorative wave at bottom */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="#FFF7E5" />
-          </svg>
+        <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
+          <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-sm mb-6 block">Knowledge base</span>
+          <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-white mb-8 leading-none bubblo-heading uppercase italic">
+            The <span className="text-[#FF4A5D]">Bubblo</span> Blog
+          </h1>
+          <p className="text-white/40 text-xl font-black tracking-widest uppercase italic max-w-2xl mx-auto leading-tight">
+            Gut health tips, recipes, and the latest from our team 📖
+          </p>
         </div>
       </div>
 
       {/* Featured Post */}
       {featuredPost && (
-        <div className="py-20">
+        <div className="py-20 relative z-10">
           <div className="max-w-7xl mx-auto px-4">
-            <div className="grid md:grid-cols-2 gap-12 items-center bg-[#FFF] rounded-3xl overflow-hidden shadow-2xl">
-              <div className="h-96 md:h-full relative overflow-hidden">
+            <div className="grid lg:grid-cols-2 gap-0 bg-[#1a1f14] rounded-[60px] overflow-hidden border border-white/5 shadow-3xl group">
+              <div className="h-[400px] lg:h-full relative overflow-hidden">
                 {featuredPost.image ? (
                   <img
                     src={featuredPost.image}
                     alt={featuredPost.title}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover transition-transform duration-[5000ms] group-hover:scale-110"
                   />
                 ) : (
-                  <div className="bg-gray-200 h-full flex items-center justify-center">
-                    <div className="text-center">
-                      <div className="text-8xl mb-4">📖</div>
-                      <p className="text-xl font-bold text-gray-600">Article Image</p>
-                    </div>
+                  <div className="bg-black h-full flex items-center justify-center">
+                    <BookOpen className="h-20 w-20 text-white/10" />
                   </div>
                 )}
+                <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent lg:hidden"></div>
+                <div className="absolute top-10 left-10">
+                  <div className="bg-[#FF4A5D] text-white px-6 py-2 rounded-full font-black text-xs uppercase tracking-widest shadow-2xl flex items-center gap-2">
+                    <Sparkles className="h-4 w-4 animate-pulse" />
+                    FEATURED READ
+                  </div>
+                </div>
               </div>
 
-              <div className="p-12">
-                <div className="inline-block bg-[#FF4A5D] text-white px-4 py-2 rounded-full mb-4 font-black text-sm uppercase">
-                  FEATURED
+              <div className="p-10 md:p-20 flex flex-col justify-center">
+                <div className="flex items-center gap-6 mb-8 text-white/30 font-black text-xs uppercase tracking-[0.2em] italic">
+                  <span className="flex items-center gap-2 shadow-sm bg-black/50 px-3 py-1 rounded-lg"><Clock className="h-4 w-4 text-[#93D1FD]" /> {featuredPost.readTime}</span>
+                  <span className="flex items-center gap-2 shadow-sm bg-black/50 px-3 py-1 rounded-lg"><User className="h-4 w-4 text-[#FF4A5D]" /> {featuredPost.author}</span>
                 </div>
 
-                <h2 className="text-4xl font-black text-[#0F140A] mb-4 bubblo-heading">
+                <h2 className="text-4xl md:text-6xl font-black text-white mb-8 bubblo-heading leading-[1.1] uppercase italic">
                   {featuredPost.title}
                 </h2>
 
-                <p className="text-lg text-[#0F140A] mb-6 leading-relaxed font-medium">
+                <p className="text-xl text-white/40 mb-12 leading-relaxed font-bold italic uppercase tracking-tighter line-clamp-3">
                   {featuredPost.excerpt}
                 </p>
 
-
-
-                <Link href={`${basePath}/blog/${featuredPost.slug}`}>
-                  <Button
-                    size="lg"
-                    className="bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black text-lg px-8 py-6 shadow-xl hover:shadow-2xl transition-all uppercase"
-                  >
-                    Read Article
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
+                <Link href={`${basePath}/blog/${featuredPost.slug}`} className="group/btn">
+                  <button className="bg-white text-black hover:bg-[#93D1FD] px-12 py-6 rounded-full font-black text-xl transition-all shadow-2xl uppercase italic flex items-center gap-4">
+                    Dive In
+                    <ArrowRight className="h-6 w-6 group-hover/btn:translate-x-2 transition-transform" strokeWidth={4} />
+                  </button>
                 </Link>
               </div>
             </div>
@@ -101,53 +99,48 @@ export default function BlogClient({ store, basePath, featuredPost, blogPosts }:
 
       {/* Blog Grid */}
       {blogPosts.length > 0 && (
-        <div className="py-20">
+        <div className="py-24 md:py-40 border-t border-white/5 bg-[#000000]">
           <div className="max-w-7xl mx-auto px-4">
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
               {blogPosts.map((post) => (
                 <Link
                   key={post.id}
                   href={`${basePath}/blog/${post.slug}`}
-                  className="block bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:scale-105"
+                  className="group bg-[#1a1f14] rounded-[48px] overflow-hidden border border-white/5 hover:border-white/20 transition-all duration-500 hover:-translate-y-4 shadow-2xl"
                 >
-                  <article>
-                    {/* Article Image */}
-                    <div className="h-64 relative overflow-hidden">
+                  <article className="h-full flex flex-col">
+                    <div className="h-72 relative overflow-hidden">
                       {post.image ? (
                         <img
                           src={post.image}
                           alt={post.title}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                         />
                       ) : (
-                        <div className="bg-gray-200 h-full flex items-center justify-center">
-                          <div className="text-center">
-                            <div className="text-6xl mb-2">✍️</div>
-                            <p className="text-sm font-bold text-gray-600">Article Image</p>
-                          </div>
+                        <div className="bg-black h-full flex items-center justify-center">
+                          <BookOpen className="h-12 w-12 text-white/10" />
                         </div>
                       )}
+                      <div className="absolute bottom-6 left-6">
+                        <div className="bg-black/60 backdrop-blur-md px-4 py-2 rounded-2xl flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white/70">
+                          <Clock className="h-3 w-3 text-[#93D1FD]" /> {post.readTime}
+                        </div>
+                      </div>
                     </div>
 
-                    {/* Article Content */}
-                    <div className="p-6">
-                      <h3 className="text-2xl font-black text-[#0F140A] mb-3 font-alan line-clamp-2 uppercase">
+                    <div className="p-10 flex flex-col flex-1">
+                      <h3 className="text-2xl font-black text-white mb-6 bubblo-heading leading-tight uppercase italic group-hover:text-[#FF4A5D] transition-colors line-clamp-2">
                         {post.title}
                       </h3>
 
-                      <p className="text-[#0F140A] mb-4 leading-relaxed font-medium line-clamp-3">
+                      <p className="text-white/30 mb-10 leading-relaxed font-bold italic uppercase tracking-tighter line-clamp-3">
                         {post.excerpt}
                       </p>
 
-
-
-                      <Button
-                        variant="outline"
-                        className="w-full border-2 border-[#0F140A] text-[#0F140A] hover:bg-[#FFFFFF] font-black uppercase"
-                      >
-                        Read More
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </Button>
+                      <div className="mt-auto pt-8 border-t border-white/5 flex items-center justify-between group-hover:bg-white/5 -mx-10 px-10 -mb-10 py-8 transition-colors">
+                        <span className="text-xs font-black text-white/20 uppercase tracking-[0.2em]">{post.author}</span>
+                        <ArrowRight className="h-6 w-6 text-[#93D1FD] group-hover:translate-x-2 transition-transform" strokeWidth={3} />
+                      </div>
                     </div>
                   </article>
                 </Link>
@@ -159,14 +152,16 @@ export default function BlogClient({ store, basePath, featuredPost, blogPosts }:
 
       {/* Empty State */}
       {blogPosts.length === 0 && !featuredPost && (
-        <div className="py-20">
-          <div className="max-w-7xl mx-auto px-4 text-center">
-            <p className="text-xl text-gray-600">No blog articles available yet. Check back soon!</p>
+        <div className="py-40 text-center">
+          <div className="bg-[#1a1f14] w-24 h-24 rounded-3xl flex items-center justify-center mx-auto mb-10 border border-white/5">
+            <BookOpen className="h-10 w-10 text-white/20" />
           </div>
+          <p className="text-2xl font-black text-white/30 uppercase italic tracking-widest bubblo-heading">Quiet in here. check back soon.</p>
         </div>
       )}
 
+      {/* Bottom Spacer */}
+      <div className="pb-32"></div>
     </div>
   );
 }
-
