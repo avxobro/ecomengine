@@ -398,7 +398,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
               <div className="flex justify-between text-white/40 font-black uppercase italic tracking-tighter">
                 <span>Logistics ({shippingMethod === 'next_day' ? 'Fast' : 'Standard'})</span>
                 <span className={shippingCost === 0 ? 'text-[#93D1FD]' : 'text-white'}>
-                  {shippingCost === 0 ? 'WAVED' : `£${shippingTotal.toFixed(2)}`}
+                  {shippingCost === 0 ? 'FREE' : `£${shippingTotal.toFixed(2)}`}
                 </span>
               </div>
               {vatRate > 0 && (

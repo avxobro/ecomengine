@@ -150,7 +150,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
               <div className="bg-black p-5 rounded-2xl">
                 <MapPin className="h-8 w-8 text-[#93D1FD]" strokeWidth={3} />
               </div>
-              <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Drop <span className="text-[#93D1FD]">Zone</span></h2>
+              <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Your <span className="text-[#93D1FD]">Address</span></h2>
             </div>
 
             <div className="grid md:grid-cols-2 gap-8">
@@ -179,7 +179,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
               <div className="bg-black p-5 rounded-2xl">
                 <Calendar className="h-8 w-8 text-[#FF4A5D]" strokeWidth={3} />
               </div>
-              <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Recycle <span className="text-[#FF4A5D]">Logic</span></h2>
+              <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Reorder<span className="text-[#FF4A5D]">Frequency</span></h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -209,7 +209,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
                 <div className="bg-black p-5 rounded-2xl">
                   <Heart className="h-8 w-8 text-[#FF4A5D]" fill="currentColor" />
                 </div>
-                <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Energy <span className="text-[#93D1FD]">Transfer</span></h2>
+                <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Give <span className="text-[#93D1FD]">Hope</span></h2>
               </div>
 
               <div className="space-y-4">
@@ -258,8 +258,8 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
                 <span className="text-white">£{totalAmount.toFixed(2)}</span>
               </div>
               <div className="flex justify-between text-white/40 uppercase italic font-black text-sm">
-                <span>Logistics</span>
-                <span className={isFreeShipping ? 'text-[#93D1FD]' : 'text-white'}>{isFreeShipping ? 'WAVED' : `£${shippingCost.toFixed(2)}`}</span>
+                <span>Delivery</span>
+                <span className={isFreeShipping ? 'text-[#93D1FD]' : 'text-white'}>{isFreeShipping ? 'FREE' : `£${shippingCost.toFixed(2)}`}</span>
               </div>
               <div className="flex justify-between text-2xl font-black text-[#FF4A5D] bubblo-heading uppercase italic pt-6">
                 <span>Final / Cycle</span>
