@@ -68,6 +68,8 @@ const navigation: NavigationItem[] = [
     children: [
       { name: 'Customers', href: '/management/customers', icon: Users },
       { name: 'Wholesale Leads', href: '/management/wholesale-leads', icon: Briefcase },
+      { name: 'Wholesale Quotes', href: '/management/wholesale-quotes', icon: FileText },
+      { name: 'Wholesale Invoices', href: '/management/wholesale-invoices', icon: Receipt },
       { name: 'Opt ins', href: '/management/subscribers', icon: Mail },
     ]
   },
@@ -186,8 +188,8 @@ export default function Sidebar() {
                       href={child.href}
                       target={isExternal ? '_blank' : undefined}
                       className={`flex items-center gap-3 pl-11 pr-3 py-2 rounded-lg transition-colors text-sm ${isChildItemActive
-                          ? 'bg-blue-600/10 text-blue-400'
-                          : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
+                        ? 'bg-blue-600/10 text-blue-400'
+                        : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
                         }`}
                     >
                       <ChildIcon className="h-4 w-4" />
