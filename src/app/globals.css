@@ -241,7 +241,7 @@
 /* Tailwind Typography Prose Styles - Custom styling for blog content */
 .prose {
   max-width: none;
-  color: #0F140A;
+  color: inherit;
 }
 
 .prose p {
@@ -303,7 +303,7 @@
 
 .prose strong {
   font-weight: 700;
-  color: #0F140A;
+  color: inherit;
 }
 
 .prose em {
@@ -313,7 +313,7 @@
 .prose blockquote {
   font-weight: 500;
   font-style: italic;
-  color: #0F140A;
+  color: inherit;
   border-left-width: 0.25rem;
   border-left-color: #FFFFFF;
   quotes: "\201C""\201D""\2018""\2019";
@@ -323,7 +323,7 @@
 }
 
 .prose code {
-  color: #0F140A;
+  color: inherit;
   font-weight: 600;
   font-size: 0.875em;
   background-color: #f3f4f6;
@@ -332,7 +332,7 @@
 }
 
 .prose pre {
-  color: #0F140A;
+  color: inherit;
   background-color: #f3f4f6;
   overflow-x: auto;
   font-weight: 400;

@@ -46,7 +46,7 @@ export default function HeroV2({ store, basePath = '', firstCategorySlug = 'drin
     <div className="relative bg-[#000000] w-full overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[100vh] lg:min-h-[90vh]">
         {/* LEFT - Image Carousel */}
-        <div className="relative h-[50vh] lg:h-full overflow-hidden order-1 lg:order-1 lg:border-r border-white/5">
+        <div className="relative h-[45vh] sm:h-[50vh] lg:h-full overflow-hidden order-1 lg:order-1 lg:border-r border-white/5 pt-28 lg:pt-0">
           {images.map((src, index) => (
             <img
               key={src}
@@ -69,7 +69,7 @@ export default function HeroV2({ store, basePath = '', firstCategorySlug = 'drin
         </div>
 
         {/* RIGHT - Content Area */}
-        <div className="relative flex items-start lg:items-center justify-center lg:justify-start order-2 lg:order-2 pt-40 pb-12 lg:pt-56 lg:pb-24 bg-[#000000]">
+        <div className="relative flex items-start lg:items-center justify-center lg:justify-start order-2 lg:order-2 pt-16 pb-12 lg:pt-56 lg:pb-24 bg-[#000000]">
           {/* Decorative Glows */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] pointer-events-none overflow-hidden opacity-30 select-none">
             <div className="absolute top-[20%] right-[10%] w-96 h-96 bg-[#FF4A5D]/20 rounded-full blur-[100px]"></div>

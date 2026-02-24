@@ -106,7 +106,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
         <div className="absolute top-[-20%] left-[-10%] w-[80%] h-[80%] bg-[#93D1FD]/10 rounded-full blur-[160px]"></div>
       </div>
 
-      <article className="relative z-10 max-w-4xl mx-auto px-4 py-24 md:py-32">
+      <article className="relative z-10 max-w-4xl mx-auto px-4 pt-44 pb-24 md:pt-60 md:pb-32">
         {/* Navigation Back */}
         <Link href={`${basePath}/blog`} className="inline-flex items-center gap-4 text-white/40 hover:text-white transition-colors mb-20 font-black uppercase italic tracking-widest text-xs group">
           <div className="bg-white/5 p-4 rounded-2xl group-hover:bg-[#FF4A5D] group-hover:text-white transition-all">
@@ -162,10 +162,11 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
         {/* Content Body */}
         <div className="relative">
           <div
-            className="prose prose-invert prose-2xl max-w-none 
+            className="text-white prose prose-invert prose-2xl max-w-none 
               prose-headings:bubblo-heading prose-headings:uppercase prose-headings:italic prose-headings:font-black prose-headings:tracking-tighter prose-headings:leading-tight
-              prose-p:text-white/50 prose-p:font-bold prose-p:italic prose-p:uppercase prose-p:tracking-tighter prose-p:leading-relaxed
-              prose-strong:text-white prose-strong:font-black
+              prose-p:!text-white prose-p:font-bold prose-p:italic prose-p:uppercase prose-p:tracking-tighter prose-p:leading-relaxed
+              prose-li:!text-white prose-li:font-bold prose-li:italic prose-li:uppercase prose-li:tracking-tighter
+              prose-strong:!text-white prose-strong:font-black
               prose-a:text-[#FF4A5D] prose-a:no-underline hover:prose-a:text-[#93D1FD] transition-colors
               prose-blockquote:border-[#FF4A5D] prose-blockquote:bg-white/5 prose-blockquote:p-8 prose-blockquote:rounded-[32px] prose-blockquote:italic
               prose-img:rounded-[40px] prose-img:border prose-img:border-white/5 prose-img:shadow-2xl
@@ -177,7 +178,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
         {/* Article Footer CTA */}
         <div className="mt-32 pt-20 border-t border-white/5 text-center">
           <h3 className="text-3xl font-black text-white/20 uppercase italic bubblo-heading mb-10 tracking-widest">Ready for your fix?</h3>
-          <Link href={basePath}>
+          <Link href={`${basePath}/category/get-your-bubblo`}>
             <button className="bg-white text-black hover:bg-[#93D1FD] px-16 py-7 rounded-full font-black text-2xl transition-all shadow-3xl uppercase italic active:scale-95">
               Shop Flavours 🫧
             </button>
