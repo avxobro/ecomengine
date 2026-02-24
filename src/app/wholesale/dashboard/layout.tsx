@@ -29,7 +29,7 @@ export default async function WholesaleDashboardLayout({ children }: { children:
   }
 
   return (
-    <div className="flex h-screen bg-gray-100">
+    <div className="flex h-screen bg-[#050505]">
       <WholesaleSidebar customerName={payload.name || 'Customer'} />
       <main className="flex-1 overflow-y-auto">
         {children}
