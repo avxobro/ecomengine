@@ -99,7 +99,7 @@ export default function CustomerLoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  placeholder="your@intel.com"
+                  placeholder="your@mail.com"
                   className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#ffffff] transition-all"
                 />
               </div>

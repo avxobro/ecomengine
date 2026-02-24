@@ -79,14 +79,14 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
           </Link>
           <div className="flex items-center justify-center gap-4 mb-6">
             <Sparkles className="h-6 w-6 text-[#93D1FD] animate-pulse" />
-            <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-sm block">Secure Terminal</span>
+            <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-sm block">Secure Checkout</span>
             <Sparkles className="h-6 w-6 text-[#93D1FD] animate-pulse" />
           </div>
           <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-white mb-8 leading-none bubblo-heading uppercase italic">
             Check<span className="text-[#FF4A5D]">out</span>
           </h1>
           <p className="text-white/40 text-xl font-black tracking-widest uppercase italic max-w-2xl mx-auto">
-            {isSubscription ? 'Set up your recurring energy 🔄' : 'Secure your refreshment 🛒'}
+            {isSubscription ? 'Set up your recurring order 🔄' : 'Finalize your order 🛒'}
           </p>
         </div>
       </div>

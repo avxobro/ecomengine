@@ -72,10 +72,10 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
                 <Package className="h-12 w-12 text-[#93D1FD]" strokeWidth={3} />
               </div>
               <h1 className="text-4xl font-black text-white mb-6 uppercase italic bubblo-heading leading-tight">
-                Processing <br /><span className="text-[#93D1FD]">The Order</span>
+                Processing <br /><span className="text-[#93D1FD]">Your Order</span>
               </h1>
               <p className="text-xl text-white/40 font-bold italic tracking-tighter mb-10 leading-relaxed uppercase">
-                Payment successful! We're just locking in the final details. Check your email shortly. 🫧
+                Payment successful! We're just finalizing your order. Check your email shortly. 🫧
               </p>
               <Link href={`/${store.slug}/account/dashboard`}>
                 <button className="w-full bg-white text-black hover:bg-[#FF4A5D] hover:text-white px-8 py-5 rounded-full font-black text-lg transition-all shadow-xl uppercase italic">
@@ -96,7 +96,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
             </div>
             <h1 className="text-3xl font-black text-white mb-4 uppercase italic bubblo-heading">Order Received</h1>
             <p className="text-lg text-white/40 font-bold italic mb-10 uppercase tracking-tighter">
-              We received your request, but couldn't pull the final report. Check your inbox for the confirmation wire.
+              We received your request, but couldn't retrieve the order details. Check your inbox for the confirmation email.
             </p>
             <Link href={`/${store.slug}/account/dashboard`}>
               <button className="w-full bg-white/5 text-white hover:bg-white hover:text-black py-5 rounded-full font-black uppercase italic transition-all border border-white/10">
@@ -146,11 +146,11 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
             Order <span className="text-[#93D1FD]">Confirmed!</span>
           </h1>
           <p className="text-2xl font-black text-white/50 mb-4 uppercase italic tracking-tighter">
-            Thank you for the energy, {order.name}! 🫧
+            Thank you for your order, {order.name}! 🫧
           </p>
           <div className="bg-white/5 backdrop-blur-md px-8 py-3 rounded-full inline-block border border-white/10">
             <p className="text-sm font-black text-white uppercase italic tracking-widest">
-              Manifesto sent to <span className="text-[#FF4A5D]">{order.email}</span>
+              Confirmation sent to <span className="text-[#FF4A5D]">{order.email}</span>
             </p>
           </div>
         </div>
@@ -164,11 +164,11 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
 
             <div className="flex flex-col md:flex-row items-center justify-between mb-16 pb-12 border-b border-white/5">
               <div className="text-center md:text-left mb-8 md:mb-0">
-                <p className="text-xs font-black text-white/30 uppercase tracking-[0.4em] mb-2">Order Signal</p>
+                <p className="text-xs font-black text-white/30 uppercase tracking-[0.4em] mb-2">Order Number</p>
                 <h2 className="text-5xl md:text-6xl font-black text-white uppercase italic bubblo-heading leading-none">#{order.order_number}</h2>
               </div>
               <div className="text-center md:text-right">
-                <p className="text-xs font-black text-white/30 uppercase tracking-[0.4em] mb-2">Final Trade</p>
+                <p className="text-xs font-black text-white/30 uppercase tracking-[0.4em] mb-2">Total Amount</p>
                 <h2 className="text-5xl md:text-6xl font-black text-[#FF4A5D] uppercase italic bubblo-heading leading-none">£{parseFloat(order.total_amount).toFixed(2)}</h2>
               </div>
             </div>
@@ -178,14 +178,14 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
                 <div className="bg-black p-5 rounded-2xl">
                   <Package className="h-8 w-8 text-[#93D1FD]" strokeWidth={3} />
                 </div>
-                <h3 className="text-3xl font-black text-white uppercase italic bubblo-heading">The Next Phases</h3>
+                <h3 className="text-3xl font-black text-white uppercase italic bubblo-heading">What Happens Next</h3>
               </div>
 
               <div className="grid md:grid-cols-3 gap-8">
                 {[
-                  { step: "01", title: "Allocation", desc: "Warehouse crew is pulling your shipment right now.", color: "#FF4A5D" },
-                  { step: "02", title: "Departure", desc: "Scan details will hit your inbox on dispatch.", color: "#93D1FD" },
-                  { step: "03", title: "Landing", desc: "Arrival at your coords within 48 business hours.", color: "#FFFFFF" }
+                  { step: "01", title: "Processing", desc: "Our team is preparing your order right now.", color: "#FF4A5D" },
+                  { step: "02", title: "Shipping", desc: "Tracking details will be sent on dispatch.", color: "#93D1FD" },
+                  { step: "03", title: "Delivery", desc: "Arrival at your address within 2-3 business days.", color: "#FFFFFF" }
                 ].map((item, i) => (
                   <div key={i} className="bg-black/40 p-10 rounded-[40px] border border-white/5 hover:border-white/20 transition-all group">
                     <span className="text-3xl font-black italic bubblo-heading mb-4 block" style={{ color: item.color }}>{item.step}</span>
@@ -200,9 +200,9 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
                   <Mail className="h-10 w-10 text-white" strokeWidth={3} />
                 </div>
                 <div className="text-center md:text-left">
-                  <h4 className="text-xl font-black uppercase italic tracking-tighter mb-2">Keep An Eye On Your Screen</h4>
+                  <h4 className="text-xl font-black uppercase italic tracking-tighter mb-2">Check Your Inbox</h4>
                   <p className="font-bold italic uppercase tracking-tighter text-black/60">
-                    We've triggered a confirmation sequence to your email. Check your spam if it's missing.
+                    We've sent a confirmation email to you. Check your spam if it's missing.
                   </p>
                 </div>
               </div>

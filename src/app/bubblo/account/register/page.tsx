@@ -116,7 +116,7 @@ export default function CustomerRegisterPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  placeholder="your@intel.com"
+                  placeholder="your@email.com"
                   className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#93D1FD] transition-all"
                 />
               </div>

@@ -72,7 +72,7 @@ export default function Newsletter({ storeId }: NewsletterProps) {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="ENTER YOUR EMAIL FOR INTEL"
+            placeholder="ENTER YOUR EMAIL FOR DEALS"
             disabled={loading}
             required
             className="w-full h-18 px-8 rounded-full border border-white/5 text-white font-black italic bg-black/50 focus:outline-none focus:border-[#93D1FD] transition-all placeholder:text-white/40 uppercase tracking-widest text-lg"
