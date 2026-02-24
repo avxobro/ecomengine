@@ -61,7 +61,7 @@ export default function WholesaleAccountPage() {
                                 type="text"
                                 value={profile.name}
                                 onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-                                className="flex-1 bg-transparent text-sm text-white placeholder:text-white/15 focus:outline-none"
+                                className="flex-1 bg-transparent text-sm !text-white placeholder:text-white/15 focus:outline-none [color-scheme:dark]"
                                 placeholder="Your name"
                             />
                         </div>
@@ -74,7 +74,7 @@ export default function WholesaleAccountPage() {
                                 type="email"
                                 value={profile.email}
                                 disabled
-                                className="flex-1 bg-transparent text-sm text-white/40 focus:outline-none cursor-not-allowed"
+                                className="flex-1 bg-transparent text-sm !text-white/40 focus:outline-none cursor-not-allowed [color-scheme:dark]"
                             />
                         </div>
                         <p className="text-[11px] text-white/15 mt-1.5">Contact us to change your email address</p>
@@ -87,7 +87,7 @@ export default function WholesaleAccountPage() {
                                 type="tel"
                                 value={profile.phone}
                                 onChange={(e) => setProfile({ ...profile, phone: e.target.value })}
-                                className="flex-1 bg-transparent text-sm text-white placeholder:text-white/15 focus:outline-none"
+                                className="flex-1 bg-transparent text-sm !text-white placeholder:text-white/15 focus:outline-none [color-scheme:dark]"
                                 placeholder="Your phone number"
                             />
                         </div>
@@ -109,7 +109,7 @@ export default function WholesaleAccountPage() {
                                 type="password"
                                 value={passwords.current}
                                 onChange={(e) => setPasswords({ ...passwords, current: e.target.value })}
-                                className="flex-1 bg-transparent text-sm text-white placeholder:text-white/15 focus:outline-none"
+                                className="flex-1 bg-transparent text-sm !text-white placeholder:text-white/15 focus:outline-none [color-scheme:dark]"
                                 placeholder="••••••••"
                             />
                         </div>
@@ -122,7 +122,7 @@ export default function WholesaleAccountPage() {
                                 type="password"
                                 value={passwords.new}
                                 onChange={(e) => setPasswords({ ...passwords, new: e.target.value })}
-                                className="flex-1 bg-transparent text-sm text-white placeholder:text-white/15 focus:outline-none"
+                                className="flex-1 bg-transparent text-sm !text-white placeholder:text-white/15 focus:outline-none [color-scheme:dark]"
                                 placeholder="••••••••"
                             />
                         </div>
@@ -135,7 +135,7 @@ export default function WholesaleAccountPage() {
                                 type="password"
                                 value={passwords.confirm}
                                 onChange={(e) => setPasswords({ ...passwords, confirm: e.target.value })}
-                                className="flex-1 bg-transparent text-sm text-white placeholder:text-white/15 focus:outline-none"
+                                className="flex-1 bg-transparent text-sm !text-white placeholder:text-white/15 focus:outline-none [color-scheme:dark]"
                                 placeholder="••••••••"
                             />
                         </div>

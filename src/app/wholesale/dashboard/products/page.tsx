@@ -5,7 +5,7 @@ export default async function WholesaleProductsPage() {
     // Get all wholesale products with images
     const productsResult = await pool.query(
         `SELECT p.*, b.name as brand_name, c.name as category_name,
-            (SELECT url FROM product_images WHERE product_id = p.id ORDER BY display_order LIMIT 1) as image_url
+            (SELECT pi.url FROM product_images pi WHERE pi.product_id = p.id ORDER BY pi.display_order ASC, pi.created_at ASC LIMIT 1) as image_url
      FROM products p
      LEFT JOIN brands b ON p.brand_id = b.id
      LEFT JOIN categories c ON p.category_id = c.id
