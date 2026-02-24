@@ -286,7 +286,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
             >
               {loading ? 'Transmitting...' : (
                 <>
-                  Authorize Cycle
+                  Checkout
                   <ArrowRight className="h-8 w-8 group-hover:translate-x-3 transition-transform" strokeWidth={3} />
                 </>
               )}
