@@ -3,6 +3,8 @@ import pool from '@/lib/db';
 import { getCustomerCookie } from '@/lib/auth/cookies';
 import { verifyToken } from '@/lib/auth/jwt';
 import SubscriptionCheckoutForm from './SubscriptionCheckoutForm';
+import { Sparkles, ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
 
 interface SubscriptionCheckoutPageProps {
   params: Promise<{ planId: string }>;
@@ -59,19 +61,34 @@ export default async function SubscriptionCheckoutPage({ params }: SubscriptionC
   }
 
   return (
-    <div className="bg-[#FFFFFF] min-h-screen">
-      <div className="bg-[#FF4A5D] py-12 text-center border-b-4 border-[#0F140A]">
-        <div className="max-w-3xl mx-auto px-4">
-          <h1 className="text-5xl md:text-6xl font-black text-[#0F140A] mb-2 uppercase bubblo-heading">
-            Subscribe & Save
+    <div className="bg-[#000000] min-h-screen text-white overflow-x-hidden font-alan">
+      {/* Hero Section */}
+      <div className="relative py-24 md:py-32 overflow-hidden bg-[#000000]">
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
+          <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] bg-[#FF4A5D]/5 rounded-full blur-[120px]"></div>
+          <div className="absolute bottom-[-10%] left-[-10%] w-[60%] h-[60%] bg-[#93D1FD]/5 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
+          <Link href="/bubblo" className="inline-flex items-center gap-2 text-white/30 hover:text-white transition-colors mb-12 font-black uppercase italic tracking-widest text-xs">
+            <ArrowLeft className="h-4 w-4" />
+            Back to Shop
+          </Link>
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <Sparkles className="h-6 w-6 text-[#FF4A5D] animate-pulse" />
+            <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-sm block">Locked & Loaded</span>
+            <Sparkles className="h-6 w-6 text-[#FF4A5D] animate-pulse" />
+          </div>
+          <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-white mb-8 leading-none bubblo-heading uppercase italic">
+            Subscribe <span className="text-[#FF4A5D]">& Save</span>
           </h1>
-          <p className="text-xl font-bold text-[#0F140A]">
-            {plan.name}
+          <p className="text-white/40 text-xl font-black tracking-widest uppercase italic max-w-2xl mx-auto">
+            Get the good stuff on autopilot. 🫧
           </p>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 py-12">
+      <div className="max-w-7xl mx-auto px-4 py-12 pb-40">
         <SubscriptionCheckoutForm
           plan={plan}
           customer={customer}
@@ -80,6 +97,3 @@ export default async function SubscriptionCheckoutPage({ params }: SubscriptionC
     </div>
   );
 }
-
-
-

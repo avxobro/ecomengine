@@ -3,8 +3,8 @@ import { headers } from 'next/headers';
 import Link from 'next/link';
 import pool from '@/lib/db';
 import { Category, Store, Product } from '@/lib/types';
-import ProductGrid from '@/components/storefront/default/ProductGrid';
 import { getStoreBasePath } from '@/lib/store-utils';
+import { ArrowRight, Sparkles, BookOpen, Clock } from 'lucide-react';
 
 interface CategoryPageProps {
   params: Promise<{
@@ -120,6 +120,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     title: blog.title,
     excerpt: blog.excerpt || blog.content.substring(0, 150) + '...',
     image: blog.image_url || '/images/blog/placeholder.jpg',
+    readTime: '5 min read' // Simplified for grid
   }));
 
   // Fetch brands for this category
@@ -134,33 +135,31 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   const brands = brandsResult.rows;
 
-  // Use Bubblo-specific design
-  const BubbloProductGrid = (await import('@/components/storefront/bubblo/ProductGrid')).default;
+  // Components
   const CategoryFilters = (await import('@/components/storefront/bubblo/CategoryFilters')).default;
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#000000] min-h-screen text-white overflow-x-hidden font-alan">
       {/* Hero */}
-      <div className="relative bg-[#E8E6FF] py-16 pb-40 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-[#0F140A] mb-4 bubblo-heading leading-tight">
-            Pure Refreshment.<br className="block md:hidden" /> Proven Goodness
-          </h1>
-          <p className="text-xl text-[#0F140A] font-medium max-w-2xl mx-auto">
-            Soda, Reimagined for Your Gut
-          </p>
+      <div className="relative pt-48 pb-24 md:pt-56 md:pb-32 overflow-hidden bg-[#000000]">
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
+          <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] bg-[#FF4A5D]/5 rounded-full blur-[120px]"></div>
+          <div className="absolute bottom-[-10%] left-[-10%] w-[60%] h-[60%] bg-[#93D1FD]/5 rounded-full blur-[120px]"></div>
         </div>
 
-        {/* Decorative wave at bottom */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="white" />
-          </svg>
+        <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
+          <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-sm mb-6 block">{category.name} Collection</span>
+          <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-white mb-8 leading-none bubblo-heading uppercase italic">
+            Pure <span className="text-[#FF4A5D]">Refreshment.</span>
+          </h1>
+          <p className="text-white/40 text-xl font-black tracking-widest uppercase italic max-w-2xl mx-auto leading-tight">
+            Soda, Reimagined for Your Gut 🫧
+          </p>
         </div>
       </div>
 
-      {/* Products with Filters */}
-      <div className="bg-[#fefefe] py-16">
+      {/* Grid with Global Filters */}
+      <div className="py-20 relative z-10 border-t border-white/5">
         <div className="max-w-7xl mx-auto px-4">
           <CategoryFilters
             products={products}
@@ -173,54 +172,65 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
       {/* Blogs Section */}
       {blogPosts.length > 0 && (
-        <div className="bg-[#FFF7E5] py-20 pb-32">
-          <div className="max-w-7xl mx-auto px-4">
-            <h2 className="text-5xl font-black text-[#0F140A] mb-12 uppercase bubblo-heading text-center">The Bubblo Digest</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="py-24 md:py-40 bg-[#000000] border-t border-white/5 relative overflow-hidden">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none opacity-[0.03]">
+            <div className="absolute top-0 right-0 w-[60%] h-[60%] bg-[#FF4A5D] rounded-full blur-[160px]"></div>
+          </div>
+
+          <div className="max-w-7xl mx-auto px-4 relative z-10">
+            <div className="text-center mb-24">
+              <h2 className="text-5xl md:text-7xl font-black text-white mb-8 uppercase bubblo-heading italic">The Bubblo <span className="text-[#93D1FD]">Intel</span></h2>
+              <div className="h-2 w-24 bg-[#FF4A5D] mx-auto rounded-full"></div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
               {blogPosts.map((post) => (
                 <Link
                   key={post.id}
                   href={`${basePath}/blog/${post.slug}`}
-                  className="block bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:scale-105"
+                  className="group bg-[#1a1f14] rounded-[48px] overflow-hidden border border-white/5 hover:border-white/20 transition-all duration-500 hover:-translate-y-3 shadow-2xl"
                 >
-                  <article>
-                    {/* Article Image */}
+                  <article className="h-full flex flex-col">
                     <div className="h-48 relative overflow-hidden">
                       {post.image ? (
                         <img
                           src={post.image}
                           alt={post.title}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                         />
                       ) : (
-                        <div className="bg-gray-200 h-full flex items-center justify-center">
-                          <div className="text-center">
-                            <div className="text-4xl mb-2">✍️</div>
-                          </div>
+                        <div className="bg-black h-full flex items-center justify-center">
+                          <BookOpen className="h-10 w-10 text-white/10" />
                         </div>
                       )}
+                      <div className="absolute bottom-4 left-4">
+                        <div className="bg-black/60 backdrop-blur-md px-3 py-1 rounded-xl text-[8px] font-black uppercase text-white/60 tracking-widest flex items-center gap-2">
+                          <Clock className="h-3 w-3 text-[#93D1FD]" /> {post.readTime}
+                        </div>
+                      </div>
                     </div>
 
-                    {/* Article Content */}
-                    <div className="p-6">
-                      <h3 className="text-xl font-black text-[#0F140A] mb-3 font-alan line-clamp-2 uppercase leading-tight">
+                    <div className="p-8 flex flex-col flex-1">
+                      <h3 className="text-xl font-black text-white mb-4 uppercase italic bubblo-heading leading-tight group-hover:text-[#FF4A5D] transition-colors line-clamp-2">
                         {post.title}
                       </h3>
-
-                      <p className="text-[#0F140A] text-sm mb-4 leading-relaxed font-medium line-clamp-2">
+                      <p className="text-white/40 text-sm font-bold italic uppercase tracking-tighter line-clamp-2 mb-8">
                         {post.excerpt}
                       </p>
-
-                      <div className="flex items-center text-[#FF4A5D] font-black uppercase text-sm">
-                        Read More
-                        <svg className="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M9 5l7 7-7 7" />
-                        </svg>
+                      <div className="mt-auto flex items-center justify-between group-hover:bg-white/5 -mx-8 px-8 -mb-8 py-5 transition-colors border-t border-white/5">
+                        <span className="text-[10px] font-black uppercase tracking-widest text-white/20">Read Intel</span>
+                        <ArrowRight className="h-5 w-5 text-[#93D1FD] group-hover:translate-x-2 transition-transform" />
                       </div>
                     </div>
                   </article>
                 </Link>
               ))}
+            </div>
+
+            <div className="mt-24 text-center">
+              <Link href={`${basePath}/blog`} className="text-white/20 font-black uppercase italic tracking-[0.3em] hover:text-[#93D1FD] transition-colors">
+                View Full Library 📚
+              </Link>
             </div>
           </div>
         </div>
@@ -228,4 +238,3 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     </div>
   );
 }
-

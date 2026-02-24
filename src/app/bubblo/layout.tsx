@@ -139,7 +139,7 @@ export default async function BubbloLayout({ children }: BubbloLayoutProps) {
   // Import shared providers and components
   const { CartProvider } = await import('@/lib/cart-context');
   const { WishlistProvider } = await import('@/lib/wishlist-context');
-  const CartModal = (await import('@/components/storefront/default/CartModal')).default;
+  const CartModal = (await import('@/components/storefront/bubblo/CartModal')).default;
   const { Toaster } = await import('sonner');
 
   return (

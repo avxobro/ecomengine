@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Store } from '@/lib/types';
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 
 interface HeroProps {
   store: Store;
@@ -30,11 +30,11 @@ export default function HeroV2({ store, basePath = '', firstCategorySlug = 'drin
     '/images/hero/1-45.jpg',
   ];
 
-  // Auto-rotate images every 3 seconds
+  // Auto-rotate images every 4 seconds for a smoother feel
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
-    }, 3000);
+    }, 4000);
 
     return () => clearInterval(interval);
   }, [images.length]);
@@ -43,71 +43,85 @@ export default function HeroV2({ store, basePath = '', firstCategorySlug = 'drin
   const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
 
   return (
-    <div className="relative bg-[#FFFFFF] w-full overflow-hidden">
-      <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[100vh] lg:min-h-[80vh]">
+    <div className="relative bg-[#000000] w-full overflow-hidden">
+      <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[100vh] lg:min-h-[90vh]">
         {/* LEFT - Image Carousel */}
-        <div className="relative h-[50vh] lg:h-full overflow-hidden order-1 lg:order-1">
+        <div className="relative h-[50vh] lg:h-full overflow-hidden order-1 lg:order-1 lg:border-r border-white/5">
           {images.map((src, index) => (
             <img
               key={src}
               src={src}
               alt="Bubblo Prebiotic Sodas"
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${index === currentImageIndex ? 'opacity-100' : 'opacity-0'
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1500 ease-in-out ${index === currentImageIndex ? 'opacity-100 scale-100' : 'opacity-0 scale-110'
                 }`}
             />
           ))}
+          {/* Subtle overlay on images for consistency */}
+          <div className="absolute inset-0 bg-black/20"></div>
+
+          {/* Floating Badge on Image */}
+          <div className="absolute top-8 left-8 z-20">
+            <div className="bg-[#FF4A5D] text-white px-6 py-2 rounded-full font-black text-sm uppercase tracking-widest shadow-[0_0_30px_rgba(255,74,93,0.5)] flex items-center gap-2">
+              <Sparkles className="h-4 w-4 animate-pulse" />
+              Prebiotic Revolution
+            </div>
+          </div>
         </div>
 
-        {/* RIGHT - Content */}
-        <div className="flex items-center justify-center lg:justify-start order-2 lg:order-2 py-8 sm:py-12 lg:py-16 bg-[#E8E6FF]">
-          <div className="w-full px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 text-center lg:text-left">
-            {/* Giant Headline - Responsive Text */}
-            <h1 className="font-black text-[#0F140A] leading-[0.85] tracking-tight bubblo-heading mb-4 sm:mb-6">
-              {/* Mobile: Stack all words */}
-              <span className="block text-5xl sm:hidden">
-                <span className="block">Finally, a Soda</span>
-                <span className="block">That Loves</span>
-                <span className="block">You Back</span>
-              </span>
+        {/* RIGHT - Content Area */}
+        <div className="relative flex items-start lg:items-center justify-center lg:justify-start order-2 lg:order-2 pt-40 pb-12 lg:pt-56 lg:pb-24 bg-[#000000]">
+          {/* Decorative Glows */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] pointer-events-none overflow-hidden opacity-30 select-none">
+            <div className="absolute top-[20%] right-[10%] w-96 h-96 bg-[#FF4A5D]/20 rounded-full blur-[100px]"></div>
+            <div className="absolute bottom-[20%] left-[10%] w-96 h-96 bg-[#93D1FD]/20 rounded-full blur-[100px]"></div>
+          </div>
 
-              {/* Small screens: Two lines */}
-              <span className="hidden sm:block lg:hidden text-5xl md:text-6xl">
-                <span className="block">Finally, a Soda</span>
-                <span className="block">That Loves You Back</span>
-              </span>
-
-              {/* Large screens: One line */}
-              <span className="hidden lg:block text-6xl xl:text-7xl 2xl:text-8xl">
-                Finally, a Soda That Loves You Back
-              </span>
-            </h1>
-
-            <p className="text-lg sm:text-xl text-[#0F140A]/80 font-medium mb-6 sm:mb-8 lg:mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Infused with plant-based prebiotics and just a hint of sugar, Bubblo gives you all the fizz you crave with the digestive support you need.
-            </p>
-
-            {/* Feature Badges */}
-            <div className="mb-6 sm:mb-8 lg:mb-10 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-              <span className="bg-white text-[#0F140A] border-2 border-[#0F140A] px-4 py-2 rounded-full font-black text-sm uppercase shadow-sm">
-                Vegan Friendly
-              </span>
-              <span className="bg-white text-[#0F140A] border-2 border-[#0F140A] px-4 py-2 rounded-full font-black text-sm uppercase shadow-sm">
-                Prebiotic Power
-              </span>
-              <span className="bg-white text-[#0F140A] border-2 border-[#0F140A] px-4 py-2 rounded-full font-black text-sm uppercase shadow-sm">
-                100% Recyclable
+          <div className="relative z-10 w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24 text-center lg:text-left">
+            <div className="mb-6">
+              <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-xs sm:text-sm">
+                Bubbles With Benefits
               </span>
             </div>
 
+            {/* Giant Headline */}
+            <h1 className="font-black text-white leading-[0.9] tracking-tighter bubblo-heading mb-8">
+              <span className="block text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl 2xl:text-9xl uppercase italic">
+                Finally, a Soda<br />
+                <span className="text-[#93D1FD]">That Loves</span><br />
+                You Back
+              </span>
+            </h1>
+
+            <p className="text-lg sm:text-xl text-white/60 font-medium mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed italic border-l-4 border-[#FF4A5D] pl-6">
+              Infused with plant-based prebiotics and just a hint of sugar, Bubblo gives you all the fizz you crave with the digestive support you need.
+            </p>
+
+            {/* Feature Badges - Dark Glassmorphism */}
+            <div className="mb-12 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+              <div className="bg-white/5 backdrop-blur-md border border-white/10 px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 group hover:border-[#FF4A5D]/50 transition-all">
+                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                <span className="text-white font-black text-xs uppercase tracking-widest">Vegan Friendly</span>
+              </div>
+              <div className="bg-white/5 backdrop-blur-md border border-white/10 px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 group hover:border-[#93D1FD]/50 transition-all">
+                <div className="w-2 h-2 bg-[#93D1FD] rounded-full animate-pulse"></div>
+                <span className="text-white font-black text-xs uppercase tracking-widest">Prebiotic Power</span>
+              </div>
+              <div className="bg-white/5 backdrop-blur-md border border-white/10 px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 group hover:border-white/40 transition-all">
+                <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                <span className="text-white font-black text-xs uppercase tracking-widest">Low Sugar</span>
+              </div>
+            </div>
+
             {/* CTA Button */}
-            <Link href={link(`/category/${firstCategorySlug}`)}>
-              <Button
-                size="lg"
-                className="bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black text-lg sm:text-xl lg:text-2xl px-6 sm:px-8 lg:px-12 py-4 sm:py-6 lg:py-8 shadow-2xl hover:shadow-3xl transition-all rounded-full w-full sm:w-auto"
+            <Link href={link(`/category/${firstCategorySlug}`)} className="inline-block group">
+              <button
+                className="bg-[#FF4A5D] text-white hover:bg-[#93D1FD] hover:text-[#000000] font-black text-xl lg:text-3xl px-12 lg:px-16 py-6 lg:py-8 shadow-[0_20px_50px_-15px_rgba(255,74,93,0.5)] hover:shadow-[0_20px_50px_-15px_rgba(147,209,253,0.5)] transition-all rounded-[32px] w-full sm:w-auto overflow-hidden relative"
               >
-                Shop Flavours
-                <ArrowRight className="ml-2 sm:ml-3 h-5 sm:h-6 lg:h-8 w-5 sm:w-6 lg:w-8" />
-              </Button>
+                <div className="flex items-center justify-center gap-4 relative z-10 transition-transform group-hover:scale-105">
+                  SHOP FLAVOURS
+                  <ArrowRight className="h-6 w-6 lg:h-10 lg:w-10 stroke-[3] group-hover:translate-x-2 transition-transform" />
+                </div>
+              </button>
             </Link>
           </div>
         </div>
@@ -115,4 +129,3 @@ export default function HeroV2({ store, basePath = '', firstCategorySlug = 'drin
     </div>
   );
 }
-

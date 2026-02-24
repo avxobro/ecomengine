@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Sparkles, Mail, ArrowRight, ArrowLeft, CheckCircle } from 'lucide-react';
 
 export default function ForgotPasswordPage() {
   const storeid = 'bubblo';
@@ -41,72 +42,95 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center bg-[#FF4A5D] py-16 px-4">
-      <div className="w-full max-w-xl bg-white rounded-3xl shadow-2xl p-10">
-        <div className="text-center mb-10">
-          <h1 className="text-5xl font-black text-[#0F140A] mb-3 uppercase bubblo-heading tracking-tight">
-            Forgot Password?
+    <div className="min-h-screen bg-[#000000] text-white flex items-start justify-center pt-48 pb-24 px-4 font-alan relative overflow-x-hidden">
+      {/* Decorative Glows */}
+      <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
+        <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] bg-[#FF4A5D]/5 rounded-full blur-[120px]"></div>
+        <div className="absolute bottom-[-10%] left-[-10%] w-[60%] h-[60%] bg-[#93D1FD]/5 rounded-full blur-[120px]"></div>
+      </div>
+
+      <div className="w-full max-w-xl bg-[#1a1f14] rounded-[56px] border border-white/5 p-10 md:p-16 shadow-3xl relative z-10 overflow-hidden group">
+        <div className="absolute top-0 right-0 p-8 text-7xl opacity-[0.03] italic font-black select-none group-hover:scale-110 transition-transform duration-1000">RECOVER</div>
+
+        <div className="text-center mb-16">
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <Sparkles className="h-6 w-6 text-[#93D1FD] animate-pulse" />
+            <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-xs">Security Protocol</span>
+            <Sparkles className="h-6 w-6 text-[#93D1FD] animate-pulse" />
+          </div>
+          <h1 className="text-5xl md:text-7xl font-black text-white mb-6 uppercase italic bubblo-heading leading-none">
+            Lost <br /><span className="text-[#FF4A5D]">Access?</span>
           </h1>
-          <p className="text-xl text-gray-600 font-medium font-alan">
-            No worries! Enter your email and we'll send you a reset link 🫧
+          <p className="text-xl text-white/40 font-bold italic uppercase tracking-tighter">
+            No worries! Enter your email and we'll transmit a reset key 🫧
           </p>
         </div>
 
         {success ? (
-          <div className="space-y-6">
-            <div className="text-center p-6 bg-green-50 border-2 border-green-200 rounded-xl">
-              <p className="text-lg font-bold text-green-800 mb-2">
-                Check your email!
+          <div className="space-y-10">
+            <div className="text-center p-10 bg-[#93D1FD]/5 border border-[#93D1FD]/20 rounded-[40px] relative overflow-hidden">
+              <div className="flex justify-center mb-6">
+                <CheckCircle className="h-16 w-16 text-[#93D1FD]" strokeWidth={2.5} />
+              </div>
+              <p className="text-2xl font-black text-white uppercase italic mb-4">
+                Transmission Sent!
               </p>
-              <p className="text-base text-green-700">
-                If an account exists with that email, a password reset link has been sent.
-                The link will expire in 1 hour.
+              <p className="text-white/40 font-bold italic uppercase tracking-tighter leading-relaxed">
+                If an account exists with that email, a secure reset link has been dispatched.
+                The key will expire in 1 hour.
               </p>
             </div>
             <div className="text-center">
-              <Link 
+              <Link
                 href={`/${storeid}/account/login`}
-                className="text-[#FF4A5D] hover:text-[#0F140A] font-black underline decoration-2 underline-offset-2 transition-colors"
+                className="inline-flex items-center gap-3 text-white hover:text-[#FF4A5D] font-black uppercase italic tracking-widest text-sm transition-colors group"
               >
+                <ArrowLeft className="h-5 w-5 group-hover:-translate-x-2 transition-transform" />
                 Back to Login
               </Link>
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-10">
             <div className="space-y-3">
-              <Label htmlFor="email" className="text-lg font-black text-[#0F140A] uppercase font-alan">
-                Email
-              </Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                placeholder="your@email.com"
-                className="h-14 text-lg rounded-xl border-2 border-gray-200 focus:border-[#FFFFFF] focus:ring-[#FFFFFF] transition-all"
-              />
+              <Label htmlFor="email" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Verified Identity</Label>
+              <div className="relative">
+                <Mail className="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-white/20" />
+                <Input
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  placeholder="your@intel.com"
+                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/10 focus:border-[#FF4A5D] transition-all"
+                />
+              </div>
             </div>
 
             {error && (
-              <div className="text-base font-bold text-[#FF4A5D] bg-[#FF4A5D]/10 p-4 rounded-xl border-2 border-[#FF4A5D]">
+              <div className="text-sm font-black text-[#FF4A5D] bg-[#FF4A5D]/5 p-6 rounded-[24px] border border-[#FF4A5D]/20 uppercase italic">
                 {error}
               </div>
             )}
 
-            <Button 
-              type="submit" 
-              className="w-full h-16 text-xl font-black bg-[#FF4A5D] hover:bg-[#0F140A] text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 uppercase font-alan" 
+            <button
+              type="submit"
               disabled={loading}
+              className="w-full h-20 text-2xl font-black bg-[#FF4A5D] hover:bg-[#93D1FD] text-white hover:text-black rounded-full shadow-[0_20px_50px_-15px_rgba(255,74,93,0.4)] transition-all uppercase italic flex items-center justify-center gap-4 group active:scale-95"
             >
-              {loading ? 'Sending...' : 'Send Reset Link'}
-            </Button>
+              {loading ? 'Transmitting...' : (
+                <>
+                  Transmit Reset Key
+                  <ArrowRight className="h-6 w-6 group-hover:translate-x-2 transition-transform" strokeWidth={3} />
+                </>
+              )}
+            </button>
 
-            <div className="text-center pt-4">
-              <p className="text-base text-gray-600 font-medium">
-                Remember your password?{' '}
-                <Link href={`/${storeid}/account/login`} className="text-[#FF4A5D] hover:text-[#0F140A] font-black underline decoration-2 underline-offset-2 transition-colors">
+            <div className="text-center pt-8 border-t border-white/5">
+              <p className="text-sm text-white/40 font-bold italic uppercase tracking-tighter">
+                Remember your key?{' '}
+                <Link href={`/${storeid}/account/login`} className="text-white hover:text-[#93D1FD] font-black underline decoration-[#93D1FD] underline-offset-4 transition-all">
                   Sign in here!
                 </Link>
               </p>
@@ -117,4 +141,3 @@ export default function ForgotPasswordPage() {
     </div>
   );
 }
-

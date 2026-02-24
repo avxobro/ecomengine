@@ -4,7 +4,7 @@ import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { Product } from '@/lib/types';
 import { Button } from '@/components/ui/button';
-import { Minus, Plus, Leaf, Star, Droplet, Heart, ChevronLeft, ChevronRight, Apple } from 'lucide-react';
+import { Minus, Plus, Leaf, Star, Droplet, Heart, ChevronLeft, ChevronRight, Apple, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
 import { toast } from 'sonner';
 import {
@@ -64,6 +64,9 @@ export default function BubbloProductView({
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const { addItem } = useCart();
+
+  // Helper to create links
+  const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
 
   // Extract unique option types and their values from variants
   const variantOptions = useMemo(() => {
@@ -164,24 +167,38 @@ export default function BubbloProductView({
   };
 
   return (
-    <div className="bg-[#FFF7E5] min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 pt-12 pb-0">
-        <div className="grid grid-cols-1 lg:grid-cols-[60%_40%] gap-12 items-start">
+    <div className="bg-[#000000] min-h-screen text-white overflow-x-hidden">
+      {/* Background Decorative Glows */}
+      <div className="fixed top-0 left-0 w-full h-full pointer-events-none overflow-hidden z-0">
+        <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-[#FF4A5D]/10 rounded-full blur-[120px]"></div>
+        <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#93D1FD]/10 rounded-full blur-[120px]"></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 pt-48 pb-12 relative z-10">
+        {/* Breadcrumbs */}
+        <nav className="flex items-center gap-2 text-sm font-bold mb-8 text-white/50 uppercase tracking-widest">
+          <Link href={link('')} className="hover:text-white transition-colors">Home</Link>
+          <ChevronRight className="h-4 w-4" />
+          <Link href={link('/category/get-your-bubblo')} className="hover:text-white transition-colors">Shop</Link>
+          <ChevronRight className="h-4 w-4" />
+          <span className="text-white">{product.name}</span>
+        </nav>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
           {/* Left Column - Product Image & Thumbnails */}
-          <div className="flex flex-col">
-            {/* Main Product Image Carousel */}
-            <div className="relative group bg-white rounded-3xl overflow-hidden mb-4 aspect-square shadow-lg border-2 border-[#0F140A]/5">
+          <div className="flex flex-col space-y-6">
+            <div className="relative group bg-[#1a1f14] rounded-[40px] overflow-hidden aspect-square border border-white/10 shadow-2xl">
               {images.length > 0 ? (
                 <>
                   <div className="w-full h-full relative">
                     <img
                       src={images[selectedImageIndex].url}
                       alt={images[selectedImageIndex].alt_text || product.name}
-                      className="w-full h-full object-cover transition-opacity duration-300"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
 
-                  {/* Navigation Arrows (Only if multiple images) */}
+                  {/* Navigation Arrows */}
                   {images.length > 1 && (
                     <>
                       <button
@@ -189,7 +206,7 @@ export default function BubbloProductView({
                           e.preventDefault();
                           setSelectedImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
                         }}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-[#FF4A5D] hover:text-white text-[#0F140A] p-3 rounded-full shadow-lg transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 max-md:opacity-100"
+                        className="absolute left-6 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-[#FF4A5D] text-white p-4 rounded-full backdrop-blur-md transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 max-md:opacity-100 border border-white/10"
                         aria-label="Previous image"
                       >
                         <ChevronLeft className="h-6 w-6" strokeWidth={3} />
@@ -200,7 +217,7 @@ export default function BubbloProductView({
                           e.preventDefault();
                           setSelectedImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
                         }}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-[#FF4A5D] hover:text-white text-[#0F140A] p-3 rounded-full shadow-lg transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 max-md:opacity-100"
+                        className="absolute right-6 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-[#FF4A5D] text-white p-4 rounded-full backdrop-blur-md transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 max-md:opacity-100 border border-white/10"
                         aria-label="Next image"
                       >
                         <ChevronRight className="h-6 w-6" strokeWidth={3} />
@@ -209,10 +226,10 @@ export default function BubbloProductView({
                   )}
                 </>
               ) : (
-                <div className="text-gray-400 text-center flex items-center justify-center h-full bg-gray-50">
+                <div className="text-white/20 text-center flex items-center justify-center h-full bg-[#1a1f14]">
                   <div>
-                    <p className="text-6xl mb-4">🫧</p>
-                    <p className="font-medium bubblo-heading">No image available</p>
+                    <p className="text-8xl mb-4">🫧</p>
+                    <p className="text-xl font-black bubblo-heading uppercase">No image available</p>
                   </div>
                 </div>
               )}
@@ -220,17 +237,14 @@ export default function BubbloProductView({
 
             {/* Thumbnail Reel */}
             {images.length > 1 && (
-              <div
-                className="flex gap-2 overflow-x-auto pb-2 [&::-webkit-scrollbar]:hidden"
-                style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-              >
+              <div className="flex gap-4 overflow-x-auto py-2 scrollbar-hide">
                 {images.map((image, idx) => (
                   <button
                     key={idx}
                     onClick={() => setSelectedImageIndex(idx)}
-                    className={`flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${selectedImageIndex === idx
-                      ? 'border-[#FF4A5D] ring-2 ring-[#FF4A5D] ring-offset-2'
-                      : 'border-gray-200 hover:border-gray-400'
+                    className={`flex-shrink-0 w-24 h-24 rounded-2xl overflow-hidden border-2 transition-all duration-300 ${selectedImageIndex === idx
+                      ? 'border-[#FF4A5D] scale-105 shadow-[0_0_20px_rgba(255,74,93,0.3)]'
+                      : 'border-white/5 opacity-50 hover:opacity-100 hover:border-white/20'
                       }`}
                   >
                     <img
@@ -243,170 +257,96 @@ export default function BubbloProductView({
               </div>
             )}
 
-
+            {/* Product Trust Badges */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-6">
+              <div className="bg-[#1a1f14] p-4 rounded-2xl border border-white/5 text-center">
+                <Leaf className="h-6 w-6 text-[#93D1FD] mx-auto mb-2" />
+                <p className="text-[10px] font-black uppercase tracking-widest text-white/50">100% Vegan</p>
+              </div>
+              <div className="bg-[#1a1f14] p-4 rounded-2xl border border-white/5 text-center">
+                <Droplet className="h-6 w-6 text-[#93D1FD] mx-auto mb-2" />
+                <p className="text-[10px] font-black uppercase tracking-widest text-white/50">Low Sugar</p>
+              </div>
+              <div className="bg-[#1a1f14] p-4 rounded-2xl border border-white/5 text-center">
+                <ShieldCheck className="h-6 w-6 text-[#93D1FD] mx-auto mb-2" />
+                <p className="text-[10px] font-black uppercase tracking-widest text-white/50">Gut Health</p>
+              </div>
+              <div className="bg-[#1a1f14] p-4 rounded-2xl border border-white/5 text-center">
+                <Sparkles className="h-6 w-6 text-[#93D1FD] mx-auto mb-2" />
+                <p className="text-[10px] font-black uppercase tracking-widest text-white/50">Natural</p>
+              </div>
+            </div>
           </div>
 
           {/* Right Column - Product Details */}
-          <div>
-            {/* Product Badges */}
-            <div className="flex gap-2 mb-4">
-              <span className="bg-[#0F140A] text-white text-xs font-black px-3 py-1 rounded-full uppercase">
-                Vegan
+          <div className="flex flex-col">
+            {/* Category Tag */}
+            {product.category_name && (
+              <span className="text-[#93D1FD] font-black text-sm uppercase tracking-[0.2em] mb-4">
+                {product.category_name}
               </span>
-              <span className="bg-[#0F140A] text-white text-xs font-black px-3 py-1 rounded-full uppercase">
-                Natural Sugar
-              </span>
-              <span className="bg-[#0F140A] text-white text-xs font-black px-3 py-1 rounded-full uppercase">
-                Prebiotic
-              </span>
-            </div>
+            )}
 
             {/* Product Title */}
-            <h1 className="text-5xl font-black text-[#0F140A] mb-6 leading-tight uppercase">
+            <h1 className="text-5xl lg:text-7xl font-black text-white mb-6 leading-none uppercase bubblo-heading">
               {product.name}
             </h1>
 
             {/* Price Display */}
             {selectedVariant && (
-              <div className="mb-4">
-                <div className="flex items-center gap-3">
-                  <p className="text-4xl font-black text-[#FF4A5D]">
-                    £{basePrice.toFixed(2)}
-                  </p>
-                  {selectedVariant.compare_at_price && selectedVariant.compare_at_price > basePrice && (
-                    <div>
-                      <p className="text-xl text-gray-500 line-through">
-                        £{parseFloat(selectedVariant.compare_at_price.toString()).toFixed(2)}
-                      </p>
-                      <p className="text-sm text-green-600 font-semibold">
-                        Save £{(parseFloat(selectedVariant.compare_at_price.toString()) - basePrice).toFixed(2)}
-                      </p>
-                    </div>
-                  )}
-                </div>
+              <div className="mb-8 flex items-baseline gap-4">
+                <p className="text-5xl lg:text-6xl font-black text-[#FF4A5D] bubblo-heading">
+                  £{basePrice.toFixed(2)}
+                </p>
+                {selectedVariant.compare_at_price && selectedVariant.compare_at_price > basePrice && (
+                  <div className="flex flex-col">
+                    <p className="text-2xl text-white/30 line-through font-black">
+                      £{parseFloat(selectedVariant.compare_at_price.toString()).toFixed(2)}
+                    </p>
+                    <span className="bg-green-500/10 text-green-400 px-2 py-0.5 rounded text-[10px] font-black uppercase inline-block">
+                      Save £{(parseFloat(selectedVariant.compare_at_price.toString()) - basePrice).toFixed(2)}
+                    </span>
+                  </div>
+                )}
               </div>
             )}
 
             {/* Stock Status */}
-            <div className="mb-6">
-              {availableQuantity <= 0 && (
-                <p className="text-[#FF4A5D] font-bold">
-                  ✗ Out of Stock
-                </p>
-              )}
-            </div>
+            {availableQuantity <= 0 && (
+              <div className="mb-6 inline-flex items-center gap-2 bg-red-500/10 text-[#FF4A5D] px-4 py-2 rounded-full border border-[#FF4A5D]/20 font-black uppercase text-xs">
+                <span className="w-2 h-2 bg-[#FF4A5D] rounded-full animate-pulse"></span>
+                Temporarily Out of Stock
+              </div>
+            )}
 
             {/* Description */}
             {product.description && (
-              <div className="mb-8">
+              <div className="mb-10">
                 <div
-                  className="text-[#0F140A] leading-relaxed font-medium [&>p]:mb-4 [&>p]:mt-0 [&>ul]:mb-4 [&>ol]:mb-4 [&>li]:mb-2"
+                  className="text-white/70 leading-relaxed font-bold text-lg [&>p]:mb-4 [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:mb-4 [&>li]:mb-2"
                   dangerouslySetInnerHTML={{ __html: product.description }}
                 />
               </div>
             )}
 
-            {/* Info Accordion */}
-            <div className="mb-8">
-              <Accordion type="single" collapsible className="w-full">
-                {/* Nutrition Facts Item */}
-                <AccordionItem value="nutrition" className="border-2 border-[#0F140A]/5 rounded-2xl px-6 mb-4 bg-gray-50 overflow-hidden">
-                  <AccordionTrigger className="hover:no-underline py-4">
-                    <div className="flex items-center gap-3">
-                      <Droplet className="h-5 w-5 text-[#FF4A5D]" />
-                      <span className="text-lg font-black text-[#0F140A] uppercase">Nutrition Facts</span>
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <div className="pb-4">
-                      <p className="text-sm font-bold text-gray-500 mb-4">(per 100ml)</p>
-                      <div className="space-y-1">
-                        <div className="flex justify-between py-1 border-b border-[#0F140A]/5">
-                          <span className="font-bold text-[#0F140A]">Calories</span>
-                          <span className="font-black text-[#0F140A]">18</span>
-                        </div>
-                        <div className="flex justify-between py-1 border-b border-[#0F140A]/5">
-                          <span className="font-bold text-[#0F140A]">Fat</span>
-                          <span className="font-black text-[#0F140A]">0 grams</span>
-                        </div>
-                        <div className="flex justify-between py-1 border-b border-[#0F140A]/5 pl-4">
-                          <span className="text-[#0F140A]/60 font-bold">Saturates</span>
-                          <span className="font-bold text-[#0F140A]">0 grams</span>
-                        </div>
-                        <div className="flex justify-between py-1 border-b border-[#0F140A]/5">
-                          <span className="font-bold text-[#0F140A]">Carbohydrates</span>
-                          <span className="font-black text-[#0F140A]">4.5 grams</span>
-                        </div>
-                        <div className="flex justify-between py-1 border-b border-[#0F140A]/5 pl-4">
-                          <span className="text-[#0F140A]/60 font-bold">Sugars</span>
-                          <span className="font-bold text-[#0F140A]">4.5 grams</span>
-                        </div>
-                        <div className="flex justify-between py-1 border-b border-[#0F140A]/5">
-                          <span className="font-bold text-[#0F140A]">Fibre</span>
-                          <span className="font-black text-[#0F140A]">1.2 grams</span>
-                        </div>
-                        <div className="flex justify-between py-1 border-b border-[#0F140A]/5">
-                          <span className="font-bold text-[#0F140A]">Protein</span>
-                          <span className="font-black text-[#0F140A]">&#62; 0.1 gram</span>
-                        </div>
-                        <div className="flex justify-between py-1 border-b border-[#0F140A]/5">
-                          <span className="font-bold text-[#0F140A]">Salt</span>
-                          <span className="font-black text-[#0F140A]">Trace</span>
-                        </div>
-                        <div className="flex justify-between py-1 border-b border-[#0F140A]/5">
-                          <span className="font-bold text-[#0F140A]">Allergens</span>
-                          <span className="font-black text-[#0F140A]">None Present</span>
-                        </div>
-                        <div className="flex justify-between py-1">
-                          <span className="font-bold text-[#0F140A]">Dietary</span>
-                          <span className="font-black text-[#0F140A] text-right">Suitable for Vegetarian / Vegan / Halal / Kosher</span>
-                        </div>
-                      </div>
-                      <p className="mt-4 text-[10px] text-gray-500 leading-tight italic">
-                        * Daily values are based on a 2200 calorie diet. Your daily values may be higher or lower depending on your calorie needs.
-                      </p>
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-
-                {/* Ingredients Item */}
-                <AccordionItem value="ingredients" className="border-2 border-[#0F140A]/5 rounded-2xl px-6 bg-gray-50 overflow-hidden">
-                  <AccordionTrigger className="hover:no-underline py-4">
-                    <div className="flex items-center gap-3">
-                      <Apple className="h-5 w-5 text-[#FF4A5D]" />
-                      <span className="text-lg font-black text-[#0F140A] uppercase">Ingredients</span>
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <div className="pb-6">
-                      <p className="text-[#0F140A] leading-relaxed font-bold">
-                        Carbonated water, sugar, vegetable glycerine, fibre, acid (citric acid), flavourings (containing stabilisers (E414),(E445)), preservative (potassium sorbate, sodium benzoate), sucralose.
-                      </p>
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            </div>
-
             {/* Variant Options */}
-            {Object.entries(variantOptions).map(([optionName, values]) => {
-              const displayName = values[0]?.display_name || optionName;
+            <div className="space-y-8 mb-10">
+              {Object.entries(variantOptions).map(([optionName, values]) => {
+                const displayName = values[0]?.display_name || optionName;
 
-              // If pack_size, use button style
-              if (optionName === 'pack_size' && values.length > 1) {
                 return (
-                  <div key={optionName} className="mb-6">
-                    <label className="block text-[#0F140A] font-black mb-3 text-lg">
-                      {displayName}
+                  <div key={optionName}>
+                    <label className="block text-white/50 font-black mb-4 text-xs uppercase tracking-[0.2em]">
+                      Select {displayName}
                     </label>
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap gap-3">
                       {values.map((option) => (
                         <button
                           key={option.value}
                           onClick={() => handleOptionChange(optionName, option.value)}
-                          className={`flex-1 py-3 rounded-full font-black text-lg transition-all cursor-pointer ${selectedOptions[optionName] === option.value
-                            ? 'bg-[#FF4A5D] text-white border-2 border-[#FF4A5D]'
-                            : 'text-[#0F140A] hover:bg-gray-100 border-2 border-[#ccc]'
+                          className={`px-8 py-4 rounded-2xl font-black text-lg transition-all duration-300 shadow-xl active:scale-95 border-2 ${selectedOptions[optionName] === option.value
+                            ? 'bg-[#FF4A5D] text-white border-[#FF4A5D] shadow-[0_0_25px_rgba(255,74,93,0.3)]'
+                            : 'bg-[#1a1f14] text-white/70 border-white/10 hover:border-white/30'
                             }`}
                         >
                           {option.display_value}
@@ -415,223 +355,222 @@ export default function BubbloProductView({
                     </div>
                   </div>
                 );
-              }
-
-              // For other options, use dropdown
-              return (
-                <div key={optionName} className="mb-6">
-                  <label htmlFor={optionName} className="block text-[#0F140A] font-black mb-3 text-lg">
-                    {displayName}
-                  </label>
-                  <select
-                    id={optionName}
-                    value={selectedOptions[optionName] || ''}
-                    onChange={(e) => handleOptionChange(optionName, e.target.value)}
-                    className="w-full px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold text-lg focus:outline-none focus:ring-2 focus:ring-[#FF4A5D] bg-white"
-                  >
-                    {values.map((option) => (
-                      <option key={option.value} value={option.value}>
-                        {option.display_value}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              );
-            })}
-
-            {/* Quantity Selector */}
-            <div className="mb-6">
-              <div className="flex items-center justify-center gap-4 bg-gray-50 rounded-full py-2 px-6 w-fit mx-auto">
-                <button
-                  onClick={() => handleQuantityChange(-1)}
-                  disabled={quantity <= 1}
-                  className="bg-[#0F140A] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-white w-9 h-9 rounded-full flex items-center justify-center font-bold transition-colors cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <Minus className="h-4 w-4" />
-                </button>
-                <span className="text-xl font-black text-[#0F140A] min-w-[2.5rem] text-center">
-                  {quantity}
-                </span>
-                <button
-                  onClick={() => handleQuantityChange(1)}
-                  disabled={quantity >= availableQuantity}
-                  className="bg-[#0F140A] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-white w-9 h-9 rounded-full flex items-center justify-center font-bold transition-colors cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <Plus className="h-4 w-4" />
-                </button>
-              </div>
+              })}
             </div>
 
-            {/* CTA Buttons */}
-            <div className="space-y-3 mb-6">
-              <button
-                onClick={() => handleAddToCart(true)}
-                disabled={availableQuantity === 0 || !selectedVariant}
-                className="w-full bg-[#E8E6FF] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-[#0F140A] hover:text-white py-4 rounded-full font-black text-lg shadow-xl hover:shadow-2xl transition-all cursor-pointer disabled:cursor-not-allowed"
-              >
-                <div className="flex items-center justify-center gap-2">
-                  <span>Subscribe & Save 15%</span>
-                  <span className="text-xl">£{(subscribePrice * quantity).toFixed(2)}</span>
+            {/* Quantity Selector & ATC */}
+            <div className="space-y-6 mb-12">
+              <div className="flex flex-col sm:flex-row gap-4 items-stretch">
+                {/* Quantity */}
+                <div className="flex items-center bg-[#1a1f14] rounded-3xl border border-white/10 p-2">
+                  <button
+                    onClick={() => handleQuantityChange(-1)}
+                    disabled={quantity <= 1}
+                    className="w-14 h-14 bg-[#0F140A] text-white/50 hover:text-white hover:bg-[#FF4A5D] disabled:opacity-20 rounded-2xl flex items-center justify-center transition-all cursor-pointer"
+                  >
+                    <Minus className="h-6 w-6" strokeWidth={3} />
+                  </button>
+                  <span className="flex-1 text-center text-3xl font-black bubblo-heading min-w-[3rem]">
+                    {quantity}
+                  </span>
+                  <button
+                    onClick={() => handleQuantityChange(1)}
+                    disabled={quantity >= availableQuantity}
+                    className="w-14 h-14 bg-[#0F140A] text-white/50 hover:text-white hover:bg-[#FF4A5D] disabled:opacity-20 rounded-2xl flex items-center justify-center transition-all cursor-pointer"
+                  >
+                    <Plus className="h-6 w-6" strokeWidth={3} />
+                  </button>
                 </div>
-              </button>
 
+                {/* Primary ATC - Subscription */}
+                <button
+                  onClick={() => handleAddToCart(true)}
+                  disabled={availableQuantity === 0 || !selectedVariant}
+                  className="flex-1 bg-[#FF4A5D] hover:bg-[#93D1FD] hover:text-[#000000] text-white py-6 rounded-3xl font-black text-xl shadow-[0_15px_35px_-10px_rgba(255,74,93,0.4)] transition-all active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed group"
+                >
+                  <div className="flex flex-col items-center justify-center">
+                    <span className="uppercase tracking-widest text-sm mb-1 group-hover:text-[#000000]/70">Subscribe & Save 15%</span>
+                    <span className="bubblo-heading text-2xl">£{(subscribePrice * quantity).toFixed(2)}</span>
+                  </div>
+                </button>
+              </div>
+
+              {/* Secondary ATC - One Time */}
               <button
                 onClick={() => handleAddToCart(false)}
                 disabled={availableQuantity === 0 || !selectedVariant}
-                className="w-full bg-[#93D1FD] hover:bg-[#FF4A5D] disabled:bg-gray-300 text-[#0F140A] hover:text-white py-4 rounded-full font-black text-lg shadow-xl hover:shadow-2xl transition-all cursor-pointer disabled:cursor-not-allowed"
+                className="w-full bg-[#1a1f14] hover:bg-white hover:text-[#000000] text-white py-5 rounded-3xl font-black text-lg border border-white/10 transition-all active:scale-95 disabled:opacity-30"
               >
-                <div className="flex items-center justify-center gap-2">
-                  <span>One-Time Purchase</span>
-                  <span className="text-xl">£{(basePrice * quantity).toFixed(2)}</span>
+                <div className="flex items-center justify-center gap-4">
+                  <span className="uppercase tracking-widest text-sm">One-Time Purchase</span>
+                  <span className="bubblo-heading text-xl">£{(basePrice * quantity).toFixed(2)}</span>
                 </div>
               </button>
             </div>
 
+            {/* Info Accordion - Dark Style */}
+            <div className="space-y-4">
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="nutrition" className="border border-white/10 rounded-[32px] px-8 mb-4 bg-[#1a1f14] overflow-hidden group">
+                  <AccordionTrigger className="hover:no-underline py-6">
+                    <div className="flex items-center gap-4">
+                      <Droplet className="h-6 w-6 text-[#93D1FD]" />
+                      <span className="text-xl font-black text-white uppercase tracking-tight bubblo-heading">Nutrition Facts</span>
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <div className="pb-8">
+                      <p className="text-sm font-black text-white/30 mb-6 uppercase tracking-widest">(Per Bottle)</p>
+                      <div className="space-y-3">
+                        {[
+                          ['Calories', '20'],
+                          ['Saturates', '0g'],
+                          ['Carbs', '5g'],
+                          ['Sugars', '5g'],
+                          ['Fibre', '1.5g'],
+                          ['Protein', '0.1g'],
+                          ['Salt', 'Trace']
+                        ].map(([label, value]) => (
+                          <div key={label} className="flex justify-between py-3 border-b border-white/5">
+                            <span className="font-bold text-white/70">{label}</span>
+                            <span className="font-black text-white">{value}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <p className="mt-8 text-[11px] text-white/30 leading-relaxed italic font-medium">
+                        * Based on standard UK nutritional guidelines. Bubblo contains zero artificial sweeteners.
+                      </p>
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="ingredients" className="border border-white/10 rounded-[32px] px-8 bg-[#1a1f14] overflow-hidden group">
+                  <AccordionTrigger className="hover:no-underline py-6">
+                    <div className="flex items-center gap-4">
+                      <Apple className="h-6 w-6 text-[#93D1FD]" />
+                      <span className="text-xl font-black text-white uppercase tracking-tight bubblo-heading">The Good Stuff</span>
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <div className="pb-8">
+                      <p className="text-white/70 leading-relaxed font-bold text-lg">
+                        Carbonated reverse osmosis water, raw organic cane sugar, plant-based prebiotics, vegetable glycerine, natural fruit extracts, vitamin C, and zero artificial nasties.
+                      </p>
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </div>
+
             {/* Payment Icons */}
-            <div className="mb-20 flex justify-center">
+            <div className="mt-16 text-center">
+              <p className="text-[10px] font-black uppercase text-white/30 tracking-[0.3em] mb-4">Secure Checkout Powered By Stripe</p>
               <img
                 src="/images/content/cards.png"
                 alt="Accepted Payment Methods"
-                className="h-8 w-auto opacity-80"
+                className="h-6 w-auto opacity-30 grayscale invert mx-auto"
               />
             </div>
-
           </div>
         </div>
 
-        {/* Related Products */}
+        {/* Related Products Section - Premium Dark */}
         {relatedProducts.length > 0 && (
-          <div className="bg-[#FFF7E5] w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] pt-20 pb-16">
-            <div className="max-w-7xl mx-auto px-4 md:px-8">
-              <h2 className="text-5xl font-black text-[#0F140A] mb-10 uppercase bubblo-heading">More Bubbles with Benefits</h2>
-              {/* Mobile Carousel - Only visible on smallest screens */}
-              <div className="block sm:hidden">
-                <Carousel opts={{ align: "start", dragFree: true }} className="w-full">
-                  <CarouselContent className="-ml-4">
-                    {relatedProducts.map((relatedProduct: any) => (
-                      <CarouselItem key={relatedProduct.id} className="pl-4 basis-[85%]">
-                        <Link
-                          href={`${basePath}/${relatedProduct.slug}`}
-                          className="group block bg-white rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden"
-                        >
-                          <div className="aspect-square overflow-hidden">
-                            {relatedProduct.image_url ? (
-                              <img
-                                src={relatedProduct.image_url}
-                                alt={relatedProduct.name}
-                                className="w-full h-full object-cover"
-                              />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400 text-6xl">
-                                🫧
-                              </div>
-                            )}
-                          </div>
-                          <div className="p-6 text-center bg-white">
-                            <h3 className="font-black text-xl text-[#0F140A] mb-2 line-clamp-2 uppercase bubblo-heading">
-                              {relatedProduct.name}
-                            </h3>
-                            <p className="text-3xl font-black text-[#FF4A5D] bubblo-heading">
-                              £{parseFloat(relatedProduct.price).toFixed(2)}
-                            </p>
-                          </div>
-                        </Link>
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-                </Carousel>
+          <div className="mt-40 border-t border-white/5 pt-20">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div>
+                <span className="text-[#FF4A5D] font-black uppercase tracking-[0.3em] text-xs">Recommended</span>
+                <h2 className="text-5xl lg:text-7xl font-black text-white bubblo-heading leading-none uppercase">More Fizz, <br />More Benefits</h2>
               </div>
+              <Link
+                href={link('/category/get-your-bubblo')}
+                className="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 text-white px-8 py-4 rounded-full border border-white/10 font-black transition-all group"
+              >
+                View All Flavours
+                <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
 
-              {/* Desktop/Tablet Grid - Hidden on mobile */}
-              <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {relatedProducts.map((relatedProduct: any) => (
-                  <Link
-                    key={relatedProduct.id}
-                    href={`${basePath}/${relatedProduct.slug}`}
-                    className="group block bg-white rounded-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 overflow-hidden"
-                  >
-                    {/* Product Image - Edge to edge */}
-                    <div className="aspect-square overflow-hidden">
-                      {relatedProduct.image_url ? (
-                        <img
-                          src={relatedProduct.image_url}
-                          alt={relatedProduct.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400 text-6xl">
-                          🫧
-                        </div>
-                      )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {relatedProducts.map((relatedProduct: any) => (
+                <Link
+                  key={relatedProduct.id}
+                  href={`${basePath}/${relatedProduct.slug}`}
+                  className="group relative bg-[#1a1f14] rounded-[40px] border border-white/5 overflow-hidden transition-all duration-500 hover:border-white/20 hover:-translate-y-2 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)]"
+                >
+                  <div className="aspect-[4/5] overflow-hidden relative">
+                    {relatedProduct.image_url ? (
+                      <img
+                        src={relatedProduct.image_url}
+                        alt={relatedProduct.name}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-[#0F140A] text-6xl">🫧</div>
+                    )}
+                    {/* Hover Overlay */}
+                    <div className="absolute inset-x-0 bottom-0 p-8 bg-gradient-to-t from-[#000000] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                      <button className="w-full bg-white text-black font-black py-4 rounded-2xl uppercase tracking-widest text-sm shadow-2xl">
+                        Shop Flavour
+                      </button>
                     </div>
-
-                    {/* Product Info - Inside the card, centered */}
-                    <div className="p-6 text-center bg-white">
-                      <h3 className="font-black text-xl text-[#0F140A] mb-2 line-clamp-2 group-hover:text-[#FF4A5D] transition-colors uppercase bubblo-heading">
-                        {relatedProduct.name}
-                      </h3>
-                      <p className="text-3xl font-black text-[#FF4A5D] bubblo-heading">
-                        £{parseFloat(relatedProduct.price).toFixed(2)}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
+                  </div>
+                  <div className="p-8">
+                    <h3 className="text-xl font-black text-white mb-2 line-clamp-1 uppercase bubblo-heading group-hover:text-[#93D1FD] transition-colors text-center">
+                      {relatedProduct.name}
+                    </h3>
+                    <p className="text-3xl font-black text-[#FF4A5D] bubblo-heading text-center">
+                      £{parseFloat(relatedProduct.price).toFixed(2)}
+                    </p>
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
         )}
 
-        {/* Blogs Section */}
+        {/* Blogs Section - Modern Minimalist Dark */}
         {blogPosts && blogPosts.length > 0 && (
-          <div className="bg-[#FFF7E5] w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] py-20 pb-32">
-            <div className="max-w-7xl mx-auto px-4 md:px-8">
-              <h2 className="text-5xl font-black text-[#0F140A] mb-12 uppercase bubblo-heading text-center">The Bubblo Digest</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {blogPosts.map((post) => (
-                  <Link
-                    key={post.id}
-                    href={`${basePath}/blog/${post.slug}`}
-                    className="block bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:scale-105"
-                  >
-                    <article>
-                      {/* Article Image */}
-                      <div className="h-48 relative overflow-hidden">
-                        {post.image ? (
-                          <img
-                            src={post.image}
-                            alt={post.title}
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          <div className="bg-gray-200 h-full flex items-center justify-center">
-                            <div className="text-center">
-                              <div className="text-4xl mb-2">✍️</div>
-                            </div>
-                          </div>
-                        )}
+          <div className="mt-40">
+            <h2 className="text-5xl lg:text-7xl font-black text-white mb-16 uppercase bubblo-heading text-center italic tracking-tight">The Bubblo Digest</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+              {blogPosts.slice(0, 3).map((post) => (
+                <Link
+                  key={post.id}
+                  href={`${basePath}/blog/${post.slug}`}
+                  className="group"
+                >
+                  <article className="relative space-y-6">
+                    <div className="aspect-[16/10] rounded-[32px] overflow-hidden relative border border-white/5">
+                      {post.image ? (
+                        <img
+                          src={post.image}
+                          alt={post.title}
+                          className="w-full h-full object-cover grayscale brightness-75 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-700 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="bg-[#1a1f14] h-full flex items-center justify-center text-4xl">✍️</div>
+                      )}
+                      <div className="absolute top-6 left-6">
+                        <span className="bg-white text-black px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">Article</span>
                       </div>
+                    </div>
 
-                      {/* Article Content */}
-                      <div className="p-6">
-                        <h3 className="text-xl font-black text-[#0F140A] mb-3 font-alan line-clamp-2 uppercase leading-tight">
-                          {post.title}
-                        </h3>
-
-                        <p className="text-[#0F140A] text-sm mb-4 leading-relaxed font-medium line-clamp-2">
-                          {post.excerpt}
-                        </p>
-
-                        <div className="flex items-center text-[#FF4A5D] font-black uppercase text-sm">
-                          Read More
-                          <svg className="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M9 5l7 7-7 7" />
-                          </svg>
-                        </div>
+                    <div className="px-2">
+                      <h3 className="text-2xl font-black text-white mb-4 uppercase leading-tight group-hover:text-[#93D1FD] transition-colors">
+                        {post.title}
+                      </h3>
+                      <p className="text-white/40 text-sm font-bold leading-relaxed line-clamp-2 mb-6">
+                        {post.excerpt}
+                      </p>
+                      <div className="inline-flex items-center gap-2 text-[#FF4A5D] font-black uppercase text-xs tracking-widest group-hover:gap-4 transition-all">
+                        Read full story
+                        <ArrowRight className="h-4 w-4" />
                       </div>
-                    </article>
-                  </Link>
-                ))}
-              </div>
+                    </div>
+                  </article>
+                </Link>
+              ))}
             </div>
           </div>
         )}
@@ -639,4 +578,3 @@ export default function BubbloProductView({
     </div>
   );
 }
-

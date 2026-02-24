@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Store } from '@/lib/types';
-import { ShoppingCart, User, Heart, Menu, X, LogOut, ChevronDown } from 'lucide-react';
+import { ShoppingCart, User, Heart, Menu, X, LogOut, ChevronDown, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
 import { useCart } from '@/lib/cart-context';
@@ -23,7 +23,6 @@ interface StorefrontHeaderProps {
   basePath: string; // "" for custom domains, "/bubblo" for localhost
 }
 
-// Logout button component for mobile menu
 function LogoutButtonInMenu({ storeSlug, onClose }: { storeSlug: string; onClose: () => void }) {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -47,14 +46,14 @@ function LogoutButtonInMenu({ storeSlug, onClose }: { storeSlug: string; onClose
   };
 
   return (
-    <Button
+    <button
       onClick={handleLogout}
       disabled={loading}
-      className="w-full bg-red-600 hover:bg-red-700 text-white font-black uppercase cursor-pointer"
+      className="w-full h-16 bg-[#FF4A5D]/10 text-[#FF4A5D] hover:bg-[#FF4A5D] hover:text-white font-black uppercase italic rounded-2xl border border-[#FF4A5D]/20 transition-all flex items-center justify-center gap-3 active:scale-95"
     >
-      <LogOut className="h-5 w-5 mr-2" />
-      {loading ? 'Logging out...' : 'Logout'}
-    </Button>
+      <LogOut className="h-5 w-5" />
+      {loading ? 'Wait...' : 'Logout Sequence'}
+    </button>
   );
 }
 
@@ -63,18 +62,25 @@ export default function Header({ store, categories, brands, basePath }: Storefro
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const { itemCount, openCart } = useCart();
   const { items: wishlistItems } = useWishlist();
-  const router = useRouter();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const shopItems = [
-    { name: 'All Flavours', href: '/category/get-your-bubblo' },
-    { name: 'Strawberry Lemonade', href: '/strawberry-lemonade' },
-    { name: 'Blue Raspberry', href: '/blue-raspberry' },
-    { name: 'Classic Cola', href: '/cola-sherbet' },
-    { name: 'Mango', href: '/mango' },
-    { name: 'Orange & Passionfruit', href: '/passion-fruit' },
+    { name: 'All Flavours', href: '/category/get-your-bubblo', emoji: '🫧' },
+    { name: 'Strawberry Lemonade', href: '/strawberry-lemonade', emoji: '🍓' },
+    { name: 'Blue Raspberry', href: '/blue-raspberry', emoji: '🫐' },
+    { name: 'Classic Cola', href: '/cola-sherbet', emoji: '🥤' },
+    { name: 'Mango', href: '/mango', emoji: '🥭' },
+    { name: 'Passion Fruit', href: '/passion-fruit', emoji: '🍍' },
   ];
 
-  // Check if user is authenticated
   useEffect(() => {
     const checkAuth = async () => {
       try {
@@ -85,47 +91,48 @@ export default function Header({ store, categories, brands, basePath }: Storefro
         setIsAuthenticated(false);
       }
     };
-
     checkAuth();
-    // Re-check when mobile menu opens/closes
-    if (mobileMenuOpen) {
-      checkAuth();
-    }
+    if (mobileMenuOpen) checkAuth();
   }, [mobileMenuOpen]);
 
-  // Helper to create links - uses "/" for home on custom domains
   const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
 
   return (
-    <>
+    <div className="fixed top-0 left-0 w-full z-50 font-alan">
       <MarqueeRibbon />
-      <header className="bg-[#FF4A5D] sticky top-0 z-50 shadow-lg font-alan transition-all duration-300">
-        {/* Main Header - Contained */}
-        <div className="max-w-7xl mx-auto px-4 xl:px-8 py-5">
-          <div className="flex items-center justify-between gap-4 xl:gap-6">
-            {/* LEFT - Logo */}
-            <Link href={link('')} className="flex items-center flex-shrink-0 cursor-pointer">
+      <header
+        className={`w-full transition-all duration-500 border-b border-white/5 ${scrolled
+          ? 'bg-[#000000]/90 backdrop-blur-xl py-3 shadow-[0_20px_40px_rgba(0,0,0,0.5)]'
+          : 'bg-[#000000] py-6'
+          }`}
+      >
+        <div className="max-w-7xl mx-auto px-6 xl:px-10">
+          <div className="flex items-center justify-between gap-8">
+            {/* Logo */}
+            <Link href={link('')} className="flex-shrink-0 group">
               <img
                 src="/images/content/bubblo-black-logo.png"
                 alt="Bubblo"
-                className="h-10 xl:h-12 w-auto hover:scale-105 transition-transform brightness-0 invert"
+                className="h-8 md:h-11 w-auto brightness-0 invert transition-transform duration-500 group-hover:scale-105"
               />
             </Link>
 
-            {/* MIDDLE - Navigation Menu */}
-            <nav className="hidden xl:flex items-center gap-6 flex-1 justify-center">
+            {/* Desktop Navigation */}
+            <nav className="hidden xl:flex items-center gap-12 flex-1 justify-center">
               <DropdownMenu>
-                <DropdownMenuTrigger className="text-white hover:text-[#E8E6FF] font-black text-2xl transition-colors bubblo-heading uppercase tracking-wide cursor-pointer flex items-center gap-1 focus:outline-none">
-                  Shop <ChevronDown className="h-6 w-6" strokeWidth={3} />
+                <DropdownMenuTrigger id="shop-trigger" className="text-white hover:text-[#93D1FD] font-black text-2xl transition-all bubblo-heading uppercase tracking-widest cursor-pointer flex items-center gap-2 focus:outline-none group">
+                  Shop
+                  <ChevronDown className="h-5 w-5 transition-transform group-data-[state=open]:rotate-180" strokeWidth={4} />
                 </DropdownMenuTrigger>
-                <DropdownMenuContent className="bg-white border-4 border-[#0F140A] rounded-2xl p-2 shadow-xl min-w-[250px]">
+                <DropdownMenuContent className="bg-[#1a1f14] border border-white/10 rounded-[32px] p-3 shadow-3xl min-w-[280px] animate-in fade-in zoom-in-95 duration-200">
                   {shopItems.map((item) => (
                     <DropdownMenuItem key={item.href} asChild>
                       <Link
                         href={link(item.href)}
-                        className="w-full text-lg font-bold text-[#0F140A] hover:bg-[#E8E6FF] hover:text-[#FF4A5D] rounded-xl px-4 py-3 cursor-pointer uppercase transition-colors"
+                        className="w-full text-lg font-black text-white/60 hover:text-white hover:bg-white/5 rounded-2xl px-5 py-4 cursor-pointer uppercase transition-all flex justify-between items-center group/item"
                       >
                         {item.name}
+                        <span className="opacity-0 group-hover/item:opacity-100 transition-opacity text-xl">{item.emoji}</span>
                       </Link>
                     </DropdownMenuItem>
                   ))}
@@ -134,141 +141,120 @@ export default function Header({ store, categories, brands, basePath }: Storefro
 
               <Link
                 href={link('/why-bubblo')}
-                className="text-white hover:text-[#E8E6FF] font-black text-2xl transition-colors bubblo-heading uppercase tracking-wide cursor-pointer"
+                className="text-white hover:text-[#FF4A5D] font-black text-2xl transition-all bubblo-heading uppercase tracking-widest"
               >
                 Why Bubblo?
               </Link>
 
               <Link
                 href={link('/blog')}
-                className="text-white hover:text-[#E8E6FF] font-black text-2xl transition-colors bubblo-heading uppercase tracking-wide cursor-pointer"
+                className="text-white hover:text-[#93D1FD] font-black text-2xl transition-all bubblo-heading uppercase tracking-widest"
               >
-                Blog
-              </Link>
-
-              <Link
-                href={link('/wholesale')}
-                className="text-white hover:text-[#E8E6FF] font-black text-2xl transition-colors bubblo-heading uppercase tracking-wide cursor-pointer"
-              >
-                Wholesale
+                Journal
               </Link>
             </nav>
 
-            {/* RIGHT - Account, Favorites, Cart */}
-            <div className="flex items-center gap-1 xl:gap-2 justify-end">
-              <Link href={link('/account/dashboard')} className="cursor-pointer">
-                <Button
-                  variant="ghost"
-                  size="lg"
-                  className="bg-white text-[#FF4A5D] hover:bg-[#E8E6FF] hover:text-[#FF4A5D] rounded-[5px] p-1.5 xl:p-3 cursor-pointer"
-                  title="Account"
-                >
-                  <User className="h-7 w-7 xl:h-10 xl:w-10" strokeWidth={2} />
-                </Button>
+            {/* Desktop Utils */}
+            <div className="flex items-center gap-4 md:gap-8">
+              <Link
+                href={link('/account/dashboard')}
+                className="text-white/60 hover:text-white transition-all hover:scale-110 active:scale-90"
+              >
+                <User className="w-6 h-6 md:w-8 md:h-8" strokeWidth={2.5} />
               </Link>
 
-              <Button
-                variant="ghost"
-                size="lg"
-                className="hidden xl:flex bg-white text-[#FF4A5D] hover:bg-[#E8E6FF] hover:text-[#FF4A5D] relative rounded-[5px] p-3 cursor-pointer"
-                onClick={() => router.push(link('/account/wishlist'))}
-                title="Favorites"
+              <Link
+                href={link('/account/wishlist')}
+                className="hidden md:block text-white/60 hover:text-[#FF4A5D] transition-all hover:scale-110 active:scale-90 relative"
               >
-                <Heart className="h-10 w-10" strokeWidth={2} />
+                <Heart className="w-6 h-6 md:w-8 md:h-8" strokeWidth={2.5} />
                 {wishlistItems.length > 0 && (
-                  <span className="absolute top-0 right-0 bg-[#FF4A5D] text-white text-sm w-6 h-6 rounded-full flex items-center justify-center font-black border-2 border-[#E8E6FF]">
+                  <span className="absolute -top-1 -right-2 bg-[#FF4A5D] text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-black animate-pulse">
                     {wishlistItems.length}
                   </span>
                 )}
-              </Button>
+              </Link>
 
-              <Button
-                variant="ghost"
-                size="lg"
-                className="bg-white text-[#FF4A5D] hover:bg-[#E8E6FF] hover:text-[#FF4A5D] relative rounded-[5px] p-1.5 xl:p-3 cursor-pointer"
+              <button
                 onClick={openCart}
-                title="Cart"
+                className="text-white/60 hover:text-[#93D1FD] transition-all hover:scale-110 active:scale-90 relative cursor-pointer outline-none"
               >
-                <ShoppingCart className="h-7 w-7 xl:h-10 xl:w-10" strokeWidth={2} />
+                <ShoppingCart className="w-6 h-6 md:w-8 md:h-8" strokeWidth={2.5} />
                 {itemCount > 0 && (
-                  <span className="absolute top-0 right-0 bg-[#FF4A5D] text-white text-xs xl:text-sm w-5 h-5 xl:w-6 xl:h-6 rounded-full flex items-center justify-center font-black animate-bounce border-2 border-[#E8E6FF]">
+                  <span className="absolute -top-1 -right-2 bg-[#93D1FD] text-black text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-black">
                     {itemCount}
                   </span>
                 )}
-              </Button>
+              </button>
 
-              {/* Mobile Menu Button - Keeping original style or should I change it too? explicit request only mentioned account wishlist and cart */}
-              <Button
-                variant="ghost"
-                size="lg"
-                className="xl:hidden bg-[#E8E6FF] text-[#FF4A5D] hover:bg-white hover:text-[#FF4A5D] rounded-[5px] p-1.5 cursor-pointer"
+              <button
+                className="xl:hidden bg-[#93D1FD] text-black hover:bg-white p-2.5 rounded-xl transition-all active:scale-90"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               >
-                {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-              </Button>
+                {mobileMenuOpen ? <X className="h-7 w-7" strokeWidth={3} /> : <Menu className="h-7 w-7" strokeWidth={3} />}
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile Menu Overlay */}
         {mobileMenuOpen && (
-          <div className="xl:hidden bg-[#FFFFFF] border-t border-[#0F140A]/10 max-h-[calc(100vh-80px)] overflow-y-auto">
-            <nav className="flex flex-col px-8 py-4">
-              <div className="mb-2">
-                <p className="px-4 py-2 text-[#0F140A]/50 font-black uppercase text-sm">Shop</p>
+          <div className="xl:hidden fixed inset-0 top-[110px] bg-black z-40 animate-in slide-in-from-right duration-500 flex flex-col">
+            <div className="absolute inset-0 pointer-events-none opacity-20">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-[#FF4A5D] rounded-full blur-[100px]" />
+              <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#93D1FD] rounded-full blur-[100px]" />
+            </div>
+
+            <nav className="flex-1 overflow-y-auto px-8 py-12 relative z-10">
+              <div className="space-y-4 mb-12">
+                <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] mb-6 block">Infiltration Points</p>
                 {shopItems.map((item) => (
                   <Link
                     key={item.href}
                     href={link(item.href)}
-                    className="block px-4 py-3 text-[#0F140A] hover:bg-[#E8E6FF] hover:text-[#FF4A5D] rounded-lg font-black bubblo-heading uppercase cursor-pointer"
+                    className="flex items-center justify-between py-5 border-b border-white/5 text-4xl font-black text-white hover:text-[#93D1FD] transition-colors uppercase italic bubblo-heading"
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {item.name}
+                    <span className="text-2xl">{item.emoji}</span>
                   </Link>
                 ))}
               </div>
 
-              <div className="h-px bg-[#0F140A]/10 my-2" />
+              <div className="space-y-6 pt-12">
+                <Link
+                  href={link('/why-bubblo')}
+                  className="block text-2xl font-black text-white/60 hover:text-white uppercase transition-colors italic"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Why Bubblo?
+                </Link>
+                <Link
+                  href={link('/blog')}
+                  className="block text-2xl font-black text-white/60 hover:text-white uppercase transition-colors italic"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Journal
+                </Link>
+                <Link
+                  href={link('/wholesale')}
+                  className="block text-2xl font-black text-white/60 hover:text-white uppercase transition-colors italic"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Wholesale
+                </Link>
+              </div>
 
-              <Link
-                href={link('/why-bubblo')}
-                className="px-4 py-3 text-[#0F140A] hover:bg-[#E8E6FF] hover:text-[#FF4A5D] rounded-lg font-black bubblo-heading uppercase cursor-pointer"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Why Bubblo?
-              </Link>
-
-              <Link
-                href={link('/blog')}
-                className="px-4 py-3 text-[#0F140A] hover:bg-[#E8E6FF] hover:text-[#FF4A5D] rounded-lg font-black bubblo-heading uppercase cursor-pointer"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Blog
-              </Link>
-
-              <Link
-                href={link('/wholesale')}
-                className="px-4 py-3 text-[#0F140A] hover:bg-[#E8E6FF] hover:text-[#FF4A5D] rounded-lg font-black bubblo-heading uppercase cursor-pointer"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Wholesale
-              </Link>
-
-              {/* Sign In/Register or Logout */}
-              <div className="border-t border-[#0F140A]/10 mt-4 pt-4">
+              <div className="mt-20 pt-10 border-t border-white/10">
                 {isAuthenticated ? (
                   <LogoutButtonInMenu storeSlug={store.slug} onClose={() => setMobileMenuOpen(false)} />
                 ) : (
-                  <div className="flex gap-2">
-                    <Link href={link('/account/login')} className="flex-1 cursor-pointer" onClick={() => setMobileMenuOpen(false)}>
-                      <Button className="w-full bg-[#0F140A] text-white hover:bg-[#E8E6FF] hover:text-[#FF4A5D] font-black cursor-pointer">
-                        Sign In
-                      </Button>
+                  <div className="grid grid-cols-2 gap-4">
+                    <Link href={link('/account/login')} className="block" onClick={() => setMobileMenuOpen(false)}>
+                      <button className="w-full h-18 bg-white text-black font-black uppercase italic rounded-2xl transition-all active:scale-95">Sign In</button>
                     </Link>
-                    <Link href={link('/account/register')} className="flex-1 cursor-pointer" onClick={() => setMobileMenuOpen(false)}>
-                      <Button className="w-full bg-[#FF4A5D] text-white hover:bg-[#E8E6FF] hover:text-[#FF4A5D] font-black cursor-pointer">
-                        Register
-                      </Button>
+                    <Link href={link('/account/register')} className="block" onClick={() => setMobileMenuOpen(false)}>
+                      <button className="w-full h-18 bg-[#FF4A5D] text-white font-black uppercase italic rounded-2xl transition-all active:scale-95">Register</button>
                     </Link>
                   </div>
                 )}
@@ -277,7 +263,8 @@ export default function Header({ store, categories, brands, basePath }: Storefro
           </div>
         )}
       </header>
-    </>
+      {/* Spacer to prevent layout jump */}
+      <div className={`${scrolled ? 'h-[1px]' : 'h-0'}`}></div>
+    </div>
   );
 }
-

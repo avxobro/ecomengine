@@ -46,7 +46,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
 
             {/* Customer Service */}
             <div>
-              <h4 className="text-lg font-black mb-4 text-white">Help & Support</h4>
+              <h4 className="text-lg font-black mb-4 text-white">INFO</h4>
               <ul className="space-y-3">
                 <li>
                   <Link href={link('/shipping')} className="text-white hover:text-[#FF4A5D] transition-colors font-medium">

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface NewsletterProps {
@@ -36,7 +36,7 @@ export default function Newsletter({ storeId }: NewsletterProps) {
     e.preventDefault();
 
     if (!email || !email.includes('@')) {
-      toast.error('Please enter a valid email address');
+      toast.error('Mission Failed: Invalid Email Signature');
       return;
     }
 
@@ -52,49 +52,41 @@ export default function Newsletter({ storeId }: NewsletterProps) {
       const data = await response.json();
 
       if (response.ok) {
-        toast.success(data.message || 'Successfully subscribed! 🎉');
+        toast.success(data.message || 'Transmission Successful! 🎉');
         setEmail('');
       } else {
-        toast.error(data.error || 'Failed to subscribe');
+        toast.error(data.error || 'Transmission Blocked');
       }
     } catch (error) {
-      toast.error('Something went wrong. Please try again.');
+      toast.error('System Interference. Try again.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="bg-[#e8e6ff] py-20">
-      <div className="max-w-4xl mx-auto px-4 text-center">
-        <div className="text-6xl mb-6">🎉</div>
-        <h2 className="text-5xl text-[#0F140A] mb-6 bubblo-heading uppercase">
-          GET A DISCOUNT CODE
-        </h2>
-        <p className="text-xl text-[#0F140A] mb-8 font-bold font-alan">
-          Get the latest discounts and offers delivered to your inbox
-        </p>
-        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 max-w-2xl mx-auto">
+    <div className="w-full">
+      <form onSubmit={handleSubmit} className="relative flex flex-col sm:flex-row gap-4">
+        <div className="relative flex-1 group">
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your email"
+            placeholder="ENTER YOUR EMAIL FOR INTEL"
             disabled={loading}
             required
-            className="flex-1 px-6 py-4 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:outline-none focus:ring-2 focus:ring-[#FF4A5D] disabled:opacity-50"
+            className="w-full h-18 px-8 rounded-full border border-white/5 text-white font-black italic bg-black/50 focus:outline-none focus:border-[#93D1FD] transition-all placeholder:text-white/40 uppercase tracking-widest text-lg"
           />
-          <button
-            type="submit"
-            disabled={loading}
-            className="bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black px-8 py-6 rounded-full shadow-xl hover:shadow-2xl transition-all uppercase disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center"
-          >
-            {loading ? 'Subscribing...' : 'Subscribe'}
-            {!loading && <ArrowRight className="ml-2 h-5 w-5" />}
-          </button>
-        </form>
-      </div>
+        </div>
+        <button
+          type="submit"
+          disabled={loading}
+          className="h-18 bg-[#FF4A5D] text-white hover:bg-[#93D1FD] hover:text-black font-black px-12 rounded-full shadow-[0_15px_35px_-10px_rgba(255,74,93,0.4)] transition-all uppercase italic disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center gap-4 group active:scale-95 text-lg whitespace-nowrap"
+        >
+          {loading ? 'Transmitting...' : 'Initialize Access'}
+          {!loading && <ArrowRight className="h-6 w-6 group-hover:translate-x-2 transition-transform" strokeWidth={3} />}
+        </button>
+      </form>
     </div>
   );
 }
-

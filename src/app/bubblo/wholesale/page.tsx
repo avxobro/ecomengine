@@ -1,8 +1,9 @@
 import { notFound } from 'next/navigation';
 import pool from '@/lib/db';
 import { Store } from '@/lib/types';
-import { Package, TrendingUp, Users, Truck, CheckCircle, ArrowRight, Building2, Store as StoreIcon } from 'lucide-react';
+import { Package, TrendingUp, Users, Truck, CheckCircle, ArrowRight, Building2, Store as StoreIcon, Star, Sparkles, Globe } from 'lucide-react';
 import WholesaleForm from '@/components/storefront/bubblo/WholesaleForm';
+import Link from 'next/link';
 
 export async function generateMetadata() {
   const storeResult = await pool.query(
@@ -35,247 +36,135 @@ export default async function WholesalePage() {
   const store: Store = storeResult.rows[0];
 
   return (
-    <div className="bg-[#FFF7E5]">
+    <div className="bg-[#000000] min-h-screen text-white overflow-x-hidden font-alan">
       {/* Hero Section */}
-      <div className="relative bg-[#E8E6FF] py-24 overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-          <h1 className="text-6xl md:text-7xl font-black text-[#0F140A] mb-6 leading-tight bubblo-heading">
-            Stock Bubblo in Your Venue
-          </h1>
+      <div className="relative pt-48 pb-24 md:pt-56 md:pb-32 overflow-hidden bg-[#000000]">
+        {/* Cinematic Backdrop */}
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
+          <div className="absolute top-[-20%] right-[-10%] w-[70%] h-[70%] bg-[#FF4A5D]/10 rounded-full blur-[140px]"></div>
+          <div className="absolute bottom-[-20%] left-[-10%] w-[70%] h-[70%] bg-[#93D1FD]/10 rounded-full blur-[140px]"></div>
+        </div>
 
-          <p className="text-2xl text-[#0F140A] font-bold leading-relaxed bubblo-font mb-8">
+        <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
+          <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-sm mb-6 block">Partnerships</span>
+          <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-white mb-8 leading-none bubblo-heading uppercase italic">
+            Stock <span className="text-[#FF4A5D]">Bubblo</span>
+          </h1>
+          <p className="text-xl md:text-3xl text-white/50 font-black uppercase tracking-widest italic max-w-3xl mx-auto leading-tight mb-12">
             Join the prebiotic revolution. Partner with the UK's fastest-growing gut-healthy soda brand.
           </p>
 
-          <a
-            href="#enquiry-form"
-            className="inline-flex items-center justify-center bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black text-xl px-12 py-8 shadow-2xl hover:shadow-3xl transition-all rounded-lg uppercase mb-12"
-          >
-            Get Started
-            <ArrowRight className="ml-3 h-6 w-6" />
-          </a>
-        </div>
-
-        {/* Decorative wave at bottom */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="#FFF7E5" />
-          </svg>
-        </div>
-      </div>
-
-      {/* Why Partner With Us */}
-      <div className="py-20">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-5xl font-black text-[#0F140A] mb-4 bubblo-heading">
-              Why Partner With Bubblo?
-            </h2>
-            <p className="text-xl text-[#0F140A] font-bold bubblo-font">
-              We're not just another beverage brand
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="bg-[#FFF] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-                <TrendingUp className="h-12 w-12 text-[#0F140A]" />
-              </div>
-              <h3 className="text-2xl font-black text-[#0F140A] mb-3 bubblo-font">High Margins</h3>
-              <p className="text-[#0F140A] font-medium leading-relaxed">
-                Competitive wholesale pricing with excellent profit margins for your business.
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="bg-[#FFF] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Package className="h-12 w-12 text-[#0F140A]" />
-              </div>
-              <h3 className="text-2xl font-black text-[#0F140A] mb-3 bubblo-font">Flexible Ordering</h3>
-              <p className="text-[#0F140A] font-medium leading-relaxed">
-                Order as little or as much as you need. No minimum order requirements.
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="bg-[#FFF] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Users className="h-12 w-12 text-[#0F140A]" />
-              </div>
-              <h3 className="text-2xl font-black text-[#0F140A] mb-3 bubblo-font">Growing Demand</h3>
-              <p className="text-[#0F140A] font-medium leading-relaxed">
-                Customers are actively seeking healthier beverage options. Give them what they want.
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="bg-[#FFF] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Truck className="h-12 w-12 text-[#0F140A]" />
-              </div>
-              <h3 className="text-2xl font-black text-[#0F140A] mb-3 bubblo-font">Fast Delivery</h3>
-              <p className="text-[#0F140A] font-medium leading-relaxed">
-                Quick turnaround times with reliable UK-wide delivery to keep your shelves stocked.
-              </p>
-            </div>
+          <div className="flex flex-col sm:flex-row gap-6 justify-center">
+            <a
+              href="#enquiry-form"
+              className="inline-flex items-center justify-center bg-[#FF4A5D] text-white hover:bg-[#93D1FD] hover:text-black font-black text-2xl px-16 py-8 shadow-[0_20px_60px_-15px_rgba(255,74,93,0.5)] transition-all rounded-full uppercase italic group active:scale-95"
+            >
+              Get Started
+              <ArrowRight className="ml-4 h-8 w-8 group-hover:translate-x-2 transition-transform" strokeWidth={3} />
+            </a>
           </div>
         </div>
       </div>
 
-      {/* Perfect For Section */}
-      <div className="py-20">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-5xl font-black text-[#0F140A] mb-4 bubblo-heading">
-              Perfect For
-            </h2>
+      {/* Why Partner With Us - Triple Values */}
+      <div className="py-24 md:py-40 bg-[#000000] relative border-t border-white/5">
+        <div className="max-w-7xl mx-auto px-4 relative z-10">
+          <div className="text-center mb-24 md:mb-32">
+            <h2 className="text-4xl md:text-7xl font-black text-white mb-8 bubblo-heading uppercase italic leading-none">Why Partner <br /><span className="text-[#93D1FD]">With Us?</span></h2>
+            <div className="w-24 h-2 bg-[#FF4A5D] mx-auto rounded-full mb-8"></div>
+            <p className="text-white/30 text-xl font-black uppercase italic tracking-widest">More than just a beverage brand.</p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-[#FFF] rounded-3xl p-8 shadow-xl hover:scale-105 transition-transform">
-              <div className="text-6xl mb-6 text-center">🏪</div>
-              <h3 className="text-2xl font-black text-[#0F140A] mb-3 text-center bubblo-font">Retail Stores</h3>
-              <ul className="space-y-2">
-                <li className="flex items-start gap-2">
-                  <CheckCircle className="h-5 w-5 text-[#FF4A5D] mt-1 flex-shrink-0" />
-                  <span className="text-[#0F140A] font-medium">Convenience stores</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle className="h-5 w-5 text-[#FF4A5D] mt-1 flex-shrink-0" />
-                  <span className="text-[#0F140A] font-medium">Health food shops</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle className="h-5 w-5 text-[#FF4A5D] mt-1 flex-shrink-0" />
-                  <span className="text-[#0F140A] font-medium">Supermarkets</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle className="h-5 w-5 text-[#FF4A5D] mt-1 flex-shrink-0" />
-                  <span className="text-[#0F140A] font-medium">Independent retailers</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="bg-[#FFF] rounded-3xl p-8 shadow-xl hover:scale-105 transition-transform">
-              <div className="text-6xl mb-6 text-center">☕</div>
-              <h3 className="text-2xl font-black text-[#0F140A] mb-3 text-center bubblo-font">Cafés & Restaurants</h3>
-              <ul className="space-y-2">
-                <li className="flex items-start gap-2">
-                  <CheckCircle className="h-5 w-5 text-[#FF4A5D] mt-1 flex-shrink-0" />
-                  <span className="text-[#0F140A] font-medium">Coffee shops</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle className="h-5 w-5 text-[#FF4A5D] mt-1 flex-shrink-0" />
-                  <span className="text-[#0F140A] font-medium">Restaurants</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle className="h-5 w-5 text-[#FF4A5D] mt-1 flex-shrink-0" />
-                  <span className="text-[#0F140A] font-medium">Juice bars</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle className="h-5 w-5 text-[#FF4A5D] mt-1 flex-shrink-0" />
-                  <span className="text-[#0F140A] font-medium">Food trucks</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="bg-[#FFF] rounded-3xl p-8 shadow-xl hover:scale-105 transition-transform">
-              <div className="text-6xl mb-6 text-center">🏋️</div>
-              <h3 className="text-2xl font-black text-[#0F140A] mb-3 text-center bubblo-font">Fitness & Wellness</h3>
-              <ul className="space-y-2">
-                <li className="flex items-start gap-2">
-                  <CheckCircle className="h-5 w-5 text-[#FF4A5D] mt-1 flex-shrink-0" />
-                  <span className="text-[#0F140A] font-medium">Gyms & studios</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle className="h-5 w-5 text-[#FF4A5D] mt-1 flex-shrink-0" />
-                  <span className="text-[#0F140A] font-medium">Yoga studios</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle className="h-5 w-5 text-[#FF4A5D] mt-1 flex-shrink-0" />
-                  <span className="text-[#0F140A] font-medium">Wellness centers</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle className="h-5 w-5 text-[#FF4A5D] mt-1 flex-shrink-0" />
-                  <span className="text-[#0F140A] font-medium">Spas</span>
-                </li>
-              </ul>
-            </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+            {[
+              { icon: TrendingUp, color: "#FF4A5D", title: "High Margins", desc: "Competitive wholesale pricing with excellent profit margins built in." },
+              { icon: Package, color: "#93D1FD", title: "Flex Ordering", desc: "Order as little or as much as you need. No insane minimums." },
+              { icon: Users, color: "#FFFFFF", title: "Huge Demand", desc: "Customers are actively seeking healthy vibes. Catch the wave." },
+              { icon: Globe, color: "#FF4A5D", title: "Fast Delivery", desc: "Quick turnaround times with reliable UK-wide pallet delivery." }
+            ].map((item, i) => (
+              <div key={i} className="group bg-[#1a1f14] border border-white/5 rounded-[48px] p-12 hover:border-white/20 transition-all duration-500 hover:-translate-y-3">
+                <div className="bg-[#000000] w-20 h-20 rounded-3xl flex items-center justify-center mb-10 shadow-2xl group-hover:scale-110 transition-transform">
+                  <item.icon className="h-10 w-10" style={{ color: item.color }} strokeWidth={3} />
+                </div>
+                <h3 className="text-2xl font-black text-white mb-6 uppercase italic bubblo-heading leading-tight">{item.title}</h3>
+                <p className="text-white/40 font-bold italic leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* What You Get */}
-      <div className="py-20">
-        <div className="max-w-5xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-5xl font-black text-[#0F140A] mb-4 bubblo-heading">
-              What You Get
-            </h2>
+      {/* Perfect For Grid */}
+      <div className="py-24 md:py-40 bg-[#000000] border-t border-white/5">
+        <div className="max-w-7xl mx-auto px-4 text-center">
+          <h2 className="text-5xl md:text-8xl font-black text-white mb-24 bubblo-heading uppercase italic">Perfect <span className="text-[#FF4A5D]">For</span></h2>
+          <div className="grid md:grid-cols-3 gap-10">
+            {[
+              { emoji: "🏪", title: "Retail Stores", items: ["Convenience stores", "Health shops", "Independent retailers"] },
+              { emoji: "☕", title: "Cafés", items: ["Coffee bars", "Healthy eateries", "Juice bars"] },
+              { emoji: "🏋️", title: "Wellness", items: ["Gyms & studios", "Yoga centers", "Corporate offices"] }
+            ].map((cat, i) => (
+              <div key={i} className="bg-[#1a1f14] border border-white/5 rounded-[48px] p-12 shadow-2xl group hover:border-[#FF4A5D]/30 transition-all relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-8 text-8xl opacity-10 font-bold select-none group-hover:scale-125 transition-transform duration-1000">{cat.emoji}</div>
+                <div className="relative z-10 text-left">
+                  <h3 className="text-3xl font-black text-white mb-10 uppercase italic bubblo-heading">{cat.title}</h3>
+                  <ul className="space-y-4">
+                    {cat.items.map((item, j) => (
+                      <li key={j} className="flex items-center gap-4">
+                        <CheckCircle className="h-5 w-5 text-[#FF4A5D]" strokeWidth={3} />
+                        <span className="text-white/50 font-black uppercase text-sm tracking-tighter italic">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
           </div>
+        </div>
+      </div>
 
-          <div className="bg-[#FFF] rounded-3xl p-12 shadow-2xl">
-            <div className="grid md:grid-cols-2 gap-8">
+      {/* Benefit Deep Dive */}
+      <div className="py-24 md:py-40 bg-[#000000] border-t border-white/5 relative overflow-hidden">
+        <div className="max-w-5xl mx-auto px-4 relative z-10">
+          <div className="bg-[#1a1f14] rounded-[60px] p-12 md:p-20 border border-white/5 relative overflow-hidden shadow-3xl">
+            <div className="absolute top-0 right-0 p-12 text-9xl opacity-[0.02] font-black italic select-none">WIN</div>
+            <div className="grid md:grid-cols-2 gap-20">
               <div>
-                <h3 className="text-2xl font-black text-[#0F140A] mb-6 bubblo-font">Partnership Benefits</h3>
-                <ul className="space-y-4">
-                  <li className="flex items-start gap-3">
-                    <div className="bg-white rounded-full p-2 mt-1">
-                      <CheckCircle className="h-5 w-5 text-[#0F140A]" />
-                    </div>
-                    <div>
-                      <p className="font-bold text-[#0F140A]">Marketing Materials</p>
-                      <p className="text-sm text-[#0F140A]">Free point-of-sale displays, posters, and shelf talkers</p>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <div className="bg-white rounded-full p-2 mt-1">
-                      <CheckCircle className="h-5 w-5 text-[#0F140A]" />
-                    </div>
-                    <div>
-                      <p className="font-bold text-[#0F140A]">Dedicated Support</p>
-                      <p className="text-sm text-[#0F140A]">Your own account manager to help you succeed</p>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <div className="bg-white rounded-full p-2 mt-1">
-                      <CheckCircle className="h-5 w-5 text-[#0F140A]" />
-                    </div>
-                    <div>
-                      <p className="font-bold text-[#0F140A]">Social Media Features</p>
-                      <p className="text-sm text-[#0F140A]">We'll feature your venue on our social channels</p>
-                    </div>
-                  </li>
+                <div className="bg-black w-20 h-20 rounded-3xl flex items-center justify-center mb-10">
+                  <Sparkles className="h-10 w-10 text-[#FF4A5D]" />
+                </div>
+                <h3 className="text-3xl font-black text-white mb-8 uppercase italic bubblo-heading leading-tight">Growth Support</h3>
+                <ul className="space-y-6">
+                  {[
+                    "Free Branding & POS Kits",
+                    "Dedicated Account Manager",
+                    "Social Media Spotlight"
+                  ].map((text, i) => (
+                    <li key={i} className="flex items-center gap-4 font-black uppercase italic tracking-tighter text-white/50">
+                      <div className="w-2 h-2 rounded-full bg-[#FF4A5D]"></div>
+                      {text}
+                    </li>
+                  ))}
                 </ul>
               </div>
-
               <div>
-                <h3 className="text-2xl font-black text-[#0F140A] mb-6 bubblo-font">Product Range</h3>
-                <ul className="space-y-4">
-                  <li className="flex items-start gap-3">
-                    <div className="bg-white rounded-full p-2 mt-1">
-                      <StoreIcon className="h-5 w-5 text-[#0F140A]" />
-                    </div>
-                    <div>
-                      <p className="font-bold text-[#0F140A]">5 Delicious Flavours</p>
-                      <p className="text-sm text-[#0F140A]">Strawberry, Mango, Blue Raspberry, Passion Fruit & more</p>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <div className="bg-white rounded-full p-2 mt-1">
-                      <Package className="h-5 w-5 text-[#0F140A]" />
-                    </div>
-                    <div>
-                      <p className="font-bold text-[#0F140A]">Multiple Pack Sizes</p>
-                      <p className="text-sm text-[#0F140A]">4-packs and 12-packs available</p>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <div className="bg-white rounded-full p-2 mt-1">
-                      <CheckCircle className="h-5 w-5 text-[#0F140A]" />
-                    </div>
-                    <div>
-                      <p className="font-bold text-[#0F140A]">Long Shelf Life</p>
-                      <p className="text-sm text-[#0F140A]">12-month shelf life for optimal stock management</p>
-                    </div>
-                  </li>
+                <div className="bg-black w-20 h-20 rounded-3xl flex items-center justify-center mb-10">
+                  <Star className="h-10 w-10 text-[#93D1FD]" />
+                </div>
+                <h3 className="text-3xl font-black text-white mb-8 uppercase italic bubblo-heading leading-tight">The Inventory</h3>
+                <ul className="space-y-6">
+                  {[
+                    "5 Massive Flavours",
+                    "Multiple Pack Sizes",
+                    "12-Month Shelf Life"
+                  ].map((text, i) => (
+                    <li key={i} className="flex items-center gap-4 font-black uppercase italic tracking-tighter text-white/50">
+                      <div className="w-2 h-2 rounded-full bg-[#93D1FD]"></div>
+                      {text}
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -283,22 +172,28 @@ export default async function WholesalePage() {
         </div>
       </div>
 
-      {/* Enquiry Form */}
-      <div id="enquiry-form" className="py-20">
-        <div className="max-w-3xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-5xl font-black text-[#0F140A] mb-4 bubblo-heading">
-              Get Started Today
-            </h2>
-            <p className="text-xl text-[#0F140A] font-bold bubblo-font">
-              Fill in the form below and we'll be in touch within 24 hours
-            </p>
-          </div>
+      {/* Enquiry Form Area */}
+      <div id="enquiry-form" className="py-24 md:py-40 bg-[#000000] relative">
+        <div className="max-w-4xl mx-auto px-4 relative z-10 text-center">
+          <h2 className="text-4xl md:text-7xl font-black text-white mb-8 bubblo-heading uppercase italic">Initiate <span className="text-[#FF4A5D]">Partnership</span></h2>
+          <p className="text-white/30 text-xl font-black uppercase italic tracking-widest mb-20 max-w-2xl mx-auto">Fill in the grid below and we'll be in touch within 24 hours.</p>
 
-          <WholesaleForm storeSlug="bubblo" />
+          <div className="bg-[#1a1f14] p-10 md:p-16 rounded-[60px] border border-white/5 shadow-3xl text-left">
+            <WholesaleForm storeSlug="bubblo" />
+          </div>
         </div>
+      </div>
+
+      {/* Final Bottom CTA */}
+      <div className="pb-32 text-center relative z-10">
+        <Link
+          href="/bubblo"
+          className="inline-flex bg-white text-black hover:bg-[#93D1FD] px-16 py-8 rounded-full font-black text-2xl shadow-3xl transition-all flex items-center justify-center gap-6 group active:scale-95 uppercase italic"
+        >
+          Back Home 🫧
+          <ArrowRight className="h-8 w-8 group-hover:translate-x-2 transition-transform" strokeWidth={4} />
+        </Link>
       </div>
     </div>
   );
 }
-

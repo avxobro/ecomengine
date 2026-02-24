@@ -4,8 +4,7 @@ import pool from '@/lib/db';
 import { Store } from '@/lib/types';
 import { getStoreBasePath } from '@/lib/store-utils';
 import Link from 'next/link';
-import { Sparkles, Heart, Leaf, Zap, CheckCircle, ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Sparkles, Heart, Leaf, Zap, CheckCircle, ArrowRight, ShieldCheck, Droplet, Star, XCircle } from 'lucide-react';
 
 export async function generateMetadata() {
   const storeResult = await pool.query(
@@ -55,229 +54,183 @@ export default async function WhyBubbloPage() {
   const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
 
   return (
-    <div className="bg-[#FFF7E5]">
+    <div className="bg-[#000000] min-h-screen text-white overflow-x-hidden font-alan">
       {/* Hero Section */}
-      <div className="relative bg-[#E8E6FF] py-20 overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-          <h1 className="text-6xl md:text-7xl font-black text-[#0F140A] mb-6 leading-tight">
-            Why Bubblo?
-          </h1>
+      <div className="relative pt-48 pb-24 md:pt-56 md:pb-32 overflow-hidden bg-[#000000]">
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
+          <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] bg-[#FF4A5D]/5 rounded-full blur-[120px]"></div>
+          <div className="absolute bottom-[-10%] left-[-10%] w-[60%] h-[60%] bg-[#93D1FD]/5 rounded-full blur-[120px]"></div>
         </div>
 
-        {/* Decorative wave at bottom */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V120Z" fill="#FFF7E5" />
-          </svg>
+        <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
+          <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-sm mb-6 block">The Revolution</span>
+          <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-white mb-8 leading-none bubblo-heading uppercase italic">
+            Why <span className="text-[#FF4A5D]">Bubblo?</span>
+          </h1>
+          <p className="text-white/40 text-xl font-black tracking-widest uppercase italic max-w-2xl mx-auto leading-tight">
+            Finally, a soda that actually loves you back. 🤝
+          </p>
         </div>
       </div>
 
       {/* The Problem Section */}
-      <div className="py-20">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+      <div className="py-24 md:py-40 relative border-t border-white/5">
+        <div className="max-w-7xl mx-auto px-4 relative z-10">
+          <div className="grid lg:grid-cols-2 gap-20 items-center">
             <div>
-              <h2 className="text-5xl font-black text-[#0F140A] mb-6">
-                Traditional Sodas?
-                <span className="block text-[#FF4A5D]">Not So Sweet.</span>
+              <span className="text-[#FF4A5D] font-black uppercase tracking-[0.4em] text-xs mb-4 block">The Problem</span>
+              <h2 className="text-5xl md:text-7xl font-black text-white mb-10 bubblo-heading leading-tight uppercase italic">
+                Traditional Sodas? <br /><span className="text-[#FF4A5D]">PURE TRASH.</span>
               </h2>
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <div className="bg-[#FF4A5D] text-white rounded-full p-2 mt-1">
-                    <span className="text-xl">✕</span>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-[#0F140A] mb-1">High Sugar Content</h3>
-                    <p className="text-[#0F140A] font-medium">Traditional sodas pack 35-40g of sugar per can, leading to crashes and health issues.</p>
-                  </div>
-                </div>
 
-                <div className="flex items-start gap-3">
-                  <div className="bg-[#FF4A5D] text-white rounded-full p-2 mt-1">
-                    <span className="text-xl">✕</span>
+              <div className="space-y-10">
+                {[
+                  { title: "Excessive Sugar", desc: "40g per can. That's 10 teaspoons of liquid junk waiting to crash your frequency." },
+                  { title: "Toxic Additives", desc: "Artificial colors, phosphoric acid, and preservatives that build up in your hardware." },
+                  { title: "Gut Wrecker", desc: "These drinks nuke your good bacteria, leaving your microbiome in total chaos." }
+                ].map((item, idx) => (
+                  <div key={idx} className="flex items-start gap-8 group">
+                    <div className="bg-[#FF4A5D]/10 text-[#FF4A5D] rounded-[24px] p-5 border border-[#FF4A5D]/20 group-hover:bg-[#FF4A5D] group-hover:text-white transition-all shadow-xl">
+                      <XCircle className="h-7 w-7" strokeWidth={3} />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-black text-white mb-2 uppercase italic tracking-tighter">{item.title}</h3>
+                      <p className="text-white/30 text-lg font-bold italic uppercase tracking-tighter leading-relaxed">{item.desc}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-[#0F140A] mb-1">Artificial Ingredients</h3>
-                    <p className="text-[#0F140A] font-medium">Artificial colors, flavors, and preservatives your body doesn't need.</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="bg-white text-[#0F140A] rounded-full p-2 mt-1 border-2 border-[#0F140A]/10 shadow-sm">
-                    <span className="text-xl">✕</span>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-[#0F140A] mb-1">Zero Nutritional Value</h3>
-                    <p className="text-[#0F140A] font-medium">Empty calories with no benefits for your body or gut health.</p>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
 
-            <div className="bg-[#FF4A5D] rounded-3xl p-12 text-center shadow-2xl">
-              <div className="text-8xl mb-6">😓</div>
-              <p className="text-3xl font-black text-white">
-                You deserve better than a sugar rush followed by a crash
-              </p>
+            <div className="relative group">
+              <div className="absolute inset-x-0 inset-y-0 bg-[#FF4A5D] rounded-[60px] blur-[80px] opacity-[0.05] group-hover:opacity-[0.1] transition-opacity duration-1000"></div>
+              <div className="relative bg-[#1a1f14] border border-white/5 rounded-[60px] p-16 md:p-24 text-center shadow-3xl overflow-hidden">
+                <div className="absolute top-0 right-0 p-12 text-9xl opacity-[0.02] italic font-black select-none">BAD</div>
+                <div className="text-9xl mb-12 animate-bounce">😓</div>
+                <h3 className="text-3xl md:text-4xl font-black text-white uppercase italic bubblo-heading leading-tight">
+                  You deserve better than a basic sugar rush.
+                </h3>
+                <div className="mt-12 h-1 w-24 bg-[#FF4A5D] mx-auto rounded-full"></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       {/* The Solution Section */}
-      <div className="py-20 bg-[#FFF7E5]">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-5xl font-black text-[#0F140A] mb-4">
-              Enter Bubblo 🫧
+      <div className="py-24 md:py-40 bg-[#000000] relative overflow-hidden border-t border-white/5">
+        <div className="max-w-7xl mx-auto px-4 relative z-10">
+          <div className="text-center mb-24 md:mb-32">
+            <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-sm mb-6 block">Our Answer</span>
+            <h2 className="text-6xl md:text-9xl font-black text-white mb-8 bubblo-heading uppercase italic tracking-tighter">
+              ENTER <span className="text-[#93D1FD]">BUBBLO</span> 🫧
             </h2>
-            <p className="text-2xl text-[#0F140A] font-medium max-w-3xl mx-auto">
-              The refreshing soda that actually does something good for your body
+            <p className="text-white/40 text-xl md:text-2xl font-black uppercase tracking-widest italic max-w-3xl mx-auto leading-tight">
+              The refreshing soda that actually does something legendary for your body.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-[#FFF] rounded-3xl p-8 shadow-xl">
-              <div className="bg-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-[#0F140A]/5 shadow-sm">
-                <Heart className="h-10 w-10 text-[#0F140A]" />
+          <div className="grid md:grid-cols-3 gap-10">
+            {[
+              { icon: Heart, color: "#FF4A5D", title: "Prebiotic Powered", desc: "Each can fuels the good bacteria in your gut, firing up digestion and immunity." },
+              { icon: Zap, color: "#93D1FD", title: "Guilt Free Energy", desc: "All the flavour, none of the crash. Naturally sweetened for clean, sustained vibes." },
+              { icon: Leaf, color: "#FFFFFF", title: "Real Ingredients", desc: "No artificial nasties. Just real fruit extracts and botanicals you'll actually crave." }
+            ].map((feature, idx) => (
+              <div key={idx} className="group bg-[#1a1f14] rounded-[56px] p-12 border border-white/5 hover:border-white/20 transition-all duration-500 hover:-translate-y-4 shadow-3xl">
+                <div className="bg-black w-24 h-24 rounded-[28px] flex items-center justify-center mb-10 shadow-2xl group-hover:scale-110 transition-transform">
+                  <feature.icon className="h-10 w-10" style={{ color: feature.color }} strokeWidth={3} />
+                </div>
+                <h3 className="text-3xl font-black text-white mb-6 uppercase italic bubblo-heading leading-tight">{feature.title}</h3>
+                <p className="text-white/30 text-lg font-bold italic uppercase tracking-tighter leading-relaxed">
+                  {feature.desc}
+                </p>
               </div>
-              <h3 className="text-2xl font-black text-[#0F140A] mb-3 text-center">Prebiotic Powered</h3>
-              <p className="text-[#0F140A] text-center leading-relaxed font-medium">
-                Each can contains prebiotics that feed the good bacteria in your gut, supporting digestive health and overall wellness.
-              </p>
-            </div>
-
-            <div className="bg-[#FFF] rounded-3xl p-8 shadow-xl">
-              <div className="bg-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-[#0F140A]/5 shadow-sm">
-                <Zap className="h-10 w-10 text-[#0F140A]" />
-              </div>
-              <h3 className="text-2xl font-black text-[#0F140A] mb-3 text-center">Natural Sugar</h3>
-              <p className="text-[#0F140A] text-center leading-relaxed font-medium">
-                All the flavor, none of the guilt. Naturally sweetened for sustained energy without the crash.
-              </p>
-            </div>
-
-            <div className="bg-[#FFF] rounded-3xl p-8 shadow-xl">
-              <div className="bg-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-[#0F140A]/5 shadow-sm">
-                <Leaf className="h-10 w-10 text-[#0F140A]" />
-              </div>
-              <h3 className="text-2xl font-black text-[#0F140A] mb-3 text-center">Real Ingredients</h3>
-              <p className="text-[#0F140A] text-center leading-relaxed font-medium">
-                Made with real fruit extracts and natural ingredients you can actually pronounce and feel good about.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* What Are Prebiotics Section */}
-      <div className="py-20">
-        <div className="max-w-5xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-5xl font-black text-[#0F140A] mb-4">
-              What Are Prebiotics?
+      {/* Deep Dive Section */}
+      <div className="py-24 md:py-40 relative border-t border-white/5">
+        <div className="max-w-5xl mx-auto px-4 relative z-10">
+          <div className="text-center mb-24">
+            <h2 className="text-6xl md:text-8xl font-black text-white mb-8 bubblo-heading uppercase italic leading-none">
+              Gut Health <span className="text-[#FF4A5D]">101</span>
             </h2>
-            <p className="text-xl text-[#0F140A] font-medium">
-              Think of them as superfood for your gut bacteria
+            <div className="flex items-center justify-center gap-4">
+              <div className="h-px w-12 bg-white/20"></div>
+              <p className="text-white/40 text-xl font-black tracking-[0.3em] uppercase italic">Internal Infrastructure</p>
+              <div className="h-px w-12 bg-white/20"></div>
+            </div>
+          </div>
+
+          <div className="bg-[#1a1f14] rounded-[60px] p-12 md:p-24 border border-white/5 text-center mb-24 shadow-3xl relative overflow-hidden group">
+            <div className="absolute top-0 left-0 p-12 text-9xl opacity-[0.01] italic font-black select-none group-hover:scale-110 transition-transform duration-[5000ms]">LAB</div>
+            <div className="inline-flex items-center gap-4 bg-white/5 text-[#FF4A5D] px-8 py-3 rounded-full font-black text-xs uppercase tracking-[0.4em] mb-12 border border-white/5 shadow-2xl">
+              <Sparkles className="h-4 w-4 animate-pulse" />
+              THE SCIENCE
+            </div>
+            <p className="text-3xl md:text-5xl text-white font-black leading-tight italic uppercase bubblo-heading tracking-tighter">
+              "Prebiotics are super-fibers that fuel your good bacteria, allowing your microbiome to flourish and keeping your skin, mood, and immunity in peak state."
             </p>
           </div>
 
-          <div className="bg-[#FFFFFF] rounded-3xl p-12 mb-12">
-            <p className="text-2xl text-[#0F140A] leading-relaxed font-medium text-center">
-              Prebiotics are special plant fibers that act as food for the good bacteria
-              in your gut. They help your gut microbiome thrive, which supports digestion,
-              immune function, and even your mood! 🌟
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-[#FF4A5D] rounded-2xl p-8">
-              <h3 className="text-2xl font-white text-white mb-4 flex items-center gap-3">
-                <CheckCircle className="h-8 w-8 text-white" />
-                Benefits of Prebiotics
+          <div className="grid md:grid-cols-2 gap-10">
+            <div className="bg-white text-black rounded-[56px] p-12 md:p-16 shadow-3xl group hover:bg-[#93D1FD] transition-all duration-700">
+              <h3 className="text-4xl font-black mb-12 flex items-center gap-6 uppercase italic bubblo-heading">
+                <CheckCircle className="h-10 w-10 text-black" strokeWidth={3} />
+                Benefits
               </h3>
-              <ul className="space-y-3">
-                <li className="flex items-start gap-2">
-                  <span className="text-white text-xl mt-1">•</span>
-                  <span className="text-white font-medium">Improved digestion and gut health</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-white text-xl mt-1">•</span>
-                  <span className="text-white font-medium">Enhanced immune system function</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-white text-xl mt-1">•</span>
-                  <span className="text-white font-medium">Better nutrient absorption</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-white text-xl mt-1">•</span>
-                  <span className="text-white font-medium">Potential mood and mental health benefits</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-white text-xl mt-1">•</span>
-                  <span className="text-white font-medium">Support for healthy weight management</span>
-                </li>
+              <ul className="space-y-6">
+                {[
+                  "Optimized Digestion",
+                  "Bulletproof Immunity",
+                  "Elite Nutrient Absorption",
+                  "Total Mental Clarity",
+                  "Natural Energy Balance"
+                ].map((benefit, i) => (
+                  <li key={i} className="flex items-center gap-6 font-black uppercase italic tracking-tighter text-lg">
+                    <div className="w-2 h-2 rounded-full bg-black"></div>
+                    {benefit}
+                  </li>
+                ))}
               </ul>
             </div>
 
-            <div className="bg-[#FF4A5D] rounded-2xl p-8 text-white">
-              <h3 className="text-2xl mb-4 flex items-center gap-3">
-                <Sparkles className="h-8 w-8" />
-                Why Bubblo's Different
+            <div className="bg-[#FF4A5D] text-white rounded-[56px] p-12 md:p-16 shadow-3xl group hover:bg-black transition-all duration-700">
+              <h3 className="text-4xl font-black mb-12 flex items-center gap-6 uppercase italic bubblo-heading">
+                <Star className="h-10 w-10 text-white" strokeWidth={3} />
+                The Edge
               </h3>
-              <ul className="space-y-3">
-                <li className="flex items-start gap-2">
-                  <span className="text-[#FF4A5D] text-xl mt-1">•</span>
-                  <span className="font-medium">Clinical-grade prebiotic formula</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-[#FF4A5D] text-xl mt-1">•</span>
-                  <span className="font-medium">Delicious flavors you'll actually crave</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-[#FF4A5D] text-xl mt-1">•</span>
-                  <span className="font-medium">No artificial sweeteners or colors</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-[#FF4A5D] text-xl mt-1">•</span>
-                  <span className="font-medium">Vegan, gluten-free, and GMO-free</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-[#FF4A5D] text-xl mt-1">•</span>
-                  <span className="font-medium">100% recyclable packaging</span>
-                </li>
+              <ul className="space-y-6">
+                {[
+                  "Clinical Grade Formula",
+                  "Science Backed Fizz",
+                  "No Hidden Toxins",
+                  "Recyclable For Good",
+                  "Botanical Extraction"
+                ].map((edge, i) => (
+                  <li key={i} className="flex items-center gap-6 font-black uppercase italic tracking-tighter text-lg">
+                    <div className="w-2 h-2 rounded-full bg-white"></div>
+                    {edge}
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Final CTA */}
-      <div className="py-20 bg-[#FF4A5D]">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-5xl md:text-6xl font-black text-white mb-6">
-            Ready to Make the Switch?
-          </h2>
-          <p className="text-2xl text-white mb-10 font-medium">
-            Join others who've discovered a better way to enjoy soda
-          </p>
-
-          <Link href={link(`/category/${firstCategorySlug}`)}>
-            <Button
-              size="lg"
-              className="bg-white text-[#0F140A] hover:bg-[#E8E6FF] font-black text-xl px-12 py-8 shadow-2xl hover:shadow-3xl transition-all"
+          {/* Final CTA */}
+          <div className="mt-40 text-center pb-20">
+            <Link
+              href={link(`/category/${firstCategorySlug}`)}
+              className="inline-flex bg-[#FF4A5D] text-white hover:bg-[#93D1FD] hover:text-black px-20 py-8 rounded-full font-black text-3xl shadow-[0_20px_60px_-15px_rgba(255,74,93,0.5)] transition-all flex items-center justify-center gap-6 group active:scale-95 uppercase italic"
             >
-              Shop Bubblo Now
-              <ArrowRight className="ml-3 h-6 w-6" />
-            </Button>
-          </Link>
-
-          <p className="text-white mt-8 font-medium">
-            Free UK shipping on orders over £40
-          </p>
+              Experience The Transition
+              <ArrowRight className="h-10 w-10 group-hover:translate-x-3 transition-transform" strokeWidth={4} />
+            </Link>
+          </div>
         </div>
       </div>
     </div>
   );
 }
-

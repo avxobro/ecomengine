@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Button } from '@/components/ui/button';
-import { ArrowRight, CheckCircle, Loader2 } from 'lucide-react';
+import { Label } from '@/components/ui/label';
+import { ArrowRight, CheckCircle, Loader2, Star, Sparkles, Building2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface WholesaleFormProps {
@@ -63,192 +63,161 @@ export default function WholesaleForm({ storeSlug }: WholesaleFormProps) {
 
   if (submitted) {
     return (
-      <div className="bg-[#fefefe] rounded-3xl p-12 shadow-2xl text-center border border-gray-200">
-        <div className="bg-[#FF4A5D] w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-          <CheckCircle className="h-12 w-12 text-white" />
+      <div className="bg-[#1a1f14] border border-[#FF4A5D]/30 rounded-[40px] p-12 text-center shadow-2xl relative overflow-hidden group">
+        <div className="absolute top-0 right-0 p-10 text-8xl opacity-10 group-hover:scale-110 transition-transform select-none italic font-black">$$$</div>
+        <div className="bg-black w-24 h-24 rounded-[32px] flex items-center justify-center mx-auto mb-10 shadow-3xl">
+          <CheckCircle className="h-12 w-12 text-[#FF4A5D]" strokeWidth={3} />
         </div>
-        <h3 className="text-3xl font-black text-[#0F140A] mb-4">Thank You! 🎉</h3>
-        <p className="text-xl text-[#0F140A] font-bold mb-6">
-          We've received your wholesale enquiry and will be in touch within 24 hours.
+        <h3 className="text-4xl font-black text-white mb-6 uppercase italic bubblo-heading leading-tight">Partnership <br />Initiated!</h3>
+        <p className="text-xl text-white/40 mb-10 font-bold italic tracking-tighter uppercase max-w-sm mx-auto">
+          We've received your enquiry. Our wholesale team will be in touch within 24 hours to get you stock ready! 🫧
         </p>
-        <p className="text-[#0F140A] font-medium">
-          In the meantime, check your inbox for a confirmation email.
-        </p>
+        <button
+          onClick={() => setSubmitted(false)}
+          className="bg-white text-black hover:bg-[#93D1FD] px-12 py-5 rounded-full font-black text-lg transition-all shadow-lg uppercase italic active:scale-95"
+        >
+          Send Another
+        </button>
       </div>
     );
   }
 
   return (
-    <div className="bg-[#fefefe] rounded-3xl p-12 shadow-2xl border border-gray-200">
-      <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="grid md:grid-cols-2 gap-6">
-          <div>
-            <label htmlFor="firstName" className="block text-[#0F140A] font-black mb-2">
-              First Name *
-            </label>
-            <Input
-              id="firstName"
-              name="firstName"
-              type="text"
-              required
-              value={formData.firstName}
-              onChange={handleChange}
-              className="w-full px-6 py-4 h-14 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
-              placeholder="John"
-            />
-          </div>
-
-          <div>
-            <label htmlFor="lastName" className="block text-[#0F140A] font-black mb-2">
-              Last Name *
-            </label>
-            <Input
-              id="lastName"
-              name="lastName"
-              type="text"
-              required
-              value={formData.lastName}
-              onChange={handleChange}
-              className="w-full px-6 py-4 h-14 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
-              placeholder="Smith"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor="businessName" className="block text-[#0F140A] font-black mb-2">
-            Business Name *
-          </label>
+    <form onSubmit={handleSubmit} className="space-y-8">
+      <div className="grid md:grid-cols-2 gap-6">
+        <div className="space-y-3">
+          <Label className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">First Name</Label>
           <Input
-            id="businessName"
-            name="businessName"
-            type="text"
+            name="firstName"
             required
-            value={formData.businessName}
+            value={formData.firstName}
             onChange={handleChange}
-            className="w-full px-6 py-4 h-14 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
-            placeholder="Your Awesome Business"
+            placeholder="John"
+            className="h-16 text-lg rounded-3xl bg-white/5 border-white/5 text-white placeholder:text-white/10 focus:border-[#FF4A5D] focus:ring-[#FF4A5D] px-6"
           />
         </div>
-
-        <div>
-          <label htmlFor="email" className="block text-[#0F140A] font-black mb-2">
-            Email Address *
-          </label>
+        <div className="space-y-3">
+          <Label className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Last Name</Label>
           <Input
-            id="email"
+            name="lastName"
+            required
+            value={formData.lastName}
+            onChange={handleChange}
+            placeholder="Smith"
+            className="h-16 text-lg rounded-3xl bg-white/5 border-white/5 text-white placeholder:text-white/10 focus:border-[#FF4A5D] focus:ring-[#FF4A5D] px-6"
+          />
+        </div>
+      </div>
+
+      <div className="space-y-3">
+        <Label className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Business Name</Label>
+        <Input
+          name="businessName"
+          required
+          value={formData.businessName}
+          onChange={handleChange}
+          placeholder="Your Venue Name"
+          className="h-16 text-lg rounded-3xl bg-white/5 border-white/5 text-white placeholder:text-white/10 focus:border-[#93D1FD] focus:ring-[#93D1FD] px-6"
+        />
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-6">
+        <div className="space-y-3">
+          <Label className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Work Email</Label>
+          <Input
             name="email"
             type="email"
             required
             value={formData.email}
             onChange={handleChange}
-            className="w-full px-6 py-4 h-14 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
-            placeholder="hello@yourbusiness.com"
+            placeholder="partners@business.com"
+            className="h-16 text-lg rounded-3xl bg-white/5 border-white/5 text-white placeholder:text-white/10 focus:border-[#FF4A5D] focus:ring-[#FF4A5D] px-6"
           />
         </div>
-
-        <div>
-          <label htmlFor="phone" className="block text-[#0F140A] font-black mb-2">
-            Phone Number *
-          </label>
+        <div className="space-y-3">
+          <Label className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Phone</Label>
           <Input
-            id="phone"
             name="phone"
             type="tel"
             required
             value={formData.phone}
             onChange={handleChange}
-            className="w-full px-6 py-4 h-14 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
             placeholder="07XXX XXX XXX"
+            className="h-16 text-lg rounded-3xl bg-white/5 border-white/5 text-white placeholder:text-white/10 focus:border-[#FF4A5D] focus:ring-[#FF4A5D] px-6"
           />
         </div>
+      </div>
 
-        <div>
-          <label htmlFor="businessType" className="block text-[#0F140A] font-black mb-2">
-            Business Type *
-          </label>
-          <select
-            id="businessType"
-            name="businessType"
-            required
-            value={formData.businessType}
-            onChange={handleChange}
-            className="w-full px-6 py-4 h-14 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D] appearance-none"
-          >
-            <option value="">Select...</option>
-            <option value="retail">Retail Store</option>
-            <option value="cafe">Café / Coffee Shop</option>
-            <option value="restaurant">Restaurant</option>
-            <option value="gym">Gym / Fitness Studio</option>
-            <option value="hotel">Hotel</option>
-            <option value="other">Other</option>
-          </select>
-        </div>
-
-        {formData.businessType === 'other' && (
-          <div>
-            <label htmlFor="businessTypeOther" className="block text-[#0F140A] font-black mb-2">
-              Please specify your business type *
-            </label>
-            <Input
-              id="businessTypeOther"
-              name="businessTypeOther"
-              type="text"
-              required
-              value={formData.businessTypeOther}
-              onChange={handleChange}
-              className="w-full px-6 py-4 h-14 rounded-full border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D]"
-              placeholder="e.g., Event Venue, Office Building, etc."
-            />
-          </div>
-        )}
-
-        <div>
-          <label htmlFor="message" className="block text-[#0F140A] font-black mb-2">
-            Additional Information
-          </label>
-          <Textarea
-            id="message"
-            name="message"
-            rows={5}
-            value={formData.message}
-            onChange={handleChange}
-            className="w-full px-6 py-4 rounded-3xl border-2 border-[#0F140A] text-[#0F140A] font-bold bg-white focus:ring-2 focus:ring-[#FF4A5D] resize-none"
-            placeholder="Tell us about your business and how you'd like to work with Bubblo..."
-          />
-        </div>
-
-        <Button
-          type="submit"
-          size="lg"
-          disabled={loading}
-          className="w-full bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black text-xl py-8 rounded-full shadow-2xl hover:shadow-3xl transition-all disabled:opacity-50"
+      <div className="space-y-3">
+        <Label className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Business Type</Label>
+        <select
+          name="businessType"
+          required
+          value={formData.businessType}
+          onChange={handleChange}
+          className="w-full h-16 rounded-3xl bg-white/5 border-white/5 text-white focus:border-[#93D1FD] focus:ring-[#93D1FD] px-6 appearance-none font-bold italic"
         >
-          {loading ? (
-            <>
-              <Loader2 className="mr-3 h-6 w-6 animate-spin" />
-              Submitting...
-            </>
-          ) : (
-            <>
-              Submit Enquiry
-              <ArrowRight className="ml-3 h-6 w-6" />
-            </>
-          )}
-        </Button>
+          <option value="" className="bg-black text-white">Select...</option>
+          <option value="retail" className="bg-black text-white">Retail Store</option>
+          <option value="cafe" className="bg-black text-white">Café / Coffee Shop</option>
+          <option value="restaurant" className="bg-black text-white">Restaurant</option>
+          <option value="gym" className="bg-black text-white">Gym / Fitness Studio</option>
+          <option value="hotel" className="bg-black text-white">Hotel</option>
+          <option value="other" className="bg-black text-white">Other</option>
+        </select>
+      </div>
 
-        <p className="text-center text-sm text-[#0F140A] font-medium">
-          We respect your privacy. Your information will never be shared.
+      {formData.businessType === 'other' && (
+        <div className="space-y-3 animate-in fade-in slide-in-from-top-2">
+          <Label className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Specify Type</Label>
+          <Input
+            name="businessTypeOther"
+            required
+            value={formData.businessTypeOther}
+            onChange={handleChange}
+            placeholder="e.g., Event Venue"
+            className="h-16 text-lg rounded-3xl bg-white/5 border-white/5 text-white placeholder:text-white/10 focus:border-[#FF4A5D] focus:ring-[#FF4A5D] px-6"
+          />
+        </div>
+      )}
+
+      <div className="space-y-3">
+        <Label className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Your Story</Label>
+        <Textarea
+          name="message"
+          rows={5}
+          value={formData.message}
+          onChange={handleChange}
+          className="text-lg rounded-[32px] bg-white/5 border-white/5 text-white placeholder:text-white/10 focus:border-[#FF4A5D] focus:ring-[#FF4A5D] px-6 py-6 resize-none"
+          placeholder="Tell us about your space..."
+        />
+      </div>
+
+      <button
+        type="submit"
+        disabled={loading}
+        className="w-full h-20 bg-[#FF4A5D] hover:bg-[#93D1FD] text-white hover:text-black font-black text-2xl rounded-full shadow-[0_20px_50px_-15px_rgba(255,74,93,0.5)] transition-all disabled:opacity-50 uppercase italic flex items-center justify-center gap-4 group"
+      >
+        {loading ? (
+          <>
+            <Loader2 className="h-6 w-6 animate-spin" />
+            Initiating...
+          </>
+        ) : (
+          <>
+            Apply for Wholesale
+            <ArrowRight className="h-8 w-8 group-hover:translate-x-2 transition-transform" strokeWidth={4} />
+          </>
+        )}
+      </button>
+
+      <div className="flex items-center justify-center gap-2 opacity-30 group hover:opacity-100 transition-opacity">
+        <Sparkles className="h-4 w-4 text-[#93D1FD]" />
+        <p className="text-center text-[10px] font-black uppercase tracking-[0.4em]">
+          Priority Partner Support Always Included
         </p>
-      </form>
-    </div>
+        <Sparkles className="h-4 w-4 text-[#93D1FD]" />
+      </div>
+    </form>
   );
 }
-
-
-
-
-
-
-
-

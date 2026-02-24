@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Product } from '@/lib/types';
+import { ShoppingBag, Star, Sparkles, ArrowRight } from 'lucide-react';
 
 interface ProductWithImage extends Product {
   image_url?: string;
@@ -28,16 +29,10 @@ function BubbloProductCard({ product, href }: { product: ProductWithImage; href:
 
   const handleMouseEnter = () => {
     if (product.images && product.images.length > 1) {
-      // Try to find images that are NOT the main image
       const otherImages = product.images.filter(img => img !== product.image_url);
-
-      // If we have other images, pick one randomly. 
-      // If not (e.g. duplicate images in array), fall back to any image including main.
       const pool = otherImages.length > 0 ? otherImages : product.images;
-
       if (pool.length > 0) {
-        const random = pool[Math.floor(Math.random() * pool.length)];
-        setHoverImage(random);
+        setHoverImage(pool[Math.floor(Math.random() * pool.length)]);
       }
     }
   };
@@ -49,47 +44,57 @@ function BubbloProductCard({ product, href }: { product: ProductWithImage; href:
     if (n.includes('blue')) return 'Electric Vibe ⚡';
     if (n.includes('mango')) return 'Golden Hour ✨';
     if (n.includes('cola')) return 'Nostalgia Hit 🚀';
-    return 'Pure Fizz ✨';
+    return 'Pure Fizz 🫧';
   };
 
   return (
     <Link
       href={href}
-      className="group block bg-white rounded-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 overflow-hidden flex flex-col h-full"
+      className="group block relative bg-[#1a1f14] rounded-[40px] border border-white/5 overflow-hidden transition-all duration-500 hover:border-white/20 hover:-translate-y-3 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] h-full flex flex-col"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={() => setHoverImage(null)}
     >
-      {/* Product Image - Edge to Edge */}
-      <div className="aspect-square bg-gray-100 overflow-hidden relative">
+      {/* Product Image Area */}
+      <div className="aspect-[4/5] bg-[#0F140A] overflow-hidden relative">
         {(hoverImage || product.image_url) ? (
           <img
             src={hoverImage || product.image_url}
             alt={product.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-gray-400">
-            No Image
+          <div className="w-full h-full flex items-center justify-center text-white/10 text-6xl">
+            🫧
           </div>
         )}
-      </div>
 
-      {/* Product Info - Centered */}
-      <div className="p-6 text-center bg-white flex flex-col flex-1 justify-between">
-        <div>
-          <h3 className="font-black text-xl text-[#0F140A] mb-1 bubblo-font uppercase tracking-wide min-h-[3.5rem] flex items-center justify-center leading-tight">
-            {product.name}
-          </h3>
-          <p className="text-xs font-bold text-gray-400 mb-3 uppercase tracking-widest">{getSubtitle(product.name)}</p>
-          <p className="text-3xl font-black text-[#FF4A5D] bubblo-heading">
-            £{parseFloat(product.price.toString()).toFixed(2)}
-          </p>
+        {/* Floating Badges */}
+        <div className="absolute top-4 left-4 z-10">
+          <div className="bg-white/10 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full text-[10px] font-black text-white uppercase tracking-widest">
+            Live Healthier
+          </div>
         </div>
 
-        <div className="mt-6">
-          <span className="bg-[#FF4A5D] text-white font-black uppercase text-sm sm:text-base px-6 py-3 rounded-full shadow-md group-hover:bg-[#0F140A] group-hover:shadow-lg transition-all inline-block w-full">
-            Order Now
-          </span>
+        {/* Action Overlay */}
+        <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-[#000000] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          <div className="bg-white text-black font-black py-4 rounded-2xl flex items-center justify-center gap-2 shadow-2xl uppercase tracking-tighter text-sm">
+            Quick Shop
+            <ShoppingBag className="h-4 w-4" strokeWidth={3} />
+          </div>
+        </div>
+      </div>
+
+      {/* Product Info */}
+      <div className="p-8 text-center flex-1 flex flex-col justify-between">
+        <div>
+          <h3 className="font-black text-2xl text-white mb-2 bubblo-heading uppercase italic group-hover:text-[#93D1FD] transition-colors leading-tight line-clamp-2">
+            {product.name}
+          </h3>
+          <p className="text-xs font-black text-[#93D1FD] mb-4 uppercase tracking-[0.2em] opacity-60">{getSubtitle(product.name)}</p>
+          <div className="h-px w-10 bg-white/10 mx-auto mb-4"></div>
+          <p className="text-4xl font-black text-[#FF4A5D] bubblo-heading">
+            £{parseFloat(product.price.toString()).toFixed(2)}
+          </p>
         </div>
       </div>
     </Link>
@@ -97,7 +102,6 @@ function BubbloProductCard({ product, href }: { product: ProductWithImage; href:
 }
 
 export default function BubbloProductGrid({ products, storeSlug, basePath, limit }: BubbloProductGridProps) {
-  // Helper to create links
   const link = (path: string) => {
     if (basePath !== undefined) {
       return path === '' ? (basePath || '/') : `${basePath}${path}`;
@@ -107,8 +111,9 @@ export default function BubbloProductGrid({ products, storeSlug, basePath, limit
 
   if (products.length === 0) {
     return (
-      <div className="text-center py-12">
-        <p className="text-[#0F140A]">No products available at the moment</p>
+      <div className="text-center py-24 bg-[#1a1f14] rounded-[48px] border border-white/5">
+        <Sparkles className="h-12 w-12 text-white/10 mx-auto mb-6" />
+        <p className="text-white/40 font-black uppercase tracking-widest italic">Restocking the magic...</p>
       </div>
     );
   }
@@ -116,13 +121,13 @@ export default function BubbloProductGrid({ products, storeSlug, basePath, limit
   const displayProducts = limit ? products.slice(0, limit) : products;
 
   return (
-    <>
-      {/* Mobile Carousel - Only visible on smallest screens */}
+    <div className="relative">
+      {/* Mobile Carousel */}
       <div className="block sm:hidden">
         <Carousel opts={{ align: "start", dragFree: true }} className="w-full">
-          <CarouselContent className="-ml-2">
+          <CarouselContent className="-ml-4">
             {displayProducts.map((product) => (
-              <CarouselItem key={product.id} className="pl-2 basis-[85%]">
+              <CarouselItem key={product.id} className="pl-4 basis-[85%]">
                 <BubbloProductCard
                   product={product}
                   href={link(`/${product.slug}`)}
@@ -133,8 +138,8 @@ export default function BubbloProductGrid({ products, storeSlug, basePath, limit
         </Carousel>
       </div>
 
-      {/* Desktop/Tablet Grid - Hidden on mobile */}
-      <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      {/* Desktop/Tablet Grid */}
+      <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
         {displayProducts.map((product) => (
           <BubbloProductCard
             key={product.id}
@@ -143,7 +148,6 @@ export default function BubbloProductGrid({ products, storeSlug, basePath, limit
           />
         ))}
       </div>
-    </>
+    </div>
   );
 }
-
