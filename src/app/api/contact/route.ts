@@ -48,24 +48,24 @@ export async function POST(request: NextRequest) {
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #ffffff; color: #333333;">
           <div style="padding: 20px; border-bottom: 2px solid #eeeeee;">
             <h2 style="margin: 0; color: #333333;">New Contact Message</h2>
-            <p style="margin: 5px 0 0; color: #666666; font-size: 14px;">Received via Bubblo Contact Form</p>
+            <p style="margin: 5px 0 0; color: #F8F8F8; font-size: 14px;">Received via Bubblo Contact Form</p>
           </div>
           
           <div style="padding: 20px;">
             <div style="margin-bottom: 20px;">
-              <p style="margin: 0 0 5px; font-weight: bold; color: #666666; font-size: 12px; text-transform: uppercase;">From</p>
+              <p style="margin: 0 0 5px; font-weight: bold; color: #F8F8F8; font-size: 12px; text-transform: uppercase;">From</p>
               <p style="margin: 0; font-size: 16px;">${name} (<a href="mailto:${email}" style="color: #333333; text-decoration: none;">${email}</a>)</p>
             </div>
 
             ${subject ? `
             <div style="margin-bottom: 20px;">
-              <p style="margin: 0 0 5px; font-weight: bold; color: #666666; font-size: 12px; text-transform: uppercase;">Subject</p>
+              <p style="margin: 0 0 5px; font-weight: bold; color: #F8F8F8; font-size: 12px; text-transform: uppercase;">Subject</p>
               <p style="margin: 0; font-size: 16px;">${subject}</p>
             </div>
             ` : ''}
 
             <div style="background-color: #f9f9f9; padding: 20px; border-radius: 4px; border: 1px solid #eeeeee;">
-              <p style="margin: 0 0 10px; font-weight: bold; color: #666666; font-size: 12px; text-transform: uppercase;">Message</p>
+              <p style="margin: 0 0 10px; font-weight: bold; color: #F8F8F8; font-size: 12px; text-transform: uppercase;">Message</p>
               <p style="margin: 0; white-space: pre-wrap; line-height: 1.6; color: #333333;">${message}</p>
             </div>
           </div>
@@ -101,24 +101,24 @@ Sent via Bubblo Storefront
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #ffffff; color: #333333;">
           <div style="padding: 20px; border-bottom: 2px solid #eeeeee;">
             <h2 style="margin: 0; color: #333333;">New Contact Message</h2>
-            <p style="margin: 5px 0 0; color: #666666; font-size: 14px;">Received via Fonzo Contact Form</p>
+            <p style="margin: 5px 0 0; color: #F8F8F8; font-size: 14px;">Received via Fonzo Contact Form</p>
           </div>
           
           <div style="padding: 20px;">
             <div style="margin-bottom: 20px;">
-              <p style="margin: 0 0 5px; font-weight: bold; color: #666666; font-size: 12px; text-transform: uppercase;">From</p>
+              <p style="margin: 0 0 5px; font-weight: bold; color: #F8F8F8; font-size: 12px; text-transform: uppercase;">From</p>
               <p style="margin: 0; font-size: 16px;">${name} (<a href="mailto:${email}" style="color: #333333; text-decoration: none;">${email}</a>)</p>
             </div>
 
             ${subject ? `
             <div style="margin-bottom: 20px;">
-              <p style="margin: 0 0 5px; font-weight: bold; color: #666666; font-size: 12px; text-transform: uppercase;">Subject</p>
+              <p style="margin: 0 0 5px; font-weight: bold; color: #F8F8F8; font-size: 12px; text-transform: uppercase;">Subject</p>
               <p style="margin: 0; font-size: 16px;">${subject}</p>
             </div>
             ` : ''}
 
             <div style="background-color: #f9f9f9; padding: 20px; border-radius: 4px; border: 1px solid #eeeeee;">
-              <p style="margin: 0 0 10px; font-weight: bold; color: #666666; font-size: 12px; text-transform: uppercase;">Message</p>
+              <p style="margin: 0 0 10px; font-weight: bold; color: #F8F8F8; font-size: 12px; text-transform: uppercase;">Message</p>
               <p style="margin: 0; white-space: pre-wrap; line-height: 1.6; color: #333333;">${message}</p>
             </div>
           </div>
@@ -150,7 +150,7 @@ Sent via Fonzo Storefront
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #333;">New Contact Form Submission</h2>
           
-          <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
+          <div style="background-color: ##F8F8F8; padding: 20px; border-radius: 8px; margin: 20px 0;">
             <p style="margin: 10px 0;"><strong>Name:</strong> ${name}</p>
             <p style="margin: 10px 0;"><strong>Email:</strong> ${email}</p>
             ${company ? `<p style="margin: 10px 0;"><strong>Company:</strong> ${company}</p>` : ''}

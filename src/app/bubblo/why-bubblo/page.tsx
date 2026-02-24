@@ -223,10 +223,10 @@ export default async function WhyBubbloPage() {
           <div className="mt-40 text-center pb-20">
             <Link
               href={link(`/category/${firstCategorySlug}`)}
-              className="inline-flex bg-[#FF4A5D] text-white hover:bg-[#93D1FD] hover:text-black px-20 py-8 rounded-full font-black text-3xl shadow-[0_20px_60px_-15px_rgba(255,74,93,0.5)] transition-all flex items-center justify-center gap-6 group active:scale-95 uppercase italic"
+              className="inline-flex bg-[#FF4A5D] text-white hover:bg-[#93D1FD] hover:text-black px-10 py-5 md:px-20 md:py-8 rounded-full font-black text-xl md:text-3xl shadow-[0_20px_60px_-15px_rgba(255,74,93,0.5)] transition-all flex items-center justify-center gap-4 md:gap-6 group active:scale-95 uppercase italic"
             >
-              Experience The Transition
-              <ArrowRight className="h-10 w-10 group-hover:translate-x-3 transition-transform" strokeWidth={4} />
+              Get Started
+              <ArrowRight className="h-6 w-6 md:h-10 md:w-10 group-hover:translate-x-3 transition-transform" strokeWidth={4} />
             </Link>
           </div>
         </div>

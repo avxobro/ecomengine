@@ -57,10 +57,10 @@ export default async function WholesalePage() {
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <a
               href="#enquiry-form"
-              className="inline-flex items-center justify-center bg-[#FF4A5D] text-white hover:bg-[#93D1FD] hover:text-black font-black text-2xl px-16 py-8 shadow-[0_20px_60px_-15px_rgba(255,74,93,0.5)] transition-all rounded-full uppercase italic group active:scale-95"
+              className="inline-flex items-center justify-center bg-[#FF4A5D] text-white hover:bg-[#93D1FD] hover:text-black font-black text-xl md:text-2xl px-10 py-5 md:px-16 md:py-8 shadow-[0_20px_60px_-15px_rgba(255,74,93,0.5)] transition-all rounded-full uppercase italic group active:scale-95"
             >
               Get Started
-              <ArrowRight className="ml-4 h-8 w-8 group-hover:translate-x-2 transition-transform" strokeWidth={3} />
+              <ArrowRight className="ml-4 h-6 w-6 md:h-8 md:w-8 group-hover:translate-x-2 transition-transform" strokeWidth={3} />
             </a>
           </div>
         </div>
@@ -188,10 +188,10 @@ export default async function WholesalePage() {
       <div className="pb-32 text-center relative z-10">
         <Link
           href="/bubblo"
-          className="inline-flex bg-white text-black hover:bg-[#93D1FD] px-16 py-8 rounded-full font-black text-2xl shadow-3xl transition-all flex items-center justify-center gap-6 group active:scale-95 uppercase italic"
+          className="inline-flex bg-white text-black hover:bg-[#93D1FD] px-10 py-5 md:px-16 md:py-8 rounded-full font-black text-xl md:text-2xl shadow-3xl transition-all flex items-center justify-center gap-4 md:gap-6 group active:scale-95 uppercase italic"
         >
           Back Home 🫧
-          <ArrowRight className="h-8 w-8 group-hover:translate-x-2 transition-transform" strokeWidth={4} />
+          <ArrowRight className="h-6 w-6 md:h-8 md:w-8 group-hover:translate-x-2 transition-transform" strokeWidth={4} />
         </Link>
       </div>
     </div>

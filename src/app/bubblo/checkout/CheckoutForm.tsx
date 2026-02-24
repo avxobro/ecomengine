@@ -419,7 +419,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                   {agreedToTerms && <CheckCircle className="h-4 w-4 text-black" strokeWidth={4} />}
                 </div>
                 <p className="text-[11px] font-bold text-white/40 uppercase tracking-tighter leading-relaxed">
-                  Initialize access and agree to the <Link href="/terms-of-service" className="text-white hover:text-[#FF4A5D] underline transition-colors">Combat Systems Protocol</Link> and <Link href="/privacy" className="text-white hover:text-[#FF4A5D] underline transition-colors">Privacy Shield</Link>.
+                  Get access and agree to the <Link href="/terms-of-service" className="text-white hover:text-[#FF4A5D] underline transition-colors">Combat Systems Protocol</Link> and <Link href="/privacy" className="text-white hover:text-[#FF4A5D] underline transition-colors">Privacy Shield</Link>.
                 </p>
               </div>
 

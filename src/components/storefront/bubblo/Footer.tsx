@@ -86,9 +86,9 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
             </div>
 
             {/* Social Signal */}
-            <div className="space-y-8 col-span-2 md:col-span-1">
+            <div className="space-y-8 col-span-2 md:col-span-1 flex flex-col items-center md:items-start text-center md:text-left">
               <h4 className="text-xs font-black text-white/20 uppercase tracking-[0.5em] italic">Social Signals</h4>
-              <div className="flex gap-4">
+              <div className="flex gap-4 justify-center md:justify-start">
                 {[
                   { icon: Instagram, href: 'https://instagram.com' },
                   { icon: Facebook, href: 'https://facebook.com' },
@@ -113,9 +113,9 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
         <div className="mb-24 py-16 px-10 md:px-20 bg-[#1a1f14] rounded-[60px] border border-white/5 shadow-2xl relative group overflow-hidden">
           <div className="absolute top-0 right-0 p-12 opacity-[0.03] pointer-events-none group-hover:scale-110 transition-transform italic font-black text-8xl select-none">JOIN</div>
           <div className="max-w-3xl">
-            <h4 className="text-3xl font-black text-white uppercase italic bubblo-heading mb-4">Frequency Injection</h4>
+            <h4 className="text-3xl font-black text-white uppercase italic bubblo-heading mb-4">Get the inside scoop</h4>
             <p className="text-white/40 text-lg font-bold italic uppercase tracking-tighter mb-10 max-w-lg">
-              Enter your secure transmission coordinates to receive priority drops and exclusive offers.
+              Enter your email to receive priority drops and exclusive offers.
             </p>
             <Newsletter storeId={store.id} />
           </div>
@@ -126,7 +126,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
           <div className="flex flex-wrap justify-center gap-10">
             {[
               { name: 'Privacy Shield', href: '/privacy' },
-              { name: 'Combat Systems Protocol', href: '/terms-of-service' },
+              { name: 'Terms of Service', href: '/terms-of-service' },
               { name: 'Cookie Policy', href: '/cookies' }
             ].map((policy) => (
               <Link key={policy.name} href={link(policy.href)} className="text-[10px] font-black text-white hover:text-[#93D1FD] uppercase tracking-[0.3em] transition-colors italic">

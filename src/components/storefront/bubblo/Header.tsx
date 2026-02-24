@@ -52,7 +52,7 @@ function LogoutButtonInMenu({ storeSlug, onClose }: { storeSlug: string; onClose
       className="w-full h-16 bg-[#FF4A5D]/10 text-[#FF4A5D] hover:bg-[#FF4A5D] hover:text-white font-black uppercase italic rounded-2xl border border-[#FF4A5D]/20 transition-all flex items-center justify-center gap-3 active:scale-95"
     >
       <LogOut className="h-5 w-5" />
-      {loading ? 'Wait...' : 'Logout Sequence'}
+      {loading ? 'Wait...' : 'Logout'}
     </button>
   );
 }
@@ -98,189 +98,190 @@ export default function Header({ store, categories, brands, basePath }: Storefro
   const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
 
   return (
-    <div className="fixed top-0 left-0 w-full z-50 font-alan">
-      <MarqueeRibbon />
-      <header
-        className={`w-full transition-all duration-500 border-b border-white/5 ${scrolled
-          ? 'bg-[#000000]/90 backdrop-blur-xl py-3 shadow-[0_20px_40px_rgba(0,0,0,0.5)]'
-          : 'bg-[#000000] py-6'
-          }`}
-      >
-        <div className="max-w-7xl mx-auto px-6 xl:px-10">
-          <div className="flex items-center justify-between gap-8">
-            {/* Logo */}
-            <Link href={link('')} className="flex-shrink-0 group">
+    <>
+      {/* Mobile Menu Overlay */}
+      {mobileMenuOpen && (
+        <div className="xl:hidden fixed inset-0 bg-black z-[100] animate-in slide-in-from-right duration-500 flex flex-col pt-6 h-screen">
+          <div className="flex items-center justify-between px-6 mb-8">
+            <Link href={link('')} onClick={() => setMobileMenuOpen(false)}>
               <img
                 src="/images/content/bubblo-black-logo.png"
                 alt="Bubblo"
-                className="h-8 md:h-11 w-auto brightness-0 invert transition-transform duration-500 group-hover:scale-105"
+                className="h-8 w-auto brightness-0 invert"
               />
             </Link>
+            <button
+              className="bg-[#93D1FD] text-black hover:bg-white p-2 rounded-xl transition-all active:scale-90"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <X className="h-6 w-6" strokeWidth={3} />
+            </button>
+          </div>
 
-            {/* Desktop Navigation */}
-            <nav className="hidden xl:flex items-center gap-12 flex-1 justify-center">
-              <DropdownMenu>
-                <DropdownMenuTrigger id="shop-trigger" className="text-white hover:text-[#93D1FD] font-black text-2xl transition-all bubblo-heading uppercase tracking-widest cursor-pointer flex items-center gap-2 focus:outline-none group">
-                  Shop
-                  <ChevronDown className="h-5 w-5 transition-transform group-data-[state=open]:rotate-180" strokeWidth={4} />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className="bg-[#1a1f14] border border-white/10 rounded-[32px] p-3 shadow-3xl min-w-[280px] animate-in fade-in zoom-in-95 duration-200">
-                  {shopItems.map((item) => (
-                    <DropdownMenuItem key={item.href} asChild>
-                      <Link
-                        href={link(item.href)}
-                        className="w-full text-lg font-black text-white/60 hover:text-white hover:bg-white/5 rounded-2xl px-5 py-4 cursor-pointer uppercase transition-all flex justify-between items-center group/item"
-                      >
-                        {item.name}
-                        <span className="opacity-0 group-hover/item:opacity-100 transition-opacity text-xl">{item.emoji}</span>
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
+          <div className="absolute inset-0 pointer-events-none opacity-20">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[#FF4A5D] rounded-full blur-[100px]" />
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#93D1FD] rounded-full blur-[100px]" />
+          </div>
 
+          <nav className="flex-1 overflow-y-auto px-8 py-4 relative z-10 scrollbar-hide">
+            <div className="space-y-2 mb-10">
+              {shopItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={link(item.href)}
+                  className="flex items-center justify-between py-4 border-b border-white/5 text-2xl font-black text-white hover:text-[#93D1FD] transition-colors uppercase italic bubblo-heading"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {item.name}
+                  <span className="text-xl">{item.emoji}</span>
+                </Link>
+              ))}
+            </div>
+
+            <div className="space-y-5 pt-8">
               <Link
                 href={link('/why-bubblo')}
-                className="text-white hover:text-[#FF4A5D] font-black text-2xl transition-all bubblo-heading uppercase tracking-widest"
+                className="block text-xl font-black text-white/60 hover:text-white uppercase transition-colors italic"
+                onClick={() => setMobileMenuOpen(false)}
               >
                 Why Bubblo?
               </Link>
-
               <Link
                 href={link('/blog')}
-                className="text-white hover:text-[#93D1FD] font-black text-2xl transition-all bubblo-heading uppercase tracking-widest"
+                className="block text-xl font-black text-white/60 hover:text-white uppercase transition-colors italic"
+                onClick={() => setMobileMenuOpen(false)}
               >
                 Journal
               </Link>
-            </nav>
-
-            {/* Desktop Utils */}
-            <div className="flex items-center gap-4 md:gap-8">
               <Link
-                href={link('/account/dashboard')}
-                className="text-white/60 hover:text-white transition-all hover:scale-110 active:scale-90"
+                href={link('/wholesale')}
+                className="block text-xl font-black text-white/60 hover:text-white uppercase transition-colors italic"
+                onClick={() => setMobileMenuOpen(false)}
               >
-                <User className="w-6 h-6 md:w-8 md:h-8" strokeWidth={2.5} />
+                Wholesale
               </Link>
-
-              <Link
-                href={link('/account/wishlist')}
-                className="hidden md:block text-white/60 hover:text-[#FF4A5D] transition-all hover:scale-110 active:scale-90 relative"
-              >
-                <Heart className="w-6 h-6 md:w-8 md:h-8" strokeWidth={2.5} />
-                {wishlistItems.length > 0 && (
-                  <span className="absolute -top-1 -right-2 bg-[#FF4A5D] text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-black animate-pulse">
-                    {wishlistItems.length}
-                  </span>
-                )}
-              </Link>
-
-              <button
-                onClick={openCart}
-                className="text-white/60 hover:text-[#93D1FD] transition-all hover:scale-110 active:scale-90 relative cursor-pointer outline-none"
-              >
-                <ShoppingCart className="w-6 h-6 md:w-8 md:h-8" strokeWidth={2.5} />
-                {itemCount > 0 && (
-                  <span className="absolute -top-1 -right-2 bg-[#93D1FD] text-black text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-black">
-                    {itemCount}
-                  </span>
-                )}
-              </button>
-
-              <button
-                className="xl:hidden bg-[#93D1FD] text-black hover:bg-white p-2 rounded-xl transition-all active:scale-90"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              >
-                {mobileMenuOpen ? <X className="h-6 w-6" strokeWidth={3} /> : <Menu className="h-6 w-6" strokeWidth={3} />}
-              </button>
             </div>
-          </div>
-        </div>
 
-        {/* Mobile Menu Overlay */}
-        {mobileMenuOpen && (
-          <div className="xl:hidden fixed inset-0 bg-black z-[60] animate-in slide-in-from-right duration-500 flex flex-col pt-6">
-            <div className="flex items-center justify-between px-6 mb-8">
-              <Link href={link('')} onClick={() => setMobileMenuOpen(false)}>
+            <div className="mt-12 pt-10 border-t border-white/10 pb-12">
+              {isAuthenticated ? (
+                <LogoutButtonInMenu storeSlug={store.slug} onClose={() => setMobileMenuOpen(false)} />
+              ) : (
+                <div className="grid grid-cols-2 gap-4">
+                  <Link href={link('/account/login')} className="block" onClick={() => setMobileMenuOpen(false)}>
+                    <button className="w-full h-16 bg-white text-black font-black uppercase italic rounded-2xl transition-all active:scale-95 text-sm">Sign In</button>
+                  </Link>
+                  <Link href={link('/account/register')} className="block" onClick={() => setMobileMenuOpen(false)}>
+                    <button className="w-full h-16 bg-[#FF4A5D] text-white font-black uppercase italic rounded-2xl transition-all active:scale-95 text-sm">Register</button>
+                  </Link>
+                </div>
+              )}
+            </div>
+          </nav>
+        </div>
+      )}
+
+      <div className="fixed top-0 left-0 w-full z-50 font-alan">
+        <MarqueeRibbon />
+        <header
+          className={`w-full transition-all duration-500 border-b border-white/5 ${scrolled
+            ? 'bg-[#000000]/90 backdrop-blur-xl py-3 shadow-[0_20px_40px_rgba(0,0,0,0.5)]'
+            : 'bg-[#000000] py-6'
+            }`}
+        >
+          <div className="max-w-7xl mx-auto px-6 xl:px-10">
+            <div className="flex items-center justify-between gap-8">
+              {/* Logo */}
+              <Link href={link('')} className="flex-shrink-0 group">
                 <img
                   src="/images/content/bubblo-black-logo.png"
                   alt="Bubblo"
-                  className="h-8 w-auto brightness-0 invert"
+                  className="h-8 md:h-11 w-auto brightness-0 invert transition-transform duration-500 group-hover:scale-105"
                 />
               </Link>
-              <button
-                className="bg-[#93D1FD] text-black hover:bg-white p-2 rounded-xl transition-all active:scale-90"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <X className="h-6 w-6" strokeWidth={3} />
-              </button>
-            </div>
 
-            <div className="absolute inset-0 pointer-events-none opacity-20">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#FF4A5D] rounded-full blur-[100px]" />
-              <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#93D1FD] rounded-full blur-[100px]" />
-            </div>
+              {/* Desktop Navigation */}
+              <nav className="hidden xl:flex items-center gap-12 flex-1 justify-center">
+                <DropdownMenu>
+                  <DropdownMenuTrigger id="shop-trigger" className="text-white hover:text-[#93D1FD] font-black text-2xl transition-all bubblo-heading uppercase tracking-widest cursor-pointer flex items-center gap-2 focus:outline-none group">
+                    Shop
+                    <ChevronDown className="h-5 w-5 transition-transform group-data-[state=open]:rotate-180" strokeWidth={4} />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="bg-[#1a1f14] border border-white/10 rounded-[32px] p-3 shadow-3xl min-w-[280px] animate-in fade-in zoom-in-95 duration-200">
+                    {shopItems.map((item) => (
+                      <DropdownMenuItem key={item.href} asChild>
+                        <Link
+                          href={link(item.href)}
+                          className="w-full text-lg font-black text-white/60 hover:text-white hover:bg-white/5 rounded-2xl px-5 py-4 cursor-pointer uppercase transition-all flex justify-between items-center group/item"
+                        >
+                          {item.name}
+                          <span className="opacity-0 group-hover/item:opacity-100 transition-opacity text-xl">{item.emoji}</span>
+                        </Link>
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
 
-            <nav className="flex-1 overflow-y-auto px-8 py-4 relative z-10 scrollbar-hide">
-              <div className="space-y-2 mb-10">
-                <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] mb-4 block">Infiltration Points</p>
-                {shopItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={link(item.href)}
-                    className="flex items-center justify-between py-4 border-b border-white/5 text-2xl font-black text-white hover:text-[#93D1FD] transition-colors uppercase italic bubblo-heading"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {item.name}
-                    <span className="text-xl">{item.emoji}</span>
-                  </Link>
-                ))}
-              </div>
-
-              <div className="space-y-5 pt-8">
                 <Link
                   href={link('/why-bubblo')}
-                  className="block text-xl font-black text-white/60 hover:text-white uppercase transition-colors italic"
-                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-white hover:text-[#FF4A5D] font-black text-2xl transition-all bubblo-heading uppercase tracking-widest"
                 >
                   Why Bubblo?
                 </Link>
+
                 <Link
                   href={link('/blog')}
-                  className="block text-xl font-black text-white/60 hover:text-white uppercase transition-colors italic"
-                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-white hover:text-[#93D1FD] font-black text-2xl transition-all bubblo-heading uppercase tracking-widest"
                 >
                   Journal
                 </Link>
-                <Link
-                  href={link('/wholesale')}
-                  className="block text-xl font-black text-white/60 hover:text-white uppercase transition-colors italic"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Wholesale
-                </Link>
-              </div>
+              </nav>
 
-              <div className="mt-12 pt-10 border-t border-white/10 pb-12">
-                {isAuthenticated ? (
-                  <LogoutButtonInMenu storeSlug={store.slug} onClose={() => setMobileMenuOpen(false)} />
-                ) : (
-                  <div className="grid grid-cols-2 gap-4">
-                    <Link href={link('/account/login')} className="block" onClick={() => setMobileMenuOpen(false)}>
-                      <button className="w-full h-16 bg-white text-black font-black uppercase italic rounded-2xl transition-all active:scale-95 text-sm">Sign In</button>
-                    </Link>
-                    <Link href={link('/account/register')} className="block" onClick={() => setMobileMenuOpen(false)}>
-                      <button className="w-full h-16 bg-[#FF4A5D] text-white font-black uppercase italic rounded-2xl transition-all active:scale-95 text-sm">Register</button>
-                    </Link>
-                  </div>
-                )}
+              {/* Desktop Utils */}
+              <div className="flex items-center gap-4 md:gap-8">
+                <Link
+                  href={link('/account/dashboard')}
+                  className="text-white/60 hover:text-white transition-all hover:scale-110 active:scale-90"
+                >
+                  <User className="w-6 h-6 md:w-8 md:h-8" strokeWidth={2.5} />
+                </Link>
+
+                <Link
+                  href={link('/account/wishlist')}
+                  className="hidden md:block text-white/60 hover:text-[#FF4A5D] transition-all hover:scale-110 active:scale-90 relative"
+                >
+                  <Heart className="w-6 h-6 md:w-8 md:h-8" strokeWidth={2.5} />
+                  {wishlistItems.length > 0 && (
+                    <span className="absolute -top-1 -right-2 bg-[#FF4A5D] text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-black animate-pulse">
+                      {wishlistItems.length}
+                    </span>
+                  )}
+                </Link>
+
+                <button
+                  onClick={openCart}
+                  className="text-white/60 hover:text-[#93D1FD] transition-all hover:scale-110 active:scale-90 relative cursor-pointer outline-none"
+                >
+                  <ShoppingCart className="w-6 h-6 md:w-8 md:h-8" strokeWidth={2.5} />
+                  {itemCount > 0 && (
+                    <span className="absolute -top-1 -right-2 bg-[#93D1FD] text-black text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-black">
+                      {itemCount}
+                    </span>
+                  )}
+                </button>
+
+                <button
+                  className="xl:hidden bg-[#93D1FD] text-black hover:bg-white p-2 rounded-xl transition-all active:scale-90"
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                >
+                  {mobileMenuOpen ? <X className="h-6 w-6" strokeWidth={3} /> : <Menu className="h-6 w-6" strokeWidth={3} />}
+                </button>
               </div>
-            </nav>
+            </div>
           </div>
-        )}
-      </header>
-      {/* Spacer to prevent layout jump */}
-      <div className={`${scrolled ? 'h-[1px]' : 'h-0'}`}></div>
-    </div>
+        </header>
+        {/* Spacer to prevent layout jump */}
+        <div className={`${scrolled ? 'h-[1px]' : 'h-0'}`}></div>
+      </div>
+    </>
   );
 }

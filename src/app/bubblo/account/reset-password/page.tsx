@@ -151,7 +151,7 @@ function ResetPasswordForm() {
         <form onSubmit={handleSubmit} className="space-y-10">
           <div className="space-y-8">
             <div className="space-y-3">
-              <Label htmlFor="password" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">New Access Key</Label>
+              <Label htmlFor="password" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">New Password</Label>
               <div className="relative">
                 <Lock className="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-white/20" />
                 <Input
@@ -162,7 +162,7 @@ function ResetPasswordForm() {
                   required
                   placeholder="Min 8 characters"
                   minLength={8}
-                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/10 focus:border-[#93D1FD] transition-all"
+                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#93D1FD] transition-all"
                 />
               </div>
             </div>
@@ -179,7 +179,7 @@ function ResetPasswordForm() {
                   required
                   placeholder="Repeat master key"
                   minLength={8}
-                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/10 focus:border-[#93D1FD] transition-all"
+                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#93D1FD] transition-all"
                 />
               </div>
             </div>
@@ -198,7 +198,7 @@ function ResetPasswordForm() {
           >
             {loading ? 'Transmitting...' : (
               <>
-                Update Access Key
+                Update Password
                 <ArrowRight className="h-6 w-6 group-hover:translate-x-2 transition-transform" strokeWidth={3} />
               </>
             )}

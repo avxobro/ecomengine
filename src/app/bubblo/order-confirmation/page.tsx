@@ -131,7 +131,7 @@ export default async function OrderConfirmationPage({ searchParams }: OrderConfi
       <CharityProcessor orderId={order.id} storeId={store.id} />
 
       {/* Hero Section */}
-      <div className="relative py-24 md:py-32 overflow-hidden bg-[#000000]">
+      <div className="relative pt-48 pb-24 md:pt-56 md:pb-32 overflow-hidden bg-[#000000]">
         <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
           <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] bg-[#FF4A5D]/5 rounded-full blur-[120px]"></div>
           <div className="absolute bottom-[-10%] left-[-10%] w-[60%] h-[60%] bg-[#93D1FD]/5 rounded-full blur-[120px]"></div>

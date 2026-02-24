@@ -101,7 +101,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
   return (
     <div className="bg-[#000000] min-h-screen text-white overflow-x-hidden font-alan">
       {/* Article Hero Background */}
-      <div className="absolute top-0 left-0 w-full h-[70vh] pointer-events-none opacity-40">
+      <div className="absolute top-0 left-0 w-full h-[70vh] pointer-events-none opacity-40 overflow-hidden">
         <div className="absolute top-[-20%] right-[-10%] w-[80%] h-[80%] bg-[#FF4A5D]/10 rounded-full blur-[160px]"></div>
         <div className="absolute top-[-20%] left-[-10%] w-[80%] h-[80%] bg-[#93D1FD]/10 rounded-full blur-[160px]"></div>
       </div>
@@ -124,7 +124,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
             </div>
           )}
 
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-10 leading-[1] bubblo-heading uppercase italic">
+          <h1 className="text-4xl md:text-7xl lg:text-8xl font-black text-white mb-10 leading-[1] bubblo-heading uppercase italic break-words">
             {article.title}
           </h1>
 
@@ -162,7 +162,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
         {/* Content Body */}
         <div className="relative">
           <div
-            className="text-white prose prose-invert prose-2xl max-w-none 
+            className="text-white prose prose-invert prose-lg md:prose-2xl max-w-none overflow-hidden
               prose-headings:bubblo-heading prose-headings:uppercase prose-headings:italic prose-headings:font-black prose-headings:tracking-tighter prose-headings:leading-tight
               prose-p:!text-white prose-p:font-bold prose-p:italic prose-p:uppercase prose-p:tracking-tighter prose-p:leading-relaxed
               prose-li:!text-white prose-li:font-bold prose-li:italic prose-li:uppercase prose-li:tracking-tighter
@@ -179,8 +179,8 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
         <div className="mt-32 pt-20 border-t border-white/5 text-center">
           <h3 className="text-3xl font-black text-white/20 uppercase italic bubblo-heading mb-10 tracking-widest">Ready for your fix?</h3>
           <Link href={`${basePath}/category/get-your-bubblo`}>
-            <button className="bg-white text-black hover:bg-[#93D1FD] px-16 py-7 rounded-full font-black text-2xl transition-all shadow-3xl uppercase italic active:scale-95">
-              Shop Flavours 🫧
+            <button className="bg-white text-black hover:bg-[#93D1FD] px-10 py-5 md:px-16 md:py-7 rounded-full font-black text-xl md:text-2xl transition-all shadow-3xl uppercase italic active:scale-95">
+              Shop Now 🫧
             </button>
           </Link>
         </div>
