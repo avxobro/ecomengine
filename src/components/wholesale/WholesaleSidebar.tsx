@@ -2,26 +2,26 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { 
-  Home, 
-  ShoppingCart, 
-  Package, 
-  FileText, 
-  User, 
-  LogOut 
+import {
+  LayoutDashboard,
+  Package,
+  FileText,
+  Receipt,
+  User,
+  LogOut,
+  ChevronRight
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 
 interface WholesaleSidebarProps {
   customerName: string;
 }
 
 const navigation = [
-  { name: 'Dashboard', href: '/wholesale/dashboard', icon: Home },
-  { name: 'Products', href: '/wholesale/products', icon: Package },
-  { name: 'Orders', href: '/wholesale/orders', icon: ShoppingCart },
-  { name: 'Invoices', href: '/wholesale/invoices', icon: FileText },
-  { name: 'Account', href: '/wholesale/account', icon: User },
+  { name: 'Dashboard', href: '/wholesale/dashboard', icon: LayoutDashboard },
+  { name: 'Products', href: '/wholesale/dashboard/products', icon: Package },
+  { name: 'Quotes', href: '/wholesale/dashboard/quotes', icon: FileText },
+  { name: 'Invoices', href: '/wholesale/dashboard/invoices', icon: Receipt },
+  { name: 'Account', href: '/wholesale/dashboard/account', icon: User },
 ];
 
 export default function WholesaleSidebar({ customerName }: WholesaleSidebarProps) {
@@ -34,52 +34,61 @@ export default function WholesaleSidebar({ customerName }: WholesaleSidebarProps
   };
 
   return (
-    <div className="w-64 bg-white border-r border-gray-200 flex flex-col">
+    <div className="w-64 bg-[#0a0a0a] border-r border-white/5 flex flex-col min-h-screen">
       {/* Header */}
-      <div className="p-6 border-b border-gray-200">
-        <h1 className="text-2xl font-bold text-gray-900">Wholesale</h1>
-        <p className="text-sm text-gray-600 mt-1">Portal</p>
+      <div className="p-6 border-b border-white/5">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 bg-[#FF4A5D] rounded-xl flex items-center justify-center">
+            <Package className="h-5 w-5 text-white" strokeWidth={2.5} />
+          </div>
+          <div>
+            <h1 className="text-lg font-bold text-white tracking-tight">Wholesale</h1>
+            <p className="text-[10px] text-white/30 uppercase tracking-widest font-semibold">Portal</p>
+          </div>
+        </div>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 p-4 space-y-1">
+      <nav className="flex-1 p-3 space-y-1">
         {navigation.map((item) => {
-          const isActive = pathname === item.href;
+          const isActive = pathname === item.href || (item.href !== '/wholesale/dashboard' && pathname.startsWith(item.href));
           const Icon = item.icon;
-          
+
           return (
             <Link
               key={item.name}
               href={item.href}
               className={`
-                flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors
-                ${isActive 
-                  ? 'bg-blue-50 text-blue-700' 
-                  : 'text-gray-700 hover:bg-gray-50'
+                flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200
+                ${isActive
+                  ? 'bg-white/10 text-white shadow-lg'
+                  : 'text-white/40 hover:text-white/70 hover:bg-white/5'
                 }
               `}
             >
-              <Icon className="h-5 w-5" />
-              {item.name}
+              <div className="flex items-center gap-3">
+                <Icon className={`h-[18px] w-[18px] ${isActive ? 'text-[#FF4A5D]' : ''}`} strokeWidth={2} />
+                {item.name}
+              </div>
+              {isActive && <ChevronRight className="h-4 w-4 text-white/20" />}
             </Link>
           );
         })}
       </nav>
 
       {/* User Info & Logout */}
-      <div className="p-4 border-t border-gray-200">
-        <div className="mb-3 px-4">
-          <p className="text-xs text-gray-500">Signed in as</p>
-          <p className="text-sm font-medium text-gray-900 truncate">{customerName}</p>
+      <div className="p-4 border-t border-white/5">
+        <div className="mb-3 px-3">
+          <p className="text-[10px] text-white/20 uppercase tracking-widest font-semibold">Signed in as</p>
+          <p className="text-sm font-semibold text-white truncate mt-0.5">{customerName}</p>
         </div>
-        <Button
+        <button
           onClick={handleLogout}
-          variant="outline"
-          className="w-full justify-start"
+          className="w-full flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-white/30 hover:text-red-400 hover:bg-red-500/5 transition-all"
         >
-          <LogOut className="h-4 w-4 mr-2" />
+          <LogOut className="h-4 w-4" />
           Sign Out
-        </Button>
+        </button>
       </div>
     </div>
   );

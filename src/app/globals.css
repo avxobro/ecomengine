@@ -6,6 +6,7 @@
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -13,6 +14,16 @@
 
 .animate-marquee {
   animation: marquee 30s linear infinite;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -130,10 +141,11 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
-  
+
   /* Fix cursor pointers globally */
   button,
   a,
@@ -147,7 +159,7 @@
   [tabindex]:not([tabindex="-1"]) {
     cursor: pointer;
   }
-  
+
   button:disabled,
   [disabled] {
     cursor: not-allowed;
@@ -280,7 +292,8 @@
   font-weight: 700;
 }
 
-.prose ul, .prose ol {
+.prose ul,
+.prose ol {
   margin-top: 1.25em;
   margin-bottom: 1.25em;
   padding-left: 1.625em;
@@ -316,7 +329,7 @@
   color: inherit;
   border-left-width: 0.25rem;
   border-left-color: #FFFFFF;
-  quotes: "\201C""\201D""\2018""\2019";
+  quotes: "\201C" "\201D" "\2018" "\2019";
   margin-top: 1.6em;
   margin-bottom: 1.6em;
   padding-left: 1em;

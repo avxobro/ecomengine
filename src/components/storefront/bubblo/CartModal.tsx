@@ -41,32 +41,32 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                 </div>
 
                 {/* Header */}
-                <div className="relative z-10 p-6 md:p-12 flex items-center justify-between">
-                    <div className="flex items-center gap-4 md:gap-6">
-                        <div className="relative scale-75 md:scale-100">
-                            <div className="absolute inset-0 bg-[#FF4A5D] rounded-2xl blur-lg opacity-40 animate-pulse" />
-                            <div className="relative bg-[#FF4A5D] p-4 rounded-2xl">
-                                <ShoppingBag className="h-6 w-6 md:h-8 md:w-8 text-white" strokeWidth={2.5} />
+                <div className="relative z-10 p-4 md:p-6 lg:p-8 flex items-center justify-between">
+                    <div className="flex items-center gap-3 md:gap-4">
+                        <div className="relative scale-75 md:scale-90">
+                            <div className="absolute inset-0 bg-[#FF4A5D] rounded-xl blur-lg opacity-40 animate-pulse" />
+                            <div className="relative bg-[#FF4A5D] p-3 rounded-xl">
+                                <ShoppingBag className="h-5 w-5 md:h-6 md:w-6 text-white" strokeWidth={2.5} />
                             </div>
                         </div>
                         <div>
-                            <div className="flex items-center gap-3 mb-1">
-                                <h2 className="text-2xl md:text-4xl font-black uppercase italic bubblo-heading text-white leading-none">Cart <span className="text-[#FF4A5D]"></span></h2>
+                            <div className="flex items-center gap-2 mb-0.5">
+                                <h2 className="text-xl md:text-2xl font-black uppercase italic bubblo-heading text-white leading-none">Cart</h2>
                                 {hasSubscriptionItems && (
-                                    <div className="bg-[#93D1FD] text-black px-2 py-0.5 md:px-3 md:py-1 rounded-full text-[8px] md:text-[10px] font-black uppercase tracking-widest flex items-center gap-1">
-                                        <RefreshCw className="h-3 w-3 animate-spin-slow" />
+                                    <div className="bg-[#93D1FD] text-black px-2 py-0.5 rounded-full text-[8px] md:text-[9px] font-black uppercase tracking-widest flex items-center gap-1">
+                                        <RefreshCw className="h-2.5 w-2.5 animate-spin-slow" />
                                         AUTO
                                     </div>
                                 )}
                             </div>
-                            <p className="text-[10px] md:text-sm font-black text-white/30 uppercase tracking-[0.3em]">{itemCount} items</p>
+                            <p className="text-[10px] md:text-xs font-black text-white/30 uppercase tracking-[0.3em]">{itemCount} items</p>
                         </div>
                     </div>
                     <button
                         onClick={closeCart}
-                        className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 transition-all hover:rotate-90"
+                        className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 transition-all hover:rotate-90"
                     >
-                        <X className="h-6 w-6 md:h-8 md:w-8" strokeWidth={3} />
+                        <X className="h-5 w-5 md:h-6 md:w-6" strokeWidth={3} />
                     </button>
                 </div>
 
@@ -155,36 +155,33 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
 
                 {/* Footer */}
                 {items.length > 0 && (
-                    <div className="relative z-10 p-6 md:p-12 pt-4 md:pt-6">
-                        <div className="bg-[#1a1f14] p-6 md:p-10 rounded-[32px] md:rounded-[48px] border border-white/5 shadow-3xl mb-6 md:mb-10 space-y-4 md:space-y-6">
-                            <div className="flex justify-between items-center text-sm md:text-base">
+                    <div className="relative z-10 p-4 md:p-6 lg:p-8">
+                        <div className="bg-[#1a1f14] p-4 md:p-6 rounded-[24px] md:rounded-[32px] border border-white/5 shadow-3xl mb-4 md:mb-6 space-y-3 md:space-y-4">
+                            <div className="flex justify-between items-center">
                                 <span className="text-[10px] md:text-xs font-black text-white/30 uppercase tracking-[0.4em]">Sub-Total</span>
-                                <span className="font-black text-white uppercase italic">£{totalAmount.toFixed(2)}</span>
+                                <span className="font-black text-white uppercase italic text-sm md:text-base">£{totalAmount.toFixed(2)}</span>
                             </div>
-                            <div className="flex justify-between items-center text-sm md:text-base">
+                            <div className="flex justify-between items-center">
                                 <span className="text-[10px] md:text-xs font-black text-white/30 uppercase tracking-[0.4em]">Delivery</span>
                                 <span className="text-[10px] md:text-xs font-black uppercase tracking-widest text-[#93D1FD] italic">Next page</span>
                             </div>
-                            <div className="pt-4 md:pt-6 border-t border-white/5 flex justify-between items-end">
-                                <div>
-                                    <p className="text-[10px] md:text-xs font-black text-white/30 uppercase tracking-[0.4em] mb-1">Cart Total</p>
-                                    <p className="text-2xl md:text-4xl font-black text-white bubblo-heading uppercase italic">Total</p>
-                                </div>
-                                <span className="text-3xl md:text-5xl font-black text-[#FF4A5D] bubblo-heading italic">£{totalAmount.toFixed(2)}</span>
+                            <div className="pt-3 md:pt-4 border-t border-white/5 flex justify-between items-center">
+                                <p className="text-sm md:text-lg font-black text-white bubblo-heading uppercase italic">Total</p>
+                                <span className="text-xl md:text-3xl font-black text-[#FF4A5D] bubblo-heading italic">£{totalAmount.toFixed(2)}</span>
                             </div>
                         </div>
 
                         <Link href={hasSubscriptionItems ? link('/checkout?type=subscription') : link('/checkout')} onClick={closeCart} className="block group">
-                            <button className="w-full h-18 md:h-24 bg-[#FF4A5D] hover:bg-[#93D1FD] text-white hover:text-black font-black rounded-2xl md:rounded-[32px] text-lg md:text-2xl shadow-[0_20px_60px_-15px_rgba(255,74,93,0.5)] transition-all flex items-center justify-center gap-4 uppercase italic active:scale-95 group overflow-hidden relative">
-                                <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-150 transition-transform duration-700">
-                                    <Sparkles className="h-8 w-8 md:h-10 md:w-10" />
+                            <button className="w-full h-14 md:h-18 bg-[#FF4A5D] hover:bg-[#93D1FD] text-white hover:text-black font-black rounded-2xl md:rounded-[28px] text-base md:text-xl shadow-[0_20px_60px_-15px_rgba(255,74,93,0.5)] transition-all flex items-center justify-center gap-3 uppercase italic active:scale-95 group overflow-hidden relative">
+                                <div className="absolute top-0 right-0 p-3 opacity-10 group-hover:scale-150 transition-transform duration-700">
+                                    <Sparkles className="h-6 w-6 md:h-8 md:w-8" />
                                 </div>
-                                {hasSubscriptionItems ? 'Checkout' : 'Checkout'}
-                                <ArrowRight className="h-6 w-6 md:h-8 md:w-8 group-hover:translate-x-3 transition-transform" strokeWidth={3} />
+                                Checkout
+                                <ArrowRight className="h-5 w-5 md:h-7 md:w-7 group-hover:translate-x-3 transition-transform" strokeWidth={3} />
                             </button>
                         </Link>
 
-                        <div className="mt-8 flex items-center justify-between px-2">
+                        <div className="mt-4 md:mt-6 flex items-center justify-between px-2">
                             <button onClick={closeCart} className="text-[10px] font-black text-white/20 hover:text-white uppercase tracking-[0.4em] transition-colors italic">
                                 Close
                             </button>
