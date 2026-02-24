@@ -39,7 +39,7 @@ class EmailClient {
     const bubbloApiKey = process.env.MAILJET_SMTP_API_KEY;
     const bubbloApiSecret = process.env.MAILJET_SMTP_API_SECRET;
     const bubbloFrom = process.env.MAILJET_FROM_BUBBLO;
-    
+
     const fonzoApiKey = process.env.MAILJET_SMTP_API_KEY; // Can be same or different
     const fonzoApiSecret = process.env.MAILJET_SMTP_API_SECRET; // Can be same or different
     const fonzoFrom = process.env.MAILJET_FROM_FONZO;
@@ -80,7 +80,7 @@ class EmailClient {
    */
   private async loadTemplate(brand: StoreBrand, templateName: string = 'base'): Promise<string> {
     const templatePath = path.join(process.cwd(), 'src', 'lib', 'emails', brand, `${templateName}.html`);
-    
+
     if (!fs.existsSync(templatePath)) {
       throw new Error(`Template not found: ${templatePath}`);
     }
@@ -114,10 +114,10 @@ class EmailClient {
       const orderItemsHtml = data.order_items.map((item: any) => `
         <div class="order-item">
           <div class="order-item-row">
-            <span><strong>${item.name || 'Product'}</strong> × ${item.quantity || 1}</span>
+            <span><strong style="color: #ffffff;">${item.name || 'Product'}</strong> × ${item.quantity || 1}</span>
             <span>${item.price || '0.00'}</span>
           </div>${item.variant ? `
-          <div style="font-size: 12px; color: #666; margin-top: 5px;">${item.variant}</div>` : ''}
+          <div style="font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 5px;">${item.variant}</div>` : ''}
         </div>
       `).join('');
       html = html.replace(/\{\{ORDER_ITEMS\}\}/g, orderItemsHtml);
@@ -130,7 +130,7 @@ class EmailClient {
       const status = data.order_status.toLowerCase();
       let badgeClass = '';
       let badgeText = '';
-      
+
       if (status === 'shipped') {
         badgeClass = 'status-shipped';
         badgeText = 'SHIPPED';
@@ -147,7 +147,7 @@ class EmailClient {
         badgeClass = 'status-processing';
         badgeText = 'PROCESSING';
       }
-      
+
       if (badgeClass && badgeText) {
         const badgeHtml = `<div class="status-badge ${badgeClass}">${badgeText}</div>`;
         html = html.replace(/\{\{STATUS_BADGE\}\}/g, badgeHtml);
@@ -162,7 +162,7 @@ class EmailClient {
     if (data.order_status) {
       const status = data.order_status.toLowerCase();
       let contentHtml = '';
-      
+
       if (status === 'shipped') {
         contentHtml = `<p>Great news! Your order has been shipped and is on its way to you.</p>`;
       } else if (status === 'cancelled') {
@@ -176,7 +176,7 @@ class EmailClient {
       } else {
         contentHtml = `<p>Your order status has been updated to: <strong>${data.order_status}</strong></p>`;
       }
-      
+
       html = html.replace(/\{\{ORDER_UPDATE_CONTENT\}\}/g, contentHtml);
     } else {
       html = html.replace(/\{\{ORDER_UPDATE_CONTENT\}\}/g, '');
@@ -188,7 +188,7 @@ class EmailClient {
         <h2>Tracking Information</h2>
         <div class="tracking-info">
           <strong>Tracking Number:</strong> ${data.tracking_number}<br>
-          <strong>Track Your Order:</strong> <a href="${data.tracking_url}">${data.tracking_url}</a>
+          <strong>Track Your Order:</strong> <a href="${data.tracking_url}" style="color: #93D1FD;">${data.tracking_url}</a>
         </div>
       `;
       html = html.replace(/\{\{TRACKING_SECTION\}\}/g, trackingHtml);
@@ -200,7 +200,7 @@ class EmailClient {
     if (data.refund_amount && data.order_status === 'refunded') {
       const refundHtml = `
         <div class="info-box">
-          <strong>Refund Amount:</strong> ${data.refund_amount}<br>
+          <strong>Refund Amount:</strong> <span style="color: #FF4A5D;">${data.refund_amount}</span><br>
           <strong>Refund Reason:</strong> ${data.refund_reason || 'Customer request'}<br>
           <strong>Processing Time:</strong> 5-10 business days
         </div>
@@ -304,7 +304,7 @@ class EmailClient {
     if (brand === 'fonzo' && process.env.FONZO_DOMAIN) {
       return `https://${process.env.FONZO_DOMAIN}`;
     }
-    
+
     // Shared domain - include brand prefix
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
     return `${baseUrl}/${brand}`;

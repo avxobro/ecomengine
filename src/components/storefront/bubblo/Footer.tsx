@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Store } from '@/lib/types';
 import { Instagram, Facebook, Twitter, Mail, Phone, MapPin, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
-import Newsletter from './Newsletter';
+import NewsletterBlock from './NewsletterBlock';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faCcVisa,
@@ -42,7 +42,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
                 Join the <span className="text-[#93D1FD]">Prebiotic</span> <br />Revolution
               </h3>
               <p className="text-white/40 text-lg font-bold italic uppercase tracking-tighter max-w-sm leading-relaxed">
-                The future of soda is functional. Get priority intel on new drops and secret transmissions.
+                The future of soda is healthy.
               </p>
             </div>
           </div>
@@ -101,25 +101,16 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
               </div>
               <div className="pt-8">
                 <p className="text-[10px] font-black text-white/20 uppercase tracking-widest leading-loose">
-                  © {new Date().getFullYear()} FAIRWAY DISTRIBUTION <br />
-                  CO: 12957989 | UK DOMAIN
+                  © {new Date().getFullYear()} FAIRWAY DISTRIBUTION LTD <br />
+                  CO: 12957989
                 </p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Full Wide Newsletter Section */}
-        <div className="mb-24 py-16 px-10 md:px-20 bg-[#1a1f14] rounded-[60px] border border-white/5 shadow-2xl relative group overflow-hidden">
-          <div className="absolute top-0 right-0 p-12 opacity-[0.03] pointer-events-none group-hover:scale-110 transition-transform italic font-black text-8xl select-none">JOIN</div>
-          <div className="max-w-3xl">
-            <h4 className="text-3xl font-black text-white uppercase italic bubblo-heading mb-4">Get the inside scoop</h4>
-            <p className="text-white/40 text-lg font-bold italic uppercase tracking-tighter mb-10 max-w-lg">
-              Enter your email to receive priority drops and exclusive offers.
-            </p>
-            <Newsletter storeId={store.id} />
-          </div>
-        </div>
+        {/* Full Wide Newsletter Section — hidden when logged in */}
+        <NewsletterBlock storeId={store.id} />
 
         {/* Global Footer Bottom */}
         <div className="border-t border-white/5 pt-12 flex flex-col md:flex-row justify-between items-center gap-10">

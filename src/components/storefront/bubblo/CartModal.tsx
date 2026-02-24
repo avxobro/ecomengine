@@ -179,7 +179,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                                 <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-150 transition-transform duration-700">
                                     <Sparkles className="h-8 w-8 md:h-10 md:w-10" />
                                 </div>
-                                {hasSubscriptionItems ? 'Authorize Cycle' : 'Initialize Trade'}
+                                {hasSubscriptionItems ? 'Checkout' : 'Checkout'}
                                 <ArrowRight className="h-6 w-6 md:h-8 md:w-8 group-hover:translate-x-3 transition-transform" strokeWidth={3} />
                             </button>
                         </Link>
