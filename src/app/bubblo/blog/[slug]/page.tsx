@@ -112,7 +112,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
           <div className="bg-white/5 p-4 rounded-2xl group-hover:bg-[#FF4A5D] group-hover:text-white transition-all">
             <ArrowLeft className="h-6 w-6" strokeWidth={3} />
           </div>
-          Back to Intel
+          Back to Blog
         </Link>
 
         {/* Article Header */}

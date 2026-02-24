@@ -130,9 +130,9 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
   if (items.length === 0) {
     return (
       <div className="text-center py-20 bg-[#1a1f14] rounded-[56px] border border-white/5 shadow-3xl">
-        <p className="text-2xl font-black text-white/20 mb-8 uppercase italic">Terminal Empty</p>
+        <p className="text-2xl font-black text-white/20 mb-8 uppercase italic">Cart is Empty</p>
         <button onClick={() => router.push(`/bubblo`)} className="bg-[#FF4A5D] text-white px-12 py-5 rounded-full font-black uppercase italic shadow-2xl hover:scale-105 transition-all">
-          Commence Training
+          Start Shopping
         </button>
       </div>
     );
@@ -155,20 +155,20 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
 
             <div className="grid md:grid-cols-2 gap-8">
               <div className="space-y-3 md:col-span-2">
-                <Label htmlFor="full_name" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Full Identity</Label>
-                <Input id="full_name" value={shippingAddress.full_name} onChange={(e) => setShippingAddress({ ...shippingAddress, full_name: e.target.value })} required className="h-16 text-lg rounded-3xl bg-black border-white/5 text-white p-6" />
+                <Label htmlFor="full_name" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Full Name</Label>
+                <Input id="full_name" value={shippingAddress.full_name} onChange={(e) => setShippingAddress({ ...shippingAddress, full_name: e.target.value })} required className="h-16 text-lg rounded-3xl bg-black border-white/5 text-white p-6 placeholder:text-white" />
               </div>
               <div className="space-y-3 md:col-span-2">
-                <Label htmlFor="address_line1" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Primary Line</Label>
-                <Input id="address_line1" value={shippingAddress.address_line1} onChange={(e) => setShippingAddress({ ...shippingAddress, address_line1: e.target.value })} required className="h-16 text-lg rounded-3xl bg-black border-white/5 text-white p-6" />
+                <Label htmlFor="address_line1" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Address Line 1</Label>
+                <Input id="address_line1" value={shippingAddress.address_line1} onChange={(e) => setShippingAddress({ ...shippingAddress, address_line1: e.target.value })} required className="h-16 text-lg rounded-3xl bg-black border-white/5 text-white p-6 placeholder:text-white" />
               </div>
               <div className="space-y-3">
                 <Label htmlFor="city" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">City</Label>
-                <Input id="city" value={shippingAddress.city} onChange={(e) => setShippingAddress({ ...shippingAddress, city: e.target.value })} required className="h-16 text-lg rounded-3xl bg-black border-white/5 text-white p-6" />
+                <Input id="city" value={shippingAddress.city} onChange={(e) => setShippingAddress({ ...shippingAddress, city: e.target.value })} required className="h-16 text-lg rounded-3xl bg-black border-white/5 text-white p-6 placeholder:text-white" />
               </div>
               <div className="space-y-3">
                 <Label htmlFor="postcode" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Postcode</Label>
-                <Input id="postcode" value={shippingAddress.postcode} onChange={(e) => setShippingAddress({ ...shippingAddress, postcode: e.target.value })} required className="h-16 text-lg rounded-3xl bg-black border-white/5 text-white p-6" />
+                <Input id="postcode" value={shippingAddress.postcode} onChange={(e) => setShippingAddress({ ...shippingAddress, postcode: e.target.value })} required className="h-16 text-lg rounded-3xl bg-black border-white/5 text-white p-6 placeholder:text-white" />
               </div>
             </div>
           </div>
@@ -188,16 +188,16 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
                 className={`p-8 rounded-[32px] border-2 cursor-pointer transition-all ${intervalDays === 15 ? 'border-[#FF4A5D] bg-[#FF4A5D]/5' : 'border-white/5 bg-black/40'
                   }`}
               >
-                <p className="text-xl font-black text-white uppercase italic mb-2">Every Fortnight</p>
-                <p className="text-white/40 text-sm font-bold uppercase tracking-tighter">15 Days Rotation</p>
+                <p className="text-xl font-black text-white uppercase italic mb-2">Every 15 Days</p>
+                <p className="text-white/40 text-sm font-bold uppercase tracking-tighter">15 Day Interval</p>
               </div>
               <div
                 onClick={() => setIntervalDays(30)}
                 className={`p-8 rounded-[32px] border-2 cursor-pointer transition-all ${intervalDays === 30 ? 'border-[#93D1FD] bg-[#93D1FD]/5' : 'border-white/5 bg-black/40'
                   }`}
               >
-                <p className="text-xl font-black text-white uppercase italic mb-2">Every Moon</p>
-                <p className="text-white/40 text-sm font-bold uppercase tracking-tighter">30 Days Rotation</p>
+                <p className="text-xl font-black text-white uppercase italic mb-2">Every Month</p>
+                <p className="text-white/40 text-sm font-bold uppercase tracking-tighter">30 Day Interval</p>
               </div>
             </div>
           </div>
@@ -209,7 +209,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
                 <div className="bg-black p-5 rounded-2xl">
                   <Heart className="h-8 w-8 text-[#FF4A5D]" fill="currentColor" />
                 </div>
-                <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Give <span className="text-[#93D1FD]">Hope</span></h2>
+                <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Charity <span className="text-[#93D1FD]">Support</span></h2>
               </div>
 
               <div className="space-y-4">
@@ -283,7 +283,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
               disabled={loading}
               className="w-full h-24 bg-[#FF4A5D] hover:bg-[#93D1FD] text-white hover:text-black rounded-[32px] font-black text-2xl shadow-[0_20px_60px_-15px_rgba(255,74,93,0.5)] transition-all flex items-center justify-center gap-4 group active:scale-95 disabled:opacity-30 uppercase italic"
             >
-              {loading ? 'Transmitting...' : (
+              {loading ? 'Processing...' : (
                 <>
                   Checkout
                   <ArrowRight className="h-8 w-8 group-hover:translate-x-3 transition-transform" strokeWidth={3} />
@@ -294,7 +294,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
             <div className="mt-12 text-center space-y-6">
               <div className="flex items-center justify-center gap-3 text-[10px] font-black text-white/20 uppercase tracking-[0.4em]">
                 <Lock className="h-4 w-4" />
-                Stripe Encryption Terminal
+                Secure Stripe Payment
               </div>
               <div className="flex items-center justify-center gap-6 opacity-30 invert grayscale">
                 <FontAwesomeIcon icon={faCcVisa} className="h-8 w-auto" />

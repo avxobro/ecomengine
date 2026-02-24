@@ -164,7 +164,7 @@ export default function DashboardClient({ customer, orders, subscriptions, store
         <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
           <div className="flex items-center justify-center gap-4 mb-6">
             <Sparkles className="h-6 w-6 text-[#93D1FD] animate-pulse" />
-            <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-sm block italic">Command Center</span>
+            <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-sm block italic">Dashboard</span>
             <Sparkles className="h-6 w-6 text-[#93D1FD] animate-pulse" />
           </div>
           <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-white mb-8 leading-none bubblo-heading uppercase italic">
@@ -181,32 +181,32 @@ export default function DashboardClient({ customer, orders, subscriptions, store
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-20">
           {/* Profile Details */}
           <div className="lg:col-span-2 bg-[#1a1f14] border border-white/5 rounded-[48px] p-10 md:p-14 shadow-3xl relative overflow-hidden group">
-            <div className="absolute top-0 right-0 p-12 text-9xl opacity-[0.02] italic font-black select-none group-hover:scale-110 transition-transform duration-1000">INTEL</div>
+            <div className="absolute top-0 right-0 p-12 text-9xl opacity-[0.02] italic font-black select-none group-hover:scale-110 transition-transform duration-1000">DETAILS</div>
             <div className="flex items-center gap-6 mb-12">
               <div className="bg-black p-5 rounded-2xl">
                 <User className="h-8 w-8 text-[#93D1FD]" strokeWidth={3} />
               </div>
-              <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Identity <span className="text-[#93D1FD]">Report</span></h2>
+              <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Profile <span className="text-[#93D1FD]">Details</span></h2>
             </div>
 
             <div className="grid md:grid-cols-2 gap-10 md:gap-20">
               <div className="space-y-8">
                 <div>
-                  <label className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] block mb-2">Designation</label>
+                  <label className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] block mb-2">Name</label>
                   <p className="text-2xl font-black text-white uppercase italic tracking-tighter">{customer.name}</p>
                 </div>
                 <div>
-                  <label className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] block mb-2">Comms Channel</label>
+                  <label className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] block mb-2">Email</label>
                   <p className="text-xl font-black text-white/60 tracking-tighter">{customer.email}</p>
                 </div>
               </div>
               <div className="space-y-8">
                 <div>
-                  <label className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] block mb-2">Direct Link</label>
-                  <p className="text-xl font-black text-white/60 italic tracking-tighter">{customer.phone || 'NO LINK ESTABLISHED'}</p>
+                  <label className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] block mb-2">Phone Number</label>
+                  <p className="text-xl font-black text-white/60 italic tracking-tighter">{customer.phone || 'NOT PROVIDED'}</p>
                 </div>
                 <div>
-                  <label className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] block mb-2">Active Since</label>
+                  <label className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] block mb-2">Member Since</label>
                   <div className="flex items-center gap-3 text-xl font-black text-white italic tracking-tighter">
                     <Calendar className="h-5 w-5 text-[#FF4A5D]" />
                     {new Date(customer.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
@@ -238,7 +238,7 @@ export default function DashboardClient({ customer, orders, subscriptions, store
                 className="w-full h-16 bg-[#FF4A5D]/10 text-[#FF4A5D] hover:bg-[#FF4A5D] hover:text-white font-black rounded-2xl transition-all uppercase italic border border-[#FF4A5D]/20 flex items-center justify-center gap-3 active:scale-95"
               >
                 <LogOut className="h-5 w-5" />
-                {logoutLoading ? 'Extracting...' : 'Logout'}
+                {logoutLoading ? 'Logging out...' : 'Logout'}
               </button>
             </div>
           </div>
@@ -250,7 +250,7 @@ export default function DashboardClient({ customer, orders, subscriptions, store
           {subscriptions.length > 0 && (
             <section>
               <div className="flex items-center gap-6 mb-10">
-                <h2 className="text-3xl md:text-5xl font-black text-white uppercase italic bubblo-heading">Active <span className="text-[#93D1FD]">Cycles</span></h2>
+                <h2 className="text-3xl md:text-5xl font-black text-white uppercase italic bubblo-heading">My <span className="text-[#93D1FD]">Subscriptions</span></h2>
                 <div className="flex-1 h-px bg-white/5"></div>
               </div>
 
@@ -261,18 +261,18 @@ export default function DashboardClient({ customer, orders, subscriptions, store
                     <div className="flex justify-between items-start mb-10">
                       <div>
                         <p className="text-xl font-black text-white uppercase italic mb-1">{subscription.plan_name}</p>
-                        <p className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">AUTOPILOT DROP EVERY {subscription.interval_days} DAYS</p>
+                        <p className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">DELIVERED EVERY {subscription.interval_days} DAYS</p>
                       </div>
                       {getStatusBadge(subscription.status, subscription.cancel_at_period_end)}
                     </div>
 
                     <div className="grid grid-cols-2 gap-6 mb-10 pb-10 border-b border-white/5">
                       <div>
-                        <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.3em] mb-2">Allocation</p>
+                        <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.3em] mb-2">Quantity</p>
                         <p className="text-lg font-black text-white">{subscription.quantity} Units</p>
                       </div>
                       <div>
-                        <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.3em] mb-2">Trade</p>
+                        <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.3em] mb-2">Price</p>
                         <p className="text-lg font-black text-[#FF4A5D]">£{parseFloat(subscription.price.toString()).toFixed(2)}</p>
                       </div>
                     </div>
@@ -280,7 +280,7 @@ export default function DashboardClient({ customer, orders, subscriptions, store
                     <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                       <div className="flex items-center gap-4 text-xs font-black text-white/40 uppercase tracking-tighter italic">
                         <RefreshCw className="h-4 w-4 text-[#93D1FD] animate-spin-slow" />
-                        Next Drop: {new Date(subscription.current_period_end).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}
+                        Next Delivery: {new Date(subscription.current_period_end).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}
                       </div>
 
                       {!subscription.cancel_at_period_end && (
@@ -288,7 +288,7 @@ export default function DashboardClient({ customer, orders, subscriptions, store
                           onClick={() => handleSubscriptionAction(subscription.id, 'cancel')}
                           className="bg-black text-[#FF4A5D] hover:bg-[#FF4A5D] hover:text-white px-6 py-2 rounded-xl text-[10px] font-black border border-[#FF4A5D]/20 transition-all uppercase italic"
                         >
-                          Abort Cycle
+                          Cancel Subscription
                         </button>
                       )}
                     </div>
@@ -301,13 +301,13 @@ export default function DashboardClient({ customer, orders, subscriptions, store
           {/* Order Archive */}
           <section>
             <div className="flex items-center gap-6 mb-10 pt-10">
-              <h2 className="text-3xl md:text-5xl font-black text-white uppercase italic bubblo-heading">Order <span className="text-[#FF4A5D]">Archive</span></h2>
+              <h2 className="text-3xl md:text-5xl font-black text-white uppercase italic bubblo-heading">Order <span className="text-[#FF4A5D]">History</span></h2>
               <div className="flex-1 h-px bg-white/5"></div>
             </div>
 
             {orders.length === 0 ? (
               <div className="text-center py-32 bg-[#1a1f14] rounded-[56px] border border-white/5">
-                <p className="text-2xl font-black text-white/20 uppercase italic mb-8">No Trade History Detected</p>
+                <p className="text-2xl font-black text-white/20 uppercase italic mb-8">No Orders Found</p>
                 <Link href={`/${storeSlug}`}>
                   <button className="bg-[#FF4A5D] text-white px-12 py-5 rounded-full font-black uppercase italic shadow-2xl hover:scale-105 transition-all">
                     Place First Order
@@ -327,7 +327,7 @@ export default function DashboardClient({ customer, orders, subscriptions, store
                           <div className="flex items-center gap-4 mb-2">
                             <p className="text-2xl font-black text-white uppercase italic bubblo-heading">#{order.order_number}</p>
                             {order.is_subscription_order && (
-                              <Badge className="bg-[#93D1FD] text-black border-none font-black text-[10px] uppercase h-6 px-3 rounded-lg">Cycle</Badge>
+                              <Badge className="bg-[#93D1FD] text-black border-none font-black text-[10px] uppercase h-6 px-3 rounded-lg">Subscription</Badge>
                             )}
                           </div>
                           <div className="flex items-center gap-4 text-xs font-black text-white/30 uppercase tracking-tighter italic">
@@ -346,7 +346,7 @@ export default function DashboardClient({ customer, orders, subscriptions, store
                           className="bg-white/5 text-white hover:bg-white hover:text-black p-5 h-auto rounded-2xl flex items-center gap-3 transition-all font-black uppercase italic text-xs border border-white/5 group/btn"
                         >
                           <Eye className="h-5 w-5" />
-                          View Intel
+                          View Details
                           <ArrowRight className="h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
                         </button>
                       </div>
@@ -377,11 +377,11 @@ export default function DashboardClient({ customer, orders, subscriptions, store
         <AlertDialogContent className="bg-[#1a1f14] border-white/5 rounded-[40px] p-10 font-alan text-white">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-3xl font-black uppercase italic bubblo-heading mb-4">
-              {subscriptionAction?.action === 'cancel' && 'Abort Cycle?'}
+              {subscriptionAction?.action === 'cancel' && 'Cancel Subscription?'}
             </AlertDialogTitle>
             <AlertDialogDescription className="text-white/40 font-bold italic uppercase tracking-tighter text-lg mb-8 leading-relaxed">
               {subscriptionAction?.action === 'cancel' &&
-                'Your current cycle will finish its designated run, then deactivate. You can restore this frequency at any point before the final drop.'}
+                'Your current subscription will remain active until the end of the current period. You can reactivate it at any time before it expires.'}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="gap-4">
@@ -391,7 +391,7 @@ export default function DashboardClient({ customer, orders, subscriptions, store
               disabled={actionLoading}
               className={`rounded-full px-10 h-16 font-black uppercase italic shadow-2xl ${subscriptionAction?.action === 'cancel' ? 'bg-[#FF4A5D] hover:bg-[#FF4A5D]/80 text-white' : 'bg-[#93D1FD] text-black hover:bg-[#93D1FD]/80'}`}
             >
-              {actionLoading ? 'Transmitting...' : 'Confirm Action'}
+              {actionLoading ? 'Processing...' : 'Confirm Action'}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

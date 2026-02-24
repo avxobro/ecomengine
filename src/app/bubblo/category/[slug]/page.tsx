@@ -179,7 +179,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
           <div className="max-w-7xl mx-auto px-4 relative z-10">
             <div className="text-center mb-24">
-              <h2 className="text-5xl md:text-7xl font-black text-white mb-8 uppercase bubblo-heading italic">The Bubblo <span className="text-[#93D1FD]">Intel</span></h2>
+              <h2 className="text-5xl md:text-7xl font-black text-white mb-8 uppercase bubblo-heading italic">The Bubblo <span className="text-[#93D1FD]">Blog</span></h2>
               <div className="h-2 w-24 bg-[#FF4A5D] mx-auto rounded-full"></div>
             </div>
 

@@ -4,7 +4,7 @@ import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { Product } from '@/lib/types';
 import { Button } from '@/components/ui/button';
-import { Minus, Plus, Leaf, Star, Droplet, Heart, ChevronLeft, ChevronRight, Apple, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
+import { Minus, Plus, Leaf, Star, Droplet, Heart, ChevronLeft, ChevronRight, Apple, ShieldCheck, Sparkles, ArrowRight, Truck, ShoppingBag, RefreshCw, Check } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
 import { toast } from 'sonner';
 import {
@@ -241,7 +241,7 @@ export default function BubbloProductView({
                     key={idx}
                     onClick={() => setSelectedImageIndex(idx)}
                     className={`flex-shrink-0 w-24 h-24 rounded-2xl overflow-hidden border-2 transition-all duration-300 ${selectedImageIndex === idx
-                      ? 'border-[#FF4A5D] scale-105 shadow-[0_0_20px_rgba(255,74,93,0.3)]'
+                      ? 'border-[#93D1FD] scale-105 shadow-[0_0_20px_rgba(147,209,253,0.3)]'
                       : 'border-white/5 opacity-50 hover:opacity-100 hover:border-white/20'
                       }`}
                   >
@@ -293,7 +293,7 @@ export default function BubbloProductView({
             {/* Price Display */}
             {selectedVariant && (
               <div className="mb-8 flex items-baseline gap-4">
-                <p className="text-5xl lg:text-6xl font-black text-[#FF4A5D] bubblo-heading">
+                <p className="text-5xl lg:text-6xl font-black text-[#93D1FD] bubblo-heading">
                   £{basePrice.toFixed(2)}
                 </p>
                 {selectedVariant.compare_at_price && selectedVariant.compare_at_price > basePrice && (
@@ -343,7 +343,7 @@ export default function BubbloProductView({
                           key={option.value}
                           onClick={() => handleOptionChange(optionName, option.value)}
                           className={`px-8 py-4 rounded-2xl font-black text-lg transition-all duration-300 shadow-xl active:scale-95 border-2 ${selectedOptions[optionName] === option.value
-                            ? 'bg-[#FF4A5D] text-white border-[#FF4A5D] shadow-[0_0_25px_rgba(255,74,93,0.3)]'
+                            ? 'bg-[#93D1FD] text-black border-[#93D1FD] shadow-[0_0_25px_rgba(147,209,253,0.3)]'
                             : 'bg-[#1a1f14] text-white/70 border-white/10 hover:border-white/30'
                             }`}
                         >
@@ -364,7 +364,7 @@ export default function BubbloProductView({
                   <button
                     onClick={() => handleQuantityChange(-1)}
                     disabled={quantity <= 1}
-                    className="w-14 h-14 bg-[#0F140A] text-white/50 hover:text-white hover:bg-[#FF4A5D] disabled:opacity-20 rounded-2xl flex items-center justify-center transition-all cursor-pointer"
+                    className="w-14 h-14 bg-[#0F140A] text-white/50 hover:text-black hover:bg-[#93D1FD] disabled:opacity-20 rounded-2xl flex items-center justify-center transition-all cursor-pointer"
                   >
                     <Minus className="h-6 w-6" strokeWidth={3} />
                   </button>
@@ -374,7 +374,7 @@ export default function BubbloProductView({
                   <button
                     onClick={() => handleQuantityChange(1)}
                     disabled={quantity >= availableQuantity}
-                    className="w-14 h-14 bg-[#0F140A] text-white/50 hover:text-white hover:bg-[#FF4A5D] disabled:opacity-20 rounded-2xl flex items-center justify-center transition-all cursor-pointer"
+                    className="w-14 h-14 bg-[#0F140A] text-white/50 hover:text-black hover:bg-[#93D1FD] disabled:opacity-20 rounded-2xl flex items-center justify-center transition-all cursor-pointer"
                   >
                     <Plus className="h-6 w-6" strokeWidth={3} />
                   </button>
@@ -384,10 +384,10 @@ export default function BubbloProductView({
                 <button
                   onClick={() => handleAddToCart(true)}
                   disabled={availableQuantity === 0 || !selectedVariant}
-                  className="flex-1 bg-[#FF4A5D] hover:bg-[#93D1FD] hover:text-[#000000] text-white py-6 rounded-3xl font-black text-xl shadow-[0_15px_35px_-10px_rgba(255,74,93,0.4)] transition-all active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed group"
+                  className="flex-1 bg-[#93D1FD] hover:bg-white text-black py-6 rounded-3xl font-black text-xl shadow-[0_15px_35px_-10px_rgba(147,209,253,0.4)] transition-all active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed group"
                 >
                   <div className="flex flex-col items-center justify-center">
-                    <span className="uppercase tracking-widest text-sm mb-1 group-hover:text-[#000000]/70">Subscribe & Save 15%</span>
+                    <span className="uppercase tracking-widest text-sm mb-1 group-hover:text-black/70">Subscribe & Save 15%</span>
                     <span className="bubblo-heading text-2xl">£{(subscribePrice * quantity).toFixed(2)}</span>
                   </div>
                 </button>
@@ -402,6 +402,12 @@ export default function BubbloProductView({
                 <div className="flex items-center justify-center gap-4">
                   <span className="uppercase tracking-widest text-sm">One-Time Purchase</span>
                   <span className="bubblo-heading text-xl">£{(basePrice * quantity).toFixed(2)}</span>
+                </div>
+                <div className="flex items-center justify-center gap-3 py-3 border border-white/5 rounded-2xl bg-white/5">
+                  <Truck className="h-4 w-4 text-[#93D1FD]" />
+                  <p className="text-[10px] font-black uppercase text-white/50 tracking-widest italic">
+                    Free standard shipping on orders over £40
+                  </p>
                 </div>
               </button>
             </div>
@@ -517,7 +523,7 @@ export default function BubbloProductView({
                     <h3 className="text-xl font-black text-white mb-2 line-clamp-1 uppercase bubblo-heading group-hover:text-[#93D1FD] transition-colors text-center">
                       {relatedProduct.name}
                     </h3>
-                    <p className="text-3xl font-black text-[#FF4A5D] bubblo-heading text-center">
+                    <p className="text-3xl font-black text-[#93D1FD] bubblo-heading text-center">
                       £{parseFloat(relatedProduct.price).toFixed(2)}
                     </p>
                   </div>

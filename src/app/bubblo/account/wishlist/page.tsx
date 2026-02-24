@@ -59,7 +59,7 @@ export default async function WishlistPage() {
         <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
           <div className="flex items-center justify-center gap-4 mb-6">
             <Sparkles className="h-6 w-6 text-[#FF4A5D] animate-pulse" />
-            <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-sm block italic">Saved Intel</span>
+            <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-sm block italic">Saved Items</span>
             <Sparkles className="h-6 w-6 text-[#FF4A5D] animate-pulse" />
           </div>
           <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-white mb-8 leading-none bubblo-heading uppercase italic">

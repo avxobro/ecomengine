@@ -92,7 +92,7 @@ function BubbloProductCard({ product, href }: { product: ProductWithImage; href:
           </h3>
           <p className="text-xs font-black text-[#93D1FD] mb-4 uppercase tracking-[0.2em] opacity-60">{getSubtitle(product.name)}</p>
           <div className="h-px w-10 bg-white/10 mx-auto mb-4"></div>
-          <p className="text-4xl font-black text-[#FF4A5D] bubblo-heading">
+          <p className="text-4xl font-black text-[#93D1FD] bubblo-heading">
             £{parseFloat(product.price.toString()).toFixed(2)}
           </p>
         </div>
