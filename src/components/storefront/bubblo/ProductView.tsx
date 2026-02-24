@@ -179,9 +179,7 @@ export default function BubbloProductView({
         <nav className="flex items-center gap-2 text-sm font-bold mb-8 text-white/50 uppercase tracking-widest">
           <Link href={link('')} className="hover:text-white transition-colors">Home</Link>
           <ChevronRight className="h-4 w-4" />
-          <Link href={link('/category/get-your-bubblo')} className="hover:text-white transition-colors">Shop</Link>
-          <ChevronRight className="h-4 w-4" />
-          <span className="text-white">{product.name}</span>
+          <Link href={link('/category/get-your-bubblo')} className="text-white transition-colors">Shop</Link>
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">

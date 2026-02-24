@@ -179,7 +179,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
               <div className="bg-black p-5 rounded-2xl">
                 <Calendar className="h-8 w-8 text-[#FF4A5D]" strokeWidth={3} />
               </div>
-              <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Reorder<span className="text-[#FF4A5D]">Frequency</span></h2>
+              <h2 className="text-2xl md:text-3xl font-black text-white uppercase italic bubblo-heading">Reorder <span className="text-[#FF4A5D]">Frequency</span></h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -233,7 +233,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
         <div className="lg:col-span-5">
           <div className="bg-[#1a1f14] border border-white/5 rounded-[48px] p-10 md:p-14 shadow-3xl sticky top-24">
             <div className="flex items-center justify-between mb-12">
-              <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Subscription <span className="text-[#FF4A5D]">Cycle</span></h2>
+              <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Subscription <span className="text-[#FF4A5D]">Order</span></h2>
               <RefreshCw className="h-8 w-8 text-[#93D1FD] animate-spin-slow" />
             </div>
 
@@ -245,7 +245,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
                   </div>
                   <div>
                     <h4 className="text-lg font-black text-white uppercase italic truncate w-full">{item.name}</h4>
-                    <span className="text-[10px] font-black text-[#93D1FD] uppercase tracking-[0.2em]">{item.quantity} UNITS / PER CYCLE</span>
+                    <span className="text-[10px] font-black text-[#93D1FD] uppercase tracking-[0.2em]">{item.quantity} UNITS / PER ORDER</span>
                     <p className="text-lg font-black text-white bubblo-heading">£{(item.price * item.quantity).toFixed(2)}</p>
                   </div>
                 </div>
@@ -262,7 +262,7 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
                 <span className={isFreeShipping ? 'text-[#93D1FD]' : 'text-white'}>{isFreeShipping ? 'FREE' : `£${shippingCost.toFixed(2)}`}</span>
               </div>
               <div className="flex justify-between text-2xl font-black text-[#FF4A5D] bubblo-heading uppercase italic pt-6">
-                <span>Final / Cycle</span>
+                <span>Total</span>
                 <span>£{totalWithShipping.toFixed(2)}</span>
               </div>
             </div>
@@ -270,12 +270,11 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
             <div className="bg-black/60 rounded-3xl p-6 border border-[#93D1FD]/20 mb-10">
               <div className="flex items-center gap-4 text-[#93D1FD] font-black uppercase italic text-xs mb-3">
                 <ShieldCheck className="h-5 w-5" />
-                Protocol Locked
+                Subscription Benefits
               </div>
               <ul className="space-y-2">
                 <li className="text-[11px] font-bold text-white/30 uppercase tracking-tighter">• Automatic Deliveries Enabled</li>
                 <li className="text-[11px] font-bold text-white/30 uppercase tracking-tighter">• 15% VIP Discount Applied</li>
-                <li className="text-[11px] font-bold text-white/30 uppercase tracking-tighter">• 100% Manual Override Policy</li>
               </ul>
             </div>
 
