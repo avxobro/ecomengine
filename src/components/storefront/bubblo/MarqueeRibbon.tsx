@@ -17,7 +17,7 @@ export default function MarqueeRibbon() {
 
   return (
     <div className="bg-[#FF4A5D] text-white py-4 overflow-hidden relative w-full group border-b border-black/10">
-      <div className="flex whitespace-nowrap animate-[marquee_15s_linear_infinite] group-hover:[animation-play-state:paused]">
+      <div className="flex whitespace-nowrap animate-[marquee_6s_linear_infinite] group-hover:[animation-play-state:paused]">
         {duplicatedItems.map((item, index) => (
           <div key={`${item.text}-${index}`} className="inline-flex items-center mx-10 md:mx-16 flex-shrink-0">
             <span className="text-sm md:text-base font-black uppercase tracking-[0.2em] italic font-alan">

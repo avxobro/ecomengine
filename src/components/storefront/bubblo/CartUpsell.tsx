@@ -60,7 +60,7 @@ export default function CartUpsell({ storeSlug }: CartUpsellProps) {
         <div className="mt-12 pt-12 border-t border-white/5">
             <h3 className="text-xs font-black text-white/20 uppercase tracking-[0.4em] mb-6 italic flex items-center gap-3">
                 <Sparkles className="h-4 w-4 text-[#93D1FD]" />
-                Strategic Add-ons
+                Quick Add
             </h3>
             <div className="space-y-4">
                 {recommendations.map((product) => (

@@ -91,7 +91,7 @@ export default function CustomerRegisterPage() {
 
           <div className="space-y-8">
             <div className="space-y-3">
-              <Label htmlFor="name" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Full Identity</Label>
+              <Label htmlFor="name" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Full Name</Label>
               <div className="relative">
                 <User className="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-white/20" />
                 <Input
@@ -101,13 +101,13 @@ export default function CustomerRegisterPage() {
                   onChange={(e) => setName(e.target.value)}
                   required
                   placeholder="Your awesome name"
-                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/10 focus:border-[#93D1FD] transition-all"
+                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#93D1FD] transition-all"
                 />
               </div>
             </div>
 
             <div className="space-y-3">
-              <Label htmlFor="email" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Email Feed</Label>
+              <Label htmlFor="email" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Email</Label>
               <div className="relative">
                 <Mail className="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-white/20" />
                 <Input
@@ -117,13 +117,13 @@ export default function CustomerRegisterPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   placeholder="your@intel.com"
-                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/10 focus:border-[#93D1FD] transition-all"
+                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#93D1FD] transition-all"
                 />
               </div>
             </div>
 
             <div className="space-y-3">
-              <Label htmlFor="phone" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Phone Link (Optional)</Label>
+              <Label htmlFor="phone" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Phone</Label>
               <div className="relative">
                 <Phone className="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-white/20" />
                 <Input
@@ -132,13 +132,13 @@ export default function CustomerRegisterPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+44 1234 567890"
-                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/10 focus:border-[#93D1FD] transition-all"
+                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#93D1FD] transition-all"
                 />
               </div>
             </div>
 
             <div className="space-y-3">
-              <Label htmlFor="password" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Master Code</Label>
+              <Label htmlFor="password" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Password</Label>
               <div className="relative">
                 <Lock className="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-white/20" />
                 <Input
@@ -149,7 +149,7 @@ export default function CustomerRegisterPage() {
                   required
                   placeholder="Min 8 characters"
                   minLength={8}
-                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/10 focus:border-[#93D1FD] transition-all"
+                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#93D1FD] transition-all"
                 />
               </div>
             </div>
@@ -168,7 +168,7 @@ export default function CustomerRegisterPage() {
           >
             {loading ? 'Transmitting...' : (
               <>
-                Initialize Account
+                Create Account
                 <ArrowRight className="h-6 w-6 group-hover:translate-x-2 transition-transform" strokeWidth={3} />
               </>
             )}

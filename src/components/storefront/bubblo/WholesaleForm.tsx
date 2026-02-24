@@ -205,7 +205,7 @@ export default function WholesaleForm({ storeSlug }: WholesaleFormProps) {
           </>
         ) : (
           <>
-            Apply for Wholesale
+            Apply Now
             <ArrowRight className="h-8 w-8 group-hover:translate-x-2 transition-transform" strokeWidth={4} />
           </>
         )}

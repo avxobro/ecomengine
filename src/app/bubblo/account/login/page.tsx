@@ -90,7 +90,7 @@ export default function CustomerLoginPage() {
 
           <div className="space-y-8">
             <div className="space-y-3">
-              <Label htmlFor="email" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Email Identity</Label>
+              <Label htmlFor="email" className="text-xs font-white text-white/40 uppercase tracking-[0.3em] ml-2">Email</Label>
               <div className="relative">
                 <Mail className="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-white/20" />
                 <Input
@@ -100,13 +100,13 @@ export default function CustomerLoginPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   placeholder="your@intel.com"
-                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/10 focus:border-[#FF4A5D] transition-all"
+                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#ffffff] transition-all"
                 />
               </div>
             </div>
 
             <div className="space-y-3">
-              <Label htmlFor="password" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Access Key</Label>
+              <Label htmlFor="password" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Password</Label>
               <div className="relative">
                 <Lock className="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-white/20" />
                 <Input
@@ -116,7 +116,7 @@ export default function CustomerLoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   placeholder="Enter code"
-                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/10 focus:border-[#FF4A5D] transition-all"
+                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#FF4A5D] transition-all"
                 />
               </div>
             </div>
@@ -135,7 +135,7 @@ export default function CustomerLoginPage() {
           >
             {loading ? 'Authenticating...' : (
               <>
-                Initialize Login
+                Login
                 <ArrowRight className="h-6 w-6 group-hover:translate-x-2 transition-transform" strokeWidth={3} />
               </>
             )}
@@ -146,7 +146,7 @@ export default function CustomerLoginPage() {
               href={`/${storeid}/account/forgot-password`}
               className="text-xs text-white/30 hover:text-[#93D1FD] font-black uppercase tracking-widest transition-colors italic"
             >
-              Lost your access key?
+              Forgot password?
             </Link>
 
             <div className="pt-6 border-t border-white/5">

@@ -51,7 +51,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                         </div>
                         <div>
                             <div className="flex items-center gap-3 mb-1">
-                                <h2 className="text-2xl md:text-4xl font-black uppercase italic bubblo-heading text-white leading-none">Your <span className="text-[#FF4A5D]">Brief</span></h2>
+                                <h2 className="text-2xl md:text-4xl font-black uppercase italic bubblo-heading text-white leading-none">Cart <span className="text-[#FF4A5D]"></span></h2>
                                 {hasSubscriptionItems && (
                                     <div className="bg-[#93D1FD] text-black px-2 py-0.5 md:px-3 md:py-1 rounded-full text-[8px] md:text-[10px] font-black uppercase tracking-widest flex items-center gap-1">
                                         <RefreshCw className="h-3 w-3 animate-spin-slow" />
@@ -59,7 +59,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                                     </div>
                                 )}
                             </div>
-                            <p className="text-[10px] md:text-sm font-black text-white/30 uppercase tracking-[0.3em]">{itemCount} items locked in</p>
+                            <p className="text-[10px] md:text-sm font-black text-white/30 uppercase tracking-[0.3em]">{itemCount} items</p>
                         </div>
                     </div>
                     <button
@@ -75,7 +75,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                     {items.length === 0 ? (
                         <div className="flex flex-col items-center justify-center h-full text-center py-20">
                             <div className="text-9xl mb-12 animate-pulse grayscale opacity-50">🫧</div>
-                            <h3 className="text-4xl font-black text-white mb-6 bubblo-heading uppercase italic">Empty Reservoir</h3>
+                            <h3 className="text-4xl font-black text-white mb-6 bubblo-heading uppercase italic">Empty Cart</h3>
                             <p className="text-white/30 mb-12 font-bold italic text-xl uppercase tracking-tighter leading-relaxed max-w-sm">
                                 Your hydration levels are critical. Deploy some refreshment immediately.
                             </p>
@@ -148,7 +148,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                                     </div>
                                 ))}
                             </div>
-                            <CartUpsell storeSlug={storeSlug} />
+                            {!hasSubscriptionItems && <CartUpsell storeSlug={storeSlug} />}
                         </div>
                     )}
                 </div>
@@ -158,16 +158,16 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                     <div className="relative z-10 p-6 md:p-12 pt-4 md:pt-6">
                         <div className="bg-[#1a1f14] p-6 md:p-10 rounded-[32px] md:rounded-[48px] border border-white/5 shadow-3xl mb-6 md:mb-10 space-y-4 md:space-y-6">
                             <div className="flex justify-between items-center text-sm md:text-base">
-                                <span className="text-[10px] md:text-xs font-black text-white/30 uppercase tracking-[0.4em]">Sub-Intel</span>
+                                <span className="text-[10px] md:text-xs font-black text-white/30 uppercase tracking-[0.4em]">Sub-Total</span>
                                 <span className="font-black text-white uppercase italic">£{totalAmount.toFixed(2)}</span>
                             </div>
                             <div className="flex justify-between items-center text-sm md:text-base">
-                                <span className="text-[10px] md:text-xs font-black text-white/30 uppercase tracking-[0.4em]">Logistics</span>
-                                <span className="text-[10px] md:text-xs font-black uppercase tracking-widest text-[#93D1FD] italic">Calculated at Hub</span>
+                                <span className="text-[10px] md:text-xs font-black text-white/30 uppercase tracking-[0.4em]">Delivery</span>
+                                <span className="text-[10px] md:text-xs font-black uppercase tracking-widest text-[#93D1FD] italic">Next page</span>
                             </div>
                             <div className="pt-4 md:pt-6 border-t border-white/5 flex justify-between items-end">
                                 <div>
-                                    <p className="text-[10px] md:text-xs font-black text-white/30 uppercase tracking-[0.4em] mb-1">Final Deployment</p>
+                                    <p className="text-[10px] md:text-xs font-black text-white/30 uppercase tracking-[0.4em] mb-1">Cart Total</p>
                                     <p className="text-2xl md:text-4xl font-black text-white bubblo-heading uppercase italic">Total</p>
                                 </div>
                                 <span className="text-3xl md:text-5xl font-black text-[#FF4A5D] bubblo-heading italic">£{totalAmount.toFixed(2)}</span>
@@ -186,11 +186,11 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
 
                         <div className="mt-8 flex items-center justify-between px-2">
                             <button onClick={closeCart} className="text-[10px] font-black text-white/20 hover:text-white uppercase tracking-[0.4em] transition-colors italic">
-                                Return to Base
+                                Close
                             </button>
                             <div className="flex items-center gap-2 text-[10px] font-black text-[#93D1FD]/40 uppercase tracking-[0.4em] italic">
                                 <ShieldCheck className="h-3 w-3" />
-                                Secure Link Active
+                                Secure Checkout
                             </div>
                         </div>
                     </div>

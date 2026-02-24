@@ -209,7 +209,7 @@ export default async function OurStoryPage() {
               href={link(`/category/${firstCategorySlug}`)}
               className="inline-flex bg-[#FF4A5D] text-white hover:bg-[#93D1FD] hover:text-[#000000] px-20 py-8 rounded-full font-black text-3xl shadow-[0_20px_60px_-15px_rgba(255,74,93,0.5)] transition-all flex items-center justify-center gap-6 group active:scale-95 uppercase italic"
             >
-              Experience The Glow
+              Experience Bubblo
               <ArrowRight className="h-10 w-10 group-hover:translate-x-2 transition-transform" strokeWidth={4} />
             </Link>
           </div>

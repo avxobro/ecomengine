@@ -238,7 +238,7 @@ export default function DashboardClient({ customer, orders, subscriptions, store
                 className="w-full h-16 bg-[#FF4A5D]/10 text-[#FF4A5D] hover:bg-[#FF4A5D] hover:text-white font-black rounded-2xl transition-all uppercase italic border border-[#FF4A5D]/20 flex items-center justify-center gap-3 active:scale-95"
               >
                 <LogOut className="h-5 w-5" />
-                {logoutLoading ? 'Extracting...' : 'Logout Sequence'}
+                {logoutLoading ? 'Extracting...' : 'Logout'}
               </button>
             </div>
           </div>
@@ -310,7 +310,7 @@ export default function DashboardClient({ customer, orders, subscriptions, store
                 <p className="text-2xl font-black text-white/20 uppercase italic mb-8">No Trade History Detected</p>
                 <Link href={`/${storeSlug}`}>
                   <button className="bg-[#FF4A5D] text-white px-12 py-5 rounded-full font-black uppercase italic shadow-2xl hover:scale-105 transition-all">
-                    Initialize First Order
+                    Place First Order
                   </button>
                 </Link>
               </div>
