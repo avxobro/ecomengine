@@ -135,16 +135,11 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
             ))}
           </div>
 
-          <div className="flex items-center gap-6 opacity-40">
+          <div className="flex items-center justify-center gap-6 opacity-40">
             <FontAwesomeIcon icon={faCcVisa} className="h-6 w-auto text-white" />
             <FontAwesomeIcon icon={faCcMastercard} className="h-6 w-auto text-white" />
             <FontAwesomeIcon icon={faApplePay} className="h-8 w-auto text-white" />
             <FontAwesomeIcon icon={faGooglePay} className="h-6 w-auto text-white" />
-            <div className="h-6 w-px bg-white/20 mx-2"></div>
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[#93D1FD]" />
-              <span className="text-[10px] font-black text-white uppercase tracking-widest italic">Encrypted</span>
-            </div>
           </div>
         </div>
       </div>

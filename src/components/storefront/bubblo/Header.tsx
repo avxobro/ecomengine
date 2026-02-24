@@ -188,10 +188,10 @@ export default function Header({ store, categories, brands, basePath }: Storefro
               </button>
 
               <button
-                className="xl:hidden bg-[#93D1FD] text-black hover:bg-white p-2.5 rounded-xl transition-all active:scale-90"
+                className="xl:hidden bg-[#93D1FD] text-black hover:bg-white p-2 rounded-xl transition-all active:scale-90"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               >
-                {mobileMenuOpen ? <X className="h-7 w-7" strokeWidth={3} /> : <Menu className="h-7 w-7" strokeWidth={3} />}
+                {mobileMenuOpen ? <X className="h-6 w-6" strokeWidth={3} /> : <Menu className="h-6 w-6" strokeWidth={3} />}
               </button>
             </div>
           </div>
@@ -199,62 +199,78 @@ export default function Header({ store, categories, brands, basePath }: Storefro
 
         {/* Mobile Menu Overlay */}
         {mobileMenuOpen && (
-          <div className="xl:hidden fixed inset-0 top-[110px] bg-black z-40 animate-in slide-in-from-right duration-500 flex flex-col">
+          <div className="xl:hidden fixed inset-0 bg-black z-[60] animate-in slide-in-from-right duration-500 flex flex-col pt-6">
+            <div className="flex items-center justify-between px-6 mb-8">
+              <Link href={link('')} onClick={() => setMobileMenuOpen(false)}>
+                <img
+                  src="/images/content/bubblo-black-logo.png"
+                  alt="Bubblo"
+                  className="h-8 w-auto brightness-0 invert"
+                />
+              </Link>
+              <button
+                className="bg-[#93D1FD] text-black hover:bg-white p-2 rounded-xl transition-all active:scale-90"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <X className="h-6 w-6" strokeWidth={3} />
+              </button>
+            </div>
+
             <div className="absolute inset-0 pointer-events-none opacity-20">
               <div className="absolute top-0 right-0 w-64 h-64 bg-[#FF4A5D] rounded-full blur-[100px]" />
               <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#93D1FD] rounded-full blur-[100px]" />
             </div>
 
-            <nav className="flex-1 overflow-y-auto px-8 py-12 relative z-10">
-              <div className="space-y-4 mb-12">
-                <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] mb-6 block">Infiltration Points</p>
+            <nav className="flex-1 overflow-y-auto px-8 py-4 relative z-10 scrollbar-hide">
+              <div className="space-y-2 mb-10">
+                <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] mb-4 block">Infiltration Points</p>
                 {shopItems.map((item) => (
                   <Link
                     key={item.href}
                     href={link(item.href)}
-                    className="flex items-center justify-between py-5 border-b border-white/5 text-4xl font-black text-white hover:text-[#93D1FD] transition-colors uppercase italic bubblo-heading"
+                    className="flex items-center justify-between py-4 border-b border-white/5 text-2xl font-black text-white hover:text-[#93D1FD] transition-colors uppercase italic bubblo-heading"
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {item.name}
-                    <span className="text-2xl">{item.emoji}</span>
+                    <span className="text-xl">{item.emoji}</span>
                   </Link>
                 ))}
               </div>
 
-              <div className="space-y-6 pt-12">
+              <div className="space-y-5 pt-8">
                 <Link
                   href={link('/why-bubblo')}
-                  className="block text-2xl font-black text-white/60 hover:text-white uppercase transition-colors italic"
+                  className="block text-xl font-black text-white/60 hover:text-white uppercase transition-colors italic"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Why Bubblo?
                 </Link>
                 <Link
                   href={link('/blog')}
-                  className="block text-2xl font-black text-white/60 hover:text-white uppercase transition-colors italic"
+                  className="block text-xl font-black text-white/60 hover:text-white uppercase transition-colors italic"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Journal
                 </Link>
                 <Link
                   href={link('/wholesale')}
-                  className="block text-2xl font-black text-white/60 hover:text-white uppercase transition-colors italic"
+                  className="block text-xl font-black text-white/60 hover:text-white uppercase transition-colors italic"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Wholesale
                 </Link>
               </div>
 
-              <div className="mt-20 pt-10 border-t border-white/10">
+              <div className="mt-12 pt-10 border-t border-white/10 pb-12">
                 {isAuthenticated ? (
                   <LogoutButtonInMenu storeSlug={store.slug} onClose={() => setMobileMenuOpen(false)} />
                 ) : (
                   <div className="grid grid-cols-2 gap-4">
                     <Link href={link('/account/login')} className="block" onClick={() => setMobileMenuOpen(false)}>
-                      <button className="w-full h-18 bg-white text-black font-black uppercase italic rounded-2xl transition-all active:scale-95">Sign In</button>
+                      <button className="w-full h-16 bg-white text-black font-black uppercase italic rounded-2xl transition-all active:scale-95 text-sm">Sign In</button>
                     </Link>
                     <Link href={link('/account/register')} className="block" onClick={() => setMobileMenuOpen(false)}>
-                      <button className="w-full h-18 bg-[#FF4A5D] text-white font-black uppercase italic rounded-2xl transition-all active:scale-95">Register</button>
+                      <button className="w-full h-16 bg-[#FF4A5D] text-white font-black uppercase italic rounded-2xl transition-all active:scale-95 text-sm">Register</button>
                     </Link>
                   </div>
                 )}
