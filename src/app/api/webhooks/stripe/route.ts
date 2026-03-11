@@ -115,9 +115,16 @@ export async function POST(request: NextRequest) {
             const shipping_address = shipping_address_str
               ? JSON.parse(shipping_address_str)
               : null;
-            const cart_items = cart_items_str
+            const cart_items_raw = cart_items_str
               ? JSON.parse(cart_items_str)
               : [];
+            // Normalize slim format (p/v/q/pr) to full format (product_id/product_variant_id/quantity/price)
+            const cart_items = cart_items_raw.map((item: any) => ({
+              product_id: item.product_id || item.p,
+              product_variant_id: item.product_variant_id || item.v || null,
+              quantity: item.quantity || item.q,
+              price: item.price || item.pr,
+            }));
             const interval_days = parseInt(interval_days_str || '30');
 
             console.log('DEBUG - Subscription webhook metadata:', {

@@ -151,7 +151,6 @@ export default function CustomerLoginPage() {
 
             <div className="pt-6 border-t border-white/5">
               <p className="text-sm text-white/40 font-bold italic uppercase tracking-tighter">
-                Not in the loop?{' '}
                 <Link href={`/${storeid}/account/register`} className="text-white hover:text-[#FF4A5D] font-black underline decoration-[#FF4A5D] underline-offset-4 transition-all">
                   Create Account
                 </Link>
