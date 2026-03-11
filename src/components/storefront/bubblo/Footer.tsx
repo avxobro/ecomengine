@@ -19,7 +19,8 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
   const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
 
   return (
-    <footer className="bg-[#000000] border-t border-white/5 pt-24 pb-12 font-alan relative overflow-hidden">
+    <footer className="bg-[#000000] pt-24 pb-12 font-alan relative overflow-hidden">
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
       {/* Decorative Glow */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-[#FF4A5D]/5 rounded-full blur-[150px] pointer-events-none"></div>
 

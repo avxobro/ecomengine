@@ -183,11 +183,12 @@ export default function Header({ store, categories, brands, basePath }: Storefro
       <div className="fixed top-0 left-0 w-full z-50 font-alan">
         <MarqueeRibbon />
         <header
-          className={`w-full transition-all duration-500 border-b border-white/5 ${scrolled
+          className={`w-full transition-all duration-500 relative ${scrolled
             ? 'bg-[#000000]/90 backdrop-blur-xl py-3 shadow-[0_20px_40px_rgba(0,0,0,0.5)]'
             : 'bg-[#000000] py-6'
             }`}
         >
+          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
           <div className="max-w-7xl mx-auto px-6 xl:px-10">
             <div className="flex items-center justify-between gap-8">
               {/* Logo */}
