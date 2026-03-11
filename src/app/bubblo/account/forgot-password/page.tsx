@@ -42,27 +42,27 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#000000] text-white flex items-start justify-center pt-48 pb-24 px-4 font-alan relative overflow-x-hidden">
+    <div className="h-screen bg-[#000000] text-white flex items-center justify-center pt-32 md:pt-36 pb-6 px-4 font-alan relative overflow-hidden">
       {/* Decorative Glows */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
         <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] bg-[#FF4A5D]/5 rounded-full blur-[120px]"></div>
         <div className="absolute bottom-[-10%] left-[-10%] w-[60%] h-[60%] bg-[#93D1FD]/5 rounded-full blur-[120px]"></div>
       </div>
 
-      <div className="w-full max-w-xl bg-[#1a1f14] rounded-[56px] border border-white/5 p-10 md:p-16 shadow-3xl relative z-10 overflow-hidden group">
+      <div className="w-full max-w-xl bg-[#1a1f14] rounded-3xl md:rounded-[48px] border border-white/5 p-6 md:p-12 shadow-3xl relative z-10 overflow-hidden group">
         <div className="absolute top-0 right-0 p-8 text-7xl opacity-[0.03] italic font-black select-none group-hover:scale-110 transition-transform duration-1000">RECOVER</div>
 
-        <div className="text-center mb-16">
-          <div className="flex items-center justify-center gap-4 mb-6">
-            <Sparkles className="h-6 w-6 text-[#93D1FD] animate-pulse" />
-            <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-xs">Security Protocol</span>
-            <Sparkles className="h-6 w-6 text-[#93D1FD] animate-pulse" />
+        <div className="text-center mb-6 md:mb-10">
+          <div className="flex items-center justify-center gap-4 mb-3">
+            <Sparkles className="h-5 w-5 text-[#93D1FD] animate-pulse" />
+            <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-[10px]">Reset password</span>
+            <Sparkles className="h-5 w-5 text-[#93D1FD] animate-pulse" />
           </div>
-          <h1 className="text-5xl md:text-7xl font-black text-white mb-6 uppercase italic bubblo-heading leading-none">
+          <h1 className="text-4xl md:text-6xl font-black text-white mb-3 uppercase italic bubblo-heading leading-none">
             Lost <br /><span className="text-[#FF4A5D]">Access?</span>
           </h1>
-          <p className="text-xl text-white/40 font-bold italic uppercase tracking-tighter">
-            No worries! Enter your email and we'll transmit a reset key 🫧
+          <p className="text-base text-white/40 font-bold italic uppercase tracking-tighter">
+            No worries! Enter your email and we'll email a reset link 🫧
           </p>
         </div>
 
@@ -73,7 +73,7 @@ export default function ForgotPasswordPage() {
                 <CheckCircle className="h-16 w-16 text-[#93D1FD]" strokeWidth={2.5} />
               </div>
               <p className="text-2xl font-black text-white uppercase italic mb-4">
-                Transmission Sent!
+                Email Sent!
               </p>
               <p className="text-white/40 font-bold italic uppercase tracking-tighter leading-relaxed">
                 If an account exists with that email, a secure reset link has been dispatched.
@@ -91,9 +91,9 @@ export default function ForgotPasswordPage() {
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-10">
-            <div className="space-y-3">
-              <Label htmlFor="email" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Verified Identity</Label>
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="space-y-2">
+              <Label htmlFor="email" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Your email</Label>
               <div className="relative">
                 <Mail className="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-white/20" />
                 <Input
@@ -103,7 +103,7 @@ export default function ForgotPasswordPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   placeholder="your@email.com"
-                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/10 focus:border-[#FF4A5D] transition-all"
+                  className="h-12 md:h-14 pl-14 pr-6 text-base rounded-2xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#FF4A5D] transition-all"
                 />
               </div>
             </div>
@@ -121,7 +121,7 @@ export default function ForgotPasswordPage() {
             >
               {loading ? 'Transmitting...' : (
                 <>
-                  Transmit Reset Key
+                  Reset
                   <ArrowRight className="h-6 w-6 group-hover:translate-x-2 transition-transform" strokeWidth={3} />
                 </>
               )}
@@ -129,7 +129,6 @@ export default function ForgotPasswordPage() {
 
             <div className="text-center pt-8 border-t border-white/5">
               <p className="text-sm text-white/40 font-bold italic uppercase tracking-tighter">
-                Remember your key?{' '}
                 <Link href={`/${storeid}/account/login`} className="text-white hover:text-[#93D1FD] font-black underline decoration-[#93D1FD] underline-offset-4 transition-all">
                   Sign in here!
                 </Link>

@@ -45,32 +45,32 @@ export default function CustomerRegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#000000] text-white flex items-start justify-center pt-48 pb-24 px-4 font-alan relative overflow-x-hidden">
+    <div className="h-screen bg-[#000000] text-white flex items-center justify-center pt-32 md:pt-36 pb-6 px-4 font-alan relative overflow-hidden">
       {/* Decorative Glows */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
         <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] bg-[#FF4A5D]/5 rounded-full blur-[120px]"></div>
         <div className="absolute bottom-[-10%] left-[-10%] w-[60%] h-[60%] bg-[#93D1FD]/5 rounded-full blur-[120px]"></div>
       </div>
 
-      <div className="w-full max-w-xl bg-[#1a1f14] rounded-[56px] border border-white/5 p-10 md:p-16 shadow-3xl relative z-10 overflow-hidden group">
+      <div className="w-full max-w-xl bg-[#1a1f14] rounded-3xl md:rounded-[48px] border border-white/5 p-6 md:p-12 shadow-3xl relative z-10 overflow-hidden group">
         <div className="absolute top-0 right-0 p-8 text-7xl opacity-[0.03] italic font-black select-none group-hover:scale-110 transition-transform duration-1000">JOIN</div>
 
-        <div className="text-center mb-16">
-          <div className="flex items-center justify-center gap-4 mb-6">
-            <Sparkles className="h-6 w-6 text-[#93D1FD] animate-pulse" />
-            <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-xs">Priority Access</span>
-            <Sparkles className="h-6 w-6 text-[#93D1FD] animate-pulse" />
+        <div className="text-center mb-6 md:mb-10">
+          <div className="flex items-center justify-center gap-4 mb-3">
+            <Sparkles className="h-5 w-5 text-[#93D1FD] animate-pulse" />
+            <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-[10px]">Priority Access</span>
+            <Sparkles className="h-5 w-5 text-[#93D1FD] animate-pulse" />
           </div>
-          <h1 className="text-5xl md:text-7xl font-black text-white mb-6 uppercase italic bubblo-heading leading-none">
+          <h1 className="text-4xl md:text-6xl font-black text-white mb-3 uppercase italic bubblo-heading leading-none">
             Join the <br /><span className="text-[#93D1FD]">Bubblo Fam!</span>
           </h1>
-          <p className="text-xl text-white/40 font-bold italic uppercase tracking-tighter">
+          <p className="text-base text-white/40 font-bold italic uppercase tracking-tighter">
             Create your account and get refreshed 🫧✨
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-10">
-          <div className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div className="space-y-4">
             <button
               type="button"
               onClick={() => {
@@ -85,31 +85,48 @@ export default function CustomerRegisterPage() {
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full h-px bg-white/5"></div>
               </div>
-              <span className="relative px-6 bg-[#1a1f14] text-[10px] font-black text-white/20 uppercase tracking-[0.4em]">Manual Transmission</span>
+              <span className="relative px-6 bg-[#1a1f14] text-[10px] font-black text-white/20 uppercase tracking-[0.4em]">Or signup with email</span>
             </div>
           </div>
 
-          <div className="space-y-8">
-            <div className="space-y-3">
-              <Label htmlFor="name" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Full Name</Label>
-              <div className="relative">
-                <User className="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-white/20" />
-                <Input
-                  id="name"
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  required
-                  placeholder="Your awesome name"
-                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#93D1FD] transition-all"
-                />
+          <div className="space-y-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <Label htmlFor="name" className="text-[10px] font-black text-white/40 uppercase tracking-[0.3em] ml-2">Full Name</Label>
+                <div className="relative">
+                  <User className="absolute left-5 top-1/2 -translate-y-1/2 h-4 w-4 text-white/20" />
+                  <Input
+                    id="name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                    placeholder="Your name"
+                    className="h-11 md:h-12 pl-12 pr-4 text-sm rounded-2xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#93D1FD] transition-all"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <Label htmlFor="phone" className="text-[10px] font-black text-white/40 uppercase tracking-[0.3em] ml-2">Phone</Label>
+                <div className="relative">
+                  <Phone className="absolute left-5 top-1/2 -translate-y-1/2 h-4 w-4 text-white/20" />
+                  <Input
+                    id="phone"
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+44 1234 567890"
+                    className="h-11 md:h-12 pl-12 pr-4 text-sm rounded-2xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#93D1FD] transition-all"
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="space-y-3">
-              <Label htmlFor="email" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Email</Label>
+            <div className="space-y-1">
+              <Label htmlFor="email" className="text-[10px] font-black text-white/40 uppercase tracking-[0.3em] ml-2">Email</Label>
               <div className="relative">
-                <Mail className="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-white/20" />
+                <Mail className="absolute left-5 top-1/2 -translate-y-1/2 h-4 w-4 text-white/20" />
                 <Input
                   id="email"
                   type="email"
@@ -117,30 +134,15 @@ export default function CustomerRegisterPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   placeholder="your@email.com"
-                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#93D1FD] transition-all"
+                  className="h-11 md:h-12 pl-12 pr-4 text-sm rounded-2xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#93D1FD] transition-all"
                 />
               </div>
             </div>
 
-            <div className="space-y-3">
-              <Label htmlFor="phone" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Phone</Label>
+            <div className="space-y-1">
+              <Label htmlFor="password" className="text-[10px] font-black text-white/40 uppercase tracking-[0.3em] ml-2">Password</Label>
               <div className="relative">
-                <Phone className="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-white/20" />
-                <Input
-                  id="phone"
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+44 1234 567890"
-                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#93D1FD] transition-all"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <Label htmlFor="password" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Password</Label>
-              <div className="relative">
-                <Lock className="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-white/20" />
+                <Lock className="absolute left-5 top-1/2 -translate-y-1/2 h-4 w-4 text-white/20" />
                 <Input
                   id="password"
                   type="password"
@@ -149,7 +151,7 @@ export default function CustomerRegisterPage() {
                   required
                   placeholder="Min 8 characters"
                   minLength={8}
-                  className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#93D1FD] transition-all"
+                  className="h-11 md:h-12 pl-12 pr-4 text-sm rounded-2xl bg-black border-white/5 text-white placeholder:text-white/40 focus:border-[#93D1FD] transition-all"
                 />
               </div>
             </div>
@@ -176,7 +178,6 @@ export default function CustomerRegisterPage() {
 
           <div className="text-center pt-8 border-t border-white/5">
             <p className="text-sm text-white/40 font-bold italic uppercase tracking-tighter">
-              Already have an account?{' '}
               <Link href={`/${storeid}/account/login`} className="text-white hover:text-[#93D1FD] font-black underline decoration-[#93D1FD] underline-offset-4 transition-all">
                 Sign in here!
               </Link>

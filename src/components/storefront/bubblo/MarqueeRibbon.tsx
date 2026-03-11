@@ -20,7 +20,7 @@ export default function MarqueeRibbon() {
       <div className="flex whitespace-nowrap animate-[marquee_20s_linear_infinite] md:animate-[marquee_40s_linear_infinite] group-hover:[animation-play-state:paused]">
         {duplicatedItems.map((item, index) => (
           <div key={`${item.text}-${index}`} className="inline-flex items-center mx-6 md:mx-16 flex-shrink-0">
-            <span className={`text-sm md:text-base font-black uppercase tracking-[0.2em] italic font-alan ${index % 2 === 0 ? 'text-black' : 'text-white'}`}>
+            <span className="text-sm md:text-base font-black uppercase tracking-[0.2em] italic font-alan text-black">
               {item.text}
             </span>
             <span className="ml-6 text-xl filter drop-shadow-lg">{item.icon}</span>

@@ -90,11 +90,11 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
               <h4 className="text-xs font-black text-white/20 uppercase tracking-[0.5em] italic">Social Media</h4>
               <div className="flex gap-4 justify-center md:justify-start">
                 {[
-                  { icon: Instagram, href: 'https://instagram.com' },
-                  { icon: Facebook, href: 'https://facebook.com' },
-                  { icon: Twitter, href: 'https://twitter.com' }
+                  { icon: Instagram, href: 'https://instagram.com', color: 'text-pink-400' },
+                  { icon: Facebook, href: 'https://facebook.com', color: 'text-blue-400' },
+                  { icon: Twitter, href: 'https://twitter.com', color: 'text-sky-400' }
                 ].map((social, i) => (
-                  <a key={i} href={social.href} target="_blank" rel="noreferrer" className="w-14 h-14 bg-[#1a1f14] border border-white/5 rounded-2xl flex items-center justify-center text-white/40 hover:text-white hover:border-white/20 transition-all hover:scale-110">
+                  <a key={i} href={social.href} target="_blank" rel="noreferrer" className={`w-14 h-14 bg-[#1a1f14] border border-white/5 rounded-2xl flex items-center justify-center ${social.color} hover:text-white hover:border-white/20 transition-all hover:scale-110`}>
                     <social.icon className="h-6 w-6" strokeWidth={2} />
                   </a>
                 ))}
