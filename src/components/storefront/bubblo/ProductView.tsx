@@ -7,6 +7,8 @@ import { Button } from '@/components/ui/button';
 import { Minus, Plus, Leaf, Star, Droplet, Heart, ChevronLeft, ChevronRight, Apple, ShieldCheck, Sparkles, ArrowRight, Truck, ShoppingBag, RefreshCw, Check } from 'lucide-react';
 import { useCart } from '@/lib/cart-context';
 import { toast } from 'sonner';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCcVisa, faCcMastercard, faApplePay, faGooglePay } from '@fortawesome/free-brands-svg-icons';
 import {
   Accordion,
   AccordionContent,
@@ -397,19 +399,20 @@ export default function BubbloProductView({
               <button
                 onClick={() => handleAddToCart(false)}
                 disabled={availableQuantity === 0 || !selectedVariant}
-                className="w-full bg-[#1a1f14] hover:bg-white hover:text-[#000000] text-white py-5 rounded-3xl font-black text-lg border border-white/10 transition-all active:scale-95 disabled:opacity-30"
+                className="w-full bg-[#1a1f14] hover:bg-[#FF4A5D] text-white py-5 rounded-3xl font-black text-lg border border-white/10 hover:border-[#FF4A5D] transition-all active:scale-95 disabled:opacity-30"
               >
                 <div className="flex items-center justify-center gap-4">
                   <span className="uppercase tracking-widest text-sm">One-Time Purchase</span>
                   <span className="bubblo-heading text-xl">£{(basePrice * quantity).toFixed(2)}</span>
                 </div>
-                <div className="flex items-center justify-center gap-3 py-3 border border-white/5 rounded-2xl bg-white/5">
-                  <Truck className="h-4 w-4 text-[#93D1FD]" />
-                  <p className="text-[10px] font-black uppercase text-white/50 tracking-widest italic">
-                    Free standard shipping on orders over £40
-                  </p>
-                </div>
               </button>
+
+              <div className="flex items-center justify-center gap-3 py-3 px-4 border border-white/5 rounded-2xl bg-white/5">
+                <Truck className="h-4 w-4 text-[#93D1FD] flex-shrink-0" />
+                <p className="text-[10px] font-black uppercase text-white/50 tracking-widest italic">
+                  Free standard shipping on orders over £40
+                </p>
+              </div>
             </div>
 
             {/* Info Accordion - Dark Style */}
@@ -424,7 +427,7 @@ export default function BubbloProductView({
                   </AccordionTrigger>
                   <AccordionContent>
                     <div className="pb-8">
-                      <p className="text-sm font-black text-white/30 mb-6 uppercase tracking-widest">(Per Bottle)</p>
+                      <p className="text-sm font-black text-white/30 mb-6 uppercase tracking-widest">Per Can</p>
                       <div className="space-y-3">
                         {[
                           ['Calories', '20'],
@@ -468,12 +471,16 @@ export default function BubbloProductView({
 
             {/* Payment Icons */}
             <div className="mt-16 text-center">
-              <p className="text-[10px] font-black uppercase text-white/30 tracking-[0.3em] mb-4">Secure Checkout Powered By Stripe</p>
-              <img
-                src="/images/content/cards.png"
-                alt="Accepted Payment Methods"
-                className="h-6 w-auto opacity-30 grayscale invert mx-auto"
-              />
+              <div className="flex items-center justify-center gap-3 text-[10px] font-black text-white/20 uppercase tracking-[0.4em] mb-4">
+                <ShieldCheck className="h-4 w-4" />
+                Secure Checkout Powered By Stripe
+              </div>
+              <div className="flex items-center justify-center gap-6 opacity-40">
+                <FontAwesomeIcon icon={faCcVisa} style={{ height: '2.5rem', width: 'auto' }} />
+                <FontAwesomeIcon icon={faCcMastercard} style={{ height: '2.5rem', width: 'auto' }} />
+                <FontAwesomeIcon icon={faApplePay} style={{ height: '2.5rem', width: 'auto' }} />
+                <FontAwesomeIcon icon={faGooglePay} style={{ height: '2.5rem', width: 'auto' }} />
+              </div>
             </div>
           </div>
         </div>

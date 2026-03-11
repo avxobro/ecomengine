@@ -7,20 +7,10 @@ import { Store } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Truck, RefreshCw, CheckCircle, Lock, ShieldCheck, ArrowRight, Sparkles, MapPin, Calendar, Heart, ShoppingBag } from 'lucide-react';
+import { Truck, RefreshCw, CheckCircle, Lock, ShieldCheck, ArrowRight, Sparkles, MapPin, Calendar, ShoppingBag } from 'lucide-react';
 import { calculateShippingCost, qualifiesForFreeShipping, SHIPPING_CONFIG } from '@/lib/shipping-config';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCcVisa, faCcMastercard, faApplePay, faGooglePay } from '@fortawesome/free-brands-svg-icons';
-
-interface Charity {
-  id: string;
-  name: string;
-  description: string | null;
-  percentage: number;
-  charity_number: string | null;
-  website_url: string | null;
-  logo_url: string | null;
-}
 
 interface SubscriptionCheckoutFormProps {
   store: Store;
@@ -37,8 +27,6 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
   const { items, totalAmount, clearCart } = useCart();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
-  const [charities, setCharities] = useState<Charity[]>([]);
-  const [selectedCharity, setSelectedCharity] = useState<string>('');
   const [intervalDays, setIntervalDays] = useState<number>(15);
 
   const [shippingAddress, setShippingAddress] = useState({
@@ -50,21 +38,6 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
     phone: customer.default_shipping_address?.phone || customer.phone || '',
   });
 
-  useEffect(() => {
-    const fetchCharities = async () => {
-      try {
-        const response = await fetch(`/api/charities?store=${store.slug}`);
-        if (response.ok) {
-          const data = await response.json();
-          setCharities(data.charities);
-        }
-      } catch (error) {
-        console.error('Error fetching charities:', error);
-      }
-    };
-    fetchCharities();
-  }, [store.slug]);
-
   const shippingCost = useMemo(() => {
     return calculateShippingCost(totalAmount, 'standard');
   }, [totalAmount]);
@@ -74,11 +47,6 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
   }, [totalAmount]);
 
   const totalWithShipping = totalAmount + shippingCost;
-
-  const selectedCharityData = charities.find(c => c.id === selectedCharity);
-  const charityDonationAmount = selectedCharityData
-    ? (totalAmount * selectedCharityData.percentage) / 100
-    : 0;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -140,104 +108,79 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
 
   return (
     <form onSubmit={handleSubmit} className="font-alan">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start text-white text-left">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-12 items-start text-white text-left">
         {/* Left Column - Sections */}
-        <div className="lg:col-span-7 space-y-10">
+        <div className="lg:col-span-7 space-y-6 md:space-y-10">
 
           {/* Delivery Address */}
-          <div className="bg-[#1a1f14] border border-white/5 rounded-[48px] p-10 md:p-14 shadow-3xl">
-            <div className="flex items-center gap-6 mb-12">
-              <div className="bg-black p-5 rounded-2xl">
-                <MapPin className="h-8 w-8 text-[#93D1FD]" strokeWidth={3} />
+          <div className="bg-[#1a1f14] border border-white/5 rounded-3xl md:rounded-[48px] p-5 md:p-14 shadow-3xl">
+            <div className="flex items-center gap-4 md:gap-6 mb-6 md:mb-12">
+              <div className="bg-black p-3 md:p-5 rounded-2xl">
+                <MapPin className="h-6 w-6 md:h-8 md:w-8 text-[#93D1FD]" strokeWidth={3} />
               </div>
-              <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Your <span className="text-[#93D1FD]">Address</span></h2>
+              <h2 className="text-xl md:text-3xl font-black text-white uppercase italic bubblo-heading">Your <span className="text-[#93D1FD]">Address</span></h2>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="space-y-3 md:col-span-2">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+              <div className="space-y-2 md:col-span-2">
                 <Label htmlFor="full_name" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Full Name</Label>
-                <Input id="full_name" value={shippingAddress.full_name} onChange={(e) => setShippingAddress({ ...shippingAddress, full_name: e.target.value })} required className="h-16 text-lg rounded-3xl bg-black border-white/5 text-white p-6 placeholder:text-white" />
+                <Input id="full_name" value={shippingAddress.full_name} onChange={(e) => setShippingAddress({ ...shippingAddress, full_name: e.target.value })} required className="h-12 md:h-16 text-base md:text-lg rounded-2xl md:rounded-3xl bg-black border-white/5 text-white px-4 md:p-6 placeholder:text-white" />
               </div>
-              <div className="space-y-3 md:col-span-2">
+              <div className="space-y-2 md:col-span-2">
                 <Label htmlFor="address_line1" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Address Line 1</Label>
-                <Input id="address_line1" value={shippingAddress.address_line1} onChange={(e) => setShippingAddress({ ...shippingAddress, address_line1: e.target.value })} required className="h-16 text-lg rounded-3xl bg-black border-white/5 text-white p-6 placeholder:text-white" />
+                <Input id="address_line1" value={shippingAddress.address_line1} onChange={(e) => setShippingAddress({ ...shippingAddress, address_line1: e.target.value })} required className="h-12 md:h-16 text-base md:text-lg rounded-2xl md:rounded-3xl bg-black border-white/5 text-white px-4 md:p-6 placeholder:text-white" />
               </div>
-              <div className="space-y-3">
+              <div className="space-y-2">
                 <Label htmlFor="city" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">City</Label>
-                <Input id="city" value={shippingAddress.city} onChange={(e) => setShippingAddress({ ...shippingAddress, city: e.target.value })} required className="h-16 text-lg rounded-3xl bg-black border-white/5 text-white p-6 placeholder:text-white" />
+                <Input id="city" value={shippingAddress.city} onChange={(e) => setShippingAddress({ ...shippingAddress, city: e.target.value })} required className="h-12 md:h-16 text-base md:text-lg rounded-2xl md:rounded-3xl bg-black border-white/5 text-white px-4 md:p-6 placeholder:text-white" />
               </div>
-              <div className="space-y-3">
+              <div className="space-y-2">
                 <Label htmlFor="postcode" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Postcode</Label>
-                <Input id="postcode" value={shippingAddress.postcode} onChange={(e) => setShippingAddress({ ...shippingAddress, postcode: e.target.value })} required className="h-16 text-lg rounded-3xl bg-black border-white/5 text-white p-6 placeholder:text-white" />
+                <Input id="postcode" value={shippingAddress.postcode} onChange={(e) => setShippingAddress({ ...shippingAddress, postcode: e.target.value })} required className="h-12 md:h-16 text-base md:text-lg rounded-2xl md:rounded-3xl bg-black border-white/5 text-white px-4 md:p-6 placeholder:text-white" />
               </div>
             </div>
           </div>
 
           {/* Delivery Frequency */}
-          <div className="bg-[#1a1f14] border border-white/5 rounded-[48px] p-10 md:p-14 shadow-3xl">
-            <div className="flex items-center gap-6 mb-12">
-              <div className="bg-black p-5 rounded-2xl">
-                <Calendar className="h-8 w-8 text-[#FF4A5D]" strokeWidth={3} />
+          <div className="bg-[#1a1f14] border border-white/5 rounded-3xl md:rounded-[48px] p-5 md:p-14 shadow-3xl">
+            <div className="flex items-center gap-4 md:gap-6 mb-6 md:mb-12">
+              <div className="bg-black p-3 md:p-5 rounded-2xl">
+                <Calendar className="h-6 w-6 md:h-8 md:w-8 text-[#FF4A5D]" strokeWidth={3} />
               </div>
-              <h2 className="text-2xl md:text-3xl font-black text-white uppercase italic bubblo-heading">Reorder <span className="text-[#FF4A5D]">Frequency</span></h2>
+              <h2 className="text-xl md:text-3xl font-black text-white uppercase italic bubblo-heading">Reorder <span className="text-[#FF4A5D]">Frequency</span></h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
               <div
                 onClick={() => setIntervalDays(15)}
-                className={`p-8 rounded-[32px] border-2 cursor-pointer transition-all ${intervalDays === 15 ? 'border-[#FF4A5D] bg-[#FF4A5D]/5' : 'border-white/5 bg-black/40'
+                className={`p-5 md:p-8 rounded-2xl md:rounded-[32px] border-2 cursor-pointer transition-all ${intervalDays === 15 ? 'border-[#FF4A5D] bg-[#FF4A5D]/5' : 'border-white/5 bg-black/40'
                   }`}
               >
-                <p className="text-xl font-black text-white uppercase italic mb-2">Every 15 Days</p>
-                <p className="text-white/40 text-sm font-bold uppercase tracking-tighter">15 Day Interval</p>
+                <p className="text-base md:text-xl font-black text-white uppercase italic mb-1 md:mb-2">Every 15 Days</p>
+                <p className="text-white/40 text-xs md:text-sm font-bold uppercase tracking-tighter">15 Day Interval</p>
               </div>
               <div
                 onClick={() => setIntervalDays(30)}
-                className={`p-8 rounded-[32px] border-2 cursor-pointer transition-all ${intervalDays === 30 ? 'border-[#93D1FD] bg-[#93D1FD]/5' : 'border-white/5 bg-black/40'
+                className={`p-5 md:p-8 rounded-2xl md:rounded-[32px] border-2 cursor-pointer transition-all ${intervalDays === 30 ? 'border-[#93D1FD] bg-[#93D1FD]/5' : 'border-white/5 bg-black/40'
                   }`}
               >
-                <p className="text-xl font-black text-white uppercase italic mb-2">Every Month</p>
-                <p className="text-white/40 text-sm font-bold uppercase tracking-tighter">30 Day Interval</p>
+                <p className="text-base md:text-xl font-black text-white uppercase italic mb-1 md:mb-2">Every Month</p>
+                <p className="text-white/40 text-xs md:text-sm font-bold uppercase tracking-tighter">30 Day Interval</p>
               </div>
             </div>
           </div>
 
-          {/* Charity Hub */}
-          {charities.length > 0 && (
-            <div className="bg-[#1a1f14] border border-white/5 rounded-[48px] p-10 md:p-14 shadow-3xl">
-              <div className="flex items-center gap-6 mb-12">
-                <div className="bg-black p-5 rounded-2xl">
-                  <Heart className="h-8 w-8 text-[#FF4A5D]" fill="currentColor" />
-                </div>
-                <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Charity <span className="text-[#93D1FD]">Support</span></h2>
-              </div>
-
-              <div className="space-y-4">
-                {charities.map((charity) => (
-                  <div
-                    key={charity.id}
-                    onClick={() => setSelectedCharity(charity.id)}
-                    className={`p-10 rounded-[40px] border-2 cursor-pointer transition-all relative overflow-hidden ${selectedCharity === charity.id ? 'border-[#FF4A5D] bg-[#FF4A5D]/5' : 'border-white/5 bg-black/40 hover:border-white/20'
-                      }`}
-                  >
-                    <h3 className="text-xl font-black text-white uppercase italic mb-2">{charity.name} <span className="text-[#FF4A5D] ml-2">+{charity.percentage}%</span></h3>
-                    <p className="text-white/40 text-sm font-bold italic uppercase leading-relaxed line-clamp-2">{charity.description}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Right Column - Summary */}
         <div className="lg:col-span-5">
-          <div className="bg-[#1a1f14] border border-white/5 rounded-[48px] p-10 md:p-14 shadow-3xl sticky top-24">
-            <div className="flex items-center justify-between mb-12">
-              <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Subscription <span className="text-[#FF4A5D]">Order</span></h2>
+          <div className="bg-[#1a1f14] border border-white/5 rounded-3xl md:rounded-[48px] p-5 md:p-14 shadow-3xl sticky top-24">
+            <div className="flex items-center justify-between mb-6 md:mb-12">
+              <h2 className="text-xl md:text-3xl font-black text-white uppercase italic bubblo-heading">Subscription <span className="text-[#FF4A5D]">Order</span></h2>
               <RefreshCw className="h-8 w-8 text-[#93D1FD] animate-spin-slow" />
             </div>
 
-            <div className="space-y-6 mb-10 pb-10 border-b border-white/5 max-h-[25vh] overflow-y-auto pr-4 custom-scrollbar">
+            <div className="space-y-6 mb-10 pb-10 border-b border-white/5 md:max-h-[25vh] md:overflow-y-auto md:pr-4 md:custom-scrollbar">
               {items.map((item, index) => (
                 <div key={index} className="flex gap-6 items-center">
                   <div className="w-20 h-20 bg-black rounded-2xl overflow-hidden border border-white/5 flex-shrink-0">
@@ -296,11 +239,11 @@ export default function SubscriptionCheckoutForm({ store, customer }: Subscripti
                 <Lock className="h-4 w-4" />
                 Secure Stripe Payment
               </div>
-              <div className="flex items-center justify-center gap-6 opacity-30 invert grayscale">
-                <FontAwesomeIcon icon={faCcVisa} className="h-8 w-auto" />
-                <FontAwesomeIcon icon={faCcMastercard} className="h-8 w-auto" />
-                <FontAwesomeIcon icon={faApplePay} className="h-8 w-auto" />
-                <FontAwesomeIcon icon={faGooglePay} className="h-8 w-auto" />
+              <div className="flex items-center justify-center gap-6 opacity-40">
+                <FontAwesomeIcon icon={faCcVisa} style={{ height: '2.5rem', width: 'auto' }} />
+                <FontAwesomeIcon icon={faCcMastercard} style={{ height: '2.5rem', width: 'auto' }} />
+                <FontAwesomeIcon icon={faApplePay} style={{ height: '2.5rem', width: 'auto' }} />
+                <FontAwesomeIcon icon={faGooglePay} style={{ height: '2.5rem', width: 'auto' }} />
               </div>
             </div>
           </div>

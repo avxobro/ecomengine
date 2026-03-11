@@ -51,7 +51,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
           <div className="lg:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-12 pt-4">
             {/* Intel Center */}
             <div className="space-y-8">
-              <h4 className="text-xs font-black text-[#FF4A5D] uppercase tracking-[0.5em] italic">Intel Center</h4>
+              <h4 className="text-xs font-black text-[#FF4A5D] uppercase tracking-[0.5em] italic">Information</h4>
               <nav className="flex flex-col gap-6">
                 {[
                   { name: 'Why Bubblo?', href: '/why-bubblo' },
@@ -69,13 +69,13 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
 
             {/* Support Hub */}
             <div className="space-y-8">
-              <h4 className="text-xs font-black text-[#93D1FD] uppercase tracking-[0.5em] italic">Support Hub</h4>
+              <h4 className="text-xs font-black text-[#93D1FD] uppercase tracking-[0.5em] italic">Support</h4>
               <nav className="flex flex-col gap-6">
                 {[
                   { name: 'Shipping', href: '/shipping' },
-                  { name: 'Refund Policy', href: '/refunds' },
-                  { name: 'Common Qs', href: '/faq' },
-                  { name: 'Direct Comms', href: '/contact' }
+                  { name: 'Refunds', href: '/refunds' },
+                  { name: 'FAQs', href: '/faq' },
+                  { name: 'Contact', href: '/contact' }
                 ].map((item) => (
                   <Link key={item.name} href={link(item.href)} className="text-white hover:text-[#FF4A5D] font-black text-xl uppercase italic transition-colors flex items-center gap-2 group">
                     {item.name}
@@ -87,7 +87,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
 
             {/* Social Signal */}
             <div className="space-y-8 col-span-2 md:col-span-1 flex flex-col items-center md:items-start text-center md:text-left">
-              <h4 className="text-xs font-black text-white/20 uppercase tracking-[0.5em] italic">Social Signals</h4>
+              <h4 className="text-xs font-black text-white/20 uppercase tracking-[0.5em] italic">Social Media</h4>
               <div className="flex gap-4 justify-center md:justify-start">
                 {[
                   { icon: Instagram, href: 'https://instagram.com' },
@@ -101,8 +101,7 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
               </div>
               <div className="pt-8">
                 <p className="text-[10px] font-black text-white/20 uppercase tracking-widest leading-loose">
-                  © {new Date().getFullYear()} FAIRWAY DISTRIBUTION LTD <br />
-                  CO: 12957989
+                  © FAIRWAY DISTRIBUTION LTD <br />
                 </p>
               </div>
             </div>
@@ -116,9 +115,9 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
         <div className="border-t border-white/5 pt-12 flex flex-col md:flex-row justify-between items-center gap-10">
           <div className="flex flex-wrap justify-center gap-10">
             {[
-              { name: 'Privacy Shield', href: '/privacy' },
-              { name: 'Terms of Service', href: '/terms-of-service' },
-              { name: 'Cookie Policy', href: '/cookies' }
+              { name: 'Privacy', href: '/privacy' },
+              { name: 'Terms', href: '/terms-of-service' },
+              { name: 'Cookies', href: '/cookies' }
             ].map((policy) => (
               <Link key={policy.name} href={link(policy.href)} className="text-[10px] font-black text-white hover:text-[#93D1FD] uppercase tracking-[0.3em] transition-colors italic">
                 {policy.name}
@@ -127,10 +126,10 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
           </div>
 
           <div className="flex items-center justify-center gap-6 opacity-40">
-            <FontAwesomeIcon icon={faCcVisa} className="h-6 w-auto text-white" />
-            <FontAwesomeIcon icon={faCcMastercard} className="h-6 w-auto text-white" />
-            <FontAwesomeIcon icon={faApplePay} className="h-8 w-auto text-white" />
-            <FontAwesomeIcon icon={faGooglePay} className="h-6 w-auto text-white" />
+            <FontAwesomeIcon icon={faCcVisa} style={{ height: '2.5rem', width: 'auto' }} />
+            <FontAwesomeIcon icon={faCcMastercard} style={{ height: '2.5rem', width: 'auto' }} />
+            <FontAwesomeIcon icon={faApplePay} style={{ height: '2.5rem', width: 'auto' }} />
+            <FontAwesomeIcon icon={faGooglePay} style={{ height: '2.5rem', width: 'auto' }} />
           </div>
         </div>
       </div>

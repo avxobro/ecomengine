@@ -71,23 +71,12 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
       </div>
 
       {/* Hero Section */}
-      <div className="relative pt-48 pb-24 md:pt-56 md:pb-32 overflow-hidden bg-[#000000]">
-        <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
-          <Link href="/bubblo" className="inline-flex items-center gap-2 text-white/30 hover:text-white transition-colors mb-12 font-black uppercase italic tracking-widest text-xs">
+      <div className="relative pt-40 md:pt-40 pb-4 overflow-hidden bg-[#000000]">
+        <div className="max-w-7xl mx-auto px-4 relative z-10">
+          <Link href="/bubblo" className="inline-flex items-center gap-2 text-white/30 hover:text-white transition-colors font-black uppercase italic tracking-widest text-xs">
             <ArrowLeft className="h-4 w-4" />
             Back to Shop
           </Link>
-          <div className="flex items-center justify-center gap-4 mb-6">
-            <Sparkles className="h-6 w-6 text-[#93D1FD] animate-pulse" />
-            <span className="text-[#93D1FD] font-black uppercase tracking-[0.4em] text-sm block">Secure Checkout</span>
-            <Sparkles className="h-6 w-6 text-[#93D1FD] animate-pulse" />
-          </div>
-          <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-white mb-8 leading-none bubblo-heading uppercase italic">
-            Check<span className="text-[#FF4A5D]">out</span>
-          </h1>
-          <p className="text-white/40 text-xl font-black tracking-widest uppercase italic max-w-2xl mx-auto">
-            {isSubscription ? 'Set up your recurring order 🔄' : 'Finalize your order 🛒'}
-          </p>
         </div>
       </div>
 

@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Truck, Lock, CreditCard, Apple, CheckCircle, ArrowRight, Sparkles, MapPin, Phone, ShieldCheck, Heart, ShoppingBag, Mail } from 'lucide-react';
+import { Truck, Lock, CreditCard, Apple, CheckCircle, ArrowRight, Sparkles, MapPin, Phone, ShieldCheck, ShoppingBag, Mail } from 'lucide-react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faCcVisa,
@@ -32,23 +32,11 @@ interface CheckoutFormProps {
   };
 }
 
-interface Charity {
-  id: string;
-  name: string;
-  description: string | null;
-  percentage: number;
-  charity_number: string | null;
-  website_url: string | null;
-  logo_url: string | null;
-}
-
 export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
   const { items, totalAmount, clearCart } = useCart();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
-  const [charities, setCharities] = useState<Charity[]>([]);
-  const [selectedCharity, setSelectedCharity] = useState<string>('');
   const [shippingMethod, setShippingMethod] = useState<'standard' | 'next_day'>('standard');
 
   const [shippingAddress, setShippingAddress] = useState({
@@ -65,21 +53,6 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
       router.push(`/${store.slug}`);
     }
   }, [items, store.slug, router]);
-
-  useEffect(() => {
-    const fetchCharities = async () => {
-      try {
-        const response = await fetch(`/api/charities?store=${store.slug}`);
-        if (response.ok) {
-          const data = await response.json();
-          setCharities(data.charities);
-        }
-      } catch (error) {
-        console.error('Error fetching charities:', error);
-      }
-    };
-    fetchCharities();
-  }, [store.slug]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -123,13 +96,6 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
       }
 
       const { url } = await response.json();
-
-      if (selectedCharity) {
-        localStorage.setItem('pending_charity_donation', selectedCharity);
-      } else {
-        localStorage.removeItem('pending_charity_donation');
-      }
-
       window.location.href = url;
     } catch (error) {
       alert(error instanceof Error ? error.message : 'An error occurred');
@@ -151,11 +117,6 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
 
 
 
-  const selectedCharityData = charities.find(c => c.id === selectedCharity);
-  const charityDonationAmount = selectedCharityData
-    ? (itemsTotal * selectedCharityData.percentage) / 100
-    : 0;
-
   return (
     <form onSubmit={handleSubmit} className="font-alan">
       {/* Promotion Bar for free shipping */}
@@ -167,31 +128,31 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start text-white">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-12 items-start text-white">
         {/* Left Columns - Form Sections */}
-        <div className="lg:col-span-7 space-y-10">
+        <div className="lg:col-span-7 space-y-6 md:space-y-10">
           {/* Shipping Details */}
-          <div className="bg-[#1a1f14] border border-white/5 rounded-[48px] p-10 md:p-14 shadow-3xl">
-            <div className="flex items-center gap-6 mb-12">
-              <div className="bg-black p-5 rounded-2xl">
-                <MapPin className="h-8 w-8 text-[#93D1FD]" strokeWidth={3} />
+          <div className="bg-[#1a1f14] border border-white/5 rounded-3xl md:rounded-[48px] p-5 md:p-14 shadow-3xl">
+            <div className="flex items-center gap-4 md:gap-6 mb-6 md:mb-12">
+              <div className="bg-black p-3 md:p-5 rounded-2xl">
+                <MapPin className="h-6 w-6 md:h-8 md:w-8 text-[#93D1FD]" strokeWidth={3} />
               </div>
-              <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Delivery <span className="text-[#93D1FD]">Address</span></h2>
+              <h2 className="text-xl md:text-3xl font-black text-white uppercase italic bubblo-heading">Delivery <span className="text-[#93D1FD]">Address</span></h2>
             </div>
 
-            <div className="space-y-8">
-              <div className="space-y-3">
+            <div className="space-y-4 md:space-y-8">
+              <div className="space-y-2">
                 <Label htmlFor="full_name" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Full Name</Label>
                 <Input
                   id="full_name"
                   value={shippingAddress.full_name}
                   onChange={(e) => setShippingAddress({ ...shippingAddress, full_name: e.target.value })}
                   required
-                  className="h-16 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white focus:border-[#FF4A5D] px-6"
+                  className="h-12 md:h-16 text-base md:text-lg rounded-2xl md:rounded-3xl bg-black border-white/5 text-white placeholder:text-white focus:border-[#FF4A5D] px-4 md:px-6"
                 />
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2">
                 <Label htmlFor="address_line1" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Address Line 1</Label>
                 <Input
                   id="address_line1"
@@ -199,33 +160,33 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                   onChange={(e) => setShippingAddress({ ...shippingAddress, address_line1: e.target.value })}
                   required
                   placeholder="Street and house number"
-                  className="h-16 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white focus:border-[#FF4A5D] px-6"
+                  className="h-12 md:h-16 text-base md:text-lg rounded-2xl md:rounded-3xl bg-black border-white/5 text-white placeholder:text-white focus:border-[#FF4A5D] px-4 md:px-6"
                 />
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2">
                 <Label htmlFor="address_line2" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Address Line 2 (Optional)</Label>
                 <Input
                   id="address_line2"
                   value={shippingAddress.address_line2}
                   onChange={(e) => setShippingAddress({ ...shippingAddress, address_line2: e.target.value })}
                   placeholder="Suite, unit, etc."
-                  className="h-16 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white focus:border-[#FF4A5D] px-6"
+                  className="h-12 md:h-16 text-base md:text-lg rounded-2xl md:rounded-3xl bg-black border-white/5 text-white placeholder:text-white focus:border-[#FF4A5D] px-4 md:px-6"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-8">
-                <div className="space-y-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+                <div className="space-y-2">
                   <Label htmlFor="city" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">City</Label>
                   <Input
                     id="city"
                     value={shippingAddress.city}
                     onChange={(e) => setShippingAddress({ ...shippingAddress, city: e.target.value })}
                     required
-                    className="h-16 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white focus:border-[#FF4A5D] px-6"
+                    className="h-12 md:h-16 text-base md:text-lg rounded-2xl md:rounded-3xl bg-black border-white/5 text-white placeholder:text-white focus:border-[#FF4A5D] px-4 md:px-6"
                   />
                 </div>
-                <div className="space-y-3">
+                <div className="space-y-2">
                   <Label htmlFor="postcode" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Postcode</Label>
                   <Input
                     id="postcode"
@@ -233,15 +194,15 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                     onChange={(e) => setShippingAddress({ ...shippingAddress, postcode: e.target.value })}
                     required
                     placeholder="SW1A 1AA"
-                    className="h-16 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white focus:border-[#FF4A5D] px-6"
+                    className="h-12 md:h-16 text-base md:text-lg rounded-2xl md:rounded-3xl bg-black border-white/5 text-white placeholder:text-white focus:border-[#FF4A5D] px-4 md:px-6"
                   />
                 </div>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2">
                 <Label htmlFor="phone" className="text-xs font-black text-white/40 uppercase tracking-[0.3em] ml-2">Phone Number</Label>
                 <div className="relative">
-                  <Phone className="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-white/20" />
+                  <Phone className="absolute left-4 md:left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-white/20" />
                   <Input
                     id="phone"
                     type="tel"
@@ -249,7 +210,7 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                     onChange={(e) => setShippingAddress({ ...shippingAddress, phone: e.target.value })}
                     required
                     placeholder="+44 1234 567890"
-                    className="h-16 pl-16 pr-8 text-lg rounded-3xl bg-black border-white/5 text-white placeholder:text-white focus:border-[#FF4A5D]"
+                    className="h-12 md:h-16 pl-12 md:pl-16 pr-4 md:pr-8 text-base md:text-lg rounded-2xl md:rounded-3xl bg-black border-white/5 text-white placeholder:text-white focus:border-[#FF4A5D]"
                   />
                 </div>
               </div>
@@ -257,116 +218,62 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
           </div>
 
           {/* Shipping Methods */}
-          <div className="bg-[#1a1f14] border border-white/5 rounded-[48px] p-10 md:p-14 shadow-3xl">
-            <div className="flex items-center gap-6 mb-12">
-              <div className="bg-black p-5 rounded-2xl">
-                <Truck className="h-8 w-8 text-[#93D1FD]" strokeWidth={3} />
+          <div className="bg-[#1a1f14] border border-white/5 rounded-3xl md:rounded-[48px] p-5 md:p-14 shadow-3xl">
+            <div className="flex items-center gap-4 md:gap-6 mb-6 md:mb-12">
+              <div className="bg-black p-3 md:p-5 rounded-2xl">
+                <Truck className="h-6 w-6 md:h-8 md:w-8 text-[#93D1FD]" strokeWidth={3} />
               </div>
-              <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Shipping <span className="text-[#93D1FD]">Method</span></h2>
+              <h2 className="text-xl md:text-3xl font-black text-white uppercase italic bubblo-heading">Shipping <span className="text-[#93D1FD]">Method</span></h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
               {/* Standard */}
               <div
                 onClick={() => setShippingMethod('standard')}
-                className={`relative p-8 rounded-[32px] border-2 cursor-pointer transition-all group ${shippingMethod === 'standard' ? 'border-[#93D1FD] bg-[#93D1FD]/5' : 'border-white/5 bg-black/40 hover:border-white/20'
+                className={`relative p-5 md:p-8 rounded-2xl md:rounded-[32px] border-2 cursor-pointer transition-all group ${shippingMethod === 'standard' ? 'border-[#93D1FD] bg-[#93D1FD]/5' : 'border-white/5 bg-black/40 hover:border-white/20'
                   }`}
               >
-                <div className="flex justify-between items-start mb-4">
-                  <p className="text-xl font-black text-white uppercase italic">Standard</p>
+                <div className="flex justify-between items-start mb-2 md:mb-4">
+                  <p className="text-base md:text-xl font-black text-white uppercase italic">Standard</p>
                   <div className="text-right">
                     {qualifiesForFree ? (
                       <span className="text-[#93D1FD] font-black text-xs uppercase tracking-widest">FREE</span>
                     ) : (
-                      <span className="text-white font-black text-xl bubblo-heading">£{SHIPPING_CONFIG.STANDARD_RATE.toFixed(2)}</span>
+                      <span className="text-white font-black text-base md:text-xl bubblo-heading">£{SHIPPING_CONFIG.STANDARD_RATE.toFixed(2)}</span>
                     )}
                   </div>
                 </div>
-                <p className="text-white/40 text-sm font-bold italic uppercase tracking-tighter">2-3 Business Days Delivery</p>
+                <p className="text-white/40 text-xs md:text-sm font-bold italic uppercase tracking-tighter">2-3 Business Days Delivery</p>
               </div>
 
               {/* Next Day */}
               <div
                 onClick={() => setShippingMethod('next_day')}
-                className={`relative p-8 rounded-[32px] border-2 cursor-pointer transition-all group ${shippingMethod === 'next_day' ? 'border-[#93D1FD] bg-[#93D1FD]/5' : 'border-white/5 bg-black/40 hover:border-white/20'
+                className={`relative p-5 md:p-8 rounded-2xl md:rounded-[32px] border-2 cursor-pointer transition-all group ${shippingMethod === 'next_day' ? 'border-[#93D1FD] bg-[#93D1FD]/5' : 'border-white/5 bg-black/40 hover:border-white/20'
                   }`}
               >
-                <div className="flex justify-between items-start mb-4">
-                  <p className="text-xl font-black text-white uppercase italic">Next Day Delivery</p>
+                <div className="flex justify-between items-start mb-2 md:mb-4">
+                  <p className="text-base md:text-xl font-black text-white uppercase italic">Next Day Delivery</p>
                   <div className="text-right">
-                    <span className="text-white font-black text-xl bubblo-heading">£{SHIPPING_CONFIG.NEXT_DAY_RATE.toFixed(2)}</span>
+                    <span className="text-white font-black text-base md:text-xl bubblo-heading">£{SHIPPING_CONFIG.NEXT_DAY_RATE.toFixed(2)}</span>
                   </div>
                 </div>
-                <p className="text-[#93D1FD] text-sm font-black italic uppercase tracking-tighter">Next Day Arrival</p>
+                <p className="text-[#93D1FD] text-xs md:text-sm font-black italic uppercase tracking-tighter">Next Day Arrival</p>
               </div>
             </div>
           </div>
 
-          {/* Charity Support */}
-          {charities.length > 0 && (
-            <div className="bg-[#1a1f14] border border-white/5 rounded-[48px] p-10 md:p-14 shadow-3xl">
-              <div className="flex items-center gap-6 mb-12">
-                <div className="bg-black p-5 rounded-2xl">
-                  <Heart className="h-8 w-8 text-[#93D1FD]" fill="currentColor" />
-                </div>
-                <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Charity <span className="text-[#93D1FD]">Support</span></h2>
-              </div>
-
-              <p className="text-white/40 font-bold italic uppercase tracking-tighter mb-10 text-lg">Choose a charity to receive a portion of your purchase's donation.</p>
-
-              <div className="space-y-4">
-                <div
-                  onClick={() => setSelectedCharity('')}
-                  className={`p-6 rounded-[32px] border-2 cursor-pointer mb-4 transition-all ${selectedCharity === '' ? 'border-white/40 bg-white/5' : 'border-white/5 bg-black/40'}`}
-                >
-                  <div className="flex items-center gap-4">
-                    <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all ${selectedCharity === '' ? 'border-[#93D1FD] bg-[#93D1FD]' : 'border-white/20'}`}>
-                      {selectedCharity === '' && <div className="w-2 h-2 bg-black rounded-full" />}
-                    </div>
-                    <span className="text-sm font-black uppercase tracking-widest italic">No Donation</span>
-                  </div>
-                </div>
-
-                {charities.map((charity) => (
-                  <div
-                    key={charity.id}
-                    onClick={() => setSelectedCharity(charity.id)}
-                    className={`p-10 rounded-[40px] border-2 cursor-pointer transition-all relative overflow-hidden group ${selectedCharity === charity.id ? 'border-[#93D1FD] bg-[#93D1FD]/5' : 'border-white/5 bg-black/40 hover:border-white/20'
-                      }`}
-                  >
-                    <div className="absolute top-0 right-0 p-8 text-6xl opacity-[0.02] italic font-black select-none group-hover:scale-110 transition-transform">{charity.percentage}%</div>
-                    <div className="flex items-start gap-6 relative z-10">
-                      <div className={`w-8 h-8 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-all mt-1 ${selectedCharity === charity.id ? 'border-[#93D1FD] bg-[#93D1FD]' : 'border-white/20'}`}>
-                        {selectedCharity === charity.id && <div className="w-2.5 h-2.5 bg-black rounded-full" />}
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="text-xl font-black text-white uppercase italic mb-2">
-                          {charity.name} <span className="text-[#93D1FD] ml-2">+{charity.percentage}%</span>
-                        </h3>
-                        {charity.description && (
-                          <p className="text-white/40 text-sm font-bold italic uppercase tracking-tighter leading-relaxed mb-4 line-clamp-2">{charity.description}</p>
-                        )}
-                        {selectedCharity === charity.id && (
-                          <p className="text-xs font-black text-[#93D1FD] uppercase tracking-widest mt-4">Donating: £{charityDonationAmount.toFixed(2)}</p>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Right Column - Summary */}
-        <div className="lg:col-span-5 space-y-10">
-          <div className="bg-[#1a1f14] border border-white/5 rounded-[48px] p-10 md:p-14 shadow-3xl sticky top-24">
-            <div className="flex items-center justify-between mb-12">
-              <h2 className="text-3xl font-black text-white uppercase italic bubblo-heading">Order <span className="text-[#93D1FD]">Summary</span></h2>
+        <div className="lg:col-span-5 space-y-6 md:space-y-10">
+          <div className="bg-[#1a1f14] border border-white/5 rounded-3xl md:rounded-[48px] p-5 md:p-14 shadow-3xl sticky top-24">
+            <div className="flex items-center justify-between mb-6 md:mb-12">
+              <h2 className="text-xl md:text-3xl font-black text-white uppercase italic bubblo-heading">Order <span className="text-[#93D1FD]">Summary</span></h2>
               <ShoppingBag className="h-8 w-8 text-[#93D1FD]" strokeWidth={3} />
             </div>
 
-            <div className="space-y-6 max-h-[30vh] overflow-y-auto pr-4 custom-scrollbar mb-10">
+            <div className="space-y-6 md:max-h-[30vh] md:overflow-y-auto md:pr-4 md:custom-scrollbar mb-10">
               {items.map((item, index) => (
                 <div key={index} className="flex gap-6 items-center">
                   <div className="w-20 h-20 bg-black rounded-2xl overflow-hidden border border-white/5 flex-shrink-0">
@@ -411,8 +318,8 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                 <div className={`w-6 h-6 rounded-lg border-2 flex-shrink-0 mt-1 transition-all flex items-center justify-center ${agreedToTerms ? 'bg-[#93D1FD] border-[#93D1FD]' : 'border-white/20'}`}>
                   {agreedToTerms && <CheckCircle className="h-4 w-4 text-black" strokeWidth={4} />}
                 </div>
-                <p className="text-[11px] font-bold text-white/40 uppercase tracking-tighter leading-relaxed">
-                  I agree to the <Link href="/terms-of-service" className="text-white hover:text-[#93D1FD] underline transition-colors">Terms of Service</Link> and <Link href="/privacy" className="text-white hover:text-[#93D1FD] underline transition-colors">Privacy Policy</Link>.
+                <p className="text-[11px] font-bold text-white/40 uppercase leading-relaxed">
+                  I agree to the <Link href="/terms-of-service" className="text-white hover:text-[#93D1FD] underline transition-colors"> Terms</Link> and <Link href="/privacy" className="text-white hover:text-[#93D1FD] underline transition-colors">Privacy Policy</Link>.
                 </p>
               </div>
 
@@ -435,11 +342,11 @@ export default function CheckoutForm({ store, customer }: CheckoutFormProps) {
                 <Lock className="h-4 w-4" />
                 Stripe Encryption Active
               </div>
-              <div className="flex items-center justify-center gap-6 opacity-30 invert grayscale">
-                <FontAwesomeIcon icon={faCcVisa} className="h-8 w-auto" />
-                <FontAwesomeIcon icon={faCcMastercard} className="h-8 w-auto" />
-                <FontAwesomeIcon icon={faApplePay} className="h-8 w-auto" />
-                <FontAwesomeIcon icon={faGooglePay} className="h-8 w-auto" />
+              <div className="flex items-center justify-center gap-6 opacity-40">
+                <FontAwesomeIcon icon={faCcVisa} style={{ height: '2.5rem', width: 'auto' }} />
+                <FontAwesomeIcon icon={faCcMastercard} style={{ height: '2.5rem', width: 'auto' }} />
+                <FontAwesomeIcon icon={faApplePay} style={{ height: '2.5rem', width: 'auto' }} />
+                <FontAwesomeIcon icon={faGooglePay} style={{ height: '2.5rem', width: 'auto' }} />
               </div>
             </div>
 
