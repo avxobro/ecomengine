@@ -57,7 +57,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                                 {hasSubscriptionItems && (
                                     <div className="bg-[#93D1FD] text-black px-2 py-0.5 rounded-full text-[8px] font-black uppercase tracking-widest flex items-center gap-1">
                                         <RefreshCw className="h-2.5 w-2.5 animate-spin-slow" />
-                                        AUTO
+                                        Subscription
                                     </div>
                                 )}
                             </div>
@@ -118,7 +118,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                             </button>
                         </div>
                     ) : (
-                        <div className="space-y-3">
+                        <div className="space-y-2">
                             {items.map((item: any, index: number) => (
                                 <div key={`${item.product_id}-${item.product_variant_id || index}`} className="flex gap-4 bg-[#1a1f14] p-3 rounded-2xl border border-white/5 group hover:border-[#FF4A5D]/20 transition-all relative overflow-hidden">
                                     {/* Product Image */}
@@ -179,15 +179,15 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                                     </div>
                                 </div>
                             ))}
-                            <CartUpsell storeSlug={storeSlug} isSubscription={hasSubscriptionItems} />
                             <CartCharity storeSlug={storeSlug} />
+                            <CartUpsell storeSlug={storeSlug} isSubscription={hasSubscriptionItems} />
                         </div>
                     )}
                 </div>
 
                 {/* Footer */}
                 {items.length > 0 && (
-                    <div className="relative z-10 p-4 border-t border-white/5 bg-black">
+                    <div className="relative z-10 p-4 border-t-2 border-white/10 bg-black">
                         <div className="space-y-2 mb-4">
                             <div className="flex justify-between items-center">
                                 <span className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">Sub-Total</span>
@@ -213,7 +213,7 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                             </button>
                         </Link>
 
-                        <div className="mt-3 flex items-center justify-center gap-2 text-[9px] font-black text-white/20 uppercase tracking-[0.2em] italic">
+                        <div className="mt-3 flex items-center justify-center gap-2 text-[9px] font-black text-white uppercase tracking-[0.2em] italic">
                             <ShieldCheck className="h-3 w-3" />
                             Secure Checkout
                         </div>

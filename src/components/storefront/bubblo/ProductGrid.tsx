@@ -139,7 +139,7 @@ export default function BubbloProductGrid({ products, storeSlug, basePath, limit
       </div>
 
       {/* Desktop/Tablet Grid */}
-      <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
+      <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
         {displayProducts.map((product) => (
           <BubbloProductCard
             key={product.id}

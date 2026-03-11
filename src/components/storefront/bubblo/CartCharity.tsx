@@ -49,12 +49,12 @@ export default function CartCharity({ storeSlug }: CartCharityProps) {
     if (charities.length === 0) return null;
 
     return (
-        <div className="mt-12 pt-12 border-t border-white/5">
-            <h3 className="text-xs font-black text-white/20 uppercase tracking-[0.4em] mb-2 italic flex items-center gap-3">
+        <div className="mt-4 pt-4 border-t border-white/10">
+            <h3 className="text-xs font-black text-white uppercase tracking-[0.4em] mb-1 italic flex items-center gap-3">
                 <Heart className="h-4 w-4 text-[#FF4A5D]" fill="currentColor" />
                 Choose Your Impact
             </h3>
-            <p className="text-[10px] font-bold text-white/30 uppercase tracking-wider mb-6 ml-7">
+            <p className="text-[10px] font-bold text-white/30 uppercase tracking-wider mb-3 ml-7">
                 At no extra cost, select a non-profit and a % of your purchase will be donated
             </p>
 
@@ -77,7 +77,6 @@ export default function CartCharity({ storeSlug }: CartCharityProps) {
                         <div className="flex-1 min-w-0">
                             <p className="text-sm font-black text-white uppercase italic truncate">
                                 {charity.name}
-                                <span className="text-[#FF4A5D] ml-2">+{charity.percentage}%</span>
                             </p>
                             {charity.description && (
                                 <p className="text-[10px] font-bold text-white/30 uppercase tracking-wider line-clamp-2">{charity.description}</p>
