@@ -17,6 +17,9 @@ export default function NewsletterPopup({ storeId }: NewsletterPopupProps) {
         // Check if already dismissed
         if (document.cookie.includes(COOKIE_NAME)) return;
 
+        let timer: ReturnType<typeof setTimeout>;
+        let cancelled = false;
+
         // Check if logged in
         const checkAndShow = async () => {
             try {
@@ -27,12 +30,17 @@ export default function NewsletterPopup({ storeId }: NewsletterPopupProps) {
                 // continue — show popup if auth check fails
             }
 
-            // Show after 60 seconds
-            const timer = setTimeout(() => setVisible(true), 60000);
-            return () => clearTimeout(timer);
+            if (!cancelled) {
+                timer = setTimeout(() => setVisible(true), 60000);
+            }
         };
 
         checkAndShow();
+
+        return () => {
+            cancelled = true;
+            clearTimeout(timer);
+        };
     }, []);
 
     const dismiss = () => {
@@ -81,7 +89,7 @@ export default function NewsletterPopup({ storeId }: NewsletterPopupProps) {
                             Be the first to know about new flavours, exclusive drops & VIP offers.
                         </p>
 
-                        <Newsletter storeId={storeId} onSuccess={dismiss} />
+                        <Newsletter storeId={storeId} onSuccess={dismiss} skipAuthCheck />
 
                         <p className="text-[9px] font-bold text-white/20 uppercase tracking-widest mt-6 text-center">
                             No spam. Unsubscribe anytime.

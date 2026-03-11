@@ -7,14 +7,16 @@ import { toast } from 'sonner';
 interface NewsletterProps {
   storeId: string;
   onSuccess?: () => void;
+  skipAuthCheck?: boolean;
 }
 
-export default function Newsletter({ storeId, onSuccess }: NewsletterProps) {
+export default function Newsletter({ storeId, onSuccess, skipAuthCheck = false }: NewsletterProps) {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
+    if (skipAuthCheck) return;
     const checkAuth = async () => {
       try {
         const response = await fetch('/api/account/auth/check');
@@ -27,7 +29,7 @@ export default function Newsletter({ storeId, onSuccess }: NewsletterProps) {
       }
     };
     checkAuth();
-  }, []);
+  }, [skipAuthCheck]);
 
   if (isAuthenticated) {
     return null;
@@ -68,13 +70,13 @@ export default function Newsletter({ storeId, onSuccess }: NewsletterProps) {
 
   return (
     <div className="w-full">
-      <form onSubmit={handleSubmit} className="relative flex flex-col sm:flex-row gap-4">
+      <form onSubmit={handleSubmit} className="relative flex flex-col gap-4">
         <div className="relative flex-1 group">
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="ENTER YOUR EMAIL FOR DEALS"
+            placeholder="ENTER EMAIL"
             disabled={loading}
             required
             className="w-full h-18 px-8 rounded-full border border-white/5 text-black font-black italic bg-[#93D1FD] focus:outline-none focus:border-[#FF4A5D] transition-all placeholder:text-black/40 uppercase tracking-widest text-lg"

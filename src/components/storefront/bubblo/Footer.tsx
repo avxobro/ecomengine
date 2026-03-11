@@ -123,10 +123,10 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
           </div>
 
           <div className="flex items-center justify-center gap-6 opacity-40">
-            <FontAwesomeIcon icon={faCcVisa} style={{ height: '2.5rem', width: 'auto' }} />
-            <FontAwesomeIcon icon={faCcMastercard} style={{ height: '2.5rem', width: 'auto' }} />
-            <FontAwesomeIcon icon={faApplePay} style={{ height: '2.5rem', width: 'auto' }} />
-            <FontAwesomeIcon icon={faGooglePay} style={{ height: '2.5rem', width: 'auto' }} />
+            <FontAwesomeIcon icon={faCcVisa} style={{ height: '2.5rem', width: 'auto', color: 'white' }} />
+            <FontAwesomeIcon icon={faCcMastercard} style={{ height: '2.5rem', width: 'auto', color: 'white' }} />
+            <FontAwesomeIcon icon={faApplePay} style={{ height: '2.5rem', width: 'auto', color: 'white' }} />
+            <FontAwesomeIcon icon={faGooglePay} style={{ height: '2.5rem', width: 'auto', color: 'white' }} />
           </div>
         </div>
       </div>
