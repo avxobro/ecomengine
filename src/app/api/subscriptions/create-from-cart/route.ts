@@ -147,14 +147,7 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    // Slim down cart items for Stripe metadata (500 char limit per value)
-    const slimItems = items.map((item: any) => ({
-      p: item.product_id,
-      v: item.product_variant_id || null,
-      q: item.quantity,
-      pr: item.price,
-    }));
-    const cartItemsMeta = JSON.stringify(slimItems);
+    // Cart items stored in checkout_sessions DB table (not in Stripe metadata due to 500 char limit)
 
     // Create Stripe Checkout Session for subscription
     const checkoutSession = await stripe.checkout.sessions.create({
@@ -177,8 +170,6 @@ export async function POST(request: NextRequest) {
           store_id: store_id,
           customer_id: customer.id,
           store_slug: storeSlug,
-          shipping_address: JSON.stringify(shipping_address),
-          cart_items: cartItemsMeta,
           interval_days: interval_days.toString(),
           subtotal: subtotal.toFixed(2),
           shipping_cost: shippingCost.toFixed(2),
@@ -194,8 +185,6 @@ export async function POST(request: NextRequest) {
         store_id: store_id,
         customer_id: customer.id,
         store_slug: storeSlug,
-        shipping_address: JSON.stringify(shipping_address),
-        cart_items: cartItemsMeta,
         interval_days: interval_days.toString(),
         subtotal: subtotal.toFixed(2),
         shipping_cost: shippingCost.toFixed(2),

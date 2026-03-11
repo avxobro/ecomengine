@@ -104,28 +104,49 @@ export async function POST(request: NextRequest) {
             const stripeSubscriptionResponse = await stripe.subscriptions.retrieve(stripeSubscriptionId);
             const stripeSubscription = stripeSubscriptionResponse as any;
 
-            // Try to get cart_items from subscription metadata first (more reliable), then fall back to session metadata
+            // Get metadata from subscription and session
             const subscriptionMetadata = stripeSubscription.metadata || {};
-            const cart_items_str = subscriptionMetadata.cart_items || metadata.cart_items;
-            const shipping_address_str = subscriptionMetadata.shipping_address || metadata.shipping_address;
             const interval_days_str = subscriptionMetadata.interval_days || metadata.interval_days;
 
             const store_id = metadata.store_id;
             const customer_id = metadata.customer_id;
-            const shipping_address = shipping_address_str
-              ? JSON.parse(shipping_address_str)
-              : null;
-            const cart_items_raw = cart_items_str
-              ? JSON.parse(cart_items_str)
-              : [];
-            // Normalize slim format (p/v/q/pr) to full format (product_id/product_variant_id/quantity/price)
-            const cart_items = cart_items_raw.map((item: any) => ({
-              product_id: item.product_id || item.p,
-              product_variant_id: item.product_variant_id || item.v || null,
-              quantity: item.quantity || item.q,
-              price: item.price || item.pr,
-            }));
             const interval_days = parseInt(interval_days_str || '30');
+
+            // Cart items & shipping stored in checkout_sessions DB table (not Stripe metadata due to 500 char limit)
+            // Fall back to Stripe metadata for backwards compatibility with older sessions
+            let cart_items: any[] = [];
+            let shipping_address: any = null;
+
+            const dbSession = await client.query(
+              'SELECT metadata FROM checkout_sessions WHERE session_id = $1',
+              [session.id]
+            );
+
+            if (dbSession.rows.length > 0 && dbSession.rows[0].metadata) {
+              const dbMeta = typeof dbSession.rows[0].metadata === 'string'
+                ? JSON.parse(dbSession.rows[0].metadata)
+                : dbSession.rows[0].metadata;
+              cart_items = dbMeta.items || [];
+              shipping_address = dbMeta.shipping_address || null;
+            }
+
+            // Backwards compat: fall back to Stripe metadata if DB didn't have items
+            if (cart_items.length === 0) {
+              const cart_items_str = subscriptionMetadata.cart_items || metadata.cart_items;
+              const shipping_address_str = subscriptionMetadata.shipping_address || metadata.shipping_address;
+              if (cart_items_str) {
+                const cart_items_raw = JSON.parse(cart_items_str);
+                cart_items = cart_items_raw.map((item: any) => ({
+                  product_id: item.product_id || item.p,
+                  product_variant_id: item.product_variant_id || item.v || null,
+                  quantity: item.quantity || item.q,
+                  price: item.price || item.pr,
+                }));
+              }
+              if (shipping_address_str) {
+                shipping_address = JSON.parse(shipping_address_str);
+              }
+            }
 
             console.log('DEBUG - Subscription webhook metadata:', {
               store_id,
@@ -133,7 +154,7 @@ export async function POST(request: NextRequest) {
               cart_items_count: cart_items.length,
               cart_items: JSON.stringify(cart_items),
               interval_days,
-              source: cart_items_str === subscriptionMetadata.cart_items ? 'subscription' : 'session',
+              source: dbSession.rows.length > 0 ? 'database' : 'stripe_metadata',
             });
 
             // Calculate total price from items
