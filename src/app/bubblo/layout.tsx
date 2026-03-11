@@ -135,6 +135,7 @@ export default async function BubbloLayout({ children }: BubbloLayoutProps) {
   const Footer = (await import('@/components/storefront/bubblo/Footer')).default;
   const WhatsAppButton = (await import('@/components/storefront/bubblo/WhatsAppButton')).default;
   const CookieBanner = (await import('@/components/storefront/bubblo/CookieBanner')).default;
+  const NewsletterPopup = (await import('@/components/storefront/bubblo/NewsletterPopup')).default;
 
   // Import shared providers and components
   const { CartProvider } = await import('@/lib/cart-context');
@@ -163,6 +164,7 @@ export default async function BubbloLayout({ children }: BubbloLayoutProps) {
             <CartModal storeSlug="bubblo" basePath={basePath} />
             <Toaster position="top-center" richColors />
             <WhatsAppButton />
+            <NewsletterPopup storeId={store.id} />
             <CookieBanner basePath={basePath} />
             <Script src="https://www.googletagmanager.com/gtag/js?id=G-4HDPRX9H05" strategy="afterInteractive" />
             <Script id="gtag-init" strategy="afterInteractive">

@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { Store } from '@/lib/types';
 import { Instagram, Facebook, Twitter, Mail, Phone, MapPin, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
-import NewsletterBlock from './NewsletterBlock';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faCcVisa,
@@ -107,9 +106,6 @@ export default function Footer({ store, basePath }: StorefrontFooterProps) {
             </div>
           </div>
         </div>
-
-        {/* Full Wide Newsletter Section — hidden when logged in */}
-        <NewsletterBlock storeId={store.id} />
 
         {/* Global Footer Bottom */}
         <div className="border-t border-white/5 pt-12 flex flex-col md:flex-row justify-between items-center gap-10">

@@ -6,9 +6,10 @@ import { toast } from 'sonner';
 
 interface NewsletterProps {
   storeId: string;
+  onSuccess?: () => void;
 }
 
-export default function Newsletter({ storeId }: NewsletterProps) {
+export default function Newsletter({ storeId, onSuccess }: NewsletterProps) {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -52,8 +53,9 @@ export default function Newsletter({ storeId }: NewsletterProps) {
       const data = await response.json();
 
       if (response.ok) {
-        toast.success(data.message || 'Transmission Successful! 🎉');
+        toast.success(data.message || 'Transmission Successful!');
         setEmail('');
+        onSuccess?.();
       } else {
         toast.error(data.error || 'Transmission Blocked');
       }
