@@ -8,18 +8,18 @@ export default function MarqueeRibbon() {
     { text: 'Prebiotic Power', icon: '⚡' },
     { text: '100% Recyclable', icon: '♻️' },
     { text: '5 Star Reviews', icon: '⭐' },
-    { text: 'UK Wide Delivery', icon: '🇬🇧' },
+    { text: 'UK Wide Delivery', icon: '⚡' },
     { text: 'Wholesale Options', icon: '📦' },
   ];
 
   // Duplicate items to ensure seamless infinite scroll
-  const duplicatedItems = [...items, ...items, ...items, ...items];
+  const duplicatedItems = [...items, ...items, ...items, ...items, ...items, ...items];
 
   return (
     <div className="bg-[#FF4A5D] text-white py-4 overflow-hidden relative w-full group border-b border-black/10">
-      <div className="flex whitespace-nowrap animate-[marquee_6s_linear_infinite] group-hover:[animation-play-state:paused]">
+      <div className="flex whitespace-nowrap animate-[marquee_20s_linear_infinite] md:animate-[marquee_40s_linear_infinite] group-hover:[animation-play-state:paused]">
         {duplicatedItems.map((item, index) => (
-          <div key={`${item.text}-${index}`} className="inline-flex items-center mx-10 md:mx-16 flex-shrink-0">
+          <div key={`${item.text}-${index}`} className="inline-flex items-center mx-6 md:mx-16 flex-shrink-0">
             <span className="text-sm md:text-base font-black uppercase tracking-[0.2em] italic font-alan">
               {item.text}
             </span>

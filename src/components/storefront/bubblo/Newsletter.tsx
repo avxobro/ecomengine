@@ -75,7 +75,7 @@ export default function Newsletter({ storeId }: NewsletterProps) {
             placeholder="ENTER YOUR EMAIL FOR DEALS"
             disabled={loading}
             required
-            className="w-full h-18 px-8 rounded-full border border-white/5 text-white font-black italic bg-black/50 focus:outline-none focus:border-[#93D1FD] transition-all placeholder:text-white/40 uppercase tracking-widest text-lg"
+            className="w-full h-18 px-8 rounded-full border border-white/5 text-black font-black italic bg-[#93D1FD] focus:outline-none focus:border-[#FF4A5D] transition-all placeholder:text-black/40 uppercase tracking-widest text-lg"
           />
         </div>
         <button
@@ -83,7 +83,7 @@ export default function Newsletter({ storeId }: NewsletterProps) {
           disabled={loading}
           className="h-18 bg-[#FF4A5D] text-white hover:bg-[#93D1FD] hover:text-black font-black px-12 rounded-full shadow-[0_15px_35px_-10px_rgba(255,74,93,0.4)] transition-all uppercase italic disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center gap-4 group active:scale-95 text-lg whitespace-nowrap"
         >
-          {loading ? 'Transmitting...' : 'Initialize Access'}
+          {loading ? 'Transmitting...' : 'Subscribe'}
           {!loading && <ArrowRight className="h-6 w-6 group-hover:translate-x-2 transition-transform" strokeWidth={3} />}
         </button>
       </form>

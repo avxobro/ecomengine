@@ -78,12 +78,12 @@ export default function OrderDetailsModal({ order, isOpen, onClose, onFetchItems
           <div className="relative z-10 p-10 md:p-12 flex items-center justify-between border-b border-white/5">
             <div>
               <div className="flex items-center gap-3 mb-1">
-                <h2 className="text-3xl md:text-4xl font-black uppercase italic bubblo-heading text-white">Manifest <span className="text-[#FF4A5D]">Details</span></h2>
+                <h2 className="text-3xl md:text-4xl font-black uppercase italic bubblo-heading text-white">Order <span className="text-[#FF4A5D]">Details</span></h2>
                 <div className="bg-white/5 border border-white/10 px-3 py-1 rounded-full text-[10px] font-black text-white/40 uppercase tracking-widest">
                   {order.status}
                 </div>
               </div>
-              <p className="text-sm font-black text-[#93D1FD] uppercase tracking-[0.3em]">Unit: #{order.order_number}</p>
+              <p className="text-sm font-black text-[#93D1FD] uppercase tracking-[0.3em]">#{order.order_number}</p>
             </div>
             <button
               onClick={onClose}
@@ -102,7 +102,7 @@ export default function OrderDetailsModal({ order, isOpen, onClose, onFetchItems
                   <Calendar className="h-6 w-6" strokeWidth={2.5} />
                 </div>
                 <div>
-                  <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] mb-1">Deployment Date</p>
+                  <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] mb-1">Order Date</p>
                   <p className="text-xl font-black text-white italic">
                     {new Date(order.created_at).toLocaleDateString('en-GB', {
                       day: 'numeric',
@@ -117,7 +117,7 @@ export default function OrderDetailsModal({ order, isOpen, onClose, onFetchItems
                   <Package className="h-6 w-6" strokeWidth={2.5} />
                 </div>
                 <div>
-                  <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] mb-1">Mission Status</p>
+                  <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] mb-1">Status</p>
                   <p className="text-xl font-black text-[#FF4A5D] uppercase italic">{order.status}</p>
                 </div>
               </div>
@@ -127,11 +127,11 @@ export default function OrderDetailsModal({ order, isOpen, onClose, onFetchItems
             {loading ? (
               <div className="text-center py-20 bg-[#1a1f14] rounded-[48px] border border-white/5">
                 <div className="text-6xl mb-6 animate-spin-slow inline-block">🫧</div>
-                <p className="text-2xl font-black text-white uppercase italic bubblo-heading">Decrypting Data...</p>
+                <p className="text-2xl font-black text-white uppercase italic bubblo-heading">Loading...</p>
               </div>
             ) : orderItems && orderItems.length > 0 ? (
               <div className="space-y-6">
-                <h3 className="text-xs font-black text-white/20 uppercase tracking-[0.5em] italic">Payload Contents</h3>
+                <h3 className="text-xs font-black text-white/20 uppercase tracking-[0.5em] italic">Order Contents</h3>
                 <div className="space-y-4">
                   {orderItems.map((item: OrderItem) => (
                     <div key={item.product_id} className="flex gap-6 bg-[#1a1f14] p-6 rounded-[32px] border border-white/5 group hover:border-[#93D1FD]/20 transition-all">
@@ -173,7 +173,7 @@ export default function OrderDetailsModal({ order, isOpen, onClose, onFetchItems
             {/* Shipping Address */}
             {shippingAddress && (
               <div className="space-y-6">
-                <h3 className="text-xs font-black text-white/20 uppercase tracking-[0.5em] italic">Delivery Coordinates</h3>
+                <h3 className="text-xs font-black text-white/20 uppercase tracking-[0.5em] italic">Delivery Address</h3>
                 <div className="bg-[#1a1f14] p-10 rounded-[48px] border border-white/5 relative overflow-hidden group">
                   <div className="absolute top-0 right-0 p-8 text-6xl opacity-[0.03] italic font-black pointer-events-none group-hover:scale-110 transition-transform"><Truck className="h-20 w-20" /></div>
                   <div className="relative z-10 space-y-2">
@@ -186,7 +186,7 @@ export default function OrderDetailsModal({ order, isOpen, onClose, onFetchItems
                     <p className="text-xl font-black text-[#93D1FD] uppercase tracking-widest mt-2">{shippingAddress.postcode}</p>
                     {shippingAddress.phone && (
                       <div className="flex items-center gap-2 mt-6 text-sm font-black text-white/30 uppercase tracking-widest italic">
-                        <ShieldCheck className="h-4 w-4" /> Comm Link: {shippingAddress.phone}
+                        <ShieldCheck className="h-4 w-4" /> Phone: {shippingAddress.phone}
                       </div>
                     )}
                   </div>
@@ -198,7 +198,7 @@ export default function OrderDetailsModal({ order, isOpen, onClose, onFetchItems
             <div className="bg-[#FF4A5D] p-10 rounded-[48px] shadow-[0_20px_50px_-15px_rgba(255,74,93,0.5)]">
               <div className="flex justify-between items-end">
                 <div>
-                  <p className="text-xs font-black text-white/40 uppercase tracking-[0.4em] mb-2 italic">Final Settlement</p>
+                  <p className="text-xs font-black text-white/40 uppercase tracking-[0.4em] mb-2 italic">Final Amount</p>
                   <p className="text-5xl font-black text-white bubblo-heading uppercase italic leading-none">Total</p>
                 </div>
                 <span className="text-6xl font-black text-white bubblo-heading italic leading-none">
@@ -214,7 +214,7 @@ export default function OrderDetailsModal({ order, isOpen, onClose, onFetchItems
               onClick={onClose}
               className="w-full h-20 bg-white text-black hover:bg-[#93D1FD] hover:text-black font-black rounded-full text-xl uppercase italic shadow-2xl active:scale-95 transition-all flex items-center justify-center gap-4 group"
             >
-              Terminate View
+              Close
               <Sparkles className="h-6 w-6 group-hover:rotate-12 transition-transform" />
             </Button>
           </div>

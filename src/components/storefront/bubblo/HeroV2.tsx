@@ -52,7 +52,7 @@ export default function HeroV2({ store, basePath = '', firstCategorySlug = 'drin
               key={src}
               src={src}
               alt="Bubblo Prebiotic Sodas"
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1500 ease-in-out ${index === currentImageIndex ? 'opacity-100 scale-100' : 'opacity-0 scale-110'
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1500 ease-in-out ${index === currentImageIndex ? 'opacity-100' : 'opacity-0'
                 }`}
             />
           ))}

@@ -80,7 +80,7 @@ export default async function WhyBubbloPage() {
             <div>
               <span className="text-[#FF4A5D] font-black uppercase tracking-[0.4em] text-xs mb-4 block">The Problem</span>
               <h2 className="text-5xl md:text-7xl font-black text-white mb-10 bubblo-heading leading-tight uppercase italic">
-                Traditional Sodas? <br /><span className="text-[#FF4A5D]">PURE TRASH.</span>
+                Traditional Sodas? <br /><span className="text-[#FF4A5D]">NOT SO GOOD.</span>
               </h2>
 
               <div className="space-y-10">
