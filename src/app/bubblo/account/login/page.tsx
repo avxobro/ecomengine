@@ -43,7 +43,7 @@ export default function CustomerLoginPage() {
   };
 
   return (
-    <div className="h-screen bg-[#000000] text-white flex items-center justify-center pt-32 md:pt-36 pb-6 px-4 font-alan relative overflow-hidden">
+    <div className="min-h-screen bg-[#000000] text-white flex items-center justify-center pt-40 md:pt-36 pb-6 px-4 font-alan relative overflow-x-hidden">
       {/* Decorative Glows */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
         <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] bg-[#FF4A5D]/5 rounded-full blur-[120px]"></div>

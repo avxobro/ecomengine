@@ -181,44 +181,42 @@ export default function CartModal({ storeSlug, basePath }: CartModalProps) {
                             ))}
                             <CartCharity storeSlug={storeSlug} />
                             <CartUpsell storeSlug={storeSlug} isSubscription={hasSubscriptionItems} />
+
+                            {/* Totals & Checkout */}
+                            <div className="mt-4 pt-4 border-t-2 border-white/10">
+                                <div className="space-y-2 mb-4">
+                                    <div className="flex justify-between items-center">
+                                        <span className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">Sub-Total</span>
+                                        <span className="font-black text-white uppercase italic text-sm">£{totalAmount.toFixed(2)}</span>
+                                    </div>
+                                    <div className="flex justify-between items-center">
+                                        <span className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">Delivery</span>
+                                        <span className="text-[10px] font-black uppercase tracking-widest text-[#93D1FD] italic">Calculated at checkout</span>
+                                    </div>
+                                    <div className="pt-2 border-t border-white/5 flex justify-between items-center mt-2">
+                                        <p className="text-base font-black text-white bubblo-heading uppercase italic">Total</p>
+                                        <span className="text-xl font-black text-[#93D1FD] bubblo-heading italic">£{totalAmount.toFixed(2)}</span>
+                                    </div>
+                                </div>
+
+                                <Link href={hasSubscriptionItems ? link('/checkout?type=subscription') : link('/checkout')} onClick={closeCart} className="block group w-full">
+                                    <button className="w-full h-14 bg-[#93D1FD] hover:bg-white text-black font-black rounded-xl text-lg shadow-[0_10px_40px_-10px_rgba(147,209,253,0.4)] transition-all flex items-center justify-center gap-2 uppercase italic active:scale-95 group overflow-hidden relative">
+                                        <div className="absolute top-0 right-0 p-2 opacity-10 group-hover:scale-150 transition-transform duration-700">
+                                            <Sparkles className="h-6 w-6" />
+                                        </div>
+                                        Checkout
+                                        <ArrowRight className="h-5 w-5 group-hover:translate-x-2 transition-transform" strokeWidth={3} />
+                                    </button>
+                                </Link>
+
+                                <div className="mt-3 pb-2 flex items-center justify-center gap-2 text-[9px] font-black text-white uppercase tracking-[0.2em] italic">
+                                    <ShieldCheck className="h-3 w-3" />
+                                    Secure Checkout
+                                </div>
+                            </div>
                         </div>
                     )}
                 </div>
-
-                {/* Footer */}
-                {items.length > 0 && (
-                    <div className="relative z-10 p-4 border-t-2 border-white/10 bg-black">
-                        <div className="space-y-2 mb-4">
-                            <div className="flex justify-between items-center">
-                                <span className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">Sub-Total</span>
-                                <span className="font-black text-white uppercase italic text-sm">£{totalAmount.toFixed(2)}</span>
-                            </div>
-                            <div className="flex justify-between items-center">
-                                <span className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">Delivery</span>
-                                <span className="text-[10px] font-black uppercase tracking-widest text-[#93D1FD] italic">Calculated at checkout</span>
-                            </div>
-                            <div className="pt-2 border-t border-white/5 flex justify-between items-center mt-2">
-                                <p className="text-base font-black text-white bubblo-heading uppercase italic">Total</p>
-                                <span className="text-xl font-black text-[#93D1FD] bubblo-heading italic">£{totalAmount.toFixed(2)}</span>
-                            </div>
-                        </div>
-
-                        <Link href={hasSubscriptionItems ? link('/checkout?type=subscription') : link('/checkout')} onClick={closeCart} className="block group w-full">
-                            <button className="w-full h-14 bg-[#93D1FD] hover:bg-white text-black font-black rounded-xl text-lg shadow-[0_10px_40px_-10px_rgba(147,209,253,0.4)] transition-all flex items-center justify-center gap-2 uppercase italic active:scale-95 group overflow-hidden relative">
-                                <div className="absolute top-0 right-0 p-2 opacity-10 group-hover:scale-150 transition-transform duration-700">
-                                    <Sparkles className="h-6 w-6" />
-                                </div>
-                                Checkout
-                                <ArrowRight className="h-5 w-5 group-hover:translate-x-2 transition-transform" strokeWidth={3} />
-                            </button>
-                        </Link>
-
-                        <div className="mt-3 flex items-center justify-center gap-2 text-[9px] font-black text-white uppercase tracking-[0.2em] italic">
-                            <ShieldCheck className="h-3 w-3" />
-                            Secure Checkout
-                        </div>
-                    </div>
-                )}
             </div>
         </>
     );
