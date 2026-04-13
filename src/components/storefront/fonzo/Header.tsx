@@ -8,16 +8,14 @@ import { useState, useEffect } from 'react';
 import { useCart } from '@/lib/cart-context';
 import { useWishlist } from '@/lib/wishlist-context';
 import { useRouter } from 'next/navigation';
-import MarqueeRibbon from '../bubblo/MarqueeRibbon';
 
 interface StorefrontHeaderProps {
   store: Store;
   categories: { id: string; name: string; slug: string }[];
   brands: { id: string; name: string; slug: string }[];
-  basePath: string; // "" for custom domains, "/fonzo" for localhost
+  basePath: string;
 }
 
-// Logout button component for mobile menu
 function LogoutButtonInMenu({ storeSlug, onClose }: { storeSlug: string; onClose: () => void }) {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -55,14 +53,13 @@ function LogoutButtonInMenu({ storeSlug, onClose }: { storeSlug: string; onClose
 export default function Header({ store, categories, brands, basePath }: StorefrontHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { itemCount, openCart } = useCart();
   const { items: wishlistItems } = useWishlist();
   const router = useRouter();
 
-  // Get first category slug dynamically
   const firstCategorySlug = categories.length > 0 ? categories[0].slug : 'drinks';
 
-  // Check if user is authenticated
   useEffect(() => {
     const checkAuth = async () => {
       try {
@@ -75,84 +72,89 @@ export default function Header({ store, categories, brands, basePath }: Storefro
     };
 
     checkAuth();
-    // Re-check when mobile menu opens/closes
     if (mobileMenuOpen) {
       checkAuth();
     }
   }, [mobileMenuOpen]);
 
-  // Helper to create links - uses "/" for home on custom domains
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const link = (path: string) => path === '' ? (basePath || '/') : `${basePath}${path}`;
 
   return (
-    <header className="bg-[#FF4A5D] sticky top-0 z-50 shadow-lg">
-      {/* Marquee Ribbon */}
-      <MarqueeRibbon />
+    <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-lg' : 'bg-[#0066CC]'}`}>
+      {/* Top bar */}
+      <div className={`text-center py-2 text-xs font-bold tracking-widest uppercase fonzo-font ${scrolled ? 'bg-[#0066CC] text-white' : 'bg-[#004999] text-white'}`}>
+        Zero Sugar. Big Flavour. Free Delivery on Orders Over &pound;20
+      </div>
 
-      {/* Main Header - Contained */}
-      <div className="max-w-7xl mx-auto px-4 xl:px-8 py-5">
+      {/* Main Header */}
+      <div className="max-w-7xl mx-auto px-4 xl:px-8 py-4">
         <div className="flex items-center justify-between gap-4 xl:gap-6">
-          {/* LEFT - Logo */}
+          {/* Logo */}
           <Link href={link('')} className="flex items-center flex-shrink-0">
-            <div className="text-[#0F140A] font-black text-2xl xl:text-4xl tracking-tighter hover:scale-105 transition-transform bubblo-heading">
+            <div className={`font-black text-2xl xl:text-4xl tracking-tight hover:scale-105 transition-transform fonzo-heading ${scrolled ? 'text-[#0066CC]' : 'text-white'}`}>
               FONZO
             </div>
           </Link>
 
-          {/* MIDDLE - Navigation Menu */}
-          <nav className="hidden xl:flex items-center gap-6 flex-1 justify-center">
+          {/* Navigation */}
+          <nav className="hidden xl:flex items-center gap-8 flex-1 justify-center">
             <Link
               href={link(`/category/${firstCategorySlug}`)}
-              className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
+              className={`font-bold text-sm transition-colors fonzo-font uppercase tracking-wider ${scrolled ? 'text-gray-800 hover:text-[#0066CC]' : 'text-white/90 hover:text-white'}`}
             >
               Shop
             </Link>
-
             <Link
               href={link('/why-fonzo')}
-              className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
+              className={`font-bold text-sm transition-colors fonzo-font uppercase tracking-wider ${scrolled ? 'text-gray-800 hover:text-[#0066CC]' : 'text-white/90 hover:text-white'}`}
             >
               Why Fonzo?
             </Link>
-
-            <Link
-              href={link('/blog')}
-              className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
-            >
-              Blog
-            </Link>
-
             <Link
               href={link('/wholesale')}
-              className="text-[#0F140A] hover:text-[#FF4A5D] font-black text-base transition-colors bubblo-font uppercase tracking-wide"
+              className={`font-bold text-sm transition-colors fonzo-font uppercase tracking-wider ${scrolled ? 'text-gray-800 hover:text-[#0066CC]' : 'text-white/90 hover:text-white'}`}
             >
               Wholesale
             </Link>
+            <Link
+              href={link('/contact')}
+              className={`font-bold text-sm transition-colors fonzo-font uppercase tracking-wider ${scrolled ? 'text-gray-800 hover:text-[#0066CC]' : 'text-white/90 hover:text-white'}`}
+            >
+              Contact
+            </Link>
           </nav>
 
-          {/* RIGHT - Account, Favorites, Cart */}
+          {/* Right - Account, Wishlist, Cart */}
           <div className="flex items-center gap-1 xl:gap-2 justify-end">
             <Link href={link('/account/dashboard')}>
               <Button
                 variant="ghost"
                 size="lg"
-                className="text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-full p-1.5 xl:p-3"
+                className={`rounded-full p-1.5 xl:p-3 ${scrolled ? 'text-gray-800 hover:bg-[#0066CC]/10 hover:text-[#0066CC]' : 'text-white hover:bg-white/10'}`}
                 title="Account"
               >
-                <User className="h-7 w-7 xl:h-10 xl:w-10" strokeWidth={2} />
+                <User className="h-6 w-6 xl:h-7 xl:w-7" strokeWidth={2} />
               </Button>
             </Link>
 
             <Button
               variant="ghost"
               size="lg"
-              className="hidden xl:flex text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white relative rounded-full p-3"
+              className={`hidden xl:flex relative rounded-full p-3 ${scrolled ? 'text-gray-800 hover:bg-[#0066CC]/10 hover:text-[#0066CC]' : 'text-white hover:bg-white/10'}`}
               onClick={() => router.push(link('/account/wishlist'))}
-              title="Favorites"
+              title="Favourites"
             >
-              <Heart className="h-10 w-10" strokeWidth={2} />
+              <Heart className="h-7 w-7" strokeWidth={2} />
               {wishlistItems.length > 0 && (
-                <span className="absolute top-0 right-0 bg-[#FF4A5D] text-white text-sm w-6 h-6 rounded-full flex items-center justify-center font-black">
+                <span className="absolute top-0 right-0 bg-[#FFD000] text-[#0066CC] text-xs w-5 h-5 rounded-full flex items-center justify-center font-black">
                   {wishlistItems.length}
                 </span>
               )}
@@ -161,13 +163,13 @@ export default function Header({ store, categories, brands, basePath }: Storefro
             <Button
               variant="ghost"
               size="lg"
-              className="text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white relative rounded-full p-1.5 xl:p-3"
+              className={`relative rounded-full p-1.5 xl:p-3 ${scrolled ? 'text-gray-800 hover:bg-[#0066CC]/10 hover:text-[#0066CC]' : 'text-white hover:bg-white/10'}`}
               onClick={openCart}
               title="Cart"
             >
-              <ShoppingCart className="h-7 w-7 xl:h-10 xl:w-10" strokeWidth={2} />
+              <ShoppingCart className="h-6 w-6 xl:h-7 xl:w-7" strokeWidth={2} />
               {itemCount > 0 && (
-                <span className="absolute top-0 right-0 bg-[#FF4A5D] text-white text-xs xl:text-sm w-5 h-5 xl:w-6 xl:h-6 rounded-full flex items-center justify-center font-black animate-bounce">
+                <span className="absolute top-0 right-0 bg-[#FFD000] text-[#0066CC] text-xs w-5 h-5 xl:w-5 xl:h-5 rounded-full flex items-center justify-center font-black animate-bounce">
                   {itemCount}
                 </span>
               )}
@@ -177,7 +179,7 @@ export default function Header({ store, categories, brands, basePath }: Storefro
             <Button
               variant="ghost"
               size="lg"
-              className="xl:hidden text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-full p-1.5"
+              className={`xl:hidden rounded-full p-1.5 ${scrolled ? 'text-gray-800 hover:bg-[#0066CC]/10' : 'text-white hover:bg-white/10'}`}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -188,53 +190,49 @@ export default function Header({ store, categories, brands, basePath }: Storefro
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-[#FFFFFF] border-t border-[#0F140A]/10">
+        <div className="xl:hidden bg-white border-t border-gray-100">
           <nav className="flex flex-col px-8 py-4">
             <Link
               href={link(`/category/${firstCategorySlug}`)}
-              className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
+              className="px-4 py-3 text-gray-800 hover:bg-[#0066CC] hover:text-white rounded-lg font-bold fonzo-font uppercase"
               onClick={() => setMobileMenuOpen(false)}
             >
               Shop
             </Link>
-
             <Link
               href={link('/why-fonzo')}
-              className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
+              className="px-4 py-3 text-gray-800 hover:bg-[#0066CC] hover:text-white rounded-lg font-bold fonzo-font uppercase"
               onClick={() => setMobileMenuOpen(false)}
             >
               Why Fonzo?
             </Link>
-
-            <Link
-              href={link('/blog')}
-              className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Blog
-            </Link>
-
             <Link
               href={link('/wholesale')}
-              className="px-4 py-3 text-[#0F140A] hover:bg-[#FF4A5D] hover:text-white rounded-lg font-black bubblo-font uppercase"
+              className="px-4 py-3 text-gray-800 hover:bg-[#0066CC] hover:text-white rounded-lg font-bold fonzo-font uppercase"
               onClick={() => setMobileMenuOpen(false)}
             >
               Wholesale
             </Link>
+            <Link
+              href={link('/contact')}
+              className="px-4 py-3 text-gray-800 hover:bg-[#0066CC] hover:text-white rounded-lg font-bold fonzo-font uppercase"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Contact
+            </Link>
 
-            {/* Sign In/Register or Logout */}
-            <div className="border-t border-[#0F140A]/10 mt-4 pt-4">
+            <div className="border-t border-gray-100 mt-4 pt-4">
               {isAuthenticated ? (
                 <LogoutButtonInMenu storeSlug={store.slug} onClose={() => setMobileMenuOpen(false)} />
               ) : (
                 <div className="flex gap-2">
                   <Link href={link('/account/login')} className="flex-1" onClick={() => setMobileMenuOpen(false)}>
-                    <Button className="w-full bg-[#0F140A] text-white hover:bg-[#FF4A5D] font-black">
+                    <Button className="w-full bg-[#0066CC] text-white hover:bg-[#004999] font-bold">
                       Sign In
                     </Button>
                   </Link>
                   <Link href={link('/account/register')} className="flex-1" onClick={() => setMobileMenuOpen(false)}>
-                    <Button className="w-full bg-[#FF4A5D] text-white hover:bg-[#0F140A] font-black">
+                    <Button className="w-full bg-[#FFD000] text-[#0066CC] hover:bg-[#FFD000]/90 font-bold">
                       Register
                     </Button>
                   </Link>

@@ -25,27 +25,27 @@ export async function generateMetadata() {
 
   // Enhanced metadata for Fonzo
   return {
-    title: 'Fonzo - Premium Energy Drinks | Coming Soon',
-    description: 'Get ready for the ultimate energy experience! Fonzo premium energy drinks launching soon with high-quality ingredients and amazing flavors.',
-    keywords: 'energy drinks, premium energy, fonzo, functional beverages, energy boost, performance drinks',
+    title: 'Fonzo - Zero Sugar, Big Flavour | Sugar-Free Soft Drinks',
+    description: 'Bold, sugar-free carbonated soft drinks made for everyday refreshment. Zero sugar, big flavour — perfect with food. Available in Blue Raspberry, Lemon & Lime, Orange, Mango and Cola.',
+    keywords: 'sugar free soft drinks, zero sugar soda, carbonated drinks, fonzo, meal deal drinks, takeaway drinks, sugar free cola, sugar free lemonade',
     authors: [{ name: 'Fonzo' }],
     creator: 'Fonzo',
     publisher: 'Fonzo',
     metadataBase: new URL('https://www.drinkfonzo.com'),
     alternates: {
-      canonical: '/fonzo',
+      canonical: '/',
     },
     openGraph: {
-      title: 'Fonzo - Premium Energy Drinks',
-      description: 'Get ready for the ultimate energy experience! Premium energy drinks launching soon.',
-      url: 'https://www.drinkfonzo.com/fonzo',
+      title: 'Fonzo - Zero Sugar, Big Flavour',
+      description: 'Bold, sugar-free carbonated soft drinks made for everyday refreshment. Zero sugar, big flavour — perfect with food.',
+      url: 'https://www.drinkfonzo.com',
       siteName: 'Fonzo',
       images: [
         {
-          url: '/images/hero/fonzo-energy-drinks.jpeg',
+          url: '/images/hero/fonzo-hero.jpg',
           width: 1200,
           height: 630,
-          alt: 'Fonzo Premium Energy Drinks',
+          alt: 'Fonzo Sugar-Free Soft Drinks',
         },
       ],
       locale: 'en_GB',
@@ -53,9 +53,9 @@ export async function generateMetadata() {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Fonzo - Premium Energy Drinks',
-      description: 'Get ready for the ultimate energy experience! Premium energy drinks launching soon.',
-      images: ['/images/hero/fonzo-energy-drinks.jpeg'],
+      title: 'Fonzo - Zero Sugar, Big Flavour',
+      description: 'Bold, sugar-free carbonated soft drinks made for everyday refreshment.',
+      images: ['/images/hero/fonzo-hero.jpg'],
     },
     icons: {
       icon: [
@@ -83,8 +83,8 @@ export function generateViewport() {
     initialScale: 1,
     maximumScale: 5,
     themeColor: [
-      { media: '(prefers-color-scheme: light)', color: '#FF4A5D' },
-      { media: '(prefers-color-scheme: dark)', color: '#0F140A' },
+      { media: '(prefers-color-scheme: light)', color: '#0066CC' },
+      { media: '(prefers-color-scheme: dark)', color: '#002244' },
     ],
   };
 }
@@ -133,8 +133,8 @@ export default async function FonzoLayout({ children }: FonzoLayoutProps) {
   // Import Fonzo-specific components
   const Header = (await import('@/components/storefront/fonzo/Header')).default;
   const Footer = (await import('@/components/storefront/fonzo/Footer')).default;
-  const WhatsAppButton = (await import('@/components/storefront/bubblo/WhatsAppButton')).default;
-  const CookieBanner = (await import('@/components/storefront/bubblo/CookieBanner')).default;
+  const WhatsAppButton = (await import('@/components/storefront/fonzo/WhatsAppButton')).default;
+  const CookieBanner = (await import('@/components/storefront/fonzo/CookieBanner')).default;
 
   // Import shared providers and components
   const { CartProvider } = await import('@/lib/cart-context');
