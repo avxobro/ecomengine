@@ -1,0 +1,162 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { useCart } from '@/lib/cart-context';
+import { Plus, Sparkles } from 'lucide-react';
+import Link from 'next/link';
+
+interface Variant {
+    variant_id: string;
+    product_id: string;
+    variant_price: number;
+    variant_options: string | null;
+}
+
+interface ProductRecommendation {
+    id: string;
+    name: string;
+    slug: string;
+    price: number;
+    image_url: string | null;
+    variants: Variant[];
+}
+
+interface CartUpsellProps {
+    storeSlug: string;
+    isSubscription?: boolean;
+}
+
+export default function CartUpsell({ storeSlug, isSubscription = false }: CartUpsellProps) {
+    const { items, addItem } = useCart();
+    const [recommendations, setRecommendations] = useState<ProductRecommendation[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchRecommendations = async () => {
+            try {
+                const excludeIds = items.map(item => item.product_id).join(',');
+                const response = await fetch(`/api/storefront/recommendations?store=${storeSlug}&exclude=${excludeIds}&limit=2`);
+                if (response.ok) {
+                    const data = await response.json();
+                    setRecommendations(data.products);
+                }
+            } catch (error) {
+                console.error('Failed to load upsells', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        if (items.length > 0) {
+            fetchRecommendations();
+        }
+    }, [items, storeSlug]);
+
+    if (loading || recommendations.length === 0) return null;
+
+    const handleAdd = (product: ProductRecommendation, variant: Variant) => {
+        const rawPrice = typeof variant.variant_price === 'string' ? parseFloat(variant.variant_price) : variant.variant_price;
+        const price = isSubscription ? rawPrice * 0.85 : rawPrice;
+        addItem({
+            product_id: product.id,
+            product_variant_id: variant.variant_id,
+            name: product.name,
+            slug: product.slug,
+            price,
+            image_url: product.image_url || undefined,
+            variant_options: variant.variant_options || undefined,
+            isSubscription,
+        });
+    };
+
+    return (
+        <div className="mt-4 pt-4 border-t border-gray-200">
+            <h3 className="text-xs font-black text-[#1a1a2e] uppercase tracking-[0.4em] mb-3 flex items-center gap-3">
+                <Sparkles className="h-4 w-4 text-[#FFD000]" />
+                Add more
+            </h3>
+            <div className="space-y-3">
+                {recommendations.map((product) =>
+                    product.variants.length > 0 ? (
+                        product.variants.map((variant) => (
+                            <div key={variant.variant_id} className="flex gap-4 bg-[#F0F2F5] p-3 rounded-2xl border border-gray-200 group hover:border-[#0066CC]/20 transition-all relative overflow-hidden">
+                                <div className="w-14 h-14 bg-white rounded-xl flex-shrink-0 overflow-hidden border border-gray-200">
+                                    {product.image_url ? (
+                                        <img
+                                            src={product.image_url}
+                                            alt={product.name}
+                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                        />
+                                    ) : (
+                                        <div className="w-full h-full flex items-center justify-center text-2xl">🥤</div>
+                                    )}
+                                </div>
+
+                                <div className="flex-1 min-w-0 flex flex-col justify-center">
+                                    <Link href={`/${storeSlug}/${product.slug}`} className="hover:text-[#0066CC] transition-colors">
+                                        <h3 className="text-sm font-black text-[#1a1a2e] uppercase truncate pr-4">{product.name}</h3>
+                                    </Link>
+                                    {variant.variant_options && (
+                                        <p className="text-[10px] text-[#0066CC] font-black uppercase tracking-widest line-clamp-1">{variant.variant_options}</p>
+                                    )}
+                                </div>
+                                <div className="flex flex-col items-center justify-center gap-1 flex-shrink-0">
+                                    <p className="text-sm font-black text-[#1a1a2e] fonzo-heading">
+                                        £{(isSubscription ? parseFloat(variant.variant_price.toString()) * 0.85 : parseFloat(variant.variant_price.toString())).toFixed(2)}
+                                    </p>
+                                    <button
+                                        onClick={() => handleAdd(product, variant)}
+                                        className="h-7 w-7 bg-[#0066CC] text-white hover:bg-[#004999] rounded-lg flex items-center justify-center transition-all cursor-pointer active:scale-95 group/btn"
+                                    >
+                                        <Plus className="h-3.5 w-3.5 group-hover/btn:rotate-90 transition-transform" strokeWidth={3} />
+                                    </button>
+                                </div>
+                            </div>
+                        ))
+                    ) : (
+                        <div key={product.id} className="flex gap-4 bg-[#F0F2F5] p-3 rounded-2xl border border-gray-200 group hover:border-[#0066CC]/20 transition-all relative overflow-hidden">
+                            <div className="w-14 h-14 bg-white rounded-xl flex-shrink-0 overflow-hidden border border-gray-200">
+                                {product.image_url ? (
+                                    <img
+                                        src={product.image_url}
+                                        alt={product.name}
+                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    />
+                                ) : (
+                                    <div className="w-full h-full flex items-center justify-center text-2xl">🥤</div>
+                                )}
+                            </div>
+
+                            <div className="flex-1 min-w-0 flex flex-col justify-center">
+                                <Link href={`/${storeSlug}/${product.slug}`} className="hover:text-[#0066CC] transition-colors">
+                                    <h3 className="text-sm font-black text-[#1a1a2e] uppercase truncate pr-4">{product.name}</h3>
+                                </Link>
+                            </div>
+                            <div className="flex flex-col items-center justify-center gap-1 flex-shrink-0">
+                                <p className="text-sm font-black text-[#1a1a2e] fonzo-heading">
+                                    £{(isSubscription ? parseFloat(product.price.toString()) * 0.85 : parseFloat(product.price.toString())).toFixed(2)}
+                                </p>
+                                <button
+                                    onClick={() => {
+                                        const rawPrice = typeof product.price === 'string' ? parseFloat(product.price) : product.price;
+                                        addItem({
+                                            product_id: product.id,
+                                            name: product.name,
+                                            slug: product.slug,
+                                            price: isSubscription ? rawPrice * 0.85 : rawPrice,
+                                            image_url: product.image_url || undefined,
+                                            isSubscription,
+                                        });
+                                    }}
+                                    className="h-7 w-7 bg-[#0066CC] text-white hover:bg-[#004999] rounded-lg flex items-center justify-center transition-all cursor-pointer active:scale-95 group/btn"
+                                >
+                                    <Plus className="h-3.5 w-3.5 group-hover/btn:rotate-90 transition-transform" strokeWidth={3} />
+                                </button>
+                            </div>
+                        </div>
+                    )
+                )}
+            </div>
+        </div>
+    );
+}
